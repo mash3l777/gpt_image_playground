@@ -89,7 +89,7 @@ export default function TaskGrid() {
     return (
       <div className="text-center py-20 text-fg-faint">
         {searchQuery || filterFavorite ? (
-          <p className="text-sm">没有找到匹配的任务</p>
+          <p className="text-sm">لا توجد مهام مطابقة</p>
         ) : (
           <>
             <ImageIcon className="w-16 h-16 mx-auto mb-4 text-fg-disabled" strokeWidth={1} />

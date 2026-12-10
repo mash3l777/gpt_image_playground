@@ -254,11 +254,11 @@ export default function ApiSettingsTab({
           ) : activeProfile.provider === 'new-api' ? (
             <span>填写 New API 站点地址，末尾的 <code className="bg-fill px-1 py-0.5 rounded">/v1</code>、<code className="bg-fill px-1 py-0.5 rounded">/v1beta</code> ستُزال اللواحق مثلها تلقائيًا.</span>
           ) : activeProfile.provider === 'fal' ? (
-            <span>默认使用 <code className="bg-fill px-1 py-0.5 rounded">{defaults.baseUrl}</code>؛ وعند إدخال عنوان مخصص سيُستخدم كوكيل (proxy) لـ fal.ai.</span>
+            <span>الاستخدام الافتراضي <code className="bg-fill px-1 py-0.5 rounded">{defaults.baseUrl}</code>؛ وعند إدخال عنوان مخصص سيُستخدم كوكيل (proxy) لـ fal.ai.</span>
           ) : defaults.apiVersion !== 'v1' ? (
-            <span>ينتهي بـ <code className="bg-fill px-1 py-0.5 rounded">/</code> عند ذلك يُستخدم العنوان مباشرة لربط الواجهة دون إضافة <code className="bg-fill px-1 py-0.5 rounded">/{defaults.apiVersion}</code> 前缀；可通过配置分享链接导入。</span>
+            <span>ينتهي بـ <code className="bg-fill px-1 py-0.5 rounded">/</code> عند ذلك يُستخدم العنوان مباشرة لربط الواجهة دون إضافة <code className="bg-fill px-1 py-0.5 rounded">/{defaults.apiVersion}</code> البادئة؛ ويمكن الاستيراد عبر رابط مشاركة التكوين.</span>
           ) : (
-            <span>ينتهي بـ <code className="bg-fill px-1 py-0.5 rounded">/</code> عند ذلك يُستخدم العنوان مباشرة لربط الواجهة دون إضافة <code className="bg-fill px-1 py-0.5 rounded">/v1</code> 前缀；支持通过链接参数导入：<code className="bg-fill px-1 py-0.5 rounded">?apiUrl=</code>。</span>
+            <span>ينتهي بـ <code className="bg-fill px-1 py-0.5 rounded">/</code> عند ذلك يُستخدم العنوان مباشرة لربط الواجهة دون إضافة <code className="bg-fill px-1 py-0.5 rounded">/v1</code> البادئة؛ ويُدعم الاستيراد عبر معاملات الرابط:<code className="bg-fill px-1 py-0.5 rounded">?apiUrl=</code>。</span>
           )}
         </div>
       </div>
@@ -416,7 +416,7 @@ export default function ApiSettingsTab({
             }}
             type="text"
             disabled={activeProfileLocked}
-            placeholder="留空使用接口默认值"
+            placeholder="اتركه فارغًا لاستخدام القيمة الافتراضية للواجهة"
             className={SETTING_INPUT_CLASS}
           />
           <div data-selectable-text className="mt-1.5 text-xs leading-relaxed text-fg-muted">
@@ -444,15 +444,15 @@ export default function ApiSettingsTab({
               }}
               type="text"
               disabled={activeProfileLocked}
-              placeholder={!features.supportsSvgOptions ? '留空使用接口默认模型' : isResponsesProfile ? '留空使用 Responses 模型' : DEFAULT_SVG_MODEL}
+              placeholder={!features.supportsSvgOptions ? 'اتركه فارغًا لاستخدام النموذج الافتراضي للواجهة' : isResponsesProfile ? 'اتركه فارغًا لاستخدام نموذج Responses' : DEFAULT_SVG_MODEL}
               className={SETTING_INPUT_CLASS}
             />
             <div data-selectable-text className="mt-1.5 text-xs leading-relaxed text-fg-muted">
               {!features.supportsSvgOptions
                 ? '输出 SVG 时，图像模型先生成位图，再由文本模型转换为矢量图。'
                 : <>输出 SVG 时，图像模型先生成位图，再由该文本模型编写 SVG，其 token 用量另行计费。{isResponsesProfile
-                  ? '留空时不指定 SVG 编写模型，由接口使用 Responses 模型或默认编写模型。'
-                  : <>留空时使用 <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_SVG_MODEL}</code>。</>}</>}
+                  ? 'عند تركه فارغًا لا يُحدد نموذج كتابة SVG؛ تستخدم الواجهة نموذج Responses أو نموذج الكتابة الافتراضي.'
+                  : <>عند تركه فارغًا يُستخدم <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_SVG_MODEL}</code>。</>}</>}
             </div>
           </div>
           {features.supportsSvgOptions && (
@@ -562,7 +562,7 @@ export default function ApiSettingsTab({
           )}
           description={(
             <>
-              开启后在请求体中追加 <code className="bg-fill px-1 py-0.5 rounded">response_format: b64_json</code>，使接口直接返回 Base64 编码的图片数据而非 URL。{!isTauri && '由于跨域限制，网页版使用 xAI、字节跳动官方 API URL 时默认开启，手动设置后不随地址变化。'}并非所有服务商和网关都支持此功能。
+              عند التفعيل يُضاف إلى جسم الطلب <code className="bg-fill px-1 py-0.5 rounded">response_format: b64_json</code>，使接口直接返回 Base64 编码的图片数据而非 URL。{!isTauri && '由于跨域限制，网页版使用 xAI、字节跳动官方 API URL 时默认开启，手动设置后不随地址变化。'}并非所有服务商和网关都支持此功能。
             </>
           )}
         />

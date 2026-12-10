@@ -338,7 +338,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                       aria-label="الإدخالمخصصالنسبة"
                       value={customRatio}
                       onChange={(e) => setCustomRatio(e.target.value)}
-                      placeholder="例如 5:4 / 2.39:1"
+                      placeholder="مثال 5:4 / 2.39:1"
                       className={`w-full rounded-xl border px-3 py-2 text-sm text-fg-body outline-none transition ${
                         customRatioValid
                           ? 'border-transparent bg-fill focus:border-focus-line'

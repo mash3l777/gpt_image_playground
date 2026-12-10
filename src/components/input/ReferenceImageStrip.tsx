@@ -443,7 +443,7 @@ export default function ReferenceImageStrip({
       tooltip={maskTargetImage ? '清空遮罩主图、参考图和遮罩' : 'مسحالكلالصورة المرجعية'}
       onClick={() =>
         setConfirmDialog({
-          title: maskTargetImage ? '清空全部输入图' : 'مسحالصورة المرجعية',
+          title: maskTargetImage ? 'مسح كل صور الإدخال' : 'مسحالصورة المرجعية',
           message: maskTargetImage
             ? `确定要清空遮罩主图、${referenceImages.length} 张参考图和当前遮罩吗？`
             : `确定要清空全部 ${inputImages.length} 张参考图吗？`,

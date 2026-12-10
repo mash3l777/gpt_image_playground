@@ -144,7 +144,7 @@ export default function SketchCommentLayer({
           }}
         >
           <TooltipButton
-            tooltip="删除评论"
+            tooltip="حذفتعليق"
             wrapperClassName="relative inline-flex flex-none"
             className="flex h-8 w-8 items-center justify-center rounded-xl text-fg-faint transition hover:bg-danger-hover hover:text-tone-red"
             onClick={() => onDelete(active.id)}
@@ -154,8 +154,8 @@ export default function SketchCommentLayer({
           <input
             autoFocus
             value={active.text}
-            placeholder="添加评论…"
-            aria-label={`评论 ${activeIndex + 1}`}
+            placeholder="إضافةتعليق…"
+            aria-label={`تعليق ${activeIndex + 1}`}
             onChange={(event) => onChangeText(active.id, event.target.value)}
             onBlur={onFinish}
             onKeyDown={(event) => {

@@ -95,7 +95,7 @@ export async function changeSaveDirWithMigration() {
     return change.path
   }
   store.setConfirmDialog({
-    title: '迁移原有文件',
+    title: 'ترحيل الملفات الأصلية',
     message: `原地址中还有 **${prev.files}** 个文件（${formatBytes(prev.bytes)}），要一起移到新地址吗？`,
     content: (
       <div className="space-y-3">
@@ -106,9 +106,9 @@ export async function changeSaveDirWithMigration() {
         </p>
       </div>
     ),
-    confirmText: '迁移',
+    confirmText: 'ترحيل',
     cancelText: '不迁移',
-    busyText: '迁移中…',
+    busyText: 'جارٍ الترحيل…',
     awaitAction: true,
     action: async () => {
       try {
@@ -117,8 +117,8 @@ export async function changeSaveDirWithMigration() {
         // 已换成结果对话框时不再关闭
         return !report.failed.length && !report.notRemoved.length
       } catch (err) {
-        console.error('迁移原有文件失败：', err)
-        useStore.getState().showToast(typeof err === 'string' ? err : '迁移原有文件失败', 'error')
+        console.error('فشل ترحيل الملفات الأصلية:', err)
+        useStore.getState().showToast(typeof err === 'string' ? err : 'فشل ترحيل الملفات الأصلية', 'error')
         return true
       }
     },

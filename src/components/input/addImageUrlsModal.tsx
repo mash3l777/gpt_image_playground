@@ -66,7 +66,7 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
           url,
           // fetch 本身失败时只有 TypeError，没有具体原因
           reason: err instanceof TypeError
-            ? isTauri ? '可能是链接失效或网络异常' : '可能是链接不允许跨域访问、链接失效或网络异常'
+            ? isTauri ? 'ربما انتهت صلاحية الرابط أو حدث خلل في الشبكة' : 'ربما لا يسمح الرابط بالوصول عبر النطاقات، أو انتهت صلاحيته، أو حدث خلل في الشبكة'
             : err instanceof Error ? err.message : String(err),
         })
       }

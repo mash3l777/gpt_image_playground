@@ -1011,7 +1011,7 @@ function finishAgentRound(ctx: RoundContext, tasks: TaskManager) {
   markAgentRoundTasksFailed(
     conversationId,
     roundId,
-    requestSettings.agentApiConfigMode === 'hybrid' ? '自定义图像生成工具未返回图片' : '内置 image_generation 工具未返回图片',
+    requestSettings.agentApiConfigMode === 'hybrid' ? '自定义图像生成工具未返回图片' : 'لم ترجع أداة image_generation المدمجة صورًا',
     undefined,
     (task) => Boolean(task.agentToolCallId && !task.agentBatchCallId),
   )

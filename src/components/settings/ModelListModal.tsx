@@ -143,7 +143,7 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
               ))}
             </div>
             {textMode ? (
-              <textarea aria-label="模型列表" placeholder="每行一个模型 ID" spellCheck={false} value={draft} onChange={(e) => setDraft(e.target.value)}
+              <textarea aria-label="قائمة النماذج" placeholder="معرّف النموذج في كل سطر" spellCheck={false} value={draft} onChange={(e) => setDraft(e.target.value)}
                 className="custom-scrollbar ios-rounded-scroll-fix [scrollbar-gutter:stable] h-[22rem] min-h-0 resize-none overflow-y-auto rounded-xl border border-line bg-transparent px-3.5 py-3 font-mono text-xs leading-relaxed focus:border-blue-400 focus:outline-none dark:focus:border-blue-400" />
             ) : (
               <div className="flex h-[22rem] min-h-0 flex-col gap-2.5">

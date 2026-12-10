@@ -69,9 +69,9 @@ export function assertNotLockedByOther(meta: SyncMetaFile | null, deviceId: stri
     throw new Error('云端数据正在被另一台设备清空，请等待完成后再试（异常中断的锁将在 5 分钟后自动失效）。')
   }
   if (lock.action === 'gc') {
-    throw new Error('另一台设备正在清理云端图片，请等待完成后再试（异常中断的锁将在 5 分钟后自动失效）。')
+    throw new Error('جهاز آخر ينظف الصور السحابية؛ انتظر اكتماله (المقفل المعطل ينتهي تلقائيًا بعد 5 دقائق).')
   }
-  throw new Error('另一台设备正在同步，请等待完成后再试（异常中断的锁将在 5 分钟后自动失效）。')
+  throw new Error('جهاز آخر يزامن؛ انتظر اكتماله (المقفل المعطل ينتهي تلقائيًا بعد 5 دقائق).')
 }
 
 export async function readRemoteMeta(storage: SyncStorage, signal?: AbortSignal): Promise<SyncMetaFile | null> {

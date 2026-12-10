@@ -45,7 +45,7 @@ export default function GeneralSettingsTab({
     } else if (result.reason === 'denied') {
       showToast(isTauri ? '通知权限已被拒绝，请在 Windows 设置的「通知」中允许本应用发送通知' : '通知权限已被浏览器拒绝，请在地址栏左侧的网站设置中手动开启', 'error')
     } else {
-      showToast('没有开启系统通知', 'info')
+      showToast('إشعارات النظام غير مفعلة', 'info')
     }
   }
 
@@ -87,7 +87,7 @@ export default function GeneralSettingsTab({
       await openDefaultSaveDir()
     } catch (err) {
       console.error('打开默认保存地址失败：', err)
-      showToast(typeof err === 'string' ? err : '打开默认保存地址失败', 'error')
+      showToast(typeof err === 'string' ? err : 'فتحعنوان الحفظ الافتراضيفشل', 'error')
     }
   }
 
@@ -191,7 +191,7 @@ export default function GeneralSettingsTab({
               />
             </div>
           )}
-          description="控制在参考图预览中点击“编辑图片”时，是每次询问，还是直接用画板标注或添加遮罩。"
+          description="يتحكم في سلوك النقر على «تحرير الصورة» ضمن معاينة الصورة المرجعية: إما السؤال في كل مرة أو استخدام لوحة الرسم مباشرة لإضافة تعليقات أو قناع."
         />
       </section>
       <section className="space-y-4">
@@ -301,7 +301,7 @@ export default function GeneralSettingsTab({
               description="下载图片、压缩包和导出备份时，每次选择保存位置，或直接保存到默认保存地址；直接保存时遇到同名文件会自动加序号，不会覆盖。"
             />
             <SettingRow
-              label="默认保存地址"
+              label="عنوان الحفظ الافتراضي"
               control={(
                 <div className="flex shrink-0 gap-2">
                   <button type="button" onClick={handleChangeDefaultSaveDir} className={SETTING_ACTION_BUTTON_CLASS}>

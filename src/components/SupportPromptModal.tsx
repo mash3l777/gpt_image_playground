@@ -58,7 +58,7 @@ export default function SupportPromptModal() {
         </h3>
 
         <p className="mb-8 px-2 text-center text-[15px] leading-relaxed text-fg-muted">
-          你已经成功生成了超过 <strong className="font-semibold text-fg">50</strong> 张图片！<br />
+          لقد ولدت بنجاح أكثر من <strong className="font-semibold text-fg">50</strong> 张图片！<br />
           如果这个工具对你有所帮助，<br />
           欢迎赞助作者，或反馈分享你的建议。
         </p>

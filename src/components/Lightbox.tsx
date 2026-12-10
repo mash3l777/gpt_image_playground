@@ -875,7 +875,7 @@ function LightboxInner({ src, comments, imageId, markupImageId, maskPreviewSrc, 
               {/* 用按钮承载气泡，触摸手势会把它识别为控件，点按不会关闭预览 */}
               <button
                 type="button"
-                aria-label={hiddenCommentIndexes.includes(idx) ? `显示评论 ${idx + 1}` : `隐藏评论 ${idx + 1}`}
+                aria-label={hiddenCommentIndexes.includes(idx) ? `إظهارتعليق ${idx + 1}` : `إخفاءتعليق ${idx + 1}`}
                 aria-pressed={!hiddenCommentIndexes.includes(idx)}
                 className="pointer-events-auto block cursor-pointer"
                 onClick={(e) => {

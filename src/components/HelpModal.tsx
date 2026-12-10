@@ -60,9 +60,9 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
               <section>
                 <div className="space-y-4">
                   <ul className="list-disc pl-4 space-y-2">
-                    <li>原生模式使用 Responses API 配置；其他图像接口可在<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中将“使用独立的 API 配置”切换为<strong className="font-semibold">«مختلط»</strong>模式，由文本模型驱动任意图像模型。</li>
+                    <li>原生模式使用 Responses API 配置；其他图像接口可在<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中将“使用独立的 API 配置”切换为<strong className="font-semibold">«مختلط»</strong>وضع يقود فيه نموذج النص أي نموذج صور.</li>
                     <li>如需 Agent 搜索互联网或读取网页内容，可在<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中开启“网络搜索”（需所用模型和接口支持）。</li>
-                    <li>الإدخال <strong className="text-tone-blue font-medium">@</strong> 可引用参考图或前面轮次生成的图片；Agent 也会自行参考上下文中的图片。</li>
+                    <li>الإدخال <strong className="text-tone-blue font-medium">@</strong> يمكن الإشارة إلى الصور المرجعية أو الصور المولدة في الجولات السابقة؛ ويرجع الوكيل الصور في السياق تلقائيًا.</li>
                     <li>重新发送或编辑用户消息后，可在用户卡片上切换分支。重新生成回复后，可在模型卡片上切换同一条消息的不同回复。</li>
                     <li>生成的图片会同步到画廊；删除对话默认不会删除画廊中的任务。</li>
                   </ul>
@@ -161,7 +161,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
               </h4>
               <ul className="list-disc pl-4 space-y-2">
                 <li>在浏览器或其他地方<strong className="text-tone-blue font-medium">复制导入链接</strong>后切回客户端，客户端会提示导入，确认后才会导入。</li>
-                <li>انقر <code className="inline-code text-[0.85em]">gpt-image-playground://</code> 开头的链接可以直接唤起客户端并提示导入。</li>
+                <li>انقر <code className="inline-code text-[0.85em]">gpt-image-playground://</code> الروابط التي تبدأ به يمكنها فتح العميل مباشرة مع طلب الاستيراد.</li>
               </ul>
             </section>
           )}

@@ -308,7 +308,7 @@ async function runBatchPrompts(batchId: symbol, prompts: string[], limit: number
       submittedIds.add(taskId)
       await waitForTaskSettled(taskId, isStopped)
     } catch (err) {
-      console.error('批量提交任务失败', err)
+      console.error('فشل إرسال المهام دفعة واحدة', err)
     }
     finished += 1
     if (!isStopped()) useStore.getState().setBatchProgress({ total, started, finished })

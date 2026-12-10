@@ -289,7 +289,7 @@ function getImageToolFailureFromOutputItem(event: Record<string, unknown>, item?
   const error = getErrorMessageFromValue(itemRecord?.error)
     ?? getErrorMessageFromValue(event.error)
     ?? getStringValue(event, 'message')
-    ?? '内置 image_generation 工具调用失败'
+    ?? 'فشل استدعاء أداة image_generation المدمجة'
 
   return {
     toolCallId,
@@ -526,7 +526,7 @@ async function parseAgentStreamResponse(
   }, {
     signals: [signal, callerSignal],
     formatErrorMessage: appendStreamingFormatHint,
-    getEventErrorMessage: (event) => getStreamEventErrorMessage(event, 'Agent 流式请求失败'),
+    getEventErrorMessage: (event) => getStreamEventErrorMessage(event, 'Agent فشل الطلب المُستمر'),
     isComplete: () => receivedFinal,
   }).catch((err) => {
     throwIfAborted(callerSignal)

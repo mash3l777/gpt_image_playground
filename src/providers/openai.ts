@@ -213,7 +213,7 @@ async function parseImagesApiStreamResponse(
 
   const { downloaded, result } = await collectImageResponseItems(completedItems, mime, opts.signal, timeout)
   const count = result.images.length + (result.remoteOutputs?.length ?? 0)
-  if (!count) throw new Error('流式接口未返回可用图片数据')
+  if (!count) throw new Error('لم ترجع الواجهة المُستمرة بيانات صور صالحة')
 
   const actualParamsList = downloaded.map((item) => item.actualParams)
   return {
@@ -518,7 +518,7 @@ export async function fetchPaginatedModels(options: {
   const { endpoint, headers, nextCursorPath, cursorParam, signal } = options
   const models = new Set<string>()
   const cursors = new Set<string>()
-  if (Boolean(nextCursorPath) !== Boolean(cursorParam)) throw new Error('模型列表分页映射需要同时填写 nextCursorPath 和 cursorParam')
+  if (Boolean(nextCursorPath) !== Boolean(cursorParam)) throw new Error('يتطلب تخطيط ترقيم قائمة النماذج تعبئة nextCursorPath و cursorParam معًا')
   const url = new URL(endpoint, 'http://localhost')
   for (const [key, value] of Object.entries(options.query ?? {})) url.searchParams.set(key, value)
   for (;;) {
@@ -542,9 +542,9 @@ export async function fetchPaginatedModels(options: {
     if (!nextCursorPath || !cursorParam) return [...models]
     const next = getByPath(page, nextCursorPath)
     if (next == null || next === '') return [...models]
-    if (typeof next !== 'string' && typeof next !== 'number') throw new Error('模型列表分页游标无效')
+    if (typeof next !== 'string' && typeof next !== 'number') throw new Error('مؤشر ترقيم قائمة النماذج غير صالح')
     const cursor = String(next)
-    if (cursors.has(cursor)) throw new Error('模型列表分页游标重复')
+    if (cursors.has(cursor)) throw new Error('مؤشر ترقيم قائمة النماذج مكرر')
     cursors.add(cursor)
     url.searchParams.set(cursorParam, cursor)
   }

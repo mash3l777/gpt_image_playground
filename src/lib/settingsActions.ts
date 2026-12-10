@@ -79,7 +79,7 @@ export function getApiProfileDeleteBlock(settings: AppSettings, id: string) {
   if (isPresetConfigOnlyEnabled()) return '应用只允许使用预置的 API 配置，不能删除'
   if (settings.profiles.length <= 1) return '至少要保留一个 API 配置'
   if (preset && isPresetConfigDeletionPrevented()) return '预置的 API 配置不能删除'
-  if (!preset && id === defaultProfileId) return '默认 API 配置不能删除'
+  if (!preset && id === defaultProfileId) return 'لا يمكن حذف تكوين API الافتراضي'
   return null
 }
 

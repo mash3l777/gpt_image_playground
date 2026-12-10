@@ -76,7 +76,7 @@ it('自定义分页映射不完整或返回重复游标时报告错误', async (
   vi.stubGlobal('fetch', fetch)
   await expect(fetchProviderModels(custom, false, signal, mapping)).rejects.toThrow('cursorParam')
   expect(fetch).not.toHaveBeenCalled()
-  await expect(fetchProviderModels(custom, false, signal, { ...mapping, cursorParam: 'cursor' })).rejects.toThrow('游标重复')
+  await expect(fetchProviderModels(custom, false, signal, { ...mapping, cursorParam: 'cursor' })).rejects.toThrow('مكرر')
   expect(fetch).toHaveBeenCalledTimes(2)
 })
 

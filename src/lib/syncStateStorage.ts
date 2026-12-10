@@ -83,7 +83,7 @@ async function readRaw(strict = false): Promise<{ raw: string | null; failed: bo
         await putSyncStateRecord(legacy)
         removeLegacyLocalStorage()
       } catch (err) {
-        console.warn('迁移同步状态失败', err)
+        console.warn('فشل ترحيل حالة المزامنة', err)
       }
       return { raw: legacy, failed: false }
     }

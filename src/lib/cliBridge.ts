@@ -207,7 +207,7 @@ async function generateImage(requestId: number, args: Record<string, unknown>): 
       continue
     }
     if (task.status === 'error' || !getGeneratedImageCount(task)) {
-      const error = task.error || '没有返回图片'
+      const error = task.error || 'لم تُرجع صورًا'
       lines.push(`${label}任务 ${task.id} 失败：${error}`)
       results.push({ task_id: task.id, status: 'error', error })
       continue
@@ -432,7 +432,7 @@ async function fetchProfileModels(args: Record<string, unknown>) {
     const existingSupported = partitionSupportedModels(current, splitModelList(current.model), { role: currentRole, customProvider: currentCustomProvider }).supported
     models = splitModelList([...existingSupported, ...checked.supported].join(','))
     if (!checked.supported.length || !models.length) {
-      throw new Error('没有可追加的受支持模型')
+      throw new Error('لا توجد نماذج مدعومة قابلة للإضافة')
     }
     saveApiProfile({ id, profile: { model: models.join(', ') } })
   }

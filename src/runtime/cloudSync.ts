@@ -143,7 +143,7 @@ async function runCloudSyncOperation<T>(opts: {
       useSyncStatus.setState({ syncing: false })
     }
   }, () => {
-    if (!opts.silent) state.showToast('另一个标签页正在执行云同步操作，请稍后再试', 'info')
+    if (!opts.silent) state.showToast('فتحة أخرى تنفذ مزامنة سحابية؛ حاول لاحقًا', 'info')
     return opts.emptyResult
   }), () => opts.emptyResult)
 }
@@ -215,7 +215,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
       }
 
       // 1. 检查云端 meta.json 与操作锁，感知清空重置或图片清理，并写入本次同步锁
-      updateDataProgress('连接同步服务器')
+      updateDataProgress('الاتصال بخادم المزامنة')
       const hasLocalHistory = localSync.lastSyncAt !== null
         || localSync.appliedTaskFiles.length > 0
         || localSync.appliedSettingsFiles.length > 0
@@ -513,7 +513,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
         useStore.getState().setConfirmDialog(dialog)
       } else {
         const detail = err instanceof Error ? err.message.trim() : String(err).trim()
-        useStore.getState().showToast(detail ? `启动自动同步失败：${detail}` : '启动自动同步失败', 'error')
+        useStore.getState().showToast(detail ? `启动自动同步失败：${detail}` : 'فشل بدء المزامنة التلقائية', 'error')
       }
       return emptyResult
     },
@@ -595,7 +595,7 @@ export async function cleanupUnusedCloudImages(
           if (meta?.blobHash) usedBlobHashes.add(meta.blobHash.toLowerCase())
         }
 
-        updateDataProgress('列出云端图片文件')
+        updateDataProgress('سرد ملفات الصور السحابية')
         const blobKeys = await storage.listRecursive('blobs', signal)
         throwIfAborted(signal)
 
@@ -708,7 +708,7 @@ export async function clearCloudSyncData(
       try {
         if (hasMeta) await writeClearingLock()
 
-        updateDataProgress('列出云端数据文件')
+        updateDataProgress('سرد ملفات البيانات السحابية')
         const [taskFiles, settingsFiles, blobFiles] = await runParallelAbortOnError(signal, [
           (s) => storage.listRecursive('tasks', s),
           (s) => storage.listRecursive('settings', s),

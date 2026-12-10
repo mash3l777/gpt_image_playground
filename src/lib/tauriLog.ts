@@ -62,7 +62,7 @@ export function installTauriLog() {
 
 /** 开关由 Rust 侧的文件 target 统一拦截，前端日志照常发送，关闭后只是不写入文件 */
 export function setTauriLogEnabled(value: boolean) {
-  void invoke('log_set_enabled', { enabled: value }).catch((err) => console.warn('切换日志记录失败：', err))
+  void invoke('log_set_enabled', { enabled: value }).catch((err) => console.warn('فشل تبديل تسجيل السجل:', err))
 }
 
 export async function openTauriLogDir() {

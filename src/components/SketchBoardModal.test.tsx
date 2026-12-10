@@ -79,7 +79,7 @@ describe('لوحة الرسمالصورة المرجعيةحفظ', () => {
   it.each([false, true])('合成保留原图尺寸和透明区域，深色主题：%s', async (dark) => {
     document.documentElement.classList.toggle('dark', dark)
     await act(async () => root.render(<SketchBoardModal />))
-    act(() => container.querySelector<HTMLButtonElement>('button[aria-label="清空画布"]')!.click())
+    act(() => container.querySelector<HTMLButtonElement>('button[aria-label="مسح اللوحة"]')!.click())
     const save = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'مكتمل')!
     await act(async () => save.click())
     const canvas = vi.mocked(canvasToBlob).mock.calls[0][0]
@@ -107,7 +107,7 @@ describe('لوحة الرسمالصورة المرجعيةحفظ', () => {
   it('清空标注后的合成图与原图相同时移除旧标注层', async () => {
     vi.mocked(storeImage).mockResolvedValueOnce('original')
     await act(async () => root.render(<SketchBoardModal />))
-    act(() => container.querySelector<HTMLButtonElement>('button[aria-label="清空画布"]')!.click())
+    act(() => container.querySelector<HTMLButtonElement>('button[aria-label="مسح اللوحة"]')!.click())
     const save = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'مكتمل')!
     await act(async () => save.click())
     expect(useStore.getState().inputImages).toEqual([{ id: 'original', dataUrl: 'original' }])

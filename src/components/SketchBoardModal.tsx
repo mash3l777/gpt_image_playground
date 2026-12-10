@@ -103,10 +103,10 @@ const PALETTE = [
   { value: '#dc2626', label: '红色' },
   { value: '#f97316', label: '橙色' },
   { value: '#f59e0b', label: '琥珀色' },
-  { value: '#16a34a', label: '绿色' },
-  { value: '#0d9488', label: '青绿色' },
-  { value: '#06b6d4', label: '青色' },
-  { value: '#2563eb', label: '蓝色' },
+  { value: '#16a34a', label: 'أخضر' },
+  { value: '#0d9488', label: 'أخضر مزرق' },
+  { value: '#06b6d4', label: 'أزرق مخضر' },
+  { value: '#2563eb', label: 'أزرق' },
   { value: '#4f46e5', label: 'أزرق نيلي' },
   { value: '#9333ea', label: '紫色' },
   { value: '#db2777', label: '粉色' },
@@ -128,7 +128,7 @@ const SHAPE_LABELS: Record<SketchShapeKind, string> = {
   rect: '矩形',
   ellipse: '椭圆',
   triangle: '三角形',
-  diamond: '菱形',
+  diamond: 'معين',
   star: '星形',
   heart: '心形',
 }
@@ -840,7 +840,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
 
     if (replaceIdx >= 0 && elements.length === 0 && !markupCleared) {
       saveComments(replaceIdx)
-      showToast('评论已更新', 'success')
+      showToast('تم تحديث التعليق', 'success')
       closeNow()
       return
     }
@@ -1028,7 +1028,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
             <TooltipButton tooltip="الممحاة" className={getEditorToolButtonClass(tool === 'eraser')} disabled={!isReady} onClick={() => selectTool('eraser')}>
               <EraserIcon />
             </TooltipButton>
-            <TooltipButton tooltip="评论" className={getEditorToolButtonClass(tool === 'comment')} disabled={!isReady} onClick={() => selectTool('comment')}>
+            <TooltipButton tooltip="تعليق" className={getEditorToolButtonClass(tool === 'comment')} disabled={!isReady} onClick={() => selectTool('comment')}>
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v8.5a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.5v-3.5h-2A1.5 1.5 0 0 1 4 15V6.5A1.5 1.5 0 0 1 5.5 5zM8.5 9.5h7M8.5 12.5h4" />
               </svg>
@@ -1043,7 +1043,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
             <TooltipButton tooltip="إعادة" className={EDITOR_ICON_BUTTON_CLASS} disabled={!canRedo} onClick={redo}>
               <RedoIcon />
             </TooltipButton>
-            <TooltipButton tooltip="清空画布" wrapperClassName="relative hidden sm:inline-flex" className={EDITOR_ICON_BUTTON_CLASS} disabled={(elements.length === 0 && !hasVisibleMarkup) || isSaving} onClick={clearAll}>
+            <TooltipButton tooltip="مسح اللوحة" wrapperClassName="relative hidden sm:inline-flex" className={EDITOR_ICON_BUTTON_CLASS} disabled={(elements.length === 0 && !hasVisibleMarkup) || isSaving} onClick={clearAll}>
               <ClearIcon />
             </TooltipButton>
           </>

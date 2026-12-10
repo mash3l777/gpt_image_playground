@@ -265,7 +265,7 @@ export function createS3Storage(config: S3SyncConfig): SyncStorage {
           if (fullPrefix) query.push(['prefix', fullPrefix])
           if (continuationToken) query.push(['continuation-token', continuationToken])
           const res = await send({ method: 'GET', objectKey: '', query, signal })
-          if (!res.ok) throw formatHttpError('s3', res.status, '列举文件')
+          if (!res.ok) throw formatHttpError('s3', res.status, 'سرد الملفات')
           return parseListObjectsXml(await res.text())
         }, signal)
 

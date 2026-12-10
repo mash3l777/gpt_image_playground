@@ -191,7 +191,7 @@ export function useGalleryBatchSelection() {
     const selectedIdSet = new Set(selectedFavoriteCollectionIds)
     const selectedCollections = favoriteCollections.filter((collection) => selectedIdSet.has(collection.id))
     if (selectedCollections.length === 0) {
-      showToast('没有可删除的收藏夹', 'info')
+      showToast('لا توجد مجموعات قابلة للحذف', 'info')
       return
     }
     if (favoriteCollections.length - selectedCollections.length < 1) {

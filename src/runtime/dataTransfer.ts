@@ -167,7 +167,7 @@ export async function initStore(applyPresetSettings?: () => Promise<void>) {
     })
   }
   for (const result of results) {
-    if (result.status === 'rejected') console.warn('启动时保存迁移数据失败', result.reason)
+    if (result.status === 'rejected') console.warn('فشل حفظ بيانات الترحيل عند البدء', result.reason)
   }
   showSupportPromptForExistingLocalData(tasks)
   const state = useStore.getState()
@@ -478,7 +478,7 @@ export async function setPresetImportedSettings(
       })
     } catch (err) {
       console.warn('فشل حفظ السجل بعد ترحيل التكوين', err)
-      useStore.getState().showToast('历史配置引用将在下次启动时重新保存', 'warning')
+      useStore.getState().showToast('ستُعاد حفظ مراجع التكوين التاريخية عند بدء التشغيل التالي', 'warning')
     }
   }
 }
@@ -528,7 +528,7 @@ export async function importData(
       const state = useStore.getState()
       if (options.importTasks && hasActiveDataOperations(state.tasks, state.agentConversations, state.batchProgress)) throw new ToastError('توجد مهمة قيد التنفيذ؛ أكملها أو أوقفها قبل الاستيراد')
       const files = Array.isArray(input) ? input : [input]
-      if (!files.length) throw new ToastError('没有选择备份文件')
+      if (!files.length) throw new ToastError('لم تُحدد نسخة احتياطية')
       if (files.some((file) => file.size >= MAX_EXPORT_ZIP_BYTES)) {
         throw new ToastError('单个 ZIP 不能超过 2 GB，请使用分卷备份')
       }

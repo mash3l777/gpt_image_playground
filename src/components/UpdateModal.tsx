@@ -117,7 +117,7 @@ function UpdateModalContent() {
   const pullText = loading
     ? 'جارٍ التحميل…'
     : !hasMore
-      ? '没有更早的版本了'
+      ? 'لا توجد إصدارات أقدم'
       : armed
         ? '松开加载更早的版本'
         : '继续上滑加载更早的版本'
@@ -271,7 +271,7 @@ function UpdateModalContent() {
                 onClick={() => void openExternal(latest?.url ?? RELEASES_PAGE_URL)}
                 className="whitespace-nowrap rounded-xl btn-primary px-3 py-2 text-sm font-medium sm:px-4 transition"
               >
-                前往 GitHub 查看
+                الانتقال إلى GitHub للعرض
               </button>
             )}
             {showClientUpdate && latest && <ClientUpdateButton version={latest.version} />}

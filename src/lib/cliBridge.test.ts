@@ -128,7 +128,7 @@ describe('CLI 供应商模型列表', () => {
     state.settings.profiles[0].model = 'dall-e-3'
     vi.mocked(fetchProviderModels).mockResolvedValueOnce(['dall-e-2'])
     const emptyAppend = await send('fetch_profile_models', { id: 'gpt', append: true })
-    expect(emptyAppend.error).toContain('没有可追加的受支持模型')
+    expect(emptyAppend.error).toContain('لا توجد نماذج مدعومة قابلة للإضافة')
     expect(state.settings.profiles[0].model).toBe('dall-e-3')
   })
 

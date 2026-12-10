@@ -111,7 +111,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
     setTestError('')
     try {
       await testCloudSyncConnection(latestConfig)
-      showToast('连接测试成功', 'success')
+      showToast('نجح اختبار الاتصال', 'success')
     } catch (testErr) {
       const msg = testErr instanceof Error ? testErr.message : String(testErr)
       setTestError(msg)
@@ -309,7 +309,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
             </div>
 
             <div className="block">
-              <label className="mb-1.5 block text-sm text-fg-secondary">目录前缀（可选）</label>
+              <label className="mb-1.5 block text-sm text-fg-secondary">بادئة المجلد (اختياري)</label>
               <input
                 type="text"
                 value={syncConfig.s3.prefix}
@@ -327,7 +327,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                 <span className="inline-flex items-center gap-1">
                   استخدام نمط المسار (Path-Style)
                   <InfoHint
-                    label="了解路径风格地址"
+                    label="تعرف على عناوين نمط المسار"
                     text="Cloudflare R2、MinIO 等多数自建或第三方 S3 兼容服务建议开启。"
                   />
                 </span>
@@ -380,7 +380,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                 />
               </div>
               <div className="block">
-                <label className="mb-1.5 block text-sm text-fg-secondary">密码或应用专用密码（可选）</label>
+                <label className="mb-1.5 block text-sm text-fg-secondary">كلمة المرور أو كلمة مرور التطبيق (اختياري)</label>
                 <PasswordInput
                   value={syncConfig.webdav.password}
                   onChange={(e) => updateConfig({ webdav: { ...syncConfig.webdav, password: e.target.value } })}

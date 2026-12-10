@@ -229,7 +229,7 @@ export default function Header() {
             {appMode === 'agent' && <div className="hidden sm:flex items-center gap-1 relative">
               <span ref={historyButtonRef} className="inline-flex">
                 <TooltipButton
-                  tooltip="历史任务"
+                  tooltip="المهام السابقة"
                   onClick={() => setShowHistoryModal((visible) => !visible)}
                   className="p-1.5 text-fg-muted hover:text-fg hover:bg-fill rounded-lg transition-colors"
                 >
@@ -328,7 +328,7 @@ export default function Header() {
             )}
             {syncConfig.enabled && (
               <TooltipButton
-                tooltip={canDirectSync ? 'مزامنة الآن' : '配置云同步'}
+                tooltip={canDirectSync ? 'مزامنة الآن' : 'تكوين المزامنة السحابية'}
                 ariaLabel="المزامنة السحابية"
                 onClick={handleQuickSyncClick}
                 disabled={syncing}

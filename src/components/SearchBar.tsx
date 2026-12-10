@@ -78,7 +78,7 @@ export default function SearchBar() {
     if (failedTaskCount === 0) return
 
     setConfirmDialog({
-      title: '清除失败记录',
+      title: 'مسح سجلات الفشل',
       message: `确定清除筛选范围内的失败记录吗？\n纯失败任务会被删除；部分失败任务只会清除失败标记，保留已成功图片。共 ${failedTaskCount} 条记录。`,
       confirmText: 'مسح',
       cancelText: 'إلغاء',
@@ -135,7 +135,7 @@ export default function SearchBar() {
             </div>
             {isFailedFilter && (
               <TooltipButton
-                tooltip={failedCount > 0 ? `清除 ${failedCount} 条失败记录` : '没有失败记录'}
+                tooltip={failedCount > 0 ? `清除 ${failedCount} 条失败记录` : 'لا توجد سجلات فشل'}
                 onClick={handleClearFailed}
                 disabled={failedCount === 0}
                 className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-transparent bg-fill text-fg-faint transition-all hover:bg-fill-hover hover:text-fg-secondary focus:outline-none focus:ring-2 focus:ring-blue-500/30 disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:bg-fill disabled:hover:text-fg-faint"

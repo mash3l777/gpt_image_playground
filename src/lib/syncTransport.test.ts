@@ -142,7 +142,7 @@ describe('syncStorage & transports', () => {
   it('rejects non-WebDAV HTML 200 responses, falls back when MOVE returns 405, and retries PUT 404 after MKCOL', async () => {
     globalThis.fetch = vi.fn(async () => new Response('<html>login</html>', { status: 200 })) as typeof fetch
     const dav = createWebDavStorage({ url: 'https://dav.example.com/dav/sync', username: '', password: '' })
-    await expect(dav.testConnection()).rejects.toThrow('有效的 WebDAV 响应')
+    await expect(dav.testConnection()).rejects.toThrow('استجابة WebDAV صالحة')
 
     let directPutAttempts = 0
     const methods: string[] = []

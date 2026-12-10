@@ -37,7 +37,7 @@ export default function AppearanceSettingsTab({ draft, commitSettings }: Appeara
         <FontSettingField
           slot="ui"
           label="خط الواجهة"
-          description="内置字体为 HarmonyOS Sans SC；选择“系统字体”时使用系统默认的字体。"
+          description="الخط المدمج HarmonyOS Sans SC؛ وعند اختيار «خط النظام» يُستخدم خط النظام الافتراضي."
           mode={draft.uiFont}
           name={draft.uiFontName}
           onChange={(mode, name) => commitSettings({ ...draft, uiFont: mode, uiFontName: name })}
@@ -45,7 +45,7 @@ export default function AppearanceSettingsTab({ draft, commitSettings }: Appeara
         <FontSettingField
           slot="mono"
           label="خط الشيفرة"
-          description="内置字体为 Maple Mono NF CN，用于代码块。"
+          description="الخط المدمج Maple Mono NF CN لكتل الشيفرة."
           mode={draft.monoFont}
           name={draft.monoFontName}
           onChange={(mode, name) => commitSettings({ ...draft, monoFont: mode, monoFontName: name })}

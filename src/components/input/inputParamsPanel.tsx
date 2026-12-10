@@ -436,7 +436,7 @@ export default function InputParamsPanel({
           )}
           {more.frameDuration && (
             <div className={ROW_CLASS}>
-              <span className={ROW_LABEL_CLASS}>每帧时长（ms）</span>
+              <span className={ROW_LABEL_CLASS}>مدة الإطار (ms)</span>
               <FrameInput label="مدة الإطار (ms)" field="frame_duration_ms" spec={spec} />
             </div>
           )}

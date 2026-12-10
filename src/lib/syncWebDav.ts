@@ -153,7 +153,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
       }
       if (res.status !== 200 && res.status !== 207) {
         void res.body?.cancel()
-        throw formatHttpError('webdav', res.status, '列举目录')
+        throw formatHttpError('webdav', res.status, 'سرد المجلدات')
       }
       return parsePropfindEntries(await res.text(), targetUrl, basePathname)
     }, signal)
@@ -184,7 +184,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
         }
         if (res.status === 200) {
           // 防止误连普通 HTML 页面返回 200 时误判为 WebDAV 成功
-          const errMsg = '目标地址未返回有效的 WebDAV 响应，请检查 WebDAV 地址是否正确。'
+          const errMsg = 'لم يرجع العنوان المستهدف استجابة WebDAV صالحة؛ تحقق من صحة عنوان WebDAV.'
           const doc = parseXmlDocument(await res.text(), errMsg)
           if (doc.getElementsByTagNameNS('*', 'multistatus').length === 0) {
             throw new SyncStorageError(errMsg)

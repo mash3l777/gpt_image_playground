@@ -920,7 +920,7 @@ describe('task deletion', () => {
     const source = task({
       params: { ...DEFAULT_PARAMS, n: 4 },
       outputImages: ['a', 'a', 'b'],
-      outputErrors: [{ requestIndex: 1, error: '没有返回图片' }],
+      outputErrors: [{ requestIndex: 1, error: 'لم تُرجع صورًا' }],
       transparentOriginalImages: ['original-first', 'original-second', ''],
       actualParamsByImage: { a: { quality: 'high' } },
       revisedPromptByImage: { a: 'A' },
@@ -931,7 +931,7 @@ describe('task deletion', () => {
     await removeTaskOutput(source.id, getTaskOutputSlots(source)[2])
 
     const updated = useStore.getState().tasks[0]
-    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['a', '没有返回图片', 'b'])
+    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['a', 'لم تُرجع صورًا', 'b'])
     expect(updated.transparentOriginalImages).toEqual(['original-first', ''])
     expect(updated.actualParamsByImage).toEqual(source.actualParamsByImage)
     expect(updated.revisedPromptByImage).toEqual(source.revisedPromptByImage)
@@ -961,15 +961,15 @@ describe('task deletion', () => {
     const source = task({
       params: { ...DEFAULT_PARAMS, n: 4 },
       outputImages: ['a', 'b'],
-      outputErrors: [{ requestIndex: 1, error: 'فشل التوليد' }, { requestIndex: 3, error: '没有返回图片' }],
+      outputErrors: [{ requestIndex: 1, error: 'فشل التوليد' }, { requestIndex: 3, error: 'لم تُرجع صورًا' }],
     })
     useStore.setState({ tasks: [source] })
     await removeTaskOutput(source.id, getTaskOutputSlots(source)[0])
     let updated = useStore.getState().tasks[0]
-    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['فشل التوليد', 'b', '没有返回图片'])
+    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['فشل التوليد', 'b', 'لم تُرجع صورًا'])
     await removeTaskOutput(source.id, getTaskOutputSlots(updated)[0])
     updated = useStore.getState().tasks[0]
-    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['b', '没有返回图片'])
+    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['b', 'لم تُرجع صورًا'])
     await removeTaskOutput(source.id, getTaskOutputSlots(updated)[1])
     updated = useStore.getState().tasks[0]
     expect(updated.outputImages).toEqual(['b'])

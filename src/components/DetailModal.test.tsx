@@ -53,7 +53,7 @@ describe('任务详情参数', () => {
 
   it.each([
     { outputImages: ['a', 'b'], visible: true },
-    { outputImages: ['a'], outputErrors: [{ requestIndex: 0, error: '没有返回图片' }], visible: true },
+    { outputImages: ['a'], outputErrors: [{ requestIndex: 0, error: 'لم تُرجع صورًا' }], visible: true },
     { outputImages: [], outputErrors: [{ requestIndex: 0, error: 'فشل' }, { requestIndex: 1, error: 'فشل' }], visible: true },
     { outputImages: ['a'], visible: false },
     { outputImages: [], outputErrors: [{ requestIndex: 0, error: 'فشل' }], visible: false },

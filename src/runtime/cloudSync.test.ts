@@ -849,7 +849,7 @@ describe('cloudSync end-to-end incremental sync', () => {
       lock: { action: 'sync', deviceId: 'other-device', lockedAt: Date.now() },
     })))
     expect((await syncCloudData({ reason: 'manual', configOverride: TEST_SYNC_CONFIG, storageOverride: remote })).synced).toBe(false)
-    expect(useStore.getState().confirmDialog?.message).toContain('另一台设备正在同步')
+    expect(useStore.getState().confirmDialog?.message).toContain('جهاز آخر يزامن')
     expect((await cleanupUnusedCloudImages({ configOverride: TEST_SYNC_CONFIG, storageOverride: remote })).cleaned).toBe(false)
     expect((await clearCloudSyncData({ configOverride: TEST_SYNC_CONFIG, storageOverride: remote })).cleared).toBe(false)
 

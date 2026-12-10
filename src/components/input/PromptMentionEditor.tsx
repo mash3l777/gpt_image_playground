@@ -461,7 +461,7 @@ export default function PromptMentionEditor({
               >
                 <AtImageOptionThumb option={option} />
                 <span className="min-w-0 flex-1 truncate font-medium">{option.label}</span>
-                {option.type === 'agent-output' && <span className="shrink-0 rounded bg-fill px-1.5 py-0.5 text-[10px] text-fg-muted">历史</span>}
+                {option.type === 'agent-output' && <span className="shrink-0 rounded bg-fill px-1.5 py-0.5 text-[10px] text-fg-muted">السجل</span>}
               </button>
             ))}
           </div>
