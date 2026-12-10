@@ -30,7 +30,7 @@ export default defineConfig(async ({ command, mode }) => {
 
   return {
     plugins: [react()],
-    base: './',
+    base: process.env.TAURI_ENV_PLATFORM ? './' : '/image-generation/',
     envDir,
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),

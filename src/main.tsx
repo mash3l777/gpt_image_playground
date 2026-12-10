@@ -56,6 +56,10 @@ async function start() {
   }
   // 产品规划：/image-generation 是产品落地页，图片工作室本体在更深的 /image-generation/studio；其余路径（含根路径）仍直接进入工作室
   if (isLandingPath(window.location.pathname)) {
+    // نوّع الشرطة الأخيرة حتى تُحسب الروابط النسبية (studio) بالنسبة إلى /image-generation/
+    if (!window.location.pathname.endsWith('/')) {
+      window.history.replaceState(null, '', window.location.pathname + '/')
+    }
     const { default: ImageGenerationLanding } = await import('./components/landing/ImageGenerationLanding')
     createRoot(document.getElementById('root')!).render(
       <StrictMode>

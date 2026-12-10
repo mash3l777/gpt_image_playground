@@ -1,0 +1,62 @@
+{
+  "customProviders": [
+    {
+      "id": "custom-herfa",
+      "name": "حرفة",
+      "imageSize": {
+        "mode": "aspect-ratio",
+        "ratios": ["auto", "1:1", "16:9", "9:16", "4:3", "3:4"],
+        "resolutions": ["1K", "2K", "4K"]
+      },
+      "submit": {
+        "path": "images/generations",
+        "method": "POST",
+        "contentType": "json",
+        "body": {
+          "model": "$profile.model",
+          "prompt": "$prompt",
+          "size": "$size.pixels",
+          "output_format": "$params.output_format"
+        },
+        "taskIdPath": "id",
+        "result": { "b64JsonPaths": ["data.*.b64_json"] }
+      },
+      "editSubmit": {
+        "path": "images/edits",
+        "method": "POST",
+        "contentType": "multipart",
+        "body": {
+          "model": "$profile.model",
+          "prompt": "$prompt",
+          "size": "$size.pixels",
+          "output_format": "$params.output_format"
+        },
+        "files": [
+          { "field": "image", "source": "inputImages", "array": true }
+        ],
+        "taskIdPath": "id",
+        "result": { "b64JsonPaths": ["data.*.b64_json"] }
+      },
+      "poll": {
+        "path": "images/generations/{task_id}",
+        "method": "GET",
+        "intervalSeconds": 5,
+        "statusPath": "status",
+        "successValues": ["done"],
+        "failureValues": ["failed", "cancelled"],
+        "result": { "b64JsonPaths": ["data.*.b64_json"] }
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "id": "herfa-qwen-profile",
+      "name": "حرفة · Qwen",
+      "provider": "custom-herfa",
+      "baseUrl": "https://moh.herfa.tech/_herfa_ai/v1",
+      "apiMode": "images",
+      "model": "qwen-image-edit-2511",
+      "apiKey": "0f8f219449bc62f2285512f5ffd04aff14b4aaaa79f04a66f53ad5703d7bc396"
+    }
+  ]
+}
