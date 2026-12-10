@@ -78,10 +78,10 @@ export function promptImportLink(input: string | URLSearchParams, opened = false
           // 恢复原活动配置时同步还原地址、模型等派生字段，只剩切换时配置内容应一致
           const switched = after.activeProfileId !== before.activeProfileId
             && JSON.stringify(normalizeSettings({ ...after, activeProfileId: before.activeProfileId })) === JSON.stringify(before)
-          state.showToast(switched ? `已切换到「${after.profiles.find((profile) => profile.id === after.activeProfileId)?.name}」` : '配置已导入', 'success')
+          state.showToast(switched ? `已切换到「${after.profiles.find((profile) => profile.id === after.activeProfileId)?.name}」` : 'تم استيراد التكوين', 'success')
         } catch (err) {
           console.error('导入链接中的配置失败：', err)
-          useStore.getState().showToast(err instanceof Error ? err.message : '导入配置失败', 'error')
+          useStore.getState().showToast(err instanceof Error ? err.message : 'فشل استيراد التكوين', 'error')
         }
       },
     }
@@ -100,7 +100,7 @@ export function promptImportLink(input: string | URLSearchParams, opened = false
       })
     })
   }).catch((err) => {
-    useStore.getState().showToast(err instanceof Error ? err.message : '导入配置失败', 'error')
+    useStore.getState().showToast(err instanceof Error ? err.message : 'فشل استيراد التكوين', 'error')
   })
 }
 

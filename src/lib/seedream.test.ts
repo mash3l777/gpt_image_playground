@@ -28,7 +28,7 @@ describe('Seedream 5.5', () => {
   it.each([false, true])('keeps successful direct requests when one fails (edit=%s)', async (edit) => {
     let count = 0
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
-      if (count++ === 1) return Response.json({ error: { message: '生成失败' } }, { status: 400 })
+      if (count++ === 1) return Response.json({ error: { message: 'فشل التوليد' } }, { status: 400 })
       return Response.json({ data: [{ b64_json: 'aW1hZ2U=' }] })
     })
     const profile = switchApiProfileProvider(createDefaultOpenAIProfile({ apiKey: 'test-key' }), 'bytedance')
@@ -44,7 +44,7 @@ describe('Seedream 5.5', () => {
       expect(body.image).toEqual(edit ? inputImageDataUrls : undefined)
     }
     expect(result.images).toHaveLength(2)
-    expect(result.failedRequests).toEqual([{ requestIndex: 1, error: expect.stringContaining('生成失败') }])
+    expect(result.failedRequests).toEqual([{ requestIndex: 1, error: expect.stringContaining('فشل التوليد') }])
   })
 
   it.each([false, true])('submits a custom batch once with its mapped count (async=%s)', async (asyncTask) => {

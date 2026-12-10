@@ -90,7 +90,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
       ...activeProfile,
       id: newId(activeProfile.provider === 'openai' ? 'openai' : 'profile'),
       isDefault: undefined,
-      name: `${activeProfile.name}（复制）`,
+      name: `${activeProfile.name} (نسخ)`,
     })
   }
 
@@ -116,7 +116,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
       <div className="mb-1.5 flex items-center gap-1.5">
         <span className="block text-sm text-fg-secondary">当前配置</span>
         <TooltipButton
-          tooltip="复制导入 URL"
+          tooltip="نسخ رابط الاستيراد"
           ariaLabel={`复制导入配置「${activeProfile.name}」的 URL`}
           onClick={() => confirmCopyProfileImportUrl(activeProfile)}
           className="flex h-5 w-5 items-center justify-center rounded-md text-fg-faint transition hover:bg-fill hover:text-fg-secondary"
@@ -163,7 +163,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
                   type="button"
                   onClick={(e) => {
                     e.preventDefault()
-                    addProfile(createDefaultOpenAIProfile({ id: newId('openai'), name: '新配置' }))
+                    addProfile(createDefaultOpenAIProfile({ id: newId('openai'), name: 'تكوين جديد' }))
                   }}
                   className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs font-medium text-tone-blue transition-colors hover:bg-tint-blue"
                 >
@@ -201,7 +201,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
                         {!presetConfigOnly && (
                           <div
                             {...reorder.getHandleProps(profile.id)}
-                            aria-label="拖拽排序"
+                            aria-label="الترتيب بالسحب والإفلات"
                             className="flex cursor-grab active:cursor-grabbing items-center justify-center text-fg-faint opacity-60 transition-opacity hover:opacity-100 touch-none select-none"
                           >
                             <DragHandleIcon className="h-3.5 w-3.5" />
@@ -215,7 +215,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
 
                       <div className="flex shrink-0 items-center gap-1">
                         <TooltipButton
-                          tooltip="复制导入 URL"
+                          tooltip="نسخ رابط الاستيراد"
                           ariaLabel={`复制导入配置「${profile.name}」的 URL`}
                           stopPropagation
                           onClick={(e) => {
@@ -229,14 +229,14 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
                         </TooltipButton>
                         {!presetConfigOnly && (isDefaultProfile || draft.profiles.length > 1) && (
                           <TooltipButton
-                            tooltip={isPresetProfile && presetDeletionPrevented ? '预置配置不可删除' : '删除配置'}
+                            tooltip={isPresetProfile && presetDeletionPrevented ? '预置配置不可删除' : 'حذف التكوين'}
                             disabled={isPresetProfile && presetDeletionPrevented}
                             showOnClick={isPresetProfile && presetDeletionPrevented}
                             stopPropagation
                             onClick={(e) => {
                               e.preventDefault()
                               setConfirmDialog({
-                                title: '删除配置',
+                                title: 'حذف التكوين',
                                 message: `确定要删除配置「${profile.name}」吗？`,
                                 action: () => deleteProfile(profile.id),
                               })

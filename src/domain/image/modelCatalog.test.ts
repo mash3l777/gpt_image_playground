@@ -77,7 +77,7 @@ const FLASH_21 = ['minimal', 'medium', 'high']
 const MODEL_GOOGLE = '当前模型不支持 Google Search'
 const MODEL_IMAGE = '当前模型不支持 Image Search'
 const FAL_IMAGE = '当前接口不支持 Image Search'
-const NO_LEVELS = '当前模型不支持调整思考等级'
+const NO_LEVELS = 'النموذج الحالي لا يدعم تعديل مستوى التفكير'
 
 describe.each([
   {

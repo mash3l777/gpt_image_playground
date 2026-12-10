@@ -62,7 +62,7 @@ describe('input draft normalization', () => {
 
   it('filters drafts by known conversations while retaining keyed legacy drafts when conversations are external', () => {
     const value = {
-      known: { prompt: '保留', inputImages: [], updatedAt: 1 },
+      known: { prompt: 'إبقاء', inputImages: [], updatedAt: 1 },
       missing: { prompt: '仅旧数据路径保留', inputImages: [], updatedAt: 2 },
       empty: { prompt: '', inputImages: [], maskDraft: null, maskEditorImageId: null, updatedAt: 3 },
     }
@@ -145,10 +145,10 @@ describe('input draft mode and conversation transforms', () => {
       maskEditorImageId: null,
     }
 
-    const gallery = syncActiveInputDraft({ ...base, appMode: 'gallery' }, { prompt: '画廊' })
+    const gallery = syncActiveInputDraft({ ...base, appMode: 'gallery' }, { prompt: 'المعرض' })
     const agent = syncActiveInputDraft({ ...base, appMode: 'agent' }, { prompt: 'Agent' })
 
-    expect(gallery.galleryInputDraft).toMatchObject({ prompt: '画廊', updatedAt: 100 })
+    expect(gallery.galleryInputDraft).toMatchObject({ prompt: 'المعرض', updatedAt: 100 })
     expect(gallery).not.toHaveProperty('agentInputDrafts')
     expect(agent.agentInputDrafts?.['conversation-a']).toMatchObject({ prompt: 'Agent', updatedAt: 100 })
     expect(agent).not.toHaveProperty('galleryInputDraft')
@@ -158,7 +158,7 @@ describe('input draft mode and conversation transforms', () => {
 describe('input draft image and mention transforms', () => {
   it('renumbers retained image mentions and clears a mask whose target was removed', () => {
     const draft: AgentInputDraft = {
-      prompt: `保留 ${getSelectedImageMentionLabel(1)}，删除 ${getSelectedImageMentionLabel(0)}`,
+      prompt: `إبقاء ${getSelectedImageMentionLabel(1)}，حذف ${getSelectedImageMentionLabel(0)}`,
       inputImages: [imageA, imageB],
       maskDraft: {
         targetImageId: imageA.id,
@@ -170,7 +170,7 @@ describe('input draft image and mention transforms', () => {
     }
 
     expect({ ...draft, ...updateInputDraftImages(draft, [imageB]) }).toEqual({
-      prompt: `保留 ${getSelectedImageMentionLabel(0)}，删除 @已移除图片`,
+      prompt: `إبقاء ${getSelectedImageMentionLabel(0)}، حذف @الصورة التي أُزيلت`,
       inputImages: [imageB],
       maskDraft: null,
       maskEditorImageId: null,

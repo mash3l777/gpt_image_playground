@@ -53,11 +53,11 @@ export function useFavoriteCollectionActions() {
     )
     const imageCount = new Set(targetTasks.flatMap((task) => task.outputImages || [])).size
     setConfirmDialog({
-      title: '删除收藏夹',
+      title: 'حذف المجموعة',
       message: `确定要删除收藏夹「${collection.name}」吗？`,
       checkbox: imageCount > 0
         ? {
-            label: `同时删除收藏夹中的图片（${imageCount} 张）`,
+            label: `حذف الصور في المجموعة أيضًا (${imageCount} صورة)`,
             tone: 'danger',
           }
         : undefined,

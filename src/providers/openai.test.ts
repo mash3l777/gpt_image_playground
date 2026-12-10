@@ -307,7 +307,7 @@ describe('callImageApi (OpenAI)', () => {
       params: DEFAULT_PARAMS,
       inputImageDataUrls: [],
       maskDataUrl: 'data:image/png;base64,bWFzaw==',
-    })).rejects.toThrow('Codex CLI 不支持遮罩编辑')
+    })).rejects.toThrow('Codex CLI لا يدعم تحرير القناع')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 

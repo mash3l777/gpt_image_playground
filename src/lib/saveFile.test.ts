@@ -8,7 +8,7 @@ import { pickSaveDir, saveFile, saveFileToDir, setBeforeSave, setSaveToDefaultDi
 
 const MB = 1024 * 1024
 
-describe('saveFile（客户端）', () => {
+describe('saveFile（العميل）', () => {
   beforeEach(() => {
     invoke.mockReset()
     setBeforeSave(null)

@@ -41,7 +41,7 @@ export function normalizeBaseUrl(baseUrl: string, apiVersion = 'v1'): string {
 
 function getNewApiProxyRoot(baseUrl: string): string {
   const base = baseUrl.trim()
-  if (!base) throw new Error('请先填写 API URL')
+  if (!base) throw new Error('يرجى إدخال عنوان API أولاً')
   try {
     const hasScheme = /^[a-z][a-z\d+.-]*:/i.test(base) && !/^[^/?#:]+:\d+(?:[/?#]|$)/.test(base)
     const input = hasScheme ? base : `https://${base}`

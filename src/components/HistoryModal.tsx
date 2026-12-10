@@ -13,10 +13,10 @@ function formatTime(value: number) {
   const dayOfWeek = now.getDay() || 7
   const startOfWeek = startOfToday - (dayOfWeek - 1) * 24 * 60 * 60 * 1000
   const time = date.getTime()
-  if (time >= startOfToday) return '今天'
-  if (time >= startOfYesterday) return '昨天'
-  if (time >= startOfWeek) return '本周'
-  return '更早'
+  if (time >= startOfToday) return 'اليوم'
+  if (time >= startOfYesterday) return 'الأمس'
+  if (time >= startOfWeek) return 'هذا الأسبوع'
+  return 'أقدم'
 }
 
 function formatDetailTime(value: number) {
@@ -107,18 +107,18 @@ export default function HistoryModal({ onClose, ignoreOutsideClickRef }: History
       <div className="flex items-center justify-between p-3 border-b border-line shrink-0">
         <input
           type="text"
-          placeholder="搜索聊天..."
+          placeholder="البحث في المحادثات..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="flex-1 bg-transparent border-none outline-none text-sm px-2 text-fg placeholder-gray-400"
         />
-        <TooltipButton tooltip="关闭" onClick={onClose} className="p-1 hover:bg-fill rounded-lg text-fg-muted transition-colors">
+        <TooltipButton tooltip="إغلاق" onClick={onClose} className="p-1 hover:bg-fill rounded-lg text-fg-muted transition-colors">
           <CloseIcon className="w-4 h-4" />
         </TooltipButton>
       </div>
       <div className="flex-1 overflow-y-auto p-2 space-y-1 overscroll-contain">
         {filteredConversations.length === 0 && (
-          <div className="px-3 py-8 text-center text-sm text-fg-muted">没有找到匹配的聊天</div>
+          <div className="px-3 py-8 text-center text-sm text-fg-muted">لا توجد محادثات مطابقة</div>
         )}
 
         {Object.entries(groups).map(([label, items]) => (
@@ -159,7 +159,7 @@ export default function HistoryModal({ onClose, ignoreOutsideClickRef }: History
                 <div className={`flex shrink-0 items-center justify-end gap-1 overflow-hidden transition-all duration-150 ${editingId === c.id ? 'w-7 opacity-100' : 'w-0 opacity-0 group-hover:w-16 group-hover:opacity-100 group-focus-within:w-16 group-focus-within:opacity-100'}`}>
                   {editingId === c.id ? (
                     <TooltipButton
-                      tooltip="确认"
+                      tooltip="تأكيد"
                       onClick={(e) => e.stopPropagation()}
                       onMouseDown={(e) => { e.preventDefault(); e.stopPropagation(); confirmRename() }}
                       className="p-1.5 hover:bg-fill-hover rounded-md text-tone-green hover:text-tone-green-strong transition-colors"
@@ -169,7 +169,7 @@ export default function HistoryModal({ onClose, ignoreOutsideClickRef }: History
                   ) : (
                     <>
                       <TooltipButton
-                        tooltip="重命名"
+                        tooltip="إعادة تسمية"
                         onClick={(e) => startRename(e, c.id, c.title)}
                         className="p-1.5 hover:bg-fill-hover rounded-md text-fg-faint hover:text-fg-body disabled:text-fg-disabled disabled:hover:text-fg-disabled disabled:hover:bg-transparent disabled:cursor-not-allowed transition-colors"
                         disabled={Boolean(agentGeneratingTitleIds[c.id])}
@@ -177,7 +177,7 @@ export default function HistoryModal({ onClose, ignoreOutsideClickRef }: History
                         <EditIcon className="w-3.5 h-3.5" />
                       </TooltipButton>
                       <TooltipButton
-                        tooltip="删除"
+                        tooltip="حذف"
                         onClick={(e) => {
                           e.stopPropagation()
                           requestDelete(c.id)

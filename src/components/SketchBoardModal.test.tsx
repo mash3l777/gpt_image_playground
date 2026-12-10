@@ -33,7 +33,7 @@ vi.mock('../lib/imageCache', async (importOriginal) => ({
   ensureImageCached: async () => 'data:image/png;base64,bWFya3Vw',
 }))
 
-describe('画板参考图保存', () => {
+describe('لوحة الرسمالصورة المرجعيةحفظ', () => {
   let container: HTMLDivElement
   let root: Root
   let contexts: WeakMap<HTMLCanvasElement, CanvasRenderingContext2D>
@@ -80,7 +80,7 @@ describe('画板参考图保存', () => {
     document.documentElement.classList.toggle('dark', dark)
     await act(async () => root.render(<SketchBoardModal />))
     act(() => container.querySelector<HTMLButtonElement>('button[aria-label="清空画布"]')!.click())
-    const save = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === '完成')!
+    const save = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'مكتمل')!
     await act(async () => save.click())
     const canvas = vi.mocked(canvasToBlob).mock.calls[0][0]
     expect([canvas.width, canvas.height]).toEqual([4096, 2048])
@@ -95,7 +95,7 @@ describe('画板参考图保存', () => {
     useStore.setState({ appMode, maskDraft })
     const images = useStore.getState().inputImages
     await act(async () => root.render(<SketchBoardModal />))
-    const save = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === '完成')!
+    const save = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'مكتمل')!
     await act(async () => save.click())
     expect(mocks.saveComments).toHaveBeenCalledWith(0)
     expect(canvasToBlob).not.toHaveBeenCalled()
@@ -108,7 +108,7 @@ describe('画板参考图保存', () => {
     vi.mocked(storeImage).mockResolvedValueOnce('original')
     await act(async () => root.render(<SketchBoardModal />))
     act(() => container.querySelector<HTMLButtonElement>('button[aria-label="清空画布"]')!.click())
-    const save = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === '完成')!
+    const save = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'مكتمل')!
     await act(async () => save.click())
     expect(useStore.getState().inputImages).toEqual([{ id: 'original', dataUrl: 'original' }])
   })

@@ -74,12 +74,12 @@ describe('参考图超限提示', () => {
     fields.watermark = true
     fields.image_search = true
     act(() => useStore.getState().setSettings({ profiles: [{ ...profile, model: 'xai/grok-imagine-image/v2.0' }] }))
-    expect(container.textContent).toContain('水印')
-    const more = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('更多'))!
+    expect(container.textContent).toContain('العلامة المائية')
+    const more = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('المزيد'))!
     act(() => more.click())
     expect(container.textContent).toContain('Image Search')
     expect(container.textContent).not.toContain('Google Search')
-    expect(container.textContent).not.toContain('思考等级')
+    expect(container.textContent).not.toContain('مستوى التفكير')
   })
 
   it('超限图保留并置灰，悬浮显示原因，切换到更高上限恢复', () => {
@@ -108,7 +108,7 @@ describe('参考图超限提示', () => {
       }),
       prompt: '测试', inputImages: [], params: { ...DEFAULT_PARAMS, output_format: 'gif', n: 4 },
     }))
-    const button = container.querySelector<HTMLButtonElement>('button[aria-label="生成图像"]')!
+    const button = container.querySelector<HTMLButtonElement>('button[aria-label="توليد صورة"]')!
     expect(button.disabled).toBe(false)
     act(() => useStore.getState().setInputImages(images.slice(0, 3)))
     const thumbs = Array.from(container.querySelectorAll<HTMLElement>('[data-input-image-index]'))
@@ -121,9 +121,9 @@ describe('参考图超限提示', () => {
     expect(useStore.getState().params).toMatchObject({ output_format: 'gif', n: 4 })
     expect(button.disabled).toBe(false)
     act(() => useStore.getState().setInputImages(images.slice(0, 3)))
-    const more = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('更多'))!
+    const more = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('المزيد'))!
     act(() => more.click())
-    const formatRow = Array.from(container.querySelectorAll('span')).find((el) => el.textContent === '格式')!.parentElement!
+    const formatRow = Array.from(container.querySelectorAll('span')).find((el) => el.textContent === 'الصيغة')!.parentElement!
     act(() => formatRow.querySelector<HTMLElement>('.cursor-pointer')!.click())
     const png = Array.from(formatRow.querySelectorAll('span')).find((el) => el.textContent === 'PNG')!
     act(() => png.click())
@@ -144,7 +144,7 @@ describe('参考图超限提示', () => {
       }),
       params: { ...DEFAULT_PARAMS, n: 4 },
     }))
-    const label = Array.from(container.querySelectorAll('label')).find((el) => el.textContent?.includes('数量'))!
+    const label = Array.from(container.querySelectorAll('label')).find((el) => el.textContent?.includes('العدد'))!
     const input = label.querySelector('input')!
     expect(input.max).toBe('1')
     expect(input.value).toBe('1')
@@ -160,7 +160,7 @@ describe('参考图超限提示', () => {
     act(() => useStore.getState().setSettings({ profiles: [{ ...useStore.getState().settings.profiles[0], model: 'multiple' }] }))
     expect(input.max).toBe('4')
     act(() => useStore.getState().setParams({ n: 2 }))
-    for (const [invalid, hint] of [['9', '最大请求数量为 4'], ['0', '最小请求数量为 1'], ['1.5', '此值须为整数']]) {
+    for (const [invalid, hint] of [['9', '最大请求数量为 4'], ['0', '最小请求数量为 1'], ['1.5', 'يجب أن يكون هذا الخيار رقمًا صحيحًا']]) {
       act(() => {
         input.focus()
         Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, invalid)
@@ -195,15 +195,15 @@ describe('参考图超限提示', () => {
   })
 
   it.each([
-    ['压缩率', 'output_compression', 'webp', 75],
-    ['帧数', 'frame_count', 'gif', 12],
-    ['每帧时长（ms）', 'frame_duration_ms', 'gif', 300],
+    ['نسبة الضغط', 'output_compression', 'webp', 75],
+    ['عدد الإطارات', 'frame_count', 'gif', 12],
+    ['مدة الإطار (ms)', 'frame_duration_ms', 'gif', 300],
   ] as const)('直接关闭更多面板时保存有效的%s，丢弃越界输入', (label, field, output_format, value) => {
     act(() => useStore.setState({
       settings: normalizeSettings({ profiles: [{ id: 'example', provider: 'openai', model: 'gpt-image-2.6-example' }], activeProfileId: 'example' }),
       inputImages: [], params: { ...DEFAULT_PARAMS, output_format },
     }))
-    const more = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('更多'))!
+    const more = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('المزيد'))!
     for (const valid of [true, false]) {
       act(() => more.click())
       const input = container.querySelector<HTMLInputElement>(`[aria-label="${label}"]`)!
@@ -255,7 +255,7 @@ describe('参考图超限提示', () => {
     act(() => useStore.getState().setSettings({ profiles: [{ ...useStore.getState().settings.profiles[0], model: 'example-fixed' }] }))
     expect(useStore.getState().params).toMatchObject({ n: 1, output_format: 'jpeg', quality: 'auto' })
     expect(container.querySelector<HTMLInputElement>('input[type="number"]')?.disabled).toBe(true)
-    expect(container.querySelector<HTMLButtonElement>('button[aria-label="生成图像"]')?.disabled).toBe(false)
+    expect(container.querySelector<HTMLButtonElement>('button[aria-label="توليد صورة"]')?.disabled).toBe(false)
   })
 
   it('WebP 可同时设置背景和压缩率，必填压缩率清空后恢复原值', () => {
@@ -270,11 +270,11 @@ describe('参考图超限提示', () => {
       }),
       inputImages: [], params: { ...DEFAULT_PARAMS, output_format: 'webp', output_compression: 65 },
     }))
-    const more = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('更多'))!
+    const more = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('المزيد'))!
     act(() => more.click())
-    const input = container.querySelector<HTMLInputElement>('[aria-label="压缩率"]')!
+    const input = container.querySelector<HTMLInputElement>('[aria-label="نسبة الضغط"]')!
     expect(input.value).toBe('65')
-    for (const [draft, reason] of [['101', '压缩率须为'], ['65.5', '此值须为整数'], ['', '当前接口需要参数 output_compression']]) {
+    for (const [draft, reason] of [['101', '压缩率须为'], ['65.5', 'يجب أن يكون هذا الخيار رقمًا صحيحًا'], ['', '当前接口需要参数 output_compression']]) {
       act(() => {
         input.focus()
         Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, draft)
@@ -302,7 +302,7 @@ describe('参考图超限提示', () => {
       inputImages: [], params: { ...DEFAULT_PARAMS, aspect_ratio: 'auto', resolution: '2K' },
     }))
     const button = (label: string) => Array.from(container.querySelectorAll('button')).find((el) => el.textContent === label)!
-    act(() => button('尺寸2K').click())
+    act(() => button('المقاس2K').click())
     act(() => button('按比例').click())
     expect(button('16:9').disabled).toBe(true)
     act(() => button('1K').click())
@@ -326,7 +326,7 @@ describe('参考图超限提示', () => {
       inputImages: [], params: { ...DEFAULT_PARAMS, aspect_ratio: 'auto', resolution: '1.5K' },
     }))
     const button = (label: string) => Array.from(container.querySelectorAll('button')).find((el) => el.textContent === label)!
-    act(() => button('尺寸2K').click())
+    act(() => button('المقاس2K').click())
     act(() => button('按比例').click())
     expect(button('1.5K').disabled).toBe(true)
     act(() => button('16:9').click())
@@ -348,7 +348,7 @@ describe('参考图超限提示', () => {
       params: { ...DEFAULT_PARAMS, size: '1024x1024' }, inputImages: [],
     }))
     const button = (label: string) => Array.from(container.querySelectorAll('button')).find((el) => el.textContent === label)!
-    act(() => button('尺寸1024x1024').click())
+    act(() => button('المقاس1024x1024').click())
     expect(button('4K').disabled).toBe(true)
     expect(button('16:9').disabled).toBe(true)
     act(() => button('4K').parentElement!.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })))
@@ -436,7 +436,7 @@ describe('参考图超限提示', () => {
   })
 
   it('达到上限后仍能打开添加菜单', () => {
-    const add = container.querySelector<HTMLButtonElement>('button[aria-label="添加图片"]')!
+    const add = container.querySelector<HTMLButtonElement>('button[aria-label="إضافة صورة"]')!
     act(() => add.click())
     expect(add.getAttribute('aria-expanded')).toBe('true')
   })
@@ -446,7 +446,7 @@ describe('参考图超限提示', () => {
       useStore.getState().setSettings({ profiles: [{ ...profile, apiKey: 'example', model: 'openai/gpt-image-2.6/sunburst' }] })
       useStore.setState({ prompt: '测试', inputImages: [], params: { ...DEFAULT_PARAMS, output_format: 'svg' } })
     })
-    const button = () => container.querySelector<HTMLButtonElement>('button[aria-label="生成图像"]')!
+    const button = () => container.querySelector<HTMLButtonElement>('button[aria-label="توليد صورة"]')!
     expect(button().disabled).toBe(false)
     act(() => useStore.setState({ inputImages: images.slice(0, 1) }))
     expect(useStore.getState().params.output_format).toBe('svg')
@@ -474,7 +474,7 @@ describe('参考图超限提示', () => {
       useStore.getState().setSettings({ referenceImageEditAction })
       root.render(<><Lightbox /><ConfirmDialog /></>)
     })
-    const edit = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === '编辑图片')!
+    const edit = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'تحرير الصورة')!
     act(() => edit.click())
     expect(useStore.getState().confirmDialog).toBeNull()
     expect(useStore.getState().maskEditorImageId).toBeNull()
@@ -487,7 +487,7 @@ describe('参考图超限提示', () => {
       useStore.getState().setSettings({ profiles: [{ ...profile, apiKey: 'test-key' }] })
       useStore.setState({ prompt: '参考这张图', inputImages: [{ ...images[0], dataUrl: '' }] })
     })
-    const buttons = container.querySelectorAll<HTMLButtonElement>('button[aria-label="生成图像"]')
+    const buttons = container.querySelectorAll<HTMLButtonElement>('button[aria-label="توليد صورة"]')
     expect(buttons.length).toBeGreaterThan(0)
     for (const button of buttons) expect(button.disabled).toBe(true)
     expect(container.querySelector('[contenteditable="true"]')).not.toBeNull()
@@ -498,22 +498,22 @@ describe('参考图超限提示', () => {
   it('已有遮罩不支持时置灰并提示，切回支持的模型后恢复', () => {
     act(() => {
       useStore.getState().setSettings({ profiles: [{ ...profile, apiKey: 'test-key' }] })
-      useStore.setState({ prompt: '编辑图片', maskDraft: { targetImageId: images[0].id, maskDataUrl: images[0].dataUrl, updatedAt: 1 } })
+      useStore.setState({ prompt: 'تحرير الصورة', maskDraft: { targetImageId: images[0].id, maskDataUrl: images[0].dataUrl, updatedAt: 1 } })
     })
-    const submits = container.querySelectorAll<HTMLButtonElement>('button[aria-label="遮罩编辑"]')
+    const submits = container.querySelectorAll<HTMLButtonElement>('button[aria-label="تحرير القناع"]')
     expect(submits.length).toBeGreaterThan(0)
     for (const button of submits) expect(button.disabled).toBe(true)
     const thumb = container.querySelector<HTMLElement>('[data-input-image-index="0"]')!
     expect(thumb.querySelector('.grayscale')).not.toBeNull()
-    expect(Array.from(container.querySelectorAll('button')).some((button) => button.textContent === '移除遮罩')).toBe(false)
+    expect(Array.from(container.querySelectorAll('button')).some((button) => button.textContent === 'إزالة القناع')).toBe(false)
     act(() => { thumb.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })) })
-    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('当前模型不支持遮罩编辑')
+    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('النموذج الحالي لا يدعم تحرير القناع')
     act(() => { thumb.dispatchEvent(new MouseEvent('mouseout', { bubbles: true })) })
     const start = new Event('touchstart', { bubbles: true, cancelable: true })
     Object.defineProperty(start, 'touches', { value: [{ clientX: 10, clientY: 10 }] })
     act(() => { thumb.dispatchEvent(start) })
     act(() => vi.advanceTimersByTime(450))
-    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('当前模型不支持遮罩编辑')
+    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('النموذج الحالي لا يدعم تحرير القناع')
     act(() => useStore.getState().setSettings({ profiles: [{ ...profile, model: 'openai/gpt-image-2.6/sunburst', apiKey: 'test-key' }] }))
     expect(thumb.querySelector('.grayscale')).toBeNull()
     expect(useStore.getState().maskDraft).not.toBeNull()
@@ -532,22 +532,22 @@ describe('参考图超限提示', () => {
       })
       root.render(<Lightbox />)
     })
-    expect(container.textContent).toContain('移除遮罩')
+    expect(container.textContent).toContain('إزالة القناع')
     expect(container.textContent).toContain('替换图片')
-    expect(container.textContent).not.toContain('编辑图片')
+    expect(container.textContent).not.toContain('تحرير الصورة')
     await act(async () => { useStore.setState({ lightboxImageId: images[1].id }) })
     expect(container.textContent).toContain('替换图片')
-    expect(container.textContent).not.toContain('移除遮罩')
+    expect(container.textContent).not.toContain('إزالة القناع')
     await act(async () => { useStore.setState({ lightboxImageId: images[0].id }) })
-    const remove = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === '移除遮罩')!
+    const remove = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'إزالة القناع')!
     await act(async () => remove.click())
     expect(useStore.getState().maskDraft).toBeNull()
     expect(container.querySelector('img.pointer-events-none')).toBeNull()
     expect(useStore.getState().inputImages).toEqual(images)
     expect(useStore.getState().lightboxImageId).toBe(images[0].id)
     expect(container.textContent).toContain('替换图片')
-    expect(container.textContent).toContain('编辑图片')
-    const edit = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === '编辑图片')!
+    expect(container.textContent).toContain('تحرير الصورة')
+    const edit = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'تحرير الصورة')!
     act(() => edit.click())
     expect(useStore.getState().confirmDialog).toBeNull()
     expect(useStore.getState().sketchBoard).toMatchObject({ replaceImageId: images[0].id })
@@ -566,16 +566,16 @@ describe('参考图超限提示', () => {
     })
     expect(createMaskPreviewDataUrl).toHaveBeenLastCalledWith(images[0].dataUrl, historicalMask)
     expect(container.querySelector('img.pointer-events-none')).not.toBeNull()
-    expect(container.textContent).not.toContain('移除遮罩')
-    expect(container.textContent).not.toContain('编辑图片')
+    expect(container.textContent).not.toContain('إزالة القناع')
+    expect(container.textContent).not.toContain('تحرير الصورة')
     await act(async () => useStore.getState().clearMaskDraft())
     expect(container.querySelector('img.pointer-events-none')).not.toBeNull()
     await act(async () => useStore.getState().setLightboxImageId(images[0].id, [images[0].id], '', {}, { type: 'input' }))
     expect(container.querySelector('img.pointer-events-none')).toBeNull()
-    expect(container.textContent).toContain('编辑图片')
+    expect(container.textContent).toContain('تحرير الصورة')
     await act(async () => useStore.getState().setLightboxImageId(images[0].id, [images[0].id], '', {}, { type: 'history' }))
     expect(container.querySelector('img.pointer-events-none')).toBeNull()
-    expect(container.textContent).not.toContain('编辑图片')
+    expect(container.textContent).not.toContain('تحرير الصورة')
     act(() => useStore.getState().setLightboxImageId(null))
     expect(useStore.getState().lightboxContext).toBeNull()
   })
@@ -598,7 +598,7 @@ describe('参考图超限提示', () => {
     const thumb = container.querySelector<HTMLElement>('[data-input-image-index="3"]')!
     act(() => { thumb.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })) })
     expect(container.querySelector('[data-tooltip]')).not.toBeNull()
-    act(() => { container.querySelector('[role="region"][aria-label="参考图"]')!.dispatchEvent(new Event('scroll')) })
+    act(() => { container.querySelector('[role="region"][aria-label="الصورة المرجعية"]')!.dispatchEvent(new Event('scroll')) })
     expect(container.querySelector('[data-tooltip]')).toBeNull()
   })
 
@@ -657,7 +657,7 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const galleryBtn = container.querySelector<HTMLButtonElement>('button[aria-label="生成图像"]')!
+    const galleryBtn = container.querySelector<HTMLButtonElement>('button[aria-label="توليد صورة"]')!
     expect(galleryBtn.disabled).toBe(true)
     act(() => { galleryBtn.parentElement!.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })) })
     expect(container.querySelector('[data-tooltip]')?.textContent).toContain('DALL·E')
@@ -676,7 +676,7 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const noKeyBtn = container.querySelector<HTMLButtonElement>('button[aria-label="请先配置 API"]')!
+    const noKeyBtn = container.querySelector<HTMLButtonElement>('button[aria-label="يرجى تكوين API أولاً"]')!
     expect(noKeyBtn.disabled).toBe(false)
     act(() => { noKeyBtn.parentElement!.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })) })
     expect(container.querySelector('[data-tooltip]')?.textContent).toContain('尚未完成 API 配置')
@@ -690,10 +690,10 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const geminiTextBtn = container.querySelector<HTMLButtonElement>('button[aria-label="生成图像"]')!
+    const geminiTextBtn = container.querySelector<HTMLButtonElement>('button[aria-label="توليد صورة"]')!
     expect(geminiTextBtn.disabled).toBe(true)
     act(() => { geminiTextBtn.parentElement!.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })) })
-    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('不支持直接生成图像')
+    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('لا يدعم توليد الصور مباشرة')
 
     // 输出 SVG 且 svgModel 不受支持时锁定发送
     act(() => {
@@ -705,7 +705,7 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const svgBtn = container.querySelector<HTMLButtonElement>('button[aria-label="生成图像"]')!
+    const svgBtn = container.querySelector<HTMLButtonElement>('button[aria-label="توليد صورة"]')!
     expect(svgBtn.disabled).toBe(true)
 
     // Nano Banana 3 使用原生分层 SVG，不受隐藏的旧 svgModel 影响
@@ -718,7 +718,7 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    expect(container.querySelector<HTMLButtonElement>('button[aria-label="生成图像"]')!.disabled).toBe(false)
+    expect(container.querySelector<HTMLButtonElement>('button[aria-label="توليد صورة"]')!.disabled).toBe(false)
 
     // Agent 混合模式：文本模型不受支持时锁定发送按钮
     act(() => {
@@ -738,10 +738,10 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const agentTextBtn = container.querySelector<HTMLButtonElement>('button[aria-label="生成图像"]')!
+    const agentTextBtn = container.querySelector<HTMLButtonElement>('button[aria-label="توليد صورة"]')!
     expect(agentTextBtn.disabled).toBe(true)
     act(() => { agentTextBtn.parentElement!.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })) })
-    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('不是支持的文本或图像生成模型')
+    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('نماذج توليد الصور المدعومة')
 
     // Agent 混合模式：图像模型不受支持时同样锁定发送按钮
     act(() => {
@@ -758,7 +758,7 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const agentImgBtn = container.querySelector<HTMLButtonElement>('button[aria-label="生成图像"]')!
+    const agentImgBtn = container.querySelector<HTMLButtonElement>('button[aria-label="توليد صورة"]')!
     expect(agentImgBtn.disabled).toBe(true)
     act(() => { agentImgBtn.parentElement!.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })) })
     expect(container.querySelector('[data-tooltip]')?.textContent).toContain('Imagen')
@@ -785,7 +785,7 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const pickerButton = container.querySelector<HTMLButtonElement>('button[aria-label^="模型"]')!
+    const pickerButton = container.querySelector<HTMLButtonElement>('button[aria-label^="النموذج"]')!
     act(() => pickerButton.click())
     const geminiOption = Array.from(document.body.querySelectorAll('button')).find((el) => el.textContent?.includes('gemini-3-pro'))!
     expect(geminiOption.getAttribute('aria-disabled')).toBe('true')
@@ -810,10 +810,10 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const nativeGeminiBtn = container.querySelector<HTMLButtonElement>('button[aria-label="生成图像"]')!
+    const nativeGeminiBtn = container.querySelector<HTMLButtonElement>('button[aria-label="توليد صورة"]')!
     expect(nativeGeminiBtn.disabled).toBe(true)
     act(() => { nativeGeminiBtn.parentElement!.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })) })
-    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('原生 Agent 模式仅支持 Responses API 文本模型')
+    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('وضع الوكيل الأصلي يدعم نماذج Responses API النصية فقط')
 
     // 混合 Agent 模式：图像配置同时含文本模型和图像模型时，文本模型在图像侧禁灰
     act(() => {
@@ -839,7 +839,7 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const hybridPicker = container.querySelector<HTMLButtonElement>('button[aria-label^="模型"]')!
+    const hybridPicker = container.querySelector<HTMLButtonElement>('button[aria-label^="النموذج"]')!
     act(() => hybridPicker.click())
     const textOption = Array.from(document.body.querySelectorAll('button')).find((el) => el.textContent?.includes('gpt-6.2-sol'))!
     expect(textOption.getAttribute('aria-disabled')).toBe('true')
@@ -858,14 +858,14 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const moreBtn = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('更多'))!
+    const moreBtn = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('المزيد'))!
     expect(moreBtn.textContent).toContain('SVG')
-    expect(moreBtn.textContent).not.toContain('背景')
+    expect(moreBtn.textContent).not.toContain('الخلفية')
     act(() => moreBtn.click())
-    const bgRow = Array.from(document.body.querySelectorAll('span')).find((el) => el.textContent === '背景')?.parentElement
+    const bgRow = Array.from(document.body.querySelectorAll('span')).find((el) => el.textContent === 'الخلفية')?.parentElement
     const bgTrigger = bgRow?.querySelector<HTMLDivElement>('.\\!cursor-not-allowed')
     expect(bgTrigger).toBeTruthy()
-    expect(bgTrigger?.textContent).toContain('自动')
+    expect(bgTrigger?.textContent).toContain('تلقائي')
     expect(bgTrigger?.textContent).not.toContain('auto')
 
     // 画廊 Responses 多模型配置含不支持的 imageGenerationModel 时，模型选择器禁灰 Responses 文本模型但放行 Images 图像模型
@@ -888,7 +888,7 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const galleryPicker = container.querySelector<HTMLButtonElement>('button[aria-label^="模型"]')!
+    const galleryPicker = container.querySelector<HTMLButtonElement>('button[aria-label^="النموذج"]')!
     act(() => galleryPicker.click())
     const respTextOpt = Array.from(document.body.querySelectorAll('button')).find((el) => el.textContent?.includes('gpt-6.2-sol'))!
     expect(respTextOpt.getAttribute('aria-disabled')).toBe('true')
@@ -914,10 +914,10 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const imgOnlySubmit = container.querySelector<HTMLButtonElement>('button[aria-label="生成图像"]')!
+    const imgOnlySubmit = container.querySelector<HTMLButtonElement>('button[aria-label="توليد صورة"]')!
     expect(imgOnlySubmit.disabled).toBe(true)
     act(() => { imgOnlySubmit.parentElement!.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })) })
-    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('图像模型')
+    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('نموذج الصور')
   })
 
   it('fal.ai Nano Banana 在「更多」最后显示安全容忍度与说明气泡，切换非 fal 隐藏并清理', () => {
@@ -932,7 +932,7 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    const moreBtn = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('更多'))!
+    const moreBtn = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('المزيد'))!
     expect(moreBtn.textContent).toMatch(/安全容忍度 4$/)
     act(() => moreBtn.click())
     const panel = container.querySelector<HTMLElement>('.popover-panel')!

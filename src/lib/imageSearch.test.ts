@@ -93,9 +93,9 @@ describe('图像搜索', () => {
     expect(body.tools).toEqual(search === undefined ? undefined : [{ googleSearch: search }])
     expect(body.generationConfig.responseModalities).toEqual(['IMAGE'])
     expect(body.contents[0].parts[0].text).toBe([
-      '生成图像：\nexample',
-      search && google_search ? '请使用 google:search 搜索相关信息。' : '',
-      model === 'gemini-3.1-flash-image' && image_search ? '请使用 google:image_search 搜索图片，作为生成图像的参考。' : '',
+      'توليد صورة:\nexample',
+      search && google_search ? 'يرجى استخدام google:search للبحث عن معلومات ذات صلة.' : '',
+      model === 'gemini-3.1-flash-image' && image_search ? 'يرجى استخدام google:image_search للبحث عن صور كمرجع لتوليد الصورة.' : '',
     ].filter(Boolean).join('\n'))
   })
 
@@ -124,9 +124,9 @@ describe('图像搜索', () => {
     }] })))
     const onPromptHintsPrepared = vi.fn()
     const result = await callImageApi({ settings: normalizeSettings({ ...DEFAULT_SETTINGS, profiles: [profile], activeProfileId: profile.id }), prompt: 'example', params: { ...DEFAULT_PARAMS, n: 2, google_search: true, image_search: true }, inputImageDataUrls: [], onPromptHintsPrepared })
-    expect(onPromptHintsPrepared).toHaveBeenCalledExactlyOnceWith({ prefix: '生成图像：', suffix: '请使用 google:search 搜索相关信息。\n请使用 google:image_search 搜索图片，作为生成图像的参考。' })
+    expect(onPromptHintsPrepared).toHaveBeenCalledExactlyOnceWith({ prefix: 'توليد صورة:', suffix: 'يرجى استخدام google:search للبحث عن معلومات ذات صلة.\nيرجى استخدام google:image_search للبحث عن صور كمرجع لتوليد الصورة.' })
     for (const [, init] of vi.mocked(globalThis.fetch).mock.calls) {
-      expect(JSON.parse(init!.body as string).contents[0].parts[0].text).toBe('生成图像：\nexample\n请使用 google:search 搜索相关信息。\n请使用 google:image_search 搜索图片，作为生成图像的参考。')
+      expect(JSON.parse(init!.body as string).contents[0].parts[0].text).toBe('توليد صورة:\nexample\nيرجى استخدام google:search للبحث عن معلومات ذات صلة.\nيرجى استخدام google:image_search للبحث عن صور كمرجع لتوليد الصورة.')
     }
     expect(result.images).toHaveLength(2)
     expect(result.searchGrounding).toHaveLength(2)
@@ -154,8 +154,8 @@ describe('图像搜索', () => {
     expect(body).toMatchObject({ search: google_search, image_search })
     expect(body.prompt).toBe([
       'example',
-      google_search ? '请使用 google:search 搜索相关信息。' : '',
-      image_search ? '请使用 google:image_search 搜索图片，作为生成图像的参考。' : '',
+      google_search ? 'يرجى استخدام google:search للبحث عن معلومات ذات صلة.' : '',
+      image_search ? 'يرجى استخدام google:image_search للبحث عن صور كمرجع لتوليد الصورة.' : '',
     ].filter(Boolean).join('\n'))
   })
 })

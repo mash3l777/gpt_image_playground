@@ -242,7 +242,7 @@ export async function removeTaskOutput(taskId: string, output: { imageId: string
   } catch (err) {
     console.warn('清理已删除的结果图片失败', err)
   }
-  useStore.getState().showToast('结果已删除', 'success')
+  useStore.getState().showToast('تم حذف النتيجة', 'success')
   return true
 }
 
@@ -341,7 +341,7 @@ export async function clearFailedTasks(taskIds?: string[]) {
 export async function removeTask(task: TaskRecord) {
   const deletedCount = await removeTasks([task.id])
   if (deletedCount === 0) return
-  useStore.getState().showToast('任务已删除', 'success')
+  useStore.getState().showToast('تم حذف المهمة', 'success')
 }
 
 export async function deleteAgentConversation(id: string, deleteRelatedTasks = false) {

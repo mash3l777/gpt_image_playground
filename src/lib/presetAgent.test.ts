@@ -59,7 +59,7 @@ describe('Agent deployment settings', () => {
         customProviders: [],
         profiles: [image, googleText, newApiGeminiResp],
         agent: { apiConfigMode: 'native', textProfileId: id },
-      }), [], { deploymentConfig: true })).toThrow('Responses API 配置')
+      }), [], { deploymentConfig: true })).toThrow('تكوين Responses API')
     }
   })
 

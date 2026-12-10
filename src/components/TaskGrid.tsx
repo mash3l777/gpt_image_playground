@@ -79,8 +79,8 @@ export default function TaskGrid() {
 
   const handleDelete = (task: typeof tasks[0]) => {
     setConfirmDialog({
-      title: '删除任务',
-      message: '确定要删除这个任务吗？关联的图片资源也会被清理（如果没有其他任务引用）。',
+      title: 'حذف المهمة',
+      message: 'هل تريد حذف هذه المهمة؟ ستُنظَّف موارد الصور المرتبطة أيضًا (إن لم تكن مستخدمة في مهام أخرى).',
       action: () => removeTask(task),
     })
   }

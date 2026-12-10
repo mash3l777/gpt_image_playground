@@ -232,7 +232,7 @@ export async function reconcileTaskDomainAndImages({
   let uploadedImages = 0
   if (uploadCandidates.length) {
     let uploadedDone = 0
-    updateDataProgress('上传图片', 0, uploadCandidates.length, 'image')
+    updateDataProgress('رفع صورة', 0, uploadCandidates.length, 'image')
     await runWithConcurrency(uploadCandidates, concurrency, signal, async (imageId, workerSignal) => {
       const binary = await readLocalImageBytes(imageId)
       if (!binary) {
@@ -269,7 +269,7 @@ export async function reconcileTaskDomainAndImages({
         }
         knownRemoteBlobs.add(blobHash)
       }
-      updateDataProgress('上传图片', ++uploadedDone, uploadCandidates.length, 'image')
+      updateDataProgress('رفع صورة', ++uploadedDone, uploadCandidates.length, 'image')
     })
   }
 
@@ -282,7 +282,7 @@ export async function reconcileTaskDomainAndImages({
   const importedImageIds: string[] = []
   if (missingImageMetas.length) {
     let downloadDone = 0
-    updateDataProgress('下载图片', 0, missingImageMetas.length, 'image')
+    updateDataProgress('تنزيل الصورة', 0, missingImageMetas.length, 'image')
     await runWithConcurrency(missingImageMetas, concurrency, signal, async (meta, workerSignal) => {
       const remoteKey = blobHashToRemoteKey(meta.blobHash)
       const bytes = await storage.get(remoteKey, workerSignal)
@@ -307,7 +307,7 @@ export async function reconcileTaskDomainAndImages({
       knownRemoteBlobs.add(meta.blobHash)
       importedImageIds.push(meta.id)
       downloadedImages++
-      updateDataProgress('下载图片', ++downloadDone, missingImageMetas.length, 'image')
+      updateDataProgress('تنزيل الصورة', ++downloadDone, missingImageMetas.length, 'image')
     })
   }
 

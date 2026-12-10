@@ -57,7 +57,7 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
     const files = Array.from(e.target.files ?? [])
     if (files.length) {
       if (options.importTasks && hasRunningOperations) {
-        showToast('有任务正在进行，完成或停止后再导入', 'error')
+        showToast('توجد مهمة قيد التنفيذ؛ أكملها أو أوقفها قبل الاستيراد', 'error')
         e.target.value = ''
         return
       }
@@ -101,12 +101,12 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
           <Checkbox
             checked={options.exportConfig}
             onChange={(checked) => onOptionsChange({ ...options, exportConfig: checked })}
-            label="包含配置"
+            label="تضمين التكوين"
           />
           <Checkbox
             checked={options.exportTasks}
             onChange={(checked) => onOptionsChange({ ...options, exportTasks: checked })}
-            label="包含任务和图片"
+            label="تضمين المهام والصور"
           />
         </div>
         <button
@@ -135,12 +135,12 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
           {!presetConfigOnly && <Checkbox
             checked={options.importConfig}
             onChange={(checked) => onOptionsChange({ ...options, importConfig: checked })}
-            label="包含配置"
+            label="تضمين التكوين"
           />}
           <Checkbox
             checked={options.importTasks}
             onChange={(checked) => onOptionsChange({ ...options, importTasks: checked })}
-            label="包含任务和图片"
+            label="تضمين المهام والصور"
           />
         </div>
         <button
@@ -151,7 +151,7 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
           {isImportingData ? (
             <>
               <SpinnerIcon className="w-4 h-4 animate-spin" />
-              导入中...
+              جارٍ الاستيراد...
             </>
           ) : (
             '从 ZIP 导入所选数据'
@@ -176,13 +176,13 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
           <Checkbox
             checked={options.clearConfig}
             onChange={(checked) => onOptionsChange({ ...options, clearConfig: checked })}
-            label="包含配置"
+            label="تضمين التكوين"
             tone="danger"
           />
           <Checkbox
             checked={options.clearTasks}
             onChange={(checked) => onOptionsChange({ ...options, clearTasks: checked })}
-            label="包含任务和图片"
+            label="تضمين المهام والصور"
             tone="danger"
           />
         </div>

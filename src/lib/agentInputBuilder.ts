@@ -121,7 +121,7 @@ export async function buildAgentApiInput(options: BuildAgentApiInputOptions): Pr
   if (options.maskTargetImageId) {
     const index = options.currentRound.inputImageIds.indexOf(options.maskTargetImageId)
     const image = await options.loadImage(options.maskTargetImageId)
-    if (index < 0 || !image) throw new Error('遮罩底图已不存在')
+    if (index < 0 || !image) throw new Error('الصورة الأساسية للقناع لم تعد موجودة')
     input.push({ role: 'user', content: [
       { type: 'input_text', text: `Mask edit target: <ref id="${getAgentCurrentReferenceId(options.currentRound, index)}" />` },
       { type: 'input_image', image_url: image },
@@ -145,7 +145,7 @@ export async function buildAgentApiInput(options: BuildAgentApiInputOptions): Pr
         const lastItem = sanitizedOutput[sanitizedOutput.length - 1]
         endedWithFunctionOutput = isRecord(lastItem) && lastItem.type === 'function_call_output'
       } else {
-        input.push(createAssistantFallbackItem(assistantMessage?.content || '图像已生成。'))
+        input.push(createAssistantFallbackItem(assistantMessage?.content || 'تم توليد الصورة.'))
       }
     } else {
       input.push(createAssistantFallbackItem(assistantMessage?.content || '[No text response]'))

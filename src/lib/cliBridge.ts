@@ -214,7 +214,7 @@ async function generateImage(requestId: number, args: Record<string, unknown>): 
     }
     const taskFiles = await imageFiles(task.outputImages, `task-${task.id}`)
     files.push(...taskFiles)
-    const failed = task.outputErrors?.length ? '（部分失败）' : ''
+    const failed = task.outputErrors?.length ? '(فشل جزئي)' : ''
     lines.push(`${label}任务 ${task.id} 完成${failed}，图片：`, ...taskFiles.map((file) => `  ${file.path}`), ...(task.remoteOutputs ?? []).map((output) => `  未下载：${output.url}`))
     results.push({ task_id: task.id, status: 'done', image_ids: task.outputImages, files: taskFiles.map((file) => file.path), failed_images: task.outputErrors?.length ?? 0, outputs: await describeTaskOutputs(task) })
   }
@@ -264,14 +264,14 @@ async function getImage(args: Record<string, unknown>): Promise<CliReply> {
 async function deleteTaskResult(args: Record<string, unknown>) {
   const task = useStore.getState().tasks.find((item) => item.id === args.task_id)
   if (!task) throw new Error('找不到这个任务')
-  if (task.status !== 'done') throw new Error('只能删除已完成任务的结果')
+  if (task.status !== 'done') throw new Error('يمكن حذف نتائج المهام المكتملة فقط')
   if (typeof args.index !== 'number' || !Number.isSafeInteger(args.index) || args.index < 1) throw new Error('结果序号必须是从 1 开始的整数')
   const outputs = getTaskOutputSlots(task)
   const output = outputs.find((slot) => slot.requestIndex + 1 === args.index)
   if (!output) throw new Error('找不到这个结果，请用 history 查看当前序号')
   if (outputs.length <= 1) throw new Error('最后一项结果不能单独删除，请在应用中删除整个任务')
-  if (!await removeTaskOutput(task.id, output)) throw new Error('删除失败，请用 history 查看当前结果后重试')
-  return { text: '结果已删除', data: { task_id: task.id, deleted_index: args.index }, files: [] }
+  if (!await removeTaskOutput(task.id, output)) throw new Error('فشل حذف؛ يرجى استخدام history لعرض النتائج الحالية ثم إعادة المحاولة')
+  return { text: 'تم حذف النتيجة', data: { task_id: task.id, deleted_index: args.index }, files: [] }
 }
 
 function describeParameters(args: Record<string, unknown>) {
@@ -392,7 +392,7 @@ async function fetchProfileModels(args: Record<string, unknown>) {
   const settings = getSettings()
   const id = args.id ?? settings.activeProfileId
   const profile = settings.profiles.find((item) => item.id === id)
-  if (!profile) throw new Error(`找不到 API 配置：${id}`)
+  if (!profile) throw new Error(`لا يمكن العثور على تكوين API: ${id}`)
   const append = args.append === true
   if (append && isPresetProfileLocked(profile.id)) throw new Error('这个预置的 API 配置已锁定，无法追加模型')
 
@@ -402,14 +402,14 @@ async function fetchProfileModels(args: Record<string, unknown>) {
   try {
     catalog = await fetchProviderModels(profile, shouldUseApiProxy(profile.apiProxy), AbortSignal.timeout(profile.timeout * 1000), mapping)
   } catch (err) {
-    console.warn('获取模型列表失败', err)
+    console.warn('فشل جلب قائمة النماذج', err)
     throw err
   }
   const { supported, unsupported } = partitionSupportedModels(profile, catalog, { role: getProfileModelListCheckRole(profile), customProvider })
   let models = supported
   if (append) {
     if (useSettingsDataTransfer.getState().mode) {
-      throw new Error('应用正在同步或导入导出数据，请稍后再试')
+      throw new Error('التطبيق يزامن أو يستورد بيانات التصدير؛ يرجى المحاولة لاحقًا')
     }
     const latest = getSettings()
     const currentCustomProvider = getCustomProviderDefinition(latest, profile.provider)
@@ -457,14 +457,14 @@ function saveApiProfile(args: Record<string, unknown>) {
   const settings = getSettings()
   const id = typeof args.id === 'string' ? args.id : ''
   const existing = settings.profiles.find((profile) => profile.id === id)
-  if (id && !existing) throw new Error(`找不到 API 配置：${id}`)
+  if (id && !existing) throw new Error(`لا يمكن العثور على تكوين API: ${id}`)
   if (!existing && isPresetConfigOnlyEnabled()) throw new Error('应用只允许使用预置的 API 配置，不能新建')
   // 锁定的预置配置在设置页也只能填写 API Key 和切换模型
   if (existing && isPresetProfileLocked(existing.id) && Object.keys(fields).some((key) => key !== 'apiKey' && key !== 'selectedModel')) {
     throw new Error('这个预置的 API 配置已锁定，只能修改 apiKey 和 selectedModel')
   }
 
-  const base = existing ?? createDefaultOpenAIProfile({ id: newId('openai'), name: '新配置' })
+  const base = existing ?? createDefaultOpenAIProfile({ id: newId('openai'), name: 'تكوين جديد' })
   const provider = typeof fields.provider === 'string' ? fields.provider : base.provider
   const customProvider = getCustomProviderDefinition(settings, provider)
   if (!builtinAdapters.has(provider) && !customProvider) throw new Error(`没有这个服务商：${provider}`)
@@ -495,7 +495,7 @@ function saveApiProfile(args: Record<string, unknown>) {
         .filter((item) => item.field === firstField)
         .map((item) => `${item.model}（${item.reason}）`)
         .join('、')
-      throw new Error(firstField === 'model' ? `model 包含不支持的模型：${detail}` : `${firstField} 不受支持：${detail}`)
+      throw new Error(firstField === 'model' ? `model يتضمن نماذج غير مدعومة：${detail}` : `${firstField} 不受支持：${detail}`)
     }
   }
   if (fields.selectedModel !== undefined) {
@@ -576,7 +576,7 @@ async function runTool(request: CliRequest): Promise<CliReply> {
   const isWriteTool = CLI_WRITE_TOOLS.has(request.tool)
     || (request.tool === 'fetch_profile_models' && Boolean(args.append))
   if (isWriteTool && useSettingsDataTransfer.getState().mode) {
-    throw new Error('应用正在同步或导入导出数据，请稍后再试')
+    throw new Error('التطبيق يزامن أو يستورد بيانات التصدير؛ يرجى المحاولة لاحقًا')
   }
   switch (request.tool) {
     case 'generate_image':

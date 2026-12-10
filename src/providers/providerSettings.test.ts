@@ -34,7 +34,7 @@ afterEach(() => {
 })
 
 describe('isPristineNewOpenAIProfile', () => {
-  const profile = normalizeApiProfile(createDefaultOpenAIProfile({ id: 'new-profile', name: '新配置' }))
+  const profile = normalizeApiProfile(createDefaultOpenAIProfile({ id: 'new-profile', name: 'تكوين جديد' }))
 
   it('allows replacing an untouched new profile during clipboard import', () => {
     expect(isPristineNewOpenAIProfile(profile)).toBe(true)
@@ -45,7 +45,7 @@ describe('isPristineNewOpenAIProfile', () => {
     { responseFormatB64Json: true },
     { responseFormatB64Json: false },
     { selectedModel: profile.model },
-    { description: '配置说明' },
+    { description: 'شرح التكوين' },
     { providerDrafts: { google: { model: 'example-model' } } },
     { apiKey: 'example-key' },
     { timeout: 120 },
@@ -78,7 +78,7 @@ describe('validateApiProfile', () => {
     expect(validateApiProfile(createDefaultOpenAIProfile({
       apiKey: 'test-key',
       model: 'gpt-image-1',
-    }))).toBe('仅支持 GPT Image 2 及以上图像模型')
+    }))).toBe('نماذج الصور المدعومة: GPT Image 2 فأحدث')
     expect(validateApiProfile(createDefaultOpenAIProfile({
       provider: 'google',
       apiKey: 'test-key',
@@ -89,13 +89,13 @@ describe('validateApiProfile', () => {
       apiMode: 'responses',
       model: 'gpt-6.2-sol',
       imageGenerationModel: 'gpt-image-1.5',
-    }))).toBe('仅支持 GPT Image 2 及以上图像模型')
+    }))).toBe('نماذج الصور المدعومة: GPT Image 2 فأحدث')
     expect(validateApiProfile(createDefaultOpenAIProfile({
       apiKey: 'test-key',
       apiMode: 'responses',
       model: 'gpt-6.2-sol',
       imageGenerationModel: 'gemini-4-hydrogen',
-    }))).toBe('此模型为文本模型，不支持直接生成图像')
+    }))).toBe('هذا نموذج نصي ولا يدعم توليد الصور مباشرة')
   })
 })
 

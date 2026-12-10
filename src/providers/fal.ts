@@ -240,8 +240,8 @@ export async function callFalAiImageApi(opts: CallApiOptions, profile: ApiProfil
     const useHardMask = isNanoBanana3Model && !isSvg && Boolean(opts.maskDataUrl) && isEdit
     const maskDataUrl = useHardMask ? await alphaMaskToBinaryPngDataUrl(opts.maskDataUrl!) : opts.maskDataUrl
     if (maskDataUrl) {
-      assertMaskEditFileSize('遮罩主图文件', getDataUrlDecodedByteSize(opts.inputImageDataUrls[0] ?? ''))
-      assertMaskEditFileSize('遮罩文件', getDataUrlDecodedByteSize(maskDataUrl))
+      assertMaskEditFileSize('ملف الصورة الرئيسية للقناع', getDataUrlDecodedByteSize(opts.inputImageDataUrls[0] ?? ''))
+      assertMaskEditFileSize('ملف القناع', getDataUrlDecodedByteSize(maskDataUrl))
     }
     assertImageInputPayloadSize(
       opts.inputImageDataUrls.reduce((sum, dataUrl) => sum + getDataUrlEncodedByteSize(dataUrl), 0) +

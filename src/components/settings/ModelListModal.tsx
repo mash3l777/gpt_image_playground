@@ -46,8 +46,8 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
     }).catch((err) => {
       if (closed) return
       const reason = controller.signal.reason ?? err
-      console.warn('获取模型列表失败', reason)
-      setError(reason instanceof Error ? reason.message : '获取模型列表失败')
+      console.warn('فشل جلب قائمة النماذج', reason)
+      setError(reason instanceof Error ? reason.message : 'فشل جلب قائمة النماذج')
     }).finally(() => clearTimeout(timer))
     return () => {
       closed = true
@@ -83,7 +83,7 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
       return
     }
     setConfirmDialog({
-      title: '包含不支持的模型',
+      title: 'يتضمن نماذج غير مدعومة',
       message: '以下模型在当前配置下不受支持，无法直接保存。',
       content: (
         <ul className="space-y-1.5 text-xs text-fg-secondary">
@@ -102,7 +102,7 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
           action: () => {},
         },
         ...(supported.length ? [{
-          label: '移除不支持的模型并保存',
+          label: 'إزالة النماذج غير المدعومة والحفظ',
           tone: 'primary' as const,
           action: () => onSave(supported),
         }] : []),
@@ -112,7 +112,7 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
   const bulkButton = 'rounded-md px-2 py-1.5 text-xs font-medium text-fg-secondary hover:bg-fill-hover'
   const layer = useDialogLayer(onClose)
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label="获取模型列表" data-no-drag-select
+    <div role="dialog" aria-modal="true" aria-label="جلب قائمة النماذج" data-no-drag-select
       className="modal-shell"
       onClick={onClose}
     >
@@ -120,12 +120,12 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
       <div onClick={(e) => e.stopPropagation()}
         className="relative z-10 flex max-h-[85dvh] w-full max-w-lg flex-col gap-3 modal-panel p-5 text-fg-body animate-confirm-in">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-fg">获取模型列表</h3>
-          <button aria-label="关闭" onClick={onClose} className="modal-close"><CloseIcon className="h-5 w-5" /></button>
+          <h3 className="text-base font-bold text-fg">جلب قائمة النماذج</h3>
+          <button aria-label="إغلاق" onClick={onClose} className="modal-close"><CloseIcon className="h-5 w-5" /></button>
         </div>
         {error ? (
           <div role="alert" className="custom-scrollbar overflow-auto break-words text-sm">
-            {error} <button className="text-blue-500" onClick={() => setAttempt(attempt + 1)}>重试</button>
+            {error} <button className="text-blue-500" onClick={() => setAttempt(attempt + 1)}>إعادة المحاولة</button>
           </div>
         ) : catalog === null ? <p role="status" className="text-sm">正在获取模型列表…</p> : (
           <>
@@ -152,8 +152,8 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
                     <SearchIcon className="h-4 w-4 shrink-0 text-fg-faint" />
                     <input
                       type="search"
-                      aria-label="搜索模型"
-                      placeholder="搜索模型"
+                      aria-label="البحث عن نموذج"
+                      placeholder="البحث عن نموذج"
                       value={query}
                       onChange={(e) => {
                         setHoveredModel(null)
@@ -164,8 +164,8 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
                     />
                   </label>
                   <div className="flex shrink-0">
-                    <button className={bulkButton} onClick={() => changeSelection(visibleSupported, true)}>全选</button>
-                    <button className={bulkButton} onClick={() => changeSelection(matched, false)}>清除</button>
+                    <button className={bulkButton} onClick={() => changeSelection(visibleSupported, true)}>تحديد الكل</button>
+                    <button className={bulkButton} onClick={() => changeSelection(matched, false)}>مسح</button>
                   </div>
                 </div>
                 <div className="custom-scrollbar [scrollbar-gutter:stable] min-h-0 flex-1 space-y-2 overflow-y-auto">
@@ -209,7 +209,7 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
             <div className="flex items-center justify-between">
               <span className="text-xs text-fg-muted">已选 {selected.size} 个模型</span>
               <button disabled={!selected.size} className="rounded-xl btn-primary px-5 py-2 text-sm font-medium disabled:opacity-50"
-                onClick={handleSave}>保存</button>
+                onClick={handleSave}>حفظ</button>
             </div>
           </>
         )}

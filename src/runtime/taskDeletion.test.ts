@@ -247,7 +247,7 @@ describe('agent round deletion', () => {
           parentRoundId: null,
           userMessageId: 'user-1',
           assistantMessageId: 'assistant-1',
-          prompt: '第一轮',
+          prompt: 'الجولة الأولى',
           inputImageIds: [],
           outputTaskIds: ['task-1'],
           status: 'done',
@@ -261,7 +261,7 @@ describe('agent round deletion', () => {
           parentRoundId: 'round-1',
           userMessageId: 'user-2',
           assistantMessageId: 'assistant-2',
-          prompt: '第二轮',
+          prompt: 'الجولة الثانية',
           inputImageIds: [],
           outputTaskIds: ['task-2'],
           status: 'done',
@@ -285,12 +285,12 @@ describe('agent round deletion', () => {
         },
       ],
       messages: [
-        { id: 'user-1', role: 'user', content: '第一轮', roundId: 'round-1', createdAt: 1 },
-        { id: 'assistant-1', role: 'assistant', content: '完成', roundId: 'round-1', createdAt: 2 },
-        { id: 'user-2', role: 'user', content: '第二轮', roundId: 'round-2', createdAt: 3 },
-        { id: 'assistant-2', role: 'assistant', content: '完成', roundId: 'round-2', createdAt: 4 },
+        { id: 'user-1', role: 'user', content: 'الجولة الأولى', roundId: 'round-1', createdAt: 1 },
+        { id: 'assistant-1', role: 'assistant', content: 'مكتمل', roundId: 'round-1', createdAt: 2 },
+        { id: 'user-2', role: 'user', content: 'الجولة الثانية', roundId: 'round-2', createdAt: 3 },
+        { id: 'assistant-2', role: 'assistant', content: 'مكتمل', roundId: 'round-2', createdAt: 4 },
         { id: 'user-3', role: 'user', content: '参考 @第1轮图1、@第2轮图1、@第3轮图1', roundId: 'round-3', createdAt: 5 },
-        { id: 'assistant-3', role: 'assistant', content: '完成', roundId: 'round-3', createdAt: 6 },
+        { id: 'assistant-3', role: 'assistant', content: 'مكتمل', roundId: 'round-3', createdAt: 6 },
       ],
     })
 
@@ -315,7 +315,7 @@ describe('agent round deletion', () => {
           index: 1,
           parentRoundId: null,
           userMessageId: 'user-1',
-          prompt: '第一轮',
+          prompt: 'الجولة الأولى',
           inputImageIds: [],
           outputTaskIds: ['task-1'],
           status: 'done',
@@ -328,7 +328,7 @@ describe('agent round deletion', () => {
           index: 2,
           parentRoundId: 'round-1',
           userMessageId: 'user-2',
-          prompt: '第二轮',
+          prompt: 'الجولة الثانية',
           inputImageIds: [],
           outputTaskIds: ['task-2'],
           status: 'done',
@@ -369,7 +369,7 @@ describe('agent round deletion', () => {
           index: 1,
           parentRoundId: null,
           userMessageId: 'user-1',
-          prompt: '第一轮',
+          prompt: 'الجولة الأولى',
           inputImageIds: [],
           outputTaskIds: [],
           status: 'done',
@@ -382,7 +382,7 @@ describe('agent round deletion', () => {
           index: 2,
           parentRoundId: 'round-1',
           userMessageId: 'user-2',
-          prompt: '第二轮',
+          prompt: 'الجولة الثانية',
           inputImageIds: [],
           outputTaskIds: ['task-before-confirm'],
           status: 'done',
@@ -405,8 +405,8 @@ describe('agent round deletion', () => {
         },
       ],
       messages: [
-        { id: 'user-1', role: 'user', content: '第一轮', roundId: 'round-1', createdAt: 1 },
-        { id: 'user-2', role: 'user', content: '第二轮', roundId: 'round-2', createdAt: 3 },
+        { id: 'user-1', role: 'user', content: 'الجولة الأولى', roundId: 'round-1', createdAt: 1 },
+        { id: 'user-2', role: 'user', content: 'الجولة الثانية', roundId: 'round-2', createdAt: 3 },
         { id: 'user-3', role: 'user', content: '保留 @第3轮图1', roundId: 'round-3', createdAt: 5 },
       ],
     })
@@ -473,10 +473,10 @@ describe('agent round deletion', () => {
           parentRoundId: null,
           userMessageId: 'user-1',
           assistantMessageId: 'assistant-a',
-          prompt: '第一轮',
+          prompt: 'الجولة الأولى',
           inputImageIds: [],
           outputTaskIds: ['task-message', 'task-keep'],
-          outputTaskPrompts: { 'task-message': '删除', 'task-keep': '保留' },
+          outputTaskPrompts: { 'task-message': 'حذف', 'task-keep': 'إبقاء' },
           status: 'done',
           error: null,
           createdAt: 1,
@@ -488,10 +488,10 @@ describe('agent round deletion', () => {
           parentRoundId: 'round-1',
           userMessageId: 'user-2',
           assistantMessageId: 'assistant-a',
-          prompt: '第二轮',
+          prompt: 'الجولة الثانية',
           inputImageIds: [],
           outputTaskIds: ['task-round', 'task-missing'],
-          outputTaskPrompts: { 'task-missing': '删除' },
+          outputTaskPrompts: { 'task-missing': 'حذف' },
           deletedOutputTaskWidths: { 'task-missing': 2 },
           status: 'done',
           error: null,
@@ -500,10 +500,10 @@ describe('agent round deletion', () => {
         },
       ],
       messages: [
-        { id: 'user-1', role: 'user', content: '第一轮', roundId: 'round-1', createdAt: 1 },
-        { id: 'user-2', role: 'user', content: '第二轮', roundId: 'round-2', createdAt: 3 },
+        { id: 'user-1', role: 'user', content: 'الجولة الأولى', roundId: 'round-1', createdAt: 1 },
+        { id: 'user-2', role: 'user', content: 'الجولة الثانية', roundId: 'round-2', createdAt: 3 },
         { id: 'assistant-a', role: 'assistant', content: '待删除', roundId: 'round-2', outputTaskIds: ['task-message', 'task-missing'], createdAt: 4 },
-        { id: 'assistant-keep', role: 'assistant', content: '保留', roundId: 'round-1', outputTaskIds: ['task-round', 'task-keep'], createdAt: 5 },
+        { id: 'assistant-keep', role: 'assistant', content: 'إبقاء', roundId: 'round-1', outputTaskIds: ['task-round', 'task-keep'], createdAt: 5 },
       ],
     })
     useStore.setState({
@@ -525,7 +525,7 @@ describe('agent round deletion', () => {
     expect(updated.rounds.every((item) => item.assistantMessageId === undefined)).toBe(true)
     expect(updated.rounds[0].outputTaskIds).toEqual(['task-keep'])
     expect(updated.rounds[1].outputTaskIds).toEqual([])
-    expect(updated.rounds[0].outputTaskPrompts).toEqual({ 'task-keep': '保留' })
+    expect(updated.rounds[0].outputTaskPrompts).toEqual({ 'task-keep': 'إبقاء' })
     expect(updated.rounds[1].outputTaskPrompts).toBeUndefined()
     expect(updated.rounds[1].deletedOutputTaskWidths).toBeUndefined()
     expect(updated.messages.map((message) => message.id)).toEqual(['user-1', 'user-2', 'assistant-keep'])
@@ -547,7 +547,7 @@ describe('agent round deletion', () => {
         index: 1,
         parentRoundId: null,
         userMessageId: 'user-running',
-        prompt: '生成中',
+        prompt: 'قيد التوليد',
         inputImageIds: [],
         outputTaskIds: ['task-running'],
         status: 'running',
@@ -555,7 +555,7 @@ describe('agent round deletion', () => {
         createdAt: 1,
         finishedAt: null,
       }],
-      messages: [{ id: 'user-running', role: 'user', content: '生成中', roundId: 'round-running', createdAt: 1 }],
+      messages: [{ id: 'user-running', role: 'user', content: 'قيد التوليد', roundId: 'round-running', createdAt: 1 }],
     })
     const runningTask = task({
       id: 'task-running',
@@ -584,7 +584,7 @@ describe('agent round deletion', () => {
         index: 1,
         parentRoundId: null,
         userMessageId: 'user-a',
-        prompt: '保留',
+        prompt: 'إبقاء',
         inputImageIds: [],
         outputTaskIds: ['task-a'],
         status: 'done',
@@ -592,7 +592,7 @@ describe('agent round deletion', () => {
         createdAt: 1,
         finishedAt: 2,
       }],
-      messages: [{ id: 'user-a', role: 'user', content: '保留', roundId: 'round-a', createdAt: 1 }],
+      messages: [{ id: 'user-a', role: 'user', content: 'إبقاء', roundId: 'round-a', createdAt: 1 }],
     })
     const remainingTask = task({ id: 'task-a', sourceMode: 'agent', agentConversationId: conversation.id, agentRoundId: 'round-a' })
     useStore.setState({ agentConversations: [conversation], tasks: [remainingTask] })
@@ -613,7 +613,7 @@ describe('agent round deletion', () => {
         index: 1,
         parentRoundId: null,
         userMessageId: 'user-a',
-        prompt: '删除',
+        prompt: 'حذف',
         inputImageIds: [],
         outputTaskIds: ['task-a'],
         status: 'done',
@@ -621,7 +621,7 @@ describe('agent round deletion', () => {
         createdAt: 1,
         finishedAt: 2,
       }],
-      messages: [{ id: 'user-a', role: 'user', content: '删除', roundId: 'round-a', createdAt: 1 }],
+      messages: [{ id: 'user-a', role: 'user', content: 'حذف', roundId: 'round-a', createdAt: 1 }],
     })
     useStore.setState({
       agentConversations: [conversation],
@@ -672,10 +672,10 @@ describe('agent round deletion', () => {
       activeRoundId: 'round-a',
       rounds: [{
         id: 'round-a', index: 1, parentRoundId: null, userMessageId: 'user-a',
-        prompt: '删除', inputImageIds: [], outputTaskIds: ['task-a'],
+        prompt: 'حذف', inputImageIds: [], outputTaskIds: ['task-a'],
         status: 'done', error: null, createdAt: 1, finishedAt: 2,
       }],
-      messages: [{ id: 'user-a', role: 'user', content: '删除', roundId: 'round-a', createdAt: 1 }],
+      messages: [{ id: 'user-a', role: 'user', content: 'حذف', roundId: 'round-a', createdAt: 1 }],
     })
     useStore.setState({
       agentConversations: [conversation],
@@ -701,7 +701,7 @@ describe('agent round deletion', () => {
         index: 1,
         parentRoundId: null,
         userMessageId: 'user-a',
-        prompt: '删除',
+        prompt: 'حذف',
         inputImageIds: [],
         outputTaskIds: ['task-a'],
         status: 'done',
@@ -709,7 +709,7 @@ describe('agent round deletion', () => {
         createdAt: 1,
         finishedAt: 2,
       }],
-      messages: [{ id: 'user-a', role: 'user', content: '删除', roundId: 'round-a', createdAt: 1 }],
+      messages: [{ id: 'user-a', role: 'user', content: 'حذف', roundId: 'round-a', createdAt: 1 }],
     })
     useStore.setState({
       agentConversations: [conversation],
@@ -738,7 +738,7 @@ describe('agent round deletion', () => {
         index: 1,
         parentRoundId: null,
         userMessageId: 'user-a',
-        prompt: '删除',
+        prompt: 'حذف',
         inputImageIds: [],
         outputTaskIds: ['task-a'],
         status: 'done',
@@ -746,7 +746,7 @@ describe('agent round deletion', () => {
         createdAt: 1,
         finishedAt: 2,
       }],
-      messages: [{ id: 'user-a', role: 'user', content: '删除', roundId: 'round-a', createdAt: 1 }],
+      messages: [{ id: 'user-a', role: 'user', content: 'حذف', roundId: 'round-a', createdAt: 1 }],
     })
     const imageId = 'image-cleanup-failure'
     await putImage({ id: imageId, dataUrl: 'data:image/png;base64,cleanup', source: 'generated' })
@@ -785,7 +785,7 @@ describe('agent round deletion', () => {
         parentRoundId: null,
         userMessageId: 'user-a',
         assistantMessageId: 'assistant-a',
-        prompt: '第一轮',
+        prompt: 'الجولة الأولى',
         inputImageIds: [],
         outputTaskIds: ['task-success', 'task-missing'],
         status: 'done',
@@ -797,8 +797,8 @@ describe('agent round deletion', () => {
     })
     const tasks = [
       task({ id: 'task-success', agentConversationId: 'conversation-a', agentRoundId: 'round-a', status: 'done', outputImages: ['image-a'] }),
-      task({ id: 'task-failed', agentConversationId: 'conversation-a', agentRoundId: 'round-a', status: 'error', error: '失败' }),
-      task({ id: 'task-unrelated', agentConversationId: 'other', agentRoundId: 'other-round', status: 'error', error: '失败' }),
+      task({ id: 'task-failed', agentConversationId: 'conversation-a', agentRoundId: 'round-a', status: 'error', error: 'فشل' }),
+      task({ id: 'task-unrelated', agentConversationId: 'other', agentRoundId: 'other-round', status: 'error', error: 'فشل' }),
     ]
 
     expect(getAgentRoundTaskIds(conversation.rounds[0], tasks)).toEqual(['task-success', 'task-failed'])
@@ -827,7 +827,7 @@ describe('task deletion', () => {
     expect(state.tasks.map((item) => item.id)).toEqual([remaining.id])
     expect(state.selectedTaskIds).toEqual([remaining.id])
     expect((await getAllTasks()).map((item) => item.id)).toEqual([remaining.id])
-    expect(state.showToast).toHaveBeenCalledWith('任务已删除', 'success')
+    expect(state.showToast).toHaveBeenCalledWith('تم حذف المهمة', 'success')
   })
 
   it('preserves historical image numbers after deleting failed, individual and whole task outputs', async () => {
@@ -943,7 +943,7 @@ describe('task deletion', () => {
     const source = task({
       params: { ...DEFAULT_PARAMS, n: 3 },
       outputImages: ['a'],
-      outputErrors: [{ requestIndex: 1, error: '失败' }, { requestIndex: 2, error: '失败' }],
+      outputErrors: [{ requestIndex: 1, error: 'فشل' }, { requestIndex: 2, error: 'فشل' }],
     })
     await putDbTask(source)
     useStore.setState({ tasks: [source] })
@@ -961,12 +961,12 @@ describe('task deletion', () => {
     const source = task({
       params: { ...DEFAULT_PARAMS, n: 4 },
       outputImages: ['a', 'b'],
-      outputErrors: [{ requestIndex: 1, error: '生成失败' }, { requestIndex: 3, error: '没有返回图片' }],
+      outputErrors: [{ requestIndex: 1, error: 'فشل التوليد' }, { requestIndex: 3, error: '没有返回图片' }],
     })
     useStore.setState({ tasks: [source] })
     await removeTaskOutput(source.id, getTaskOutputSlots(source)[0])
     let updated = useStore.getState().tasks[0]
-    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['生成失败', 'b', '没有返回图片'])
+    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['فشل التوليد', 'b', '没有返回图片'])
     await removeTaskOutput(source.id, getTaskOutputSlots(updated)[0])
     updated = useStore.getState().tasks[0]
     expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['b', '没有返回图片'])

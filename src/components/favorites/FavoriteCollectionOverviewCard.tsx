@@ -138,7 +138,7 @@ export function FavoriteCollectionOverviewCard({
               {!isVirtualAll && card.collection && (
                 <>
                   <FavoriteActionButton
-                    tooltip={isDefault ? '取消默认收藏夹' : '设为默认收藏夹'}
+                    tooltip={isDefault ? 'إلغاء مجموعة المفضلة الافتراضية' : 'تعيين كمجموعة مفضلة افتراضية'}
                     onClick={(e) => {
                       e.stopPropagation()
                       handleSetDefault(card.collection!)
@@ -149,7 +149,7 @@ export function FavoriteCollectionOverviewCard({
                   </FavoriteActionButton>
                   {editingId === card.id ? (
                     <FavoriteActionButton
-                      tooltip="确认"
+                      tooltip="تأكيد"
                       onMouseDown={(e) => {
                         e.preventDefault()
                         e.stopPropagation()
@@ -161,7 +161,7 @@ export function FavoriteCollectionOverviewCard({
                     </FavoriteActionButton>
                   ) : (
                     <FavoriteActionButton
-                      tooltip="编辑名称"
+                      tooltip="تعديل الاسم"
                       onClick={(e) => startRename(e, card.collection!)}
                       className="p-1.5 rounded-md hover:bg-tint-green text-fg-faint hover:text-green-500 transition"
                     >
@@ -169,7 +169,7 @@ export function FavoriteCollectionOverviewCard({
                     </FavoriteActionButton>
                   )}
                   <FavoriteActionButton
-                    tooltip={canDelete ? '删除收藏夹' : '至少保留一个收藏夹'}
+                    tooltip={canDelete ? 'حذف المجموعة' : 'يجب الإبقاء على مجموعة واحدة على الأقل'}
                     disabled={!canDelete}
                     onClick={(e) => {
                       e.stopPropagation()

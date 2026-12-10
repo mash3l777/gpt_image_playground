@@ -56,13 +56,13 @@ describe('BoundedNumberInput', () => {
 
     act(() => { input.focus() })
     typeValue(input, '0')
-    expect(tooltip()).toBe('此值不能小于 1')
+    expect(tooltip()).toBe('لا يمكن أن تكون هذه القيمة أقل من 1')
 
     typeValue(input, '99')
-    expect(tooltip()).toBe('此值不能大于 16')
+    expect(tooltip()).toBe('لا يمكن أن تكون هذه القيمة أكبر من 16')
 
     typeValue(input, '2.5')
-    expect(tooltip()).toBe('此值须为整数')
+    expect(tooltip()).toBe('يجب أن يكون هذا الخيار رقمًا صحيحًا')
 
     act(() => { input.blur() })
     expect(onCommit).not.toHaveBeenCalled()
@@ -106,7 +106,7 @@ describe('BoundedNumberInput', () => {
     act(() => {
       input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }))
     })
-    expect(tooltip()).toBe('此值不能大于 16')
+    expect(tooltip()).toBe('لا يمكن أن تكون هذه القيمة أكبر من 16')
 
     typeValue(input, '15')
     expect(tooltip()).toBeNull()
@@ -115,7 +115,7 @@ describe('BoundedNumberInput', () => {
     act(() => {
       input.dispatchEvent(new KeyboardEvent('keydown', { key: '+', bubbles: true }))
     })
-    expect(tooltip()).toBe('此值不能大于 16')
+    expect(tooltip()).toBe('لا يمكن أن تكون هذه القيمة أكبر من 16')
 
     typeValue(input, '15')
     typeValue(input, '16')
@@ -124,7 +124,7 @@ describe('BoundedNumberInput', () => {
     act(() => {
       input.dispatchEvent(new WheelEvent('wheel', { deltaY: -10, bubbles: true }))
     })
-    expect(tooltip()).toBe('此值不能大于 16')
+    expect(tooltip()).toBe('لا يمكن أن تكون هذه القيمة أكبر من 16')
   })
 
   it('合法但超过 getWarning 阈值时显示警告气泡', () => {
@@ -142,7 +142,7 @@ describe('BoundedNumberInput', () => {
     expect(tooltip()).toBe('并发过高')
 
     typeValue(input, '0')
-    expect(tooltip()).toBe('此值不能小于 1')
+    expect(tooltip()).toBe('لا يمكن أن تكون هذه القيمة أقل من 1')
   })
 
   it('未触发 blur 直接卸载时仍会提交合法草稿并忽略非法草稿', () => {

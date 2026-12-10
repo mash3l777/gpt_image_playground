@@ -88,16 +88,16 @@ export default function App() {
           try {
             await installSkill(s.id)
           } catch (err) {
-            console.warn(`自动更新 ${SKILL_LABEL[s.id]} 的 Skill 失败：`, err)
+            console.warn(`فشل التحديث التلقائي لمهارة ${SKILL_LABEL[s.id]}:`, err)
             failed.push(SKILL_LABEL[s.id])
           }
         }
         useStore.getState().showToast(
-          failed.length ? `Skill 自动更新失败（${failed.join('、')}），可在「设置 → Skill」中手动更新` : 'Skill 已更新到当前版本',
+          failed.length ? `فشل التحديث التلقائي للمهارة (${failed.join('،')})؛ يمكن التحديث يدويًا من «الإعدادات ← المهارة»` : 'تم تحديث المهارة إلى الإصدار الحالي',
           failed.length ? 'error' : 'success',
         )
       })
-      .catch((err) => console.warn('读取 Skill 的安装状态失败：', err))
+      .catch((err) => console.warn('فشل قراءة حالة تثبيت المهارة:', err))
   }, [])
 
   useEffect(() => {
@@ -114,7 +114,7 @@ export default function App() {
     // 启动时的提示合并到一个弹窗中，避免后到的覆盖先到的：存储无法使用的原因，以及更改数据目录的结果
     void takeDataDirNotice()
       .catch((err) => {
-        console.error('读取数据目录提示失败：', err)
+        console.error('فشل قراءة تلميح مجلد البيانات:', err)
         return { notices: [], custom: false }
       })
       .then(({ notices, custom }) => {
@@ -127,20 +127,20 @@ export default function App() {
           // unavailable 涵盖目录不可写、数据库版本过高、版本信息损坏、无法打开数据库等，按 Rust 侧的说明区分建议
           const unavailable = err.code === 'unavailable'
           const advice = !unavailable
-            ? '读取设置时数据库出错，可能已损坏。可以先在「设置 → 数据管理」中尝试导出备份，再反馈问题。'
-            : err.message.includes('不可写')
+            ? 'خطأ في قاعدة البيانات أثناء قراءة الإعدادات؛ قد تكون تالفة. جرّب تصدير نسخة احتياطية من «الإعدادات ← إدارة البيانات» ثم أبلغ عن المشكلة.'
+            : err.message.includes('غير قابل للكتابة')
               ? custom
-                ? '请在「设置 → 数据管理」中把数据目录改到有写权限的位置。'
-                : '可能装在了需要管理员权限的位置，比如 C:\\Program Files。可以重新安装到其他位置，或在「设置 → 数据管理」中更改数据目录。'
-              : err.message.includes('高于当前客户端')
-                ? '数据目录由更新版本的客户端创建，请升级到最新版本的客户端后再打开。'
-                : '数据库可能被其他程序占用或已损坏，关闭相关程序后重启再尝试。'
+                ? 'غيّر مجلد البيانات إلى موقع قابل للكتابة من «الإعدادات ← إدارة البيانات».'
+                : 'ربما ثُبّت في موقع يتطلب صلاحيات مدير، مثل C:\\\\Program Files. أعد التثبيت إلى موقع آخر أو غيّر مجلد البيانات من «الإعدادات ← إدارة البيانات».'
+              : err.message.includes('أحدث من العميل الحالي')
+                ? 'أنشأ إصدار أحدث من العميل مجلد البيانات؛ يرجى التحديث إلى آخر إصدار قبل الفتح.'
+                : 'قد يشغل برنامج آخر قاعدة البيانات أو تكون تالفة؛ أغلق البرنامج المعني وأعد المحاولة.'
           sections.push({
-            title: '无法保存数据',
+            title: 'لا يمكن حفظ البيانات',
             message: unavailable
-              ? '数据目录无法使用，这次的改动不会被保存。'
-              : '读取设置失败，当前是默认设置，这次的改动不会被保存。',
-            details: [`原因：${err.message}`, advice],
+              ? 'مجلد البيانات غير متاح؛ لن تُحفظ التغييرات.'
+              : 'فشل قراءة الإعدادات؛ الإعدادات الحالية افتراضية ولن تُحفظ التغييرات.',
+            details: [`السبب: ${err.message}`, advice],
           })
         }
         sections.push(...notices.filter((notice) => notice.kind === 'warning'))
@@ -216,9 +216,9 @@ export default function App() {
         }
       })
       .catch((error) => {
-        console.warn('启动时加载配置失败', error)
+        console.warn('فشل تحميل التكوين عند البدء', error)
         setPresetConfig(useStore.getState().previousPresetConfig)
-        useStore.getState().setConfirmDialog(createErrorDialog('预置配置加载失败', error, '启动时加载配置失败，已保留原有预置配置。'))
+        useStore.getState().setConfirmDialog(createErrorDialog('فشل تحميل التكوين المُعدّ مسبقًا', error, 'فشل تحميل التكوين عند البدء؛ مع الاحتفاظ بالتكوين السابق.'))
       })
       .finally(() => {
         // 不等待用户确认，客户端的剪贴板和 deep link 监听依赖它

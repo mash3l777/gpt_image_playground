@@ -174,7 +174,7 @@ export function normalizeAgentConversations(value: unknown): AgentConversation[]
       }
       return {
         id: conversation.id,
-        title: typeof conversation.title === 'string' && conversation.title.trim() ? conversation.title : '新对话',
+        title: typeof conversation.title === 'string' && conversation.title.trim() ? conversation.title : 'محادثة جديدة',
         ...(Array.isArray(conversation.visitedRoundIds) ? {
           visitedRoundIds: uniqueIds(normalizeStringArray(conversation.visitedRoundIds).filter((id) => roundIds.has(id))),
         } : {}),

@@ -183,8 +183,8 @@ async function createCustomMultipartBody(mapping: CustomProviderSubmitMapping, o
   }
   const maskBlob = needsMask && opts.maskDataUrl ? await maskDataUrlToPngBlob(opts.maskDataUrl) : null
   if (opts.maskDataUrl && (needsInputImages || needsMask)) {
-    assertMaskEditFileSize('遮罩主图文件', imageBlobs[0]?.size ?? 0)
-    assertMaskEditFileSize('遮罩文件', maskBlob?.size ?? 0)
+    assertMaskEditFileSize('ملف الصورة الرئيسية للقناع', imageBlobs[0]?.size ?? 0)
+    assertMaskEditFileSize('ملف القناع', maskBlob?.size ?? 0)
   }
   assertImageInputPayloadSize(imageBlobs.reduce((sum, blob) => sum + blob.size, 0) + (maskBlob?.size ?? 0))
 

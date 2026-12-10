@@ -24,9 +24,9 @@ export function useCloseConfirm() {
 
       let confirmed = false
       const dialog: ConfirmDialogState = {
-        title: '关闭客户端',
+        title: 'إغلاقالعميل',
         message: '当前有任务或数据操作正在进行，关闭后会被中断。确定要关闭吗？',
-        confirmText: '关闭',
+        confirmText: 'إغلاق',
         tone: 'warning',
         action: () => { confirmed = true },
       }

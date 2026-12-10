@@ -79,7 +79,7 @@ export function evaluateImageCapabilities(rules: readonly ImageModelRule[], data
 
   function disabledReason(key: string) {
     const disabled = limits.get(key)?.find((item) => item.limit === false)
-    return disabled && (disabled.rule.reason ?? `当前接口不支持参数 ${key}`)
+    return disabled && (disabled.rule.reason ?? `الواجهة الحالية لا تدعم المعلمة ${key}`)
   }
 
   function valueReason(key: string, value: unknown, forSubmission = false) {
@@ -93,14 +93,14 @@ export function evaluateImageCapabilities(rules: readonly ImageModelRule[], data
         // 数量、格式描述实际操作，禁用字段只影响选择和发送。
         if (key === 'output_format' || key === 'n' && value === 1) continue
         if (key === 'mask' && value === false || key === 'input_image_count' && value === 0) continue
-        return rule.reason ?? `当前接口不支持参数 ${key}`
+        return rule.reason ?? `الواجهة الحالية لا تدعم المعلمة ${key}`
       }
       const scalar = value as ImageCapabilityValue
       if ((!limit.allowed || limit.allowed.includes(scalar)) && !limit.excluded?.includes(scalar)
         && (limit.min === undefined && limit.max === undefined || inRange(value, limit))) continue
       if (rule.reason) return rule.reason
       if (key === 'input_image_count' && limit.max !== undefined && typeof value === 'number' && value > limit.max) return `当前模型最多支持 ${limit.max} 张参考图`
-      if (key === 'mask') return value ? '当前接口不支持遮罩编辑' : '当前接口需要遮罩'
+      if (key === 'mask') return value ? 'لا يدعم تحرير القناع' : 'يتطلب قناعًا'
       if (key === 'output_format') return `当前接口不支持 ${String(value).toUpperCase()} 输出`
       return `当前接口不支持 ${key}=${value}`
     }

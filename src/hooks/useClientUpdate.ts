@@ -90,7 +90,7 @@ export function requestClientUpdateInstall(latestVersion: string) {
     state.setConfirmDialog({
       title: '安装更新',
       message: warning,
-      confirmText: '安装',
+      confirmText: 'تثبيت',
       tone: 'warning',
       action: () => void startClientUpdateInstall(),
     })
@@ -100,9 +100,9 @@ export function requestClientUpdateInstall(latestVersion: string) {
     title: '发现更新的版本',
     message: `最新版本为 v${latestVersion}，已下载的是 v${readyVersion}。${busy ? `\n\n${warning}` : ''}`,
     buttons: [
-      { label: '取消', tone: 'secondary', action: () => {} },
+      { label: 'إلغاء', tone: 'secondary', action: () => {} },
       { label: '下载新版本', tone: 'secondary', action: () => void startClientUpdateDownload(latestVersion) },
-      { label: '继续安装', tone: busy ? 'warning' : 'primary', action: () => void startClientUpdateInstall() },
+      { label: 'متابعةتثبيت', tone: busy ? 'warning' : 'primary', action: () => void startClientUpdateInstall() },
     ],
   })
 }

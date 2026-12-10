@@ -43,7 +43,7 @@ export default function ZipDownloadRouteModal({
               type="button"
               onClick={onClose}
               className="modal-close shrink-0"
-              aria-label="关闭"
+              aria-label="إغلاق"
             >
               <CloseIcon className="h-5 w-5" />
             </button>
@@ -92,7 +92,7 @@ export default function ZipDownloadRouteModal({
             onClick={onClose}
             className="flex-1 rounded-xl btn-primary py-2 text-sm font-medium transition"
           >
-            完成
+            مكتمل
           </button>
         </div>
       </div>

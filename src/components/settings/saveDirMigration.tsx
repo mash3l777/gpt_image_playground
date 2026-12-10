@@ -28,7 +28,7 @@ function IssueList({ title, items }: { title: string, items: MoveIssue[] }) {
       await copyTextToClipboard(items.map((item) => item.path).join('\n'))
       useStore.getState().showToast('已复制全部路径', 'success')
     } catch (err) {
-      useStore.getState().showToast(getClipboardFailureMessage('复制失败', err), 'error')
+      useStore.getState().showToast(getClipboardFailureMessage('فشل النسخ', err), 'error')
     }
   }
   return (
@@ -72,7 +72,7 @@ function showResult(report: MoveReport) {
     title: '部分文件未移动',
     message: `已移动 ${report.moved} 项。下面这些文件可能被其他程序占用，关闭后可手动处理。`,
     content,
-    confirmText: '我知道了',
+    confirmText: 'فهمت',
     showCancel: false,
     tone: 'warning',
   })
@@ -88,8 +88,8 @@ export async function changeSaveDirWithMigration() {
     store.setConfirmDialog({
       title: '原文件未移动',
       message: `默认保存地址已更改，原地址中的文件保持不动。\n${prev.blocked}`,
-      content: <PathBox rows={[['原地址', prev.path], ['新地址', change.path]]} />,
-      confirmText: '我知道了',
+      content: <PathBox rows={[['العنوان الأصلي', prev.path], ['العنوان الجديد', change.path]]} />,
+      confirmText: 'فهمت',
       showCancel: false,
     })
     return change.path
@@ -99,7 +99,7 @@ export async function changeSaveDirWithMigration() {
     message: `原地址中还有 **${prev.files}** 个文件（${formatBytes(prev.bytes)}），要一起移到新地址吗？`,
     content: (
       <div className="space-y-3">
-        <PathBox rows={[['原地址', prev.path], ['新地址', change.path]]} />
+        <PathBox rows={[['العنوان الأصلي', prev.path], ['العنوان الجديد', change.path]]} />
         <p className="text-xs leading-relaxed text-fg-muted">
           <span className="font-medium text-tone-amber">文件夹里的所有内容都会移走</span>
           ，包括与本应用无关的文件。重名的自动加序号，{prev.keepSource ? '原文件夹会保留。' : '原文件夹移空后删除。'}

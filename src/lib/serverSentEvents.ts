@@ -29,7 +29,7 @@ export function parseServerSentEventBlock(block: string): string | null {
 export function throwIfAborted(...signals: Array<AbortSignal | undefined>) {
   const signal = signals.find((signal) => signal?.aborted)
   if (!signal) return
-  throw signal.reason instanceof Error ? signal.reason : new DOMException('请求已停止', 'AbortError')
+  throw signal.reason instanceof Error ? signal.reason : new DOMException('تم إيقاف الطلب', 'AbortError')
 }
 
 export async function readJsonServerSentEvents(

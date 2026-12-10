@@ -150,7 +150,7 @@ describe('agent conversation state', () => {
         null,
         { id: 'bad-role', role: 'system', content: '丢弃', roundId: 'round-a', createdAt: 1 },
         { id: 'orphan', role: 'assistant', content: '丢弃', roundId: 'missing', createdAt: 2 },
-        { id: 'user-round-a', role: 'user', content: '保留', roundId: 'round-a', createdAt: 3 },
+        { id: 'user-round-a', role: 'user', content: 'إبقاء', roundId: 'round-a', createdAt: 3 },
       ],
       createdAt: 1,
       updatedAt: 2,
@@ -158,7 +158,7 @@ describe('agent conversation state', () => {
 
     expect(normalized).toHaveLength(1)
     expect(normalized[0]).toMatchObject({
-      title: '新对话',
+      title: 'محادثة جديدة',
       activeRoundId: 'round-a',
       rounds: [{ id: 'round-a', parentRoundId: null, status: 'error', error: '上次请求已中断' }],
     })
@@ -229,16 +229,16 @@ describe('agent conversation state', () => {
   })
 
   it('groups legacy inputs with identical text and finds their unlinked replies after import', () => {
-    const original = { ...round('original', null, 1), prompt: '继续' }
-    const resent = { ...round('resent', null, 1), prompt: '继续' }
+    const original = { ...round('original', null, 1), prompt: 'متابعة' }
+    const resent = { ...round('resent', null, 1), prompt: 'متابعة' }
     const child = round('followup', original.id, 2)
     const stored = conversation([original, resent, child], resent.id)
     const [value] = normalizeAgentConversations([{
       ...stored,
       messages: [
-        { id: original.userMessageId, roundId: original.id, role: 'user', content: '继续' },
-        { id: resent.userMessageId, roundId: resent.id, role: 'user', content: '继续' },
-        { id: 'original-reply', roundId: original.id, role: 'assistant', content: '完成' },
+        { id: original.userMessageId, roundId: original.id, role: 'user', content: 'متابعة' },
+        { id: resent.userMessageId, roundId: resent.id, role: 'user', content: 'متابعة' },
+        { id: 'original-reply', roundId: original.id, role: 'assistant', content: 'مكتمل' },
         { id: 'resent-reply', roundId: resent.id, role: 'assistant', content: '请求失败：超时' },
       ],
     }])
@@ -257,8 +257,8 @@ describe('agent conversation state', () => {
     const [migrated] = normalizeAgentConversations([conversation([
       { ...round('a', null, 1), prompt: '画一张图' },
       { ...round('b', null, 1), prompt: '画一张图' },
-      { ...round('c', 'a', 2), prompt: '继续' },
-      { ...round('d', 'b', 2), prompt: '继续' },
+      { ...round('c', 'a', 2), prompt: 'متابعة' },
+      { ...round('d', 'b', 2), prompt: 'متابعة' },
     ], 'd')])
     expect(getAgentSiblingRounds(migrated, migrated.rounds[0], 'assistant')).toHaveLength(2)
     const after = deleteAgentRoundFromConversation(migrated, 'a')

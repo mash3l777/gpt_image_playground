@@ -660,7 +660,7 @@ export async function callAgentResponsesApi(opts: {
     const rawPayload = await response.json() as unknown
     clearTimeout(timer)
     const payload = normalizeResponsesPayload(rawPayload)
-    if (!payload) throw new Error('Agent 接口返回格式无效')
+    if (!payload) throw new Error('تنسيق غير صالح من واجهة الوكيل')
     throwIfAborted(signal)
     return {
       responseId: payload.id,
@@ -716,7 +716,7 @@ export async function callAgentConversationTitleApi(opts: {
     }
 
     const payload = normalizeResponsesPayload(await response.json())
-    if (!payload) throw new Error('Agent 标题接口返回格式无效')
+    if (!payload) throw new Error('تنسيق غير صالح من واجهة توليد عنوان الوكيل')
     return parseAgentConversationTitleXml(extractText(payload))
   } catch (err) {
     rethrowTimeoutOrAbortError(err, controller, signal)
@@ -793,12 +793,12 @@ export async function callBatchImageSingle(opts: {
     return {
       batchItemId,
       image,
-      error: image ? null : '接口未返回图片数据',
+      error: image ? null : 'لم تُرجِع الواجهة بيانات الصورة',
       rawResponsePayload: JSON.stringify(payload, null, 2),
     }
   } catch (err) {
     if (signal?.aborted) {
-      return { batchItemId, image: null, error: '请求已取消' }
+      return { batchItemId, image: null, error: 'تم إلغاء الطلب' }
     }
     const rawResponsePayload = isRecord(err) && typeof err.rawResponsePayload === 'string'
       ? err.rawResponsePayload

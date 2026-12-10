@@ -27,7 +27,7 @@ const file = (thumbnailVersion: number, mime = 'image/webp', bytes = new Uint8Ar
   bytes,
 })
 
-describe('imageCache（客户端）', () => {
+describe('imageCache（العميل）', () => {
   let seq = 0
   const created: Blob[] = []
 

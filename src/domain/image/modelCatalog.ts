@@ -315,7 +315,7 @@ export function getImageThinkingSupport(profile: ApiProfile, maps?: (param: stri
     const levels = !nanoBanana ? []
       : variant === 'nb3' || variant === 'nb21' ? ['minimal', 'medium', 'high']
       : variant === 'nb2' ? ['minimal', 'high'] : []
-    return { levels, ...(levels.length ? {} : { reason: '当前模型不支持调整思考等级' }) }
+    return { levels, ...(levels.length ? {} : { reason: 'النموذج الحالي لا يدعم تعديل مستوى التفكير' }) }
   }
   const levels = variant === 'nb3' || variant === 'nb21' ? ['minimal', 'medium', 'high']
     : variant === 'nb2' || variant === 'flash-lite' ? ['minimal', 'high'] : []
@@ -326,7 +326,7 @@ export function getImageThinkingSupport(profile: ApiProfile, maps?: (param: stri
     return { levels: [], reason: '当前服务商未映射思考等级参数' }
   }
   if (!usesNativeGeminiApi(profile)) return { levels: [], reason: '当前接口不支持思考等级参数' }
-  if (!levels.length) return { levels, reason: '当前模型不支持调整思考等级' }
+  if (!levels.length) return { levels, reason: 'النموذج الحالي لا يدعم تعديل مستوى التفكير' }
   return { levels }
 }
 

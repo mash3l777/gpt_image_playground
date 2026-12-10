@@ -8,9 +8,9 @@ import { useStore } from '../store'
 
 const UNIT_LABELS = { image: '张图片', file: '个文件' }
 const MODE_TITLES = {
-  export: '正在导出数据',
-  import: '正在导入数据',
-  sync: '正在同步数据',
+  export: 'جارٍ تصدير البيانات',
+  import: 'جارٍ استيراد البيانات',
+  sync: 'جارٍ مزامنة البيانات',
 } as const
 
 const noop = () => {}
@@ -110,7 +110,7 @@ export default function DataProgressDialog() {
         </div>
         <p className="mt-2 min-h-[1rem] text-xs tabular-nums text-fg-faint">{count}</p>
         {(progress.mode === 'import' || progress.mode === 'sync') && !progress.cancelable && (
-          <p className="mt-3 text-xs leading-relaxed text-fg-muted">正在写入，请勿关闭{isTauri ? '应用' : '页面'}。</p>
+          <p className="mt-3 text-xs leading-relaxed text-fg-muted">正在写入，请勿关闭{isTauri ? 'التطبيق' : 'الصفحة'}。</p>
         )}
         {progress.cancelable && (
           <button
@@ -123,7 +123,7 @@ export default function DataProgressDialog() {
             disabled={canceling}
             className="btn-secondary mt-5 w-full rounded-xl py-2 text-sm disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {canceling ? '正在取消…' : '取消'}
+            {canceling ? 'جارٍ الإلغاء…' : 'إلغاء'}
           </button>
         )}
       </div>

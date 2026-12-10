@@ -440,10 +440,10 @@ export default function ReferenceImageStrip({
   }
   const clearAllButton = (
     <TooltipButton
-      tooltip={maskTargetImage ? '清空遮罩主图、参考图和遮罩' : '清空全部参考图'}
+      tooltip={maskTargetImage ? '清空遮罩主图、参考图和遮罩' : 'مسحالكلالصورة المرجعية'}
       onClick={() =>
         setConfirmDialog({
-          title: maskTargetImage ? '清空全部输入图' : '清空参考图',
+          title: maskTargetImage ? '清空全部输入图' : 'مسحالصورة المرجعية',
           message: maskTargetImage
             ? `确定要清空遮罩主图、${referenceImages.length} 张参考图和当前遮罩吗？`
             : `确定要清空全部 ${inputImages.length} 张参考图吗？`,
@@ -453,7 +453,7 @@ export default function ReferenceImageStrip({
       className="w-[52px] h-[52px] rounded-xl border border-dashed border-gray-300 dark:border-white/[0.08] flex flex-col items-center justify-center gap-0.5 text-fg-faint hover:text-tone-red hover:border-red-300 hover:bg-danger-hover transition-all cursor-pointer flex-shrink-0"
     >
       <TrashIcon className="w-4 h-4" />
-      <span className="text-[8px] leading-none">{maskTargetImage ? '清空全部' : '清空'}</span>
+      <span className="text-[8px] leading-none">{maskTargetImage ? 'مسحالكل' : 'مسح'}</span>
     </TooltipButton>
   )
 
@@ -465,7 +465,7 @@ export default function ReferenceImageStrip({
         className="max-h-[min(140px,25dvh)] sm:max-h-[min(204px,30dvh)] overflow-y-auto overflow-x-hidden overscroll-y-contain custom-scrollbar [scrollbar-gutter:stable]"
         onScroll={hideImageHint}
         role="region"
-        aria-label="参考图"
+        aria-label="الصورة المرجعية"
         tabIndex={0}
       >
         <div className="grid grid-cols-[repeat(auto-fill,52px)] justify-between gap-x-2 gap-y-3 p-2.5">

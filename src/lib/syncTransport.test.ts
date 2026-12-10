@@ -123,7 +123,7 @@ describe('syncStorage & transports', () => {
 
     const dav = createWebDavStorage({
       url: 'https://dav.example.com/dav/sync/',
-      username: '用户',
+      username: 'المستخدم',
       password: '密码',
     })
 

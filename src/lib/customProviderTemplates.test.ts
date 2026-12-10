@@ -354,7 +354,7 @@ describe('自定义提交模板的可选省略规则', () => {
     await expect(callImageApi({ ...request, inputImageDataUrls: [] })).rejects.toThrow('aspect_ratio')
     await expect(callImageApi({ ...request, params: { ...params, aspect_ratio: '16:9' } })).rejects.toThrow('aspect_ratio')
     await expect(callImageApi({ ...request, inputImageDataUrls: [image, image] })).rejects.toThrow('最多支持 1 张')
-    await expect(callImageApi({ ...request, maskDataUrl: image })).rejects.toThrow('不支持遮罩')
+    await expect(callImageApi({ ...request, maskDataUrl: image })).rejects.toThrow('لا يدعم تحرير القناع')
     await callImageApi(request)
     expect(fetch).toHaveBeenCalledTimes(1)
     expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toEqual({ ratio: 'match_input_image', resolution: '2k', count: 1, images: [image] })
@@ -376,7 +376,7 @@ describe('自定义提交模板的可选省略规则', () => {
     expect(controls.output.valueReason('image_search', !value)).toBeTruthy()
     const saved = { ...draft, ...controls.draftChanges }
     expect(saved).toMatchObject({ google_search: undefined, image_search: !value })
-    await callImageApi({ settings: config, params: draft, prompt: '示例', inputImageDataUrls: [] })
+    await callImageApi({ settings: config, params: draft, prompt: 'مثال', inputImageDataUrls: [] })
     expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toEqual({ web: false, images: value, count: 1 })
 
     config.customProviders[0].capabilityRules = []

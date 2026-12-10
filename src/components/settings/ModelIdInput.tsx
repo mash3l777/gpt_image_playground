@@ -40,7 +40,7 @@ export default function ModelIdInput(props: Props) {
         />
       )}
       <TooltipButton
-        tooltip={expanded ? '恢复输入框' : '展开输入框'}
+        tooltip={expanded ? 'استعادة شريط الإدخال' : 'توسيع شريط الإدخال'}
         wrapperClassName="absolute right-2 top-2"
         className="flex items-center justify-center rounded-md p-1 text-fg-faint transition-colors hover:bg-fill hover:text-fg-secondary focus:outline-none"
         onClick={() => setExpanded((value) => !value)}

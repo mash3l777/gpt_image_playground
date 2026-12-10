@@ -37,7 +37,7 @@ describe('图像参数定义', () => {
     expect(IMAGE_PARAMETER_VALUES.output_format.map((value) => formatParameterOptionLabel('output_format', value)))
       .toEqual(['PNG', 'JPEG', 'WebP', 'SVG', 'GIF'])
     expect(PARAMETER_DEFS.enums.background.map((value) => formatParameterOptionLabel('background', value)))
-      .toEqual(['自动', '透明', '不透明'])
+      .toEqual(['تلقائي', 'شفاف', '不透明'])
     expect(formatParameterOptionLabel('aspect_ratio', '3:2')).toBe('3:2')
     expect(isImageParameterValue(IMAGE_PARAMETER_VALUES.quality, 'max')).toBe(true)
     expect(isImageParameterValue(IMAGE_PARAMETER_VALUES.quality, 'MAX')).toBe(false)
@@ -148,7 +148,7 @@ describe('parseCliParameterPatch', () => {
     '%s 接受整数边界并拒绝越界值', (key, min, max) => {
       for (const value of [min, max]) expect(parseCliParameterPatch({ [key]: value })).toStrictEqual({ [key]: value })
       const nullable = key === 'output_compression'
-      const error = new Error(`${key} 必须是 ${min}–${max} 的整数${nullable ? '或 null' : ''}`)
+      const error = new Error(`${key} يجب أن يكون عددًا صحيحًا بين ${min}–${max}${nullable ? ' أو null' : ''}`)
       for (const value of [min - 1, max + 1, min + 0.5, String(min), Infinity, NaN]) {
         expect(() => parseCliParameterPatch({ [key]: value })).toThrowError(error)
       }

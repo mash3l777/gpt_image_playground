@@ -56,7 +56,7 @@ function normalizeImageApiPayload(value: unknown): ImageApiResponse {
 async function parseResponsesImageResults(payload: ResponsesApiResponse, mime: string, signal: AbortSignal | undefined, timeout: number): Promise<CallApiResult> {
   const output = payload.output
   if (!Array.isArray(output) || !output.length) {
-    const err = new Error('接口未返回图片数据')
+    const err = new Error('لم تُرجِع الواجهة بيانات الصورة')
     throw Object.assign(err, { rawResponsePayload: JSON.stringify(payload, null, 2) })
   }
 
@@ -69,7 +69,7 @@ async function parseResponsesImageResults(payload: ResponsesApiResponse, mime: s
     }] : []
   })
   if (!items.length) {
-    const err = new Error('接口没有返回可识别的图片数据，请查看原始响应内容确认服务商实际返回的数据结构。如果使用的是中转或兼容接口，建议创建并使用「自定义服务商」配置。')
+    const err = new Error('لم تُرجِع الواجهة بيانات صور يمكن التعرف عليها؛ تحقق من الاستجابة الأصلية للتأكد من بنية البيانات التي يرجعها المزود. وإذا كنت تستخدم واجهة وسيطة أو متوافقة، يُنصح بإنشاء تكوين «مزود خدمة مخصص» واستخدامه.')
     throw Object.assign(err, { rawResponsePayload: JSON.stringify(payload, null, 2) })
   }
 
@@ -92,7 +92,7 @@ export async function parseImagesApiResponse(payload: ImageApiResponse, mime: st
   const actualParams = mergeActualParams(pickActualParams(payload))
   const items = await collectImageResponseItems(data, mime, signal, timeout, actualParams)
   if (!items.result.images.length && !items.result.remoteOutputs?.length) {
-    const err = new Error('接口没有返回可识别的图片数据，请查看原始响应内容确认服务商实际返回的数据结构。如果使用的是中转或兼容接口，建议创建并使用「自定义服务商」配置。')
+    const err = new Error('لم تُرجِع الواجهة بيانات صور يمكن التعرف عليها؛ تحقق من الاستجابة الأصلية للتأكد من بنية البيانات التي يرجعها المزود. وإذا كنت تستخدم واجهة وسيطة أو متوافقة، يُنصح بإنشاء تكوين «مزود خدمة مخصص» واستخدامه.')
     throw Object.assign(err, { rawResponsePayload: JSON.stringify(payload, null, 2) })
   }
 
@@ -208,7 +208,7 @@ async function parseImagesApiStreamResponse(
   }
 
   if (!completedItems.length) {
-    throw new Error('流式接口未返回最终图片数据')
+    throw new Error('لم تُرجِع الواجهة المُستمرّة بيانات الصورة النهائية')
   }
 
   const { downloaded, result } = await collectImageResponseItems(completedItems, mime, opts.signal, timeout)
@@ -265,7 +265,7 @@ async function parseResponsesApiStreamResponse(
 
   onStreamEnd?.()
   const payload = completedPayload as ResponsesApiResponse | null
-  if (!payload && !outputItems.length) throw new Error('流式接口未返回最终图片数据')
+  if (!payload && !outputItems.length) throw new Error('لم تُرجِع الواجهة المُستمرّة بيانات الصورة النهائية')
   const pending = outputItems.filter((item) => item.type === 'image_generation_call' && getResponsesImageResult(item.result))
   const output = (payload?.output ?? []).map((item) => {
     if (item.type !== 'image_generation_call') return item
@@ -346,8 +346,8 @@ async function callImagesApiSingle(opts: CallApiOptions, profile: ApiProfile, ou
 
       const maskBlob = opts.maskDataUrl ? await maskDataUrlToPngBlob(opts.maskDataUrl) : null
       if (opts.maskDataUrl) {
-        assertMaskEditFileSize('遮罩主图文件', imageBlobs[0]?.size ?? 0)
-        assertMaskEditFileSize('遮罩文件', maskBlob?.size ?? 0)
+        assertMaskEditFileSize('ملف الصورة الرئيسية للقناع', imageBlobs[0]?.size ?? 0)
+        assertMaskEditFileSize('ملف القناع', maskBlob?.size ?? 0)
       }
       const markupBlob = opts.markupDataUrl ? await dataUrlToBlob(opts.markupDataUrl, 'image/png') : null
       if (markupBlob) assertMaskEditFileSize('标注文件', markupBlob.size)
@@ -444,8 +444,8 @@ export async function executeResponsesImageSingle(
 
   try {
     if (opts.maskDataUrl) {
-      assertMaskEditFileSize('遮罩主图文件', getDataUrlDecodedByteSize(inputImageDataUrls[0] ?? ''))
-      assertMaskEditFileSize('遮罩文件', getDataUrlDecodedByteSize(opts.maskDataUrl))
+      assertMaskEditFileSize('ملف الصورة الرئيسية للقناع', getDataUrlDecodedByteSize(inputImageDataUrls[0] ?? ''))
+      assertMaskEditFileSize('ملف القناع', getDataUrlDecodedByteSize(opts.maskDataUrl))
     }
     assertImageInputPayloadSize(
       inputImageDataUrls.reduce((sum, dataUrl) => sum + getDataUrlEncodedByteSize(dataUrl), 0) +

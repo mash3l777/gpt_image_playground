@@ -55,7 +55,7 @@ export function formatHttpError(protocol: 'webdav' | 's3', status: number, actio
   if (status === 429 || status === 503 || status === 500 || status === 502 || status === 504) {
     return new SyncStorageError(`${label} 服务器暂时不可用或触发限流（HTTP ${status}），请稍后重试。`, { status, retryable: true })
   }
-  return new SyncStorageError(`${label} ${action}失败（HTTP ${status}）。`, { status })
+  return new SyncStorageError(`${label} ${action}فشل（HTTP ${status}）。`, { status })
 }
 
 export function formatNetworkError(protocol: 'webdav' | 's3', err: unknown): SyncStorageError {
@@ -90,11 +90,11 @@ export function parseXmlDocument(xmlText: string, errorMessage: string): Documen
 }
 
 function sleep(ms: number, signal?: AbortSignal): Promise<void> {
-  if (signal?.aborted) return Promise.reject(signal.reason ?? new DOMException('请求已取消', 'AbortError'))
+  if (signal?.aborted) return Promise.reject(signal.reason ?? new DOMException('تم إلغاء الطلب', 'AbortError'))
   return new Promise((resolve, reject) => {
     const onAbort = () => {
       clearTimeout(timer)
-      reject(signal?.reason ?? new DOMException('请求已取消', 'AbortError'))
+      reject(signal?.reason ?? new DOMException('تم إلغاء الطلب', 'AbortError'))
     }
     const timer = setTimeout(() => {
       signal?.removeEventListener('abort', onAbort)

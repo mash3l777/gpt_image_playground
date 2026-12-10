@@ -112,7 +112,7 @@ export function remapImageMentionsForOrder(
     .replace(SELECTED_IMAGE_MENTION_RE, (text, n) => {
       const nextIndex = getNextIndex(n)
       if (nextIndex == null) return text
-      return nextIndex >= 0 ? getSelectedImageMentionLabel(nextIndex) : '@已移除图片'
+      return nextIndex >= 0 ? getSelectedImageMentionLabel(nextIndex) : '@الصورة التي أُزيلت'
     })
 }
 

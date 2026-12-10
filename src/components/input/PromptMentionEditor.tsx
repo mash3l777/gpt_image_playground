@@ -535,7 +535,7 @@ export default function PromptMentionEditor({
           onMouseEnter={() => setClearPromptHover(true)}
           onMouseLeave={() => setClearPromptHover(false)}
         >
-          <ButtonTooltip visible={clearPromptHover} text="清空文本" />
+          <ButtonTooltip visible={clearPromptHover} text="مسح النص" />
           <button
             type="button"
             onClick={() => {
@@ -543,7 +543,7 @@ export default function PromptMentionEditor({
               handleClearPrompt()
             }}
             className="modal-close flex items-center justify-center transition-all duration-200 focus:outline-none"
-            aria-label="清空文本"
+            aria-label="مسح النص"
           >
             <CloseIcon className="w-3.5 h-3.5" />
           </button>
@@ -555,7 +555,7 @@ export default function PromptMentionEditor({
           onMouseEnter={() => setExpandPromptHover(true)}
           onMouseLeave={() => setExpandPromptHover(false)}
         >
-          <ButtonTooltip visible={expandPromptHover} text={promptExpanded ? '恢复输入框' : '展开输入框'} />
+          <ButtonTooltip visible={expandPromptHover} text={promptExpanded ? 'استعادة شريط الإدخال' : 'توسيع شريط الإدخال'} />
           <button
             type="button"
             onClick={() => {
@@ -563,7 +563,7 @@ export default function PromptMentionEditor({
               onToggleExpanded()
             }}
             className="flex items-center justify-center rounded-md p-1 text-fg-faint transition-colors hover:bg-fill hover:text-fg-secondary focus:outline-none"
-            aria-label={promptExpanded ? '恢复输入框' : '展开输入框'}
+            aria-label={promptExpanded ? 'استعادة شريط الإدخال' : 'توسيع شريط الإدخال'}
             aria-pressed={promptExpanded}
           >
             {promptExpanded ? <CollapseIcon className="h-4 w-4" /> : <ExpandIcon className="h-4 w-4" />}

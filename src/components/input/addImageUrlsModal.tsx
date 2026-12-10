@@ -107,7 +107,7 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
           ))}
         </div>
       ),
-      confirmText: '知道了',
+      confirmText: 'حسناً',
       showCancel: false,
     })
   }
@@ -125,7 +125,7 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
       >
         <h3 className="mb-2 flex shrink-0 items-center gap-2 text-base font-bold text-fg">
           <LinkIcon className="h-5 w-5 shrink-0 text-blue-500" />
-          添加链接
+          إضافة رابط
         </h3>
         {/* 窗口较矮时只滚动说明和输入框，标题和按钮始终可见 */}
         <div className="custom-scrollbar -mx-2 min-h-0 overflow-y-auto overscroll-contain px-2">
@@ -179,14 +179,14 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
             disabled={Boolean(progress)}
             className="btn-secondary flex-1 py-2 rounded-xl text-sm disabled:cursor-not-allowed disabled:opacity-60"
           >
-            取消
+            إلغاء
           </button>
           <button
             onClick={() => void handleSubmit()}
             disabled={Boolean(progress)}
             className="flex-1 py-2 rounded-xl btn-primary text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {progress ? `添加中 ${progress.done}/${progress.total}` : '添加'}
+            {progress ? `添加中 ${progress.done}/${progress.total}` : 'إضافة'}
           </button>
         </div>
       </div>

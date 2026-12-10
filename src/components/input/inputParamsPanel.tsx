@@ -194,16 +194,16 @@ export default function InputParamsPanel({
     safetyTolerance: parameterControls.safety_tolerance.visible,
   }
   const moreSummary = [
-    more.thinking && !thinkingReason && `思考等级 ${thinkingValue}`,
+    more.thinking && !thinkingReason && `مستوى التفكير ${thinkingValue}`,
     more.googleSearch && params.google_search && !parameterControls.google_search.disabledReason && 'Google Search',
     more.imageSearch && params.image_search && !parameterControls.image_search.disabledReason && 'Image Search',
-    more.transparent && `透明 ${Boolean(params.transparent_output)}`,
-    more.complexity && !complexityReason && `复杂度 ${params.complexity}`,
+    more.transparent && `شفاف ${Boolean(params.transparent_output)}`,
+    more.complexity && !complexityReason && `التعقيد ${params.complexity}`,
     more.format && params.output_format.toUpperCase(),
     more.frameCount && `${params.frame_count} 帧`,
-    more.background && !parameterControls.background.disabledReason && `背景 ${backgroundProps.options.find((option) => option.value === background)?.label ?? '自动'}`,
+    more.background && !parameterControls.background.disabledReason && `الخلفية ${backgroundProps.options.find((option) => option.value === background)?.label ?? 'تلقائي'}`,
     more.compression && !parameterControls.output_compression.disabledReason && `压缩 ${compression.input || '默认'}`,
-    more.moderation && !moderationDisabled && `审核 ${params.moderation}`,
+    more.moderation && !moderationDisabled && `مراجعة ${params.moderation}`,
     more.safetyTolerance && !safetyToleranceDisabled && `安全容忍度 ${safetyToleranceValue}`,
   ].filter(Boolean).join(' · ')
   const prefix = (text: string) => <span className="mr-1.5 text-fg-faint">{text}</span>
@@ -232,7 +232,7 @@ export default function InputParamsPanel({
             onChange={(value) => setParams({ aspect_ratio: String(value) })}
             options={parameterControls.aspect_ratio.options ?? []}
             disabledReason={parameterControls.aspect_ratio.disabledReason}
-            prefix={prefix('比例')}
+            prefix={prefix('النسبة')}
             menuClassName="min-w-max"
           />
           <ParameterSelect
@@ -240,7 +240,7 @@ export default function InputParamsPanel({
             onChange={(value) => setParams({ resolution: String(value) })}
             options={parameterControls.resolution.options ?? []}
             disabledReason={parameterControls.resolution.disabledReason}
-            prefix={prefix('分辨率')}
+            prefix={prefix('الدقة')}
             menuClassName="min-w-max"
           />
         </>
@@ -256,7 +256,7 @@ export default function InputParamsPanel({
             disabled={Boolean(parameterControls.size.disabledReason)}
             className={`flex w-full items-center ${parameterControls.size.disabledReason ? CHIP_DISABLED_CLASS : CHIP_CLASS}`}
           >
-            {prefix('尺寸')}
+            {prefix('المقاس')}
             <span className="font-mono">{params.size}</span>
           </button>
         </HintBox>
@@ -268,7 +268,7 @@ export default function InputParamsPanel({
             onChange={(value) => setParams({ quality: value as TaskParams['quality'] })}
             options={parameterControls.quality.options ?? []}
             disabled={qualityDisabled}
-            prefix={prefix('质量')}
+            prefix={prefix('الجودة')}
             menuClassName="min-w-max"
             className={qualityDisabled ? CHIP_DISABLED_CLASS : CHIP_CLASS}
           />
@@ -302,7 +302,7 @@ export default function InputParamsPanel({
           streamConcurrentHint.show()
         }}
       >
-        {prefix('数量')}
+        {prefix('العدد')}
         <NumberParamInput
           param={count}
           fitWidth
@@ -322,13 +322,13 @@ export default function InputParamsPanel({
           disabledReason={parameterControls.output_format.disabledReason}
           onChange={(val) => setParams(getImageParameterPatch(params, { output_format: val as TaskParams['output_format'] }))}
           options={parameterControls.output_format.options ?? []}
-          prefix={prefix('格式')}
+          prefix={prefix('الصيغة')}
         />
       )}
       {inlineFormat && parameterControls.background.visible && (
         <HintBox hint={backgroundHintText} className="relative max-sm:flex-auto sm:shrink-0">
           {(onOpenChange) => (
-            <Select {...backgroundProps} onOpenChange={onOpenChange} prefix={prefix('背景')} className={backgroundProps.disabled ? CHIP_DISABLED_CLASS : CHIP_CLASS} />
+            <Select {...backgroundProps} onOpenChange={onOpenChange} prefix={prefix('الخلفية')} className={backgroundProps.disabled ? CHIP_DISABLED_CLASS : CHIP_CLASS} />
           )}
         </HintBox>
       )}
@@ -338,22 +338,22 @@ export default function InputParamsPanel({
           onChange={(val) => setParams({ watermark: val === 'true' })}
           options={parameterControls.watermark.options ?? []}
           disabledReason={parameterControls.watermark.disabledReason}
-          prefix={prefix('水印')}
+          prefix={prefix('العلامة المائية')}
         />
       )}
       {inlineTransparent && transparentControl.visible && (
         <HintBox hint={transparentHintText} className="relative max-sm:flex-auto sm:shrink-0">
           {(onOpenChange) => (
-            <Select {...transparentProps} onOpenChange={onOpenChange} prefix={prefix('透明背景')} menuClassName="min-w-max" className={transparentProps.disabled ? CHIP_DISABLED_CLASS : CHIP_CLASS} />
+            <Select {...transparentProps} onOpenChange={onOpenChange} prefix={prefix('خلفية شفافة')} menuClassName="min-w-max" className={transparentProps.disabled ? CHIP_DISABLED_CLASS : CHIP_CLASS} />
           )}
         </HintBox>
       )}
       {Object.values(more).some(Boolean) && (
         // 按 5rem 参与换行判断，再伸展到摘要全宽：空间不足时先截断摘要，连 5rem 都放不下才换行
-        <ParamPopoverChip label="更多" summary={moreSummary} className="sm:basis-20 sm:grow sm:max-w-max">
+        <ParamPopoverChip label="المزيد" summary={moreSummary} className="sm:basis-20 sm:grow sm:max-w-max">
           {more.thinking && (
             <HintBox hint={thinkingReason} className={ROW_CLASS}>
-              <span className={ROW_LABEL_CLASS}>思考等级</span>
+              <span className={ROW_LABEL_CLASS}>مستوى التفكير</span>
               <div className="w-28">
                 <Select
                   value={thinkingValue}
@@ -387,7 +387,7 @@ export default function InputParamsPanel({
             <HintBox hint={transparentHintText} className={ROW_CLASS}>
               {(onOpenChange) => (
                 <>
-                  <span className={ROW_LABEL_CLASS}>透明背景</span>
+                  <span className={ROW_LABEL_CLASS}>خلفية شفافة</span>
                   <div className="w-28">
                     <Select {...transparentProps} onOpenChange={onOpenChange} className={transparentProps.disabled ? CONTROL_DISABLED_CLASS : SELECT_CLASS} />
                   </div>
@@ -397,7 +397,7 @@ export default function InputParamsPanel({
           )}
           {more.complexity && (
             <HintBox hint={complexityReason} className={ROW_CLASS}>
-              <span className={ROW_LABEL_CLASS}>复杂度</span>
+              <span className={ROW_LABEL_CLASS}>التعقيد</span>
               <div className="w-28">
                 <Select
                   value={complexityReason ? 'auto' : params.complexity}
@@ -413,7 +413,7 @@ export default function InputParamsPanel({
           )}
           {more.format && (
             <HintBox hint={parameterControls.output_format.disabledReason} className={ROW_CLASS}>
-              <span className={ROW_LABEL_CLASS}>格式</span>
+              <span className={ROW_LABEL_CLASS}>الصيغة</span>
               <div className="w-28">
                 <Select
                   value={params.output_format}
@@ -430,21 +430,21 @@ export default function InputParamsPanel({
           )}
           {more.frameCount && (
             <div className={ROW_CLASS}>
-              <span className={ROW_LABEL_CLASS}>帧数</span>
-              <FrameInput label="帧数" field="frame_count" spec={spec} />
+              <span className={ROW_LABEL_CLASS}>عدد الإطارات</span>
+              <FrameInput label="عدد الإطارات" field="frame_count" spec={spec} />
             </div>
           )}
           {more.frameDuration && (
             <div className={ROW_CLASS}>
               <span className={ROW_LABEL_CLASS}>每帧时长（ms）</span>
-              <FrameInput label="每帧时长（ms）" field="frame_duration_ms" spec={spec} />
+              <FrameInput label="مدة الإطار (ms)" field="frame_duration_ms" spec={spec} />
             </div>
           )}
           {more.background && (
             <HintBox hint={backgroundHintText} className={ROW_CLASS}>
               {(onOpenChange) => (
                 <>
-                  <span className={ROW_LABEL_CLASS}>背景</span>
+                  <span className={ROW_LABEL_CLASS}>الخلفية</span>
                   <div className="w-28">
                     <Select {...backgroundProps} onOpenChange={onOpenChange} className={backgroundProps.disabled ? CONTROL_DISABLED_CLASS : SELECT_CLASS} />
                   </div>
@@ -464,9 +464,9 @@ export default function InputParamsPanel({
               onTouchCancel={compressionHint.hide}
               onClick={compressionHint.show}
             >
-              <span className={ROW_LABEL_CLASS}>压缩率</span>
+              <span className={ROW_LABEL_CLASS}>نسبة الضغط</span>
               <NumberParamInput
-                label="压缩率"
+                label="نسبة الضغط"
                 param={compression}
                 onFocus={compressionHint.show}
                 onEdit={compressionHint.show}
@@ -486,7 +486,7 @@ export default function InputParamsPanel({
           )}
           {more.moderation && (
             <HintBox hint={parameterControls.moderation.disabledReason} className={ROW_CLASS}>
-              <span className={ROW_LABEL_CLASS}>审核</span>
+              <span className={ROW_LABEL_CLASS}>مراجعة</span>
               <div className="w-28">
                 <Select
                   value={moderationDisabled ? 'auto' : params.moderation}
@@ -524,13 +524,13 @@ export default function InputParamsPanel({
         </ParamPopoverChip>
       )}
       {showBatch && (
-        <ParamPopoverChip label="批量" summary={batchSummary} active={batchEnabled || Boolean(batchProgress)} className="sm:shrink-0">
+        <ParamPopoverChip label="دفعة" summary={batchSummary} active={batchEnabled || Boolean(batchProgress)} className="sm:shrink-0">
           <div className={ROW_CLASS}>
-            <span className={ROW_LABEL_CLASS}>多提示词批量提交</span>
+            <span className={ROW_LABEL_CLASS}>دفعات متعددة التوجيهات</span>
             <Switch
               checked={batchEnabled}
               disabled={Boolean(batchProgress)}
-              label="多提示词批量提交"
+              label="دفعات متعددة التوجيهات"
               onChange={(checked) => onBatchChange({ batchPromptEnabled: checked })}
             />
           </div>
@@ -543,8 +543,8 @@ export default function InputParamsPanel({
                     value={batchMode}
                     onChange={(val) => onBatchChange({ batchPromptMode: val as BatchPromptMode })}
                     options={[
-                      { label: '排队', value: 'queue' },
-                      { label: '并发', value: 'concurrent' },
+                      { label: 'بالانتظار', value: 'queue' },
+                      { label: 'متزامن', value: 'concurrent' },
                     ]}
                     disabled={Boolean(batchProgress)}
                     className={batchProgress ? CONTROL_DISABLED_CLASS : SELECT_CLASS}
@@ -582,7 +582,7 @@ export default function InputParamsPanel({
               )}
               {batchMode === 'concurrent' && !batchConcurrencyLimited && (
                 <p className="rounded-lg bg-amber-500/[0.1] px-2.5 py-2 text-[11px] leading-relaxed text-amber-700 dark:bg-amber-500/[0.14] dark:text-amber-400/90">
-                  不限制并发时会同时发出全部请求，提示词较多时可能导致{isTauri ? '客户端' : '浏览器'}卡顿甚至崩溃，也容易触发服务商限流。
+                  不限制并发时会同时发出全部请求，提示词较多时可能导致{isTauri ? 'العميل' : 'المتصفح'}卡顿甚至崩溃，也容易触发服务商限流。
                 </p>
               )}
               <p className="text-[11px] leading-relaxed text-fg-faint">

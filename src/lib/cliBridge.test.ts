@@ -104,7 +104,7 @@ describe('CLI 供应商模型列表', () => {
       models: ['gpt-image-2'],
       unsupported_models: [
         { model: 'dall-e-3', reason: expect.stringContaining('DALL·E') },
-        { model: 'veo-2.0-generate-001', reason: expect.stringContaining('不是支持的文本或图像生成模型') },
+        { model: 'veo-2.0-generate-001', reason: expect.stringContaining('نماذج توليد الصور المدعومة') },
       ],
     })
     expect(listReply.result.text).toContain('gpt-image-2')
@@ -243,7 +243,7 @@ describe('CLI 有效尺寸', () => {
     })
     const size = '4K'
     const ui = resolveImageSpec(state.settings, getActiveApiProfile(state.settings), { ...state.params, size })
-    expect(ui.error).toContain('具体宽高')
+    expect(ui.error).toContain('مقاس width و height المحدد عبر size')
     expect((await send('get_parameters', { size })).result.data.profiles[0].models[0].unavailable_reason).toBe(ui.error)
     expect((await send('update_settings', { params: { size } })).error).toBe(ui.error)
     expect((await send('generate_image', { prompt: 'example', size })).error).toBe(ui.error)
@@ -254,7 +254,7 @@ describe('CLI 有效尺寸', () => {
   it('具体宽高要求两边都大于零', async () => {
     state.settings = normalizeSettings({ profiles: [createDefaultOpenAIProfile({ apiKey: 'example' })] })
     const model = (await send('get_parameters', { size: '0x512' })).result.data.profiles[0].models[0]
-    expect(model.unavailable_reason).toContain('具体宽高')
+    expect(model.unavailable_reason).toContain('مقاس width و height المحدد عبر size')
     expect((await send('generate_image', { prompt: 'example', size: '0x512' })).error).toBe(model.unavailable_reason)
     expect(mocks.submitTask).not.toHaveBeenCalled()
   })
@@ -386,12 +386,12 @@ describe('CLI 比例与档位', () => {
 
   it('具体宽高模式拒绝比例设置', async () => {
     const reply = await send('update_settings', { active_profile_id: 'gpt', params: { aspect_ratio: '16:9' } })
-    expect(reply.error).toContain('具体宽高')
+    expect(reply.error).toContain('مقاس width و height المحدد عبر size')
     expect(state.settings.activeProfileId).toBe('seedream')
   })
 })
 
-describe('CLI 透明背景', () => {
+describe('CLI خلفية شفافة', () => {
   it('切换格式时清理草稿继承的透明背景和压缩率', async () => {
     state.params = { ...state.params, output_format: 'png', background: 'transparent', transparent_output: true }
     const jpeg = await send('update_settings', { active_profile_id: 'gpt', params: { output_format: 'jpeg', output_compression: 65 } })
@@ -523,8 +523,8 @@ describe('可省略的模型参数', () => {
 
 describe('CLI 显式参数校验', () => {
   it.each([
-    [{ frame_count: 5 }, '仅 GIF 输出可设置帧数'],
-    [{ quality: 'max' }, '不支持此质量'],
+    [{ frame_count: 5 }, 'يمكن تعيين عدد الإطارات في إخراج GIF فقط'],
+    [{ quality: 'max' }, 'لا يدعم هذه الجودة'],
     [{ output_compression: 50 }, '仅 JPEG 和 WebP 支持压缩率'],
     [{ watermark: false }, '不使用水印参数'],
   ] as const)('设置和生成均在写入前拒绝禁用项 %o', async (params, reason) => {
@@ -575,9 +575,9 @@ describe('CLI 显式参数校验', () => {
     const requested = (await send('get_parameters', { [key]: false })).result.data.profiles[0].models[0]
     expect(requested.unavailable_reason).toContain('当前请求需要搜索')
     expect((await send('update_settings', { params: { [key]: false } })).error).toBe(requested.unavailable_reason)
-    expect((await send('generate_image', { prompt: '示例', [key]: false })).error).toBe(requested.unavailable_reason)
+    expect((await send('generate_image', { prompt: 'مثال', [key]: false })).error).toBe(requested.unavailable_reason)
     expect(mocks.submitTask).not.toHaveBeenCalled()
-    await send('generate_image', { prompt: '示例' })
+    await send('generate_image', { prompt: 'مثال' })
     expect(mocks.submitTask.mock.calls[0][0].input.prepared.params[key]).toBe(true)
     expect(state.params[key]).toBe(false)
   })
@@ -927,7 +927,7 @@ describe('CLI 任务结果', () => {
   beforeEach(() => {
     state.tasks = [{
       id: 'task-1', status: 'done', createdAt: 1, finishedAt: 2, elapsed: 1, error: null, prompt: '测试', params: { ...DEFAULT_PARAMS, aspect_ratio: '16:9', resolution: '2K' },
-      inputImageIds: [], outputImages: ['image-1', 'image-2'], outputErrors: [{ requestIndex: 1, error: '生成失败' }],
+      inputImageIds: [], outputImages: ['image-1', 'image-2'], outputErrors: [{ requestIndex: 1, error: 'فشل التوليد' }],
       actualParams: { size: '9999x9999', aspect_ratio: '16:9', resolution: '4K' },
     }]
     mocks.invoke.mockImplementation(async (cmd, args) => cmd === 'image_paths' ? args.ids.map((id: string) => `D:/${id}.png`) : undefined)
@@ -940,7 +940,7 @@ describe('CLI 任务结果', () => {
     expect(reply.result.data.tasks[0].params.resolution).toBe('2K')
     expect(reply.result.data.tasks[0].outputs).toEqual([
       { index: 1, image_id: 'image-1', width: 1024, height: 1024, aspect_ratio: '1:1', resolution: '1K' },
-      { index: 2, error: '生成失败' },
+      { index: 2, error: 'فشل التوليد' },
       { index: 3, image_id: 'image-2', width: null, height: null, aspect_ratio: null, resolution: null },
     ])
   })
@@ -963,7 +963,7 @@ describe('CLI 任务结果', () => {
     expect(reply.error).toBeUndefined()
     expect(mocks.removeTaskOutput).toHaveBeenCalledWith('task-1', index === 1
       ? { requestIndex: 0, outputImageIndex: 0, imageId: 'image-1', error: '' }
-      : { requestIndex: 1, outputImageIndex: -1, imageId: '', error: '生成失败' })
+      : { requestIndex: 1, outputImageIndex: -1, imageId: '', error: 'فشل التوليد' })
     expect(reply.result.data).toEqual({ task_id: 'task-1', deleted_index: index })
   })
 
@@ -978,13 +978,13 @@ describe('CLI 任务结果', () => {
     state.tasks[0].outputErrors = []
     expect((await send('delete_task_result', { task_id: 'task-1', index: 1 })).error).toContain('最后一项')
     state.tasks[0].status = 'running'
-    expect((await send('delete_task_result', { task_id: 'task-1', index: 1 })).error).toContain('已完成')
+    expect((await send('delete_task_result', { task_id: 'task-1', index: 1 })).error).toContain('مكتمل')
     expect(mocks.removeTaskOutput).not.toHaveBeenCalled()
   })
 
   it('持久化失败时向 CLI 返回错误', async () => {
     mocks.removeTaskOutput.mockResolvedValue(false)
-    expect((await send('delete_task_result', { task_id: 'task-1', index: 1 })).error).toContain('删除失败')
+    expect((await send('delete_task_result', { task_id: 'task-1', index: 1 })).error).toContain('فشل حذف')
   })
 })
 
@@ -1043,7 +1043,7 @@ describe('CLI API 配置与服务商管理', () => {
       ...state.settings,
       customProviders: [{ id: 'custom-foo', name: 'Custom Foo', submit: { path: 'generate' } }],
     })
-    const savedCustom = await send('save_api_profile', { profile: { name: '自定义', provider: 'custom-foo', baseUrl: 'https://foo.example.com', apiKey: 'k', model: 'my-custom-v1' } })
+    const savedCustom = await send('save_api_profile', { profile: { name: 'مخصص', provider: 'custom-foo', baseUrl: 'https://foo.example.com', apiKey: 'k', model: 'my-custom-v1' } })
     expect(savedCustom.error).toBeUndefined()
     expect(savedCustom.result.data.model).toBe('my-custom-v1')
 
@@ -1072,7 +1072,7 @@ describe('CLI API 配置与服务商管理', () => {
     expect((await send('save_api_profile', {
       id: 'with-svg',
       profile: { provider: 'openai', apiMode: 'images', model: 'gemini-3-pro' },
-    })).error).toContain('不支持直接生成图像')
+    })).error).toContain('لا يدعم توليد الصور مباشرة')
 
     // fal 支持 svgModel，拒绝不支持的 svgModel；xai / bytedance 忽略切换前残留的 svgModel
     const falBadSvg = await send('save_api_profile', {
@@ -1123,16 +1123,16 @@ describe('CLI API 配置与服务商管理', () => {
       activeProfileId: 'newapi-gemini-text',
       profiles: [createDefaultOpenAIProfile({ id: 'newapi-gemini-text', provider: 'new-api', apiMode: 'responses', baseUrl: 'https://newapi.example.com', apiKey: 'test-key', model: 'gemini-3-pro' })],
     })
-    expect((await send('generate_image', { prompt: '测试' })).error).toContain('不支持直接生成图像')
-    expect((await send('get_parameters', {})).result.data.profiles[0].models[0].unavailable_reason).toContain('不支持直接生成图像')
+    expect((await send('generate_image', { prompt: '测试' })).error).toContain('لا يدعم توليد الصور مباشرة')
+    expect((await send('get_parameters', {})).result.data.profiles[0].models[0].unavailable_reason).toContain('لا يدعم توليد الصور مباشرة')
 
     // 输出 SVG 且 svgModel 不受支持时拦截
     state.settings = normalizeSettings({
       activeProfileId: 'svg-bad',
       profiles: [createDefaultOpenAIProfile({ id: 'svg-bad', provider: 'openai', apiMode: 'images', apiKey: 'test-key', model: 'gpt-image-2.6-sunburst', svgModel: 'gpt-image-2' })],
     })
-    expect((await send('generate_image', { prompt: '测试', output_format: 'svg' })).error).toContain('不支持作为文本模型使用')
-    expect((await send('get_parameters', { output_format: 'svg' })).result.data.profiles[0].models[0].unavailable_reason).toContain('不支持作为文本模型使用')
+    expect((await send('generate_image', { prompt: '测试', output_format: 'svg' })).error).toContain('لا يمكن استخدامه كنموذج نصي')
+    expect((await send('get_parameters', { output_format: 'svg' })).result.data.profiles[0].models[0].unavailable_reason).toContain('لا يمكن استخدامه كنموذج نصي')
     expect((await send('get_parameters', { output_format: 'png' })).result.data.profiles[0].models[0].unavailable_reason).toBeUndefined()
 
     // 显式覆盖 imageSize 的自定义服务商即使使用旧模型 ID 也可通过 generate_image 校验

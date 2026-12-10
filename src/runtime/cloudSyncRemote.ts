@@ -86,7 +86,7 @@ export async function readRemoteMeta(storage: SyncStorage, signal?: AbortSignal)
   }
   if (!isValidMetaFile(parsedMeta)) throw new Error('云端 meta.json 格式无效。')
   if (parsedMeta.formatVersion > SYNC_FORMAT_VERSION) {
-    throw new Error('云端同步数据版本高于当前应用，请升级应用后再同步。')
+    throw new Error('إصدار بيانات المزامنة السحابية أحدث من التطبيق الحالي؛ يرجى تحديث التطبيق قبل المزامنة.')
   }
   return parsedMeta
 }
@@ -233,7 +233,7 @@ export async function pullRemoteDomain(
     const snapshot = gunzipJson<unknown>(bytes)
     if (!isValidSnapshotFile(snapshot)) throw new Error(`云端快照文件格式无效：${candidate}`)
     if (snapshot.formatVersion > SYNC_FORMAT_VERSION) {
-      throw new Error('云端同步数据版本高于当前应用，请升级应用后再同步。')
+      throw new Error('إصدار بيانات المزامنة السحابية أحدث من التطبيق الحالي؛ يرجى تحديث التطبيق قبل المزامنة.')
     }
     if (activeVaultId && snapshot.vaultId && snapshot.vaultId !== activeVaultId) {
       obsoletePaths.push(candidate)
@@ -265,7 +265,7 @@ export async function pullRemoteDomain(
     const delta = gunzipJson<unknown>(bytes)
     if (!isValidDeltaFile(delta)) throw new Error(`云端增量文件格式无效：${deltaPath}`)
     if (delta.formatVersion > SYNC_FORMAT_VERSION) {
-      throw new Error('云端同步数据版本高于当前应用，请升级应用后再同步。')
+      throw new Error('إصدار بيانات المزامنة السحابية أحدث من التطبيق الحالي؛ يرجى تحديث التطبيق قبل المزامنة.')
     }
     if (activeVaultId && delta.vaultId && delta.vaultId !== activeVaultId) {
       obsoletePaths.push(deltaPath)

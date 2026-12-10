@@ -56,16 +56,16 @@ export default function ShortcutRecorder({ value, defaultValue, onChange }: Shor
             : 'btn-secondary text-fg-body'
         }`}
       >
-        {recording ? '请按下快捷键' : value ? formatShortcut(value, IS_MAC) : '未设置'}
+        {recording ? '请按下快捷键' : value ? formatShortcut(value, IS_MAC) : 'غير محدد'}
       </button>
       {value !== defaultValue && (
         <button type="button" onClick={() => onChange(defaultValue)} className={SETTING_ACTION_BUTTON_CLASS}>
-          默认
+          افتراضي
         </button>
       )}
       {value && (
         <button type="button" onClick={() => onChange('')} className={SETTING_ACTION_BUTTON_CLASS}>
-          清除
+          مسح
         </button>
       )}
     </div>

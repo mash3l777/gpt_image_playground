@@ -7,7 +7,7 @@ export function createErrorDialog(title: string, error: unknown, fallback = titl
     title,
     message: /[！？!?]$/.test(message) ? message : message.replace(/[.。]*$/, '。'),
     icon: 'error' as const,
-    confirmText: '我知道了',
+    confirmText: 'فهمت',
     showCancel: false,
   }
 }

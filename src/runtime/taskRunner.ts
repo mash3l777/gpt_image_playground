@@ -77,10 +77,10 @@ function createMissingReusedProfileDialog(
   onConfirm: () => void,
 ) {
   return {
-    title: '找不到 API 配置',
-    message: `找不到复用任务所使用的 API 配置「${reusedProfileName || '未知配置'}」，要使用当前的 API 配置「${currentProfileName}」提交任务吗？`,
-    confirmText: '使用当前配置提交',
-    cancelText: '放弃提交',
+    title: 'لا يمكن العثور على تكوين API',
+    message: `لا يمكن العثور على تكوين API المستخدم في المهمة المعاد استخدامها «${reusedProfileName || 'تكوين غير معروف'}»، هل تريد إرسال المهمة بتكوين API الحالي «${currentProfileName}»؟`,
+    confirmText: 'إرسال بالتكوين الحالي',
+    cancelText: 'إلغاء الإرسال',
     action: onConfirm,
   }
 }
@@ -143,7 +143,7 @@ export async function submitTask(options: { allowFullMask?: boolean; useCurrentA
   }
 
   if (!prompt.trim()) {
-    showToast('请输入提示词', 'error')
+    showToast('يرجى إدخال التوجيه', 'error')
     return []
   }
 
@@ -171,7 +171,7 @@ export async function submitTask(options: { allowFullMask?: boolean; useCurrentA
     ? input.prompts
     : normalizedSettings.showBatchPrompt && normalizedSettings.batchPromptEnabled ? splitBatchPrompts(prompt) : []
   if (useStore.getState().batchProgress) {
-    showToast('批量任务进行中，请等待完成或停止后再提交', 'error')
+    showToast('مهمة الدفعة قيد التنفيذ؛ انتظر اكتمالها أو إيقافها قبل الإرسال', 'error')
     return []
   }
   // 检查通过后立即占位，避免后续 await 期间重复提交启动第二批
@@ -210,9 +210,9 @@ export async function submitTask(options: { allowFullMask?: boolean; useCurrentA
   try {
     taskInputImages = await persistTaskInputImages(orderedInputImages, true)
   } catch (err) {
-    console.error('保存参考图失败', err)
+    console.error('حفظالصورة المرجعيةفشل', err)
     endBatch(batchId)
-    showToast(`保存参考图失败：${err instanceof Error ? err.message : String(err)}`, 'error')
+    showToast(`حفظالصورة المرجعيةفشل：${err instanceof Error ? err.message : String(err)}`, 'error')
     return []
   }
 
@@ -254,7 +254,7 @@ export async function submitTask(options: { allowFullMask?: boolean; useCurrentA
     useStore.getState().showToast(`已开始批量提交 ${batchPrompts.length} 条提示词`, 'success')
   } else {
     await startTask(prompt.trim())
-    useStore.getState().showToast('任务已提交', 'success')
+    useStore.getState().showToast('تم إرسال المهمة', 'success')
   }
 
   if (!input) {
@@ -323,10 +323,10 @@ async function runBatchPrompts(batchId: symbol, prompts: string[], limit: number
   const succeeded = phases.filter((phase) => phase === 'done').length
   const failed = total - submittedIds.size + phases.filter((phase) => phase === 'error').length
   const deleted = submittedIds.size - phases.length
-  const title = pending ? '批量提交结束' : '批量生成完成'
-  const counts = [`成功 ${succeeded} 条`, failed && `失败 ${failed} 条`, pending && `待恢复 ${pending} 条`, deleted && `已删除 ${deleted} 条`]
+  const title = pending ? 'انتهى الدفع الجماعي' : 'اكتملت الدفعة'
+  const counts = [`نجحت ${succeeded} مهمة`, failed && `فشلت ${failed} مهمة`, pending && `قيد الاستعادة ${pending} مهمة`, deleted && `حُذفت ${deleted} مهمة`]
   const partialFailure = submitted.some((task) => task.outputErrors?.length)
-  const summary = succeeded === total ? `${title}，${partialFailure ? '部分失败' : `共 ${total} 条`}` : `${title}：${counts.filter(Boolean).join('，')}`
+  const summary = succeeded === total ? `${title}，${partialFailure ? 'فشل جزئي' : `共 ${total} 条`}` : `${title}：${counts.filter(Boolean).join('，')}`
   const message = remoteCount ? `${summary}，其中 ${remoteCount} 张图片未下载` : summary
   useStore.getState().showToast(message, failed ? 'error' : remoteCount || partialFailure ? 'warning' : pending || deleted ? 'info' : 'success')
   showTaskCompletionNotification(title, `${message}。`)
@@ -362,7 +362,7 @@ async function executeTask(taskId: string, activeProfile: ApiProfile, requestSet
     let maskDataUrl: string | undefined
     if (task.maskImageId) {
       maskDataUrl = await ensureImageCached(task.maskImageId)
-      if (!maskDataUrl) throw new Error('遮罩图片已不存在')
+      if (!maskDataUrl) throw new Error('صورة القناع لم تعد موجودة')
     }
     const markupDataUrl = task.markupImageId ? await ensureImageCached(task.markupImageId) : undefined
     if (task.markupImageId && !markupDataUrl) throw new Error('标注图片已不存在')
@@ -411,7 +411,7 @@ async function executeTask(taskId: string, activeProfile: ApiProfile, requestSet
       if (returnedPrompts.some((prompt) => prompt?.trim() && prompt.trim() !== requestPrompt.trim())) {
         showCodexCliPrompt()
       } else if (!returnedPrompts.some((prompt) => prompt?.trim())) {
-        showCodexCliPrompt(false, '接口没有返回官方 API 会返回的部分信息')
+        showCodexCliPrompt(false, 'الواجهة لم تُرجِع بعض المعلومات التي يرجعها API الرسمي')
       }
     }
 
@@ -438,7 +438,7 @@ async function executeTask(taskId: string, activeProfile: ApiProfile, requestSet
     // 批量任务只在整批结束时统一提示
     if (!activeBatch?.taskIds.has(taskId) && !isTaskHiddenByPrivacyMode(task)) {
       useStore.getState().showToast(completionMessage, failedCount || remoteCount ? 'warning' : 'success')
-      if (!isAgentTask(task)) showTaskCompletionNotification('图像生成完成', `${completionMessage}。`)
+      if (!isAgentTask(task)) showTaskCompletionNotification('اكتمل توليد الصورة', `${completionMessage}。`)
     }
     const currentMask = useStore.getState().maskDraft
     if (

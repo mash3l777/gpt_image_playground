@@ -79,14 +79,14 @@ describe('serverSentEvents', () => {
     const onEvent = vi.fn()
     const response = new Response(new ReadableStream<Uint8Array>({
       start(controller) {
-        controller.enqueue(new TextEncoder().encode('data: {"error":"生成失败"}\n\n'))
+        controller.enqueue(new TextEncoder().encode('data: {"error":"فشل التوليد"}\n\n'))
         controller.close()
       },
     }))
 
     await expect(readJsonServerSentEvents(response, onEvent, {
       getEventErrorMessage: (event) => typeof event.error === 'string' ? event.error : null,
-    })).rejects.toThrow('生成失败')
+    })).rejects.toThrow('فشل التوليد')
     expect(onEvent).not.toHaveBeenCalled()
   })
 

@@ -179,7 +179,7 @@ export async function ensureImageDimensionsCached(id: string): Promise<ImageDime
       scheduleThumbnailBackfill([id], 'visible')
     })
   } catch (err) {
-    console.warn('读取图片尺寸失败', id, err)
+    console.warn('فشل قراءة مقاس الصورة', id, err)
     return undefined
   }
 }

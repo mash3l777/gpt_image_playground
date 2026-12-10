@@ -47,7 +47,7 @@ export function useGalleryBatchSelection() {
     return [
       {
         id: ALL_FAVORITES_COLLECTION_ID,
-        name: '全部',
+        name: 'الكل',
         tasks: getCollectionTasks(ALL_FAVORITES_COLLECTION_ID, tasks, defaultFavoriteCollectionId),
       },
       ...favoriteCollections.map((collection) => ({
@@ -103,7 +103,7 @@ export function useGalleryBatchSelection() {
 
   const handleDeleteSelected = useCallback(() => {
     setConfirmDialog({
-      title: '批量删除',
+      title: 'دفعةحذف',
       message: `确定要删除选中的 ${selectedTaskIds.length} 个任务吗？`,
       action: () => {
         removeMultipleTasks(selectedTaskIds)
@@ -195,7 +195,7 @@ export function useGalleryBatchSelection() {
       return
     }
     if (favoriteCollections.length - selectedCollections.length < 1) {
-      showToast('至少保留一个收藏夹', 'error')
+      showToast('يجب الإبقاء على مجموعة واحدة على الأقل', 'error')
       return
     }
 
@@ -206,11 +206,11 @@ export function useGalleryBatchSelection() {
         .flatMap((task) => task.outputImages || []),
     ).size
     setConfirmDialog({
-      title: '批量删除收藏夹',
+      title: 'دفعةحذف المجموعة',
       message: `确定要删除选中的 ${selectedCollections.length} 个收藏夹吗？`,
       checkbox: imageCount > 0
         ? {
-            label: `同时删除收藏夹中的图片（${imageCount} 张）`,
+            label: `حذف الصور في المجموعة أيضًا (${imageCount} صورة)`,
             tone: 'danger',
           }
         : undefined,

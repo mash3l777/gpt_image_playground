@@ -86,7 +86,7 @@ export async function getImageDimensions(id: string): Promise<{ width: number; h
     if (!hasImageDimensions(size)) return undefined
     return saveImageDimensions(id, size)
   })().catch((err) => {
-    console.warn('读取图片尺寸失败', id, err)
+    console.warn('فشل قراءة مقاس الصورة', id, err)
     return undefined
   }).finally(() => {
     imageDimensionsPending.delete(id)
@@ -119,7 +119,7 @@ export async function getImageThumbnail(id: string): Promise<StoredImageThumbnai
     try {
       await putImageThumbnail(thumbnail)
     } catch (err) {
-      console.warn('保存缩略图失败', id, err)
+      console.warn('فشل حفظ الصورة المصغرة', id, err)
     }
     return thumbnail
   }
@@ -136,7 +136,7 @@ export async function getImageThumbnail(id: string): Promise<StoredImageThumbnai
   try {
     await putImageThumbnail(thumbnail)
   } catch (err) {
-    console.warn('保存缩略图失败', id, err)
+    console.warn('فشل حفظ الصورة المصغرة', id, err)
   }
   if (metadata.width && metadata.height && (image.width !== metadata.width || image.height !== metadata.height)) {
     if (!await saveImageDimensions(id, { width: metadata.width, height: metadata.height })) return undefined
@@ -237,7 +237,7 @@ function loadImage(dataUrl: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image()
     image.onload = () => resolve(image)
-    image.onerror = () => reject(new Error('图片加载失败'))
+    image.onerror = () => reject(new Error('فشل تحميل الصورة'))
     image.src = dataUrl
   })
 }
@@ -253,7 +253,7 @@ async function createImageThumbnail(dataUrl: string): Promise<Omit<StoredImageTh
   canvas.width = Math.max(1, Math.round(width * scale))
   canvas.height = Math.max(1, Math.round(height * scale))
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('当前浏览器不支持 Canvas')
+  if (!ctx) throw new Error('متصفحك لا يدعم Canvas')
   ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
 
   return {

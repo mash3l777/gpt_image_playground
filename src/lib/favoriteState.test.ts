@@ -39,7 +39,7 @@ function task(patch: Partial<TaskRecord> = {}): TaskRecord {
 
 describe('favorite collection normalization', () => {
   it('normalizes names and validates persisted collections without merging equal names', () => {
-    expect(normalizeFavoriteCollectionName('  收藏夹   A\nB  ')).toBe('收藏夹 A B')
+    expect(normalizeFavoriteCollectionName('  المفضلة   A\nB  ')).toBe('المفضلة A B')
     expect(normalizeFavoriteCollections([
       { id: collectionA.id, name: '  同名  ', createdAt: 1, updatedAt: 2 },
       { id: collectionB.id, name: '同名' },
@@ -147,8 +147,8 @@ describe('task favorite compatibility', () => {
     expect(result.changed).toBe(false)
   })
 
-  it('uses an existing collection named 默认 for legacy tasks', () => {
-    const namedDefault = { ...collectionA, name: '默认' }
+  it('uses an existing collection named افتراضي for legacy tasks', () => {
+    const namedDefault = { ...collectionA, name: 'افتراضي' }
     const legacy = task({ isFavorite: true })
     const result = normalizeLoadedFavoriteState([legacy], [namedDefault], null, 10)
 

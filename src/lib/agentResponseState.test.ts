@@ -65,7 +65,7 @@ function conversation(responseOutput: ResponsesOutputItem[]): AgentConversation 
 describe('agent response persistence', () => {
   it('strips image payload fields without mutating live output', () => {
     const output = [
-      { type: 'message', content: [{ type: 'output_text', text: '完成' }] },
+      { type: 'message', content: [{ type: 'output_text', text: 'مكتمل' }] },
       { type: 'image_generation_call', id: 'string-result', result: 'large-string' },
       {
         type: 'image_generation_call',
@@ -164,7 +164,7 @@ describe('agent response input and merging', () => {
         type: 'message',
         thoughtSignature: 'sig-msg',
         content: [
-          { type: 'output_text', text: '已搜索完成', thoughtSignature: 'sig-text' },
+          { type: 'output_text', text: 'تم البحث', thoughtSignature: 'sig-text' },
           { type: 'output_text', text: '', thoughtSignature: 'sig-tail' },
         ],
       },
@@ -183,7 +183,7 @@ describe('agent response input and merging', () => {
         role: 'assistant',
         thoughtSignature: 'sig-msg',
         content: [
-          { type: 'output_text', text: '已搜索完成', thoughtSignature: 'sig-text' },
+          { type: 'output_text', text: 'تم البحث', thoughtSignature: 'sig-text' },
           { type: 'output_text', text: '', thoughtSignature: 'sig-tail' },
         ],
       },
@@ -521,6 +521,6 @@ describe('Agent response recovery derivation', () => {
     const failedB = task('failed-b', { status: 'error', outputImages: [], error: null })
     expect(getAgentRecoveredFailureError(round({ outputTaskIds: [failedA.id] }), [failedA])).toBe('明确失败')
     expect(getAgentRecoveredFailureError(round({ outputTaskIds: [failedA.id, failedB.id] }), [failedA, failedB])).toBe('部分图像生成任务失败。')
-    expect(getAgentRecoveredFailureError(round(), [])).toBe('图像生成失败')
+    expect(getAgentRecoveredFailureError(round(), [])).toBe('فشل توليد الصورة')
   })
 })

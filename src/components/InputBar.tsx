@@ -212,16 +212,16 @@ export default function InputBar() {
   const showBatch = appMode === 'gallery' && (settings.showBatchPrompt || batchRunning)
   const batchPromptCount = useMemo(() => batchEnabled ? splitBatchPrompts(prompt).length : 0, [batchEnabled, prompt])
   const submitButtonAriaLabel = activeAgentIsRunning
-    ? '停止生成'
+    ? 'إيقاف التوليد'
     : hasSubmitApiConfig
-    ? maskDraft ? '遮罩编辑' : batchEnabled ? `批量生成 ${batchPromptCount} 条` : '生成图像'
-    : '请先配置 API'
+    ? maskDraft ? 'تحرير القناع' : batchEnabled ? `توليد ${batchPromptCount} دفعة` : 'توليد صورة'
+    : 'يرجى تكوين API أولاً'
   const submitDisabledReason = !hasSubmitApiConfig ? '尚未完成 API 配置，请在右上角设置中进行'
     : unsupportedModelReason ?? imageSpec.error ?? (loadingImages ? '正在读取参考图'
     : !batchRunning ? ''
-    : appMode === 'agent' ? '画廊批量任务进行中，请等待完成或回到画廊停止后再提交' : '批量任务进行中，请等待完成或停止后再提交')
+    : appMode === 'agent' ? 'مهمة دفعة المعرض قيد التنفيذ؛ انتظر اكتمالها أو عد إلى المعرض لإيقافها قبل الإرسال' : 'مهمة الدفعة قيد التنفيذ؛ انتظر اكتمالها أو إيقافها قبل الإرسال')
   const canSubmit = Boolean(prompt.trim() && !activeAgentIsRunning && !submitDisabledReason)
-  const submitTooltipText = activeAgentIsRunning ? '停止生成' : submitDisabledReason
+  const submitTooltipText = activeAgentIsRunning ? 'إيقاف التوليد' : submitDisabledReason
   const showSubmitTooltip = submitHover && Boolean(submitTooltipText)
   const promptPlaceholder = batchEnabled
     ? '每条提示词之间空两行分隔，可输入 @ 来指定参考图...'
@@ -240,7 +240,7 @@ export default function InputBar() {
   const autoSizeReason = imageSpec.sizePolicy.mode === 'seedream' && sizeOptions?.slice(1).some((option) => !option.disabledReason)
     ? undefined : sizeOptions?.[0]?.disabledReason
 
-  const uploadImageTooltipText = '添加图片'
+  const uploadImageTooltipText = 'إضافة صورة'
   useEffect(() => {
     if (Object.keys(imageSpec.draftChanges).length) setParams(imageSpec.draftChanges)
   }, [imageSpec.draftChanges, setParams])
@@ -355,7 +355,7 @@ export default function InputBar() {
             }}
           >
             <ImportIcon className="w-4 h-4" />
-            上传图片
+            رفع صورة
           </button>
           <button
             className="w-full px-4 py-3 text-left text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
@@ -365,7 +365,7 @@ export default function InputBar() {
             }}
           >
             <LinkIcon className="w-4 h-4" />
-            添加链接
+            إضافة رابط
           </button>
           <button
             className="w-full px-4 py-3 text-left text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
@@ -375,7 +375,7 @@ export default function InputBar() {
             }}
           >
             <SketchIcon className="w-4 h-4" />
-            画板
+            لوحة الرسم
           </button>
         </div>
       )}
@@ -499,7 +499,7 @@ export default function InputBar() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
                   )}
-                  <span className="sm:hidden">{activeAgentIsRunning ? '停止生成' : maskDraft ? '遮罩编辑' : batchEnabled ? `批量生成 ${batchPromptCount} 条` : '生成图像'}</span>
+                  <span className="sm:hidden">{activeAgentIsRunning ? 'إيقاف التوليد' : maskDraft ? 'تحرير القناع' : batchEnabled ? `توليد ${batchPromptCount} دفعة` : 'توليد صورة'}</span>
                 </button>
               </div>
             </div>

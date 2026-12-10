@@ -117,7 +117,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
 
   function ratioReason(resolution: string, aspect: string, selecting: 'ratio' | 'tier') {
     const size = sizePolicy.ratioToPixels(resolution, aspect)
-    return size ? resolveSelection(size, aspect, resolution, selecting).error : '尺寸无效'
+    return size ? resolveSelection(size, aspect, resolution, selecting).error : 'مقاس غير صالح'
   }
 
   const selection = resolveSelection(previewSize, mode === 'auto' ? 'auto' : mode === 'ratio' ? activeRatio : undefined, tier, mode === 'resolution' ? undefined : 'ratio')
@@ -189,7 +189,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
           <button
             onClick={onClose}
             className="modal-close"
-            aria-label="关闭"
+            aria-label="إغلاق"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
@@ -203,7 +203,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                 disabled={Boolean(autoDisabledReason)}
                 className={`flex-1 rounded-lg py-1.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40 ${mode === 'auto' ? 'raised text-fg' : 'text-fg-muted hover:text-fg-body'}`}
               >
-                {tieredAuto ? '自动比例' : '自动'}
+                {tieredAuto ? 'نسبة تلقائية' : 'تلقائي'}
               </button>
               <ViewportTooltip visible={disabledHint === 'auto'} className={TOOLTIP_CLASS}>
                 {autoDisabledReason}
@@ -232,7 +232,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
                   </div>
-                  <h4 className="text-sm font-medium text-fg">{tieredAuto ? '自动比例' : '自动尺寸'}</h4>
+                  <h4 className="text-sm font-medium text-fg">{tieredAuto ? 'نسبة تلقائية' : 'تلقائيالمقاس'}</h4>
                   {tieredAuto && (
                     <div className="mt-4 grid grid-cols-3 gap-2">
                       {sizePolicy.resolutionChoices.map((item) => {
@@ -335,7 +335,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                   <div className="block animate-fade-in">
                     <span className="mb-2 block text-xs font-medium text-fg-faint">输入自定义比例</span>
                     <input
-                      aria-label="输入自定义比例"
+                      aria-label="الإدخالمخصصالنسبة"
                       value={customRatio}
                       onChange={(e) => setCustomRatio(e.target.value)}
                       placeholder="例如 5:4 / 2.39:1"
@@ -363,7 +363,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                         value={customW}
                         onChange={(e) => setCustomW(e.target.value)}
                         className="input-field w-full px-3 py-2 text-sm"
-                        placeholder="例如 1024"
+                        placeholder="مثلاً 1024"
                       />
                     </div>
                     <div className="mt-5 text-fg-disabled">
@@ -377,7 +377,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                         value={customH}
                         onChange={(e) => setCustomH(e.target.value)}
                         className="input-field w-full px-3 py-2 text-sm"
-                        placeholder="例如 1024"
+                        placeholder="مثلاً 1024"
                       />
                     </div>
                   </div>
@@ -396,7 +396,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
             <div className="text-xs text-fg-faint">将使用</div>
             <div className="mt-1 flex items-center gap-2">
               <span className="font-mono text-lg font-semibold text-fg">
-                {previewSize ? selection.params.size : '尺寸无效'}
+                {previewSize ? selection.params.size : 'مقاس غير صالح'}
               </span>
               {isClamped && (
                 <div
@@ -424,7 +424,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
             onClick={onClose}
             className="btn-secondary flex-1 rounded-xl px-4 py-2.5 text-sm"
           >
-            取消
+            إلغاء
           </button>
           <button
             onClick={applySize}

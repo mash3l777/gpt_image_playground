@@ -9,7 +9,7 @@ export function ManageCollectionsModal() {
     <FavoriteCollectionListModal
       open={open}
       onClose={closeManage}
-      title="管理收藏夹"
+      title="إدارة المجموعات"
       description="在这里管理你的收藏夹列表及排序。"
     />
   )

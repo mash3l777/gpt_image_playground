@@ -293,7 +293,7 @@ export async function clearData(
     showToast('所选数据已清空', 'success')
     return true
   }, () => {
-    useStore.getState().showToast('正在进行数据操作，请稍后再试', 'error')
+    useStore.getState().showToast('تتم عملية بيانات الآن؛ يرجى المحاولة لاحقًا', 'error')
     return false
   })
 }
@@ -366,8 +366,8 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
         const suffix = plan.length > 1 ? `_${String(plan.length).padStart(2, '0')}parts_part${String(partNumber).padStart(2, '0')}` : ''
         const fileName = `gpt-image-playground-backup_${formatExportFileTime(new Date(exportedAt))}${suffix}.zip`
         throwIfAborted(signal)
-        updateDataProgress(`保存文件${partLabel}`)
-        const saveOpts: SaveOptions = { signal, onProgress: (written, total) => updateDataProgress(`保存文件${partLabel}`, written, total, 'byte') }
+        updateDataProgress(`حفظ الملف${partLabel}`)
+        const saveOpts: SaveOptions = { signal, onProgress: (written, total) => updateDataProgress(`حفظ الملف${partLabel}`, written, total, 'byte') }
         if (dir) {
           await saveFileToDir(dir, result.bytes, fileName, saveOpts)
           savedParts++
@@ -396,7 +396,7 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
       endDataProgress()
     }
   }, () => {
-    useStore.getState().showToast('正在进行数据操作，请稍后再试', 'error')
+    useStore.getState().showToast('تتم عملية بيانات الآن؛ يرجى المحاولة لاحقًا', 'error')
   })
 }
 
@@ -526,7 +526,7 @@ export async function importData(
     const signal = startDataProgress('import', true)
     try {
       const state = useStore.getState()
-      if (options.importTasks && hasActiveDataOperations(state.tasks, state.agentConversations, state.batchProgress)) throw new ToastError('有任务正在进行，完成或停止后再导入')
+      if (options.importTasks && hasActiveDataOperations(state.tasks, state.agentConversations, state.batchProgress)) throw new ToastError('توجد مهمة قيد التنفيذ؛ أكملها أو أوقفها قبل الاستيراد')
       const files = Array.isArray(input) ? input : [input]
       if (!files.length) throw new ToastError('没有选择备份文件')
       if (files.some((file) => file.size >= MAX_EXPORT_ZIP_BYTES)) {
@@ -583,7 +583,7 @@ export async function importData(
           const { manifest, files: zipFiles } = await readExportZip(new Uint8Array(await part.file.arrayBuffer()))
           for (const [id, info] of Object.entries(manifest.imageFiles ?? {})) {
             // 先计入当前文件，写到最后一个时进度到 100%
-            updateDataProgress('写入图片和缩略图', ++filesDone, fileTotal, 'file')
+            updateDataProgress('كتابة الصور والصورة المصغرة', ++filesDone, fileTotal, 'file')
             const dataUrl = readExportZipFileAsDataUrl(zipFiles, info.path)
             if (!dataUrl) continue
             await putImage({
@@ -604,7 +604,7 @@ export async function importData(
           }
 
           for (const [id, info] of Object.entries(manifest.thumbnailFiles ?? {})) {
-            updateDataProgress('写入图片和缩略图', ++filesDone, fileTotal, 'file')
+            updateDataProgress('كتابة الصور والصورة المصغرة', ++filesDone, fileTotal, 'file')
             const thumbnailDataUrl = readExportZipFileAsDataUrl(zipFiles, info.path)
             if (!thumbnailDataUrl) continue
             await putImageThumbnail({
@@ -676,7 +676,7 @@ export async function importData(
       if (options.importTasks && hasTaskData) {
         msg = `已导入 ${importedTasks.length} 个任务`
       } else if (settingsManifests.length) {
-        msg = '配置已导入'
+        msg = 'تم استيراد التكوين'
       }
 
       useStore.getState().showToast(msg, 'success')
@@ -701,7 +701,7 @@ export async function importData(
       endDataProgress()
     }
   }, () => {
-    useStore.getState().showToast('正在进行数据操作，请稍后再试', 'error')
+    useStore.getState().showToast('تتم عملية بيانات الآن؛ يرجى المحاولة لاحقًا', 'error')
     return false
   })
 }

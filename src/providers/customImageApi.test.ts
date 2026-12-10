@@ -878,7 +878,7 @@ describe('自定义请求按模型、模式和格式读取能力', () => {
     expect(getImageEditSupport(active, { ...DEFAULT_PARAMS, output_format: 'gif' }, settings).inputImageLimit).toBe(1)
     expect(getImageEditSupport(active, { ...DEFAULT_PARAMS, output_format: 'svg' }, settings).inputImageLimit).toBe(0)
     expect(getImageEditSupport(active, { ...DEFAULT_PARAMS, output_format: 'png' }, settings).maskDisabledReason).toBeUndefined()
-    expect(getImageEditSupport(active, { ...DEFAULT_PARAMS, output_format: 'gif' }, settings).maskDisabledReason).toContain('不支持遮罩')
+    expect(getImageEditSupport(active, { ...DEFAULT_PARAMS, output_format: 'gif' }, settings).maskDisabledReason).toContain('لا يدعم تحرير القناع')
     const controls = resolveImageSpec(settings, active, opts.params, { hasInputImages: true }).controls
     expect(controls.frame_count).toMatchObject({ min: 2, max: 16 })
     expect(controls.output_format.options).toContainEqual(expect.objectContaining({ value: 'svg', disabledReason: undefined }))

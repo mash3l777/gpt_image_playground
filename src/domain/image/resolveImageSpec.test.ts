@@ -30,7 +30,7 @@ describe('parameter compatibility', () => {
     const controls = resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS).controls
     expect(controls[key].visible).toBe(true)
     expect(controls[key].disabledReason).toBeTruthy()
-    expect(controls.resolution.options).toContainEqual(expect.objectContaining({ value: resolution, disabledReason: '当前模型不支持此分辨率' }))
+    expect(controls.resolution.options).toContainEqual(expect.objectContaining({ value: resolution, disabledReason: 'النموذج الحالي لا يدعم هذه الدقة' }))
     expect(controls.watermark.visible).toBe(false)
   })
 
@@ -69,7 +69,7 @@ describe('parameter compatibility', () => {
       expect(controls[key].disabledReason).toContain('Codex CLI')
     }
     expect(getImageOutputOptions(settings, profile, params).paramSupport.complexity).toBe(false)
-    expect(getImageEditSupport(profile, { ...DEFAULT_PARAMS, output_format: 'png' }, DEFAULT_SETTINGS).maskDisabledReason).toBe('Codex CLI 不支持遮罩编辑')
+    expect(getImageEditSupport(profile, { ...DEFAULT_PARAMS, output_format: 'png' }, DEFAULT_SETTINGS).maskDisabledReason).toBe('Codex CLI لا يدعم تحرير القناع')
     expect(getImageEditSupport({ ...profile, codexCli: false }, { ...DEFAULT_PARAMS, output_format: 'png' }, DEFAULT_SETTINGS).maskDisabledReason).toBeUndefined()
     expect(resolveImageSpec(settings, { ...profile, codexCli: false }, DEFAULT_PARAMS).controls.complexity.disabledReason).toBeUndefined()
   })
@@ -398,16 +398,16 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     const svgGallery = resolveImageSpec(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, background: 'transparent', output_format: 'svg', resolution: '8K', google_search: true, image_search: true })
     expect(svgGallery.error).toBeNull()
     expect(svgGallery.params).toMatchObject({ output_format: 'svg', resolution: '8K', google_search: undefined, image_search: undefined, transparent_output: false })
-    expect(svgGallery.controls.google_search.disabledReason).toBe('SVG 输出不支持搜索工具')
-    expect(svgGallery.controls.image_search.disabledReason).toBe('SVG 输出不支持搜索工具')
+    expect(svgGallery.controls.google_search.disabledReason).toBe('إخراج SVG لا يدعم أدوات البحث')
+    expect(svgGallery.controls.image_search.disabledReason).toBe('إخراج SVG لا يدعم أدوات البحث')
     expect(svgGallery.controls.background.disabledReason).toBe('SVG 输出不支持背景选项')
     expect(svgGallery.controls.background.options?.map((option) => [option.value, option.label])).toEqual([
-      ['auto', '自动'],
-      ['transparent', '透明'],
+      ['auto', 'تلقائي'],
+      ['transparent', 'شفاف'],
       ['opaque', '不透明'],
     ])
-    expect(svgGallery.output.maskDisabledReason).toBe('SVG 输出不支持遮罩编辑')
-    expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 1, false, undefined, true).error).toContain('SVG 输出不支持遮罩编辑')
+    expect(svgGallery.output.maskDisabledReason).toBe('إخراج SVG لا يدعم تحرير القناع')
+    expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 1, false, undefined, true).error).toContain('إخراج SVG لا يدعم تحرير القناع')
 
     const localProfile = { ...profile, transparentBackgroundMethod: 'local' as const }
     const localPng = resolveImageSpec(DEFAULT_SETTINGS, localProfile, { ...DEFAULT_PARAMS, background: 'transparent', output_format: 'png' })
@@ -423,11 +423,11 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
   })
 
   it('在 resolveImageSpec 入口直接拦截不受支持的旧模型与 Gemini 文本模型，同时放行 OpenAI Responses 代理文本模型', () => {
-    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ model: 'gpt-image-1' }), DEFAULT_PARAMS).error).toBe('仅支持 GPT Image 2 及以上图像模型')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ model: 'gpt-image-1' }), DEFAULT_PARAMS).error).toBe('نماذج الصور المدعومة: GPT Image 2 فأحدث')
     expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'google', model: 'imagen-3.0-generate-002' }), DEFAULT_PARAMS).error).toBe('Google 已下线 Imagen 系列，请改用 Nano Banana')
-    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ apiMode: 'responses', model: 'gpt-6.2-sol', imageGenerationModel: 'gpt-image-1' }), DEFAULT_PARAMS).error).toBe('仅支持 GPT Image 2 及以上图像模型')
-    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'google', model: 'gemini-4-hydrogen' }), DEFAULT_PARAMS).error).toBe('此模型为文本模型，不支持直接生成图像')
-    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'new-api', apiMode: 'responses', model: 'gemini-4-hydrogen' }), DEFAULT_PARAMS).error).toBe('此模型为文本模型，不支持直接生成图像')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ apiMode: 'responses', model: 'gpt-6.2-sol', imageGenerationModel: 'gpt-image-1' }), DEFAULT_PARAMS).error).toBe('نماذج الصور المدعومة: GPT Image 2 فأحدث')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'google', model: 'gemini-4-hydrogen' }), DEFAULT_PARAMS).error).toBe('هذا نموذج نصي ولا يدعم توليد الصور مباشرة')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'new-api', apiMode: 'responses', model: 'gemini-4-hydrogen' }), DEFAULT_PARAMS).error).toBe('هذا نموذج نصي ولا يدعم توليد الصور مباشرة')
     expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'openai', apiMode: 'responses', model: 'gemini-3.1-pro-preview' }), DEFAULT_PARAMS).error).toBeNull()
   })
 
@@ -491,11 +491,11 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     })
     expect(svgEdit.controls.safety_tolerance.options?.map((option) => option.value)).toEqual(['1', '2', '3', '4', '5', '6'])
     expect(svgEdit.output.inputImageLimit).toBe(14)
-    expect(svgEdit.controls.google_search.disabledReason).toBe('SVG 输出不支持搜索工具')
-    expect(svgEdit.controls.image_search.disabledReason).toBe('SVG 输出不支持搜索工具')
+    expect(svgEdit.controls.google_search.disabledReason).toBe('إخراج SVG لا يدعم أدوات البحث')
+    expect(svgEdit.controls.image_search.disabledReason).toBe('إخراج SVG لا يدعم أدوات البحث')
     expect(svgEdit.controls.background.disabledReason).toBe('SVG 输出不支持背景选项')
-    expect(svgEdit.output.maskDisabledReason).toBe('SVG 输出不支持遮罩编辑')
-    expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 1, false, undefined, true).error).toContain('SVG 输出不支持遮罩编辑')
+    expect(svgEdit.output.maskDisabledReason).toBe('إخراج SVG لا يدعم تحرير القناع')
+    expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 1, false, undefined, true).error).toContain('إخراج SVG لا يدعم تحرير القناع')
     expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 15).error).toContain('最多支持 14 张')
 
     const agent = resolveImageSpec(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, background: 'transparent', output_format: 'svg' }, { agent: true })
@@ -507,7 +507,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
   it('OpenAI 兼容接口的 Nano Banana 3 不开放遮罩与 SVG，旧版 Seedream 仍识别为 seedream 家族并拦截提交', () => {
     const compatNb3 = createDefaultOpenAIProfile({ model: 'gemini-nano-banana-3' })
     const compatSpec = resolveImageSpec(DEFAULT_SETTINGS, compatNb3, { ...DEFAULT_PARAMS, output_format: 'svg' }, { formatPolicy: 'requested' })
-    expect(compatSpec.output.maskDisabledReason).toBe('当前模型不支持遮罩编辑')
+    expect(compatSpec.output.maskDisabledReason).toBe('النموذج الحالي لا يدعم تحرير القناع')
     expect(compatSpec.output.formatOptions.map((option) => option.value)).toEqual(['png'])
     expect(compatSpec.error).toContain('SVG')
 
@@ -515,7 +515,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     const legacySpec = resolveImageSpec(DEFAULT_SETTINGS, legacySeedream, DEFAULT_PARAMS)
     expect(legacySpec.output.family).toBe('seedream')
     expect(legacySpec.output.sizeMode).toBe('seedream')
-    expect(legacySpec.error).toBe('仅支持 Seedream 5.5 及以上模型')
+    expect(legacySpec.error).toBe('النماذج المدعومة: Seedream 5.5 فأحدث')
   })
 
   it('仅 fal.ai Nano Banana 系列开放 safety_tolerance 并回退默认 4，非 fal 或非 Gemini 隐藏并清除', () => {

@@ -153,7 +153,7 @@ describe('agent input builder', () => {
     const prompt = `参考 ${getSelectedImageMentionLabel(0)} 和 ${getSelectedImageMentionLabel(1)}`
     const next = round('next', 2, { parentRoundId: currentRound.id })
     const input = await buildAgentApiInput({
-      conversation: conversation([currentRound, next], [message(currentRound, prompt), message(next, '继续')]),
+      conversation: conversation([currentRound, next], [message(currentRound, prompt), message(next, 'متابعة')]),
       currentRound: next,
       tasks: [],
       loadImage: async (id) => id === 'live' ? 'data:live' : null,
@@ -194,7 +194,7 @@ describe('agent input builder', () => {
     const currentRound = round('round-1', 1, { inputImageIds: ['broken-image'], status: 'running', finishedAt: null })
 
     await expect(buildAgentApiInput({
-      conversation: conversation([currentRound], [message(currentRound, '继续')]),
+      conversation: conversation([currentRound], [message(currentRound, 'متابعة')]),
       currentRound,
       tasks: [],
       loadImage: async () => {
@@ -221,7 +221,7 @@ describe('agent input builder', () => {
       conversation: conversation([previous, currentRound], [
         message(previous, '历史请求'),
         message(previous, '历史回复', { id: 'assistant-1', role: 'assistant' }),
-        message(currentRound, '继续'),
+        message(currentRound, 'متابعة'),
       ]),
       currentRound,
       tasks: [legacyTask],
@@ -265,7 +265,7 @@ describe('agent input builder', () => {
     })
 
     const input = await buildAgentApiInput({
-      conversation: conversation([previous, currentRound], [message(previous, '历史请求'), message(currentRound, '继续')]),
+      conversation: conversation([previous, currentRound], [message(previous, '历史请求'), message(currentRound, 'متابعة')]),
       currentRound,
       tasks: [legacyTask],
       loadImage: noImage,
@@ -301,7 +301,7 @@ describe('agent input builder', () => {
     const currentRound = round('round-2', 2, { parentRoundId: previous.id, status: 'running', finishedAt: null })
 
     const input = await buildAgentApiInput({
-      conversation: conversation([previous, currentRound], [message(previous, '生成'), message(currentRound, '继续')]),
+      conversation: conversation([previous, currentRound], [message(previous, '生成'), message(currentRound, 'متابعة')]),
       currentRound,
       tasks: [task('live-task', { outputImages: ['live-image'] })],
       loadImage: async (id) => id === 'live-image' ? 'data:live-image' : undefined,
@@ -324,7 +324,7 @@ describe('agent input builder', () => {
     } as unknown as TaskRecord
 
     const input = await buildAgentApiInput({
-      conversation: conversation([previous, currentRound], [message(previous, '历史请求'), message(currentRound, '继续')]),
+      conversation: conversation([previous, currentRound], [message(previous, '历史请求'), message(currentRound, 'متابعة')]),
       currentRound,
       tasks: [legacyTask],
       loadImage: async () => 'data:legacy-image',
@@ -340,7 +340,7 @@ describe('agent input builder', () => {
           { type: 'input_text', text: '<ref id="round-1-image-1" />' },
         ],
       },
-      { role: 'user', content: [{ type: 'input_text', text: '继续' }] },
+      { role: 'user', content: [{ type: 'input_text', text: 'متابعة' }] },
     ])
   })
 
@@ -349,7 +349,7 @@ describe('agent input builder', () => {
     const owner = round('owner', 1, { outputTaskIds: ['shared'], outputTaskPrompts: { shared: '分支内提示词' } })
     const next = round('next', 2, { parentRoundId: owner.id })
     const input = await buildAgentApiInput({
-      conversation: conversation([owner, next], [message(owner, '生成'), message(next, '继续')]),
+      conversation: conversation([owner, next], [message(owner, '生成'), message(next, 'متابعة')]),
       currentRound: next, tasks: [shared], loadImage: async () => 'data:image',
     })
     expect(JSON.stringify(input)).toContain('分支内提示词')

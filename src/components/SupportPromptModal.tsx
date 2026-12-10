@@ -41,7 +41,7 @@ export default function SupportPromptModal() {
             type="button"
             onClick={dismissSupportPrompt}
             className="modal-close p-2"
-            aria-label="关闭"
+            aria-label="إغلاق"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
@@ -72,7 +72,7 @@ export default function SupportPromptModal() {
             className="flex w-full sm:w-auto flex-1 items-center justify-center gap-2 rounded-2xl bg-[#946ce6] px-5 py-3.5 text-[15px] font-semibold text-white transition-all hover:bg-[#8358dc] active:scale-[0.98] dark:bg-[#946ce6] dark:hover:bg-[#a885ee]"
           >
             <HeartIcon filled className="h-4 w-4" />
-            赞助作者
+            دعم المطوّر
           </a>
           <a
             href="https://github.com/CookSleep/gpt_image_playground/issues"
@@ -84,7 +84,7 @@ export default function SupportPromptModal() {
             <svg className="h-[18px] w-[18px] opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
             </svg>
-            反馈问题
+            الإبلاغ عن مشكلة
           </a>
         </div>
       </div>

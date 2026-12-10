@@ -17,7 +17,7 @@ it.each(['waiting', 'streaming', 'empty'])('keeps reply navigation reachable for
     })),
     messages: [
       { id: 'user-first', roundId: 'first', role: 'user', content: '用户消息', createdAt: 1 },
-      { id: 'reply-first', roundId: 'first', role: 'assistant', content: '已完成', createdAt: 1 },
+      { id: 'reply-first', roundId: 'first', role: 'assistant', content: 'مكتمل', createdAt: 1 },
       { id: 'user-second', roundId: 'second', role: 'user', content: '用户消息', createdAt: 1 },
     ],
   }
@@ -37,16 +37,16 @@ it.each(['waiting', 'streaming', 'empty'])('keeps reply navigation reachable for
       settings: { ...initial.settings, agentScrollToBottomAfterSubmit: false },
     })
     act(() => root.render(<AgentWorkspace />))
-    const next = container.querySelector<HTMLButtonElement>('button[aria-label="下一分支"]')!
+    const next = container.querySelector<HTMLButtonElement>('button[aria-label="الفرع التالي"]')!
     act(() => next.click())
 
-    const previous = container.querySelector<HTMLButtonElement>('button[aria-label="上一分支"]')!
+    const previous = container.querySelector<HTMLButtonElement>('button[aria-label="الفرع السابق"]')!
     expect(previous).toBeTruthy()
     const controls = previous.parentElement!.parentElement!
     controls.scrollIntoView = scroll
     act(() => vi.advanceTimersByTime(20))
     expect(scroll).toHaveBeenCalledWith({ block: 'center' })
-    if (phase !== 'empty') expect(container.querySelector('button[aria-label="重新生成"]')).toBeNull()
+    if (phase !== 'empty') expect(container.querySelector('button[aria-label="إعادة التوليد"]')).toBeNull()
 
     act(() => previous.click())
     expect(useStore.getState().agentConversations[0].activeRoundId).toBe('first')

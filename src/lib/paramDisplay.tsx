@@ -72,7 +72,7 @@ export function getParamDisplay(task: TaskRecord, paramKey: ParamKey, actualPara
   const actualValue = actualParams?.[paramKey]
   const hasActualValue = actualValue !== undefined && actualValue !== null
   const actualOnly = hasActualValue && (requestedValue == null || !supportsTaskParam(task, paramKey))
-  const displayValue = actualValue ?? requestedValue ?? '未设置'
+  const displayValue = actualValue ?? requestedValue ?? 'غير محدد'
   const isMismatch =
     hasActualValue && !actualOnly &&
     requestedValue !== 'auto' &&

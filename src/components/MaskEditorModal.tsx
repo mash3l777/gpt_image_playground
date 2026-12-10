@@ -47,7 +47,7 @@ function getCanvasPoint(canvas: HTMLCanvasElement, event: ReactPointerEvent<HTML
 
 function fillWhiteMask(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
-  if (!ctx) throw new Error('当前浏览器不支持 Canvas')
+  if (!ctx) throw new Error('متصفحك لا يدعم Canvas')
   ctx.globalCompositeOperation = 'source-over'
   ctx.clearRect(0, 0, canvas.width, canvas.height)
   ctx.fillStyle = '#fff'
@@ -62,7 +62,7 @@ function drawMaskImageToCanvas(maskImage: HTMLImageElement, maskCanvas: HTMLCanv
   }
 
   const maskCtx = maskCanvas.getContext('2d', { willReadFrequently: true })
-  if (!maskCtx) throw new Error('当前浏览器不支持 Canvas')
+  if (!maskCtx) throw new Error('متصفحك لا يدعم Canvas')
   maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height)
   maskCtx.imageSmoothingEnabled = true
   maskCtx.imageSmoothingQuality = 'high'
@@ -119,13 +119,13 @@ function MaskEditor({ imageId }: { imageId: string }) {
 
   const handleRemoveMask = () => {
     setConfirmDialog({
-      title: '移除遮罩',
+      title: 'إزالة القناع',
       message: '确定要撤销对这张图片的所有涂抹并移除遮罩吗？',
       tone: 'danger',
       action: () => {
         clearMaskDraft()
         setMaskEditorImageId(null)
-        showToast('已移除遮罩', 'success')
+        showToast('تمت إزالة القناع', 'success')
       },
     })
   }
@@ -275,7 +275,7 @@ function MaskEditor({ imageId }: { imageId: string }) {
         }
 
         const imageCtx = imageCanvas.getContext('2d')
-        if (!imageCtx) throw new Error('当前浏览器不支持 Canvas')
+        if (!imageCtx) throw new Error('متصفحك لا يدعم Canvas')
         imageCtx.clearRect(0, 0, imageCanvas.width, imageCanvas.height)
         imageCtx.drawImage(image, 0, 0)
 
@@ -441,7 +441,7 @@ function MaskEditor({ imageId }: { imageId: string }) {
         updatedAt: Date.now(),
       })
       setMaskEditorImageId(null)
-      showToast('遮罩已保存', 'success')
+      showToast('تم حفظ القناع', 'success')
     } catch (err) {
       if (saveTokenRef.current !== token) return
       showToast(err instanceof Error ? err.message : String(err), 'error')
@@ -462,29 +462,29 @@ function MaskEditor({ imageId }: { imageId: string }) {
     <EditorShell onBackdropClick={close}>
       <EditorTopBar
         left={
-          <TooltipButton tooltip="取消" className={EDITOR_ICON_BUTTON_CLASS} disabled={isSaving} onClick={close}>
+          <TooltipButton tooltip="إلغاء" className={EDITOR_ICON_BUTTON_CLASS} disabled={isSaving} onClick={close}>
             <CloseIcon className="h-5 w-5" />
           </TooltipButton>
         }
         center={
           <>
-            <TooltipButton tooltip="画笔" className={getEditorToolButtonClass(tool === 'brush')} disabled={!isReady || isSaving} onClick={() => setTool('brush')}>
+            <TooltipButton tooltip="الفرشاة" className={getEditorToolButtonClass(tool === 'brush')} disabled={!isReady || isSaving} onClick={() => setTool('brush')}>
               <PenIcon />
             </TooltipButton>
-            <TooltipButton tooltip="橡皮擦" className={getEditorToolButtonClass(tool === 'eraser')} disabled={!isReady || isSaving} onClick={() => setTool('eraser')}>
+            <TooltipButton tooltip="الممحاة" className={getEditorToolButtonClass(tool === 'eraser')} disabled={!isReady || isSaving} onClick={() => setTool('eraser')}>
               <EraserIcon />
             </TooltipButton>
           </>
         }
         right={
           <>
-            <TooltipButton tooltip="撤销" className={EDITOR_ICON_BUTTON_CLASS} disabled={!canUndo} onClick={handleUndo}>
+            <TooltipButton tooltip="تراجع" className={EDITOR_ICON_BUTTON_CLASS} disabled={!canUndo} onClick={handleUndo}>
               <UndoIcon />
             </TooltipButton>
-            <TooltipButton tooltip="重做" className={EDITOR_ICON_BUTTON_CLASS} disabled={!canRedo} onClick={handleRedo}>
+            <TooltipButton tooltip="إعادة" className={EDITOR_ICON_BUTTON_CLASS} disabled={!canRedo} onClick={handleRedo}>
               <RedoIcon />
             </TooltipButton>
-            <TooltipButton tooltip="清空遮罩" wrapperClassName="relative hidden sm:inline-flex" className={EDITOR_ICON_BUTTON_CLASS} disabled={!isReady || isSaving} onClick={handleClear}>
+            <TooltipButton tooltip="مسح القناع" wrapperClassName="relative hidden sm:inline-flex" className={EDITOR_ICON_BUTTON_CLASS} disabled={!isReady || isSaving} onClick={handleClear}>
               <ClearIcon />
             </TooltipButton>
           </>
@@ -543,7 +543,7 @@ function MaskEditor({ imageId }: { imageId: string }) {
           value={brushSize}
           min={8}
           max={220}
-          label="笔刷大小"
+          label="حجم الفرشاة"
           disabled={!isReady || isSaving}
           onChange={setBrushSize}
           onAdjustStart={() => setIsAdjustingSize(true)}
@@ -561,7 +561,7 @@ function MaskEditor({ imageId }: { imageId: string }) {
             <button
               type="button"
               className="flex h-7 w-7 items-center justify-center rounded-full text-fg-faint transition hover:bg-fill hover:text-fg-secondary"
-              aria-label="遮罩编辑说明"
+              aria-label="شرح تحرير القناع"
               onClick={infoTooltip.show}
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -577,7 +577,7 @@ function MaskEditor({ imageId }: { imageId: string }) {
         <div className="flex flex-none items-center gap-2">
           {hasMask && (
             <button onClick={handleRemoveMask} disabled={isSaving} className="flex h-10 items-center rounded-xl bg-fill px-4 text-sm font-medium text-fg-body transition hover:bg-danger-hover hover:text-tone-red disabled:opacity-50">
-              移除遮罩
+              إزالة القناع
             </button>
           )}
           <button
@@ -586,7 +586,7 @@ function MaskEditor({ imageId }: { imageId: string }) {
             className="flex h-10 items-center gap-1.5 rounded-xl btn-primary px-4 text-sm font-medium shadow-sm transition active:bg-blue-700 disabled:opacity-50"
           >
             <CheckIcon />
-            {isSaving ? '保存中...' : '保存'}
+            {isSaving ? 'جارٍ الحفظ...' : 'حفظ'}
           </button>
         </div>
       </div>

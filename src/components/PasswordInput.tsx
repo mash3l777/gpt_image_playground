@@ -9,8 +9,8 @@ export interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputEl
 
 export function PasswordInput({
   maskable = true,
-  showLabel = '显示',
-  hideLabel = '隐藏',
+  showLabel = 'إظهار',
+  hideLabel = 'إخفاء',
   className,
   ...props
 }: PasswordInputProps) {

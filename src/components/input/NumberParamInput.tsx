@@ -19,7 +19,7 @@ export function useNumberParam(spec: ReturnType<typeof resolveImageSpec>, field:
   function parse(text: string) {
     const trimmed = text.trim()
     const value = trimmed ? Number(trimmed) : empty
-    const reason = trimmed && !Number.isInteger(value) ? '此值须为整数'
+    const reason = trimmed && !Number.isInteger(value) ? 'يجب أن يكون هذا الخيار رقمًا صحيحًا'
       : field === 'n' && value !== null && control.min !== undefined && value < control.min ? `最小请求数量为 ${control.min}`
       : field === 'n' && value !== null && control.max !== undefined && value > control.max ? `最大请求数量为 ${control.max}`
       : spec.output.valueReason(field, value)

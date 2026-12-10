@@ -267,7 +267,7 @@ describe('callBatchImageSingle', () => {
     await expect(cancelled).resolves.toMatchObject({
       batchItemId: 'cancelled_item',
       image: null,
-      error: '请求已取消',
+      error: 'تم إلغاء الطلب',
     })
   })
 })
@@ -881,14 +881,14 @@ describe('callAgentResponsesApi', () => {
       profile: createDefaultOpenAIProfile({ apiKey: 'test-key', apiMode: 'responses' }),
       params: DEFAULT_PARAMS,
       input: [
-        { role: 'user', content: [{ type: 'input_text', text: '第一轮' }] },
+        { role: 'user', content: [{ type: 'input_text', text: 'الجولة الأولى' }] },
         { type: 'gemini_tool_call', call_id: 'tc_1', toolType: 'GOOGLE_SEARCH_WEB', toolArgs: { queries: ['cat'] }, thoughtSignature: 'sig-tc' },
         { type: 'gemini_tool_response', call_id: 'tc_1', toolType: 'GOOGLE_SEARCH_WEB', toolResponse: { ok: true } },
         {
           role: 'assistant',
           thoughtSignature: 'sig-msg',
           content: [
-            { type: 'output_text', text: '已搜索完成', thoughtSignature: 'sig-text' },
+            { type: 'output_text', text: 'تم البحث', thoughtSignature: 'sig-text' },
             { type: 'output_text', text: '', thoughtSignature: 'sig-tail' },
           ],
         },
@@ -905,8 +905,8 @@ describe('callAgentResponsesApi', () => {
 
     const body = JSON.parse(String((fetchMock.mock.calls[0][1] as RequestInit).body))
     expect(body.input).toEqual([
-      { role: 'user', content: [{ type: 'input_text', text: '第一轮' }] },
-      { role: 'assistant', content: [{ type: 'output_text', text: '已搜索完成' }] },
+      { role: 'user', content: [{ type: 'input_text', text: 'الجولة الأولى' }] },
+      { role: 'assistant', content: [{ type: 'output_text', text: 'تم البحث' }] },
       { type: 'function_call', call_id: 'fc_1', name: 'generate_image', arguments: '{"id":"cat","prompt":"cat"}' },
       { type: 'function_call_output', call_id: 'fc_1', output: '{"id":"cat","status":"done"}' },
       { type: 'function_call', id: 'fc_openai_1', call_id: 'call_openai_1', name: 'continue_generation', arguments: '{"reason":"next"}' },

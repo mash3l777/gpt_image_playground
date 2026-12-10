@@ -89,7 +89,7 @@ export default function FontSettingField({ slot, label, description, mode, name,
             options={[
               { label: getFontLabel(deployFont), value: 'default', style: optionStyle(deployFont) },
               ...otherModes.map((m) => m === 'custom'
-                ? { label: '自定义', value: m }
+                ? { label: 'مخصص', value: m }
                 : { label: getFontLabel({ source: m }), value: m, style: optionStyle({ source: m }) }),
             ]}
             className={SETTING_SELECT_SM_CLASS}
@@ -136,7 +136,7 @@ export default function FontSettingField({ slot, label, description, mode, name,
               }
             }}
             placeholder="本机已安装的字体名称"
-            aria-label={`${label}名称`}
+            aria-label={`${label}الاسم`}
             role="combobox"
             aria-expanded={showList}
             aria-autocomplete="list"

@@ -73,7 +73,7 @@ export default function SkillSettingsSection() {
         showToast(done, 'success')
       })
       .catch((err) => {
-        console.warn(`${label} 失败：`, err)
+        console.warn(`${label}: فشل`, err)
         showToast(typeof err === 'string' ? err : '操作失败，请重试', 'error')
       })
       .finally(() => setBusy(''))
@@ -110,7 +110,7 @@ export default function SkillSettingsSection() {
                 )}
                 {(s.state === 'absent' || s.state === 'outdated') && (
                   <button type="button" className={SMALL_BUTTON} disabled={busy === key} onClick={() => act(key, () => installSkill(s.id), 'skill_install', s.state === 'absent' ? '已安装' : '已更新')}>
-                    {s.state === 'absent' ? '安装' : '更新'}
+                    {s.state === 'absent' ? 'تثبيت' : '更新'}
                   </button>
                 )}
                 {(s.state === 'added' || s.state === 'outdated') && (
@@ -123,7 +123,7 @@ export default function SkillSettingsSection() {
           })}
           <Row icon={<FolderIcon className="h-4 w-4" />} title="Skill 文件夹" path={info.skillDir}>
             <button type="button" className={SMALL_BUTTON} onClick={openDir}>
-              打开
+              فتح
             </button>
           </Row>
         </div>

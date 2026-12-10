@@ -54,7 +54,7 @@ export function getTaskOutputSlots(task: TaskRecord) {
   }).filter((slot) => slot.imageId || slot.error || slot.remoteOutput)
 }
 
-export const AGENT_STOPPED_MESSAGE = '已停止生成。'
+export const AGENT_STOPPED_MESSAGE = 'تم إيقاف التوليد.'
 
 export function getTaskAsyncJob(task: TaskRecord): TaskAsyncJob | null {
   if (!task.apiProvider) return null

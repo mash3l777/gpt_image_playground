@@ -71,7 +71,7 @@ export function getDeletedActiveAgentTasks(conversationId: string, roundId: stri
 }
 
 export function createAgentAbortError() {
-  return new DOMException('Agent 请求已停止', 'AbortError')
+  return new DOMException('Agent تم إيقاف الطلب', 'AbortError')
 }
 
 export function createAgentRecoveryPauseError() {

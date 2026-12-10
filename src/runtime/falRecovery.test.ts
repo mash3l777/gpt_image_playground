@@ -57,7 +57,7 @@ describe('fal task recovery', () => {
     }
   })
 
-  it.each(['成功', '失败'])('旧回执迟到%s时保留同一任务的新回执', async (outcome) => {
+  it.each(['成功', 'فشل'])('旧回执迟到%s时保留同一任务的新回执', async (outcome) => {
     const pending = task({ id: 'example-pending', status: 'running', apiProvider: 'fal', apiProfileId: 'fal-profile', falRequestId: 'old', falEndpoint: 'example/queue' })
     const response = deferred<Awaited<ReturnType<typeof getFalQueuedImageResult>>>()
     vi.mocked(getFalQueuedImageResult).mockImplementationOnce(() => response.promise)
@@ -313,9 +313,9 @@ describe('fal task recovery', () => {
     expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({ status: 'running', error: null })
     expect(await deleteAgentRound(conversation.id, 'round-a')).toBe('running')
     continuation.resolve({
-      text: '已完成。',
+      text: 'مكتمل.',
       images: [],
-      outputItems: [{ type: 'message', content: [{ type: 'output_text', text: '已完成。' }] }],
+      outputItems: [{ type: 'message', content: [{ type: 'output_text', text: 'مكتمل.' }] }],
       responseId: 'response-done',
     })
     await vi.waitFor(() => expect(useStore.getState().agentConversations[0]?.rounds[0]?.status).toBe('done'))
@@ -365,7 +365,7 @@ describe('fal task recovery', () => {
     await initStore()
     await vi.waitFor(() => expect(useStore.getState().tasks.every((task) => task.status === 'done')).toBe(true))
     expect(callAgentResponsesApi).toHaveBeenCalledTimes(1)
-    firstReply.resolve({ text: '完成', images: [], outputItems: [], responseId: 'first' })
+    firstReply.resolve({ text: 'مكتمل', images: [], outputItems: [], responseId: 'first' })
     await vi.waitFor(() => expect(useStore.getState().agentConversations[0].rounds.map((round) => round.status)).toEqual(['done', 'done', 'error']))
     expect(callAgentResponsesApi).toHaveBeenCalledTimes(2)
   })
@@ -566,13 +566,13 @@ describe('fal task recovery', () => {
         outputTaskIds: [agentTask.id],
         responseOutput: [{ type: 'function_call', name: 'generate_image', call_id: 'tool-a', arguments: JSON.stringify({ id: 'cat', prompt: '画一只猫' }) }],
         status: 'error',
-        error: '已停止生成。',
+        error: 'تم إيقاف التوليد.',
         createdAt: 1,
         finishedAt: 2,
       }],
       messages: [
         { id: 'user-a', role: 'user', content: '画一只猫', roundId: 'round-a', createdAt: 1 },
-        { id: 'assistant-a', role: 'assistant', content: '已停止生成。', roundId: 'round-a', outputTaskIds: [agentTask.id], createdAt: 2 },
+        { id: 'assistant-a', role: 'assistant', content: 'تم إيقاف التوليد.', roundId: 'round-a', outputTaskIds: [agentTask.id], createdAt: 2 },
       ],
     })
     vi.mocked(getFalQueuedImageResult).mockResolvedValueOnce({
@@ -605,7 +605,7 @@ describe('fal task recovery', () => {
 
     expect(callAgentResponsesApi).not.toHaveBeenCalled()
     expect(useStore.getState().tasks.find((item) => item.id === agentTask.id)).toMatchObject({ status: 'done', asyncJob: { kind: 'fal', recoverable: false } })
-    expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({ status: 'error', error: '已停止生成。' })
+    expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({ status: 'error', error: 'تم إيقاف التوليد.' })
   })
 
   it.each(['success', 'error', 'deleted'])('does not overwrite a stopped Agent task after a late fal %s', async (result) => {
@@ -677,12 +677,12 @@ describe('fal task recovery', () => {
     })
     await recovery.promise.catch(() => {})
     await vi.waitFor(() => {
-      expect(useStore.getState().tasks[0]).toMatchObject({ status: 'error', error: '已停止生成。', asyncJob: { kind: 'fal', recoverable: false } })
+      expect(useStore.getState().tasks[0]).toMatchObject({ status: 'error', error: 'تم إيقاف التوليد.', asyncJob: { kind: 'fal', recoverable: false } })
     })
 
     expect(useStore.getState().tasks[0]).toMatchObject({
       status: 'error',
-      error: '已停止生成。',
+      error: 'تم إيقاف التوليد.',
       asyncJob: { kind: 'fal', recoverable: false },
       outputImages: [],
     })
@@ -735,12 +735,12 @@ describe('fal task recovery', () => {
 
     expect(useStore.getState().tasks[0]).toMatchObject({
       status: 'error',
-      error: '已停止生成。',
+      error: 'تم إيقاف التوليد.',
       asyncJob: { kind: 'fal', recoverable: false },
     })
     expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({
       status: 'error',
-      error: '已停止生成。',
+      error: 'تم إيقاف التوليد.',
     })
   })
 })

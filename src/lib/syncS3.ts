@@ -196,7 +196,7 @@ export function createS3Storage(config: S3SyncConfig): SyncStorage {
           ],
           signal,
         })
-        if (!res.ok) throw formatHttpError('s3', res.status, '连接测试')
+        if (!res.ok) throw formatHttpError('s3', res.status, 'اختبار الاتصال')
         parseListObjectsXml(await res.text())
       }, signal)
     },
@@ -211,7 +211,7 @@ export function createS3Storage(config: S3SyncConfig): SyncStorage {
         }
         if (!res.ok) {
           void res.body?.cancel()
-          throw formatHttpError('s3', res.status, '下载文件')
+          throw formatHttpError('s3', res.status, 'تنزيل الملف')
         }
         return new Uint8Array(await res.arrayBuffer())
       }, signal)
@@ -228,7 +228,7 @@ export function createS3Storage(config: S3SyncConfig): SyncStorage {
           signal,
         })
         void res.body?.cancel()
-        if (!res.ok) throw formatHttpError('s3', res.status, '上传文件')
+        if (!res.ok) throw formatHttpError('s3', res.status, 'رفع ملف')
       }, signal)
     },
 
@@ -238,7 +238,7 @@ export function createS3Storage(config: S3SyncConfig): SyncStorage {
         const res = await send({ method: 'HEAD', objectKey: fullKey, signal })
         void res.body?.cancel()
         if (res.status === 404) return false
-        if (!res.ok) throw formatHttpError('s3', res.status, '检查文件')
+        if (!res.ok) throw formatHttpError('s3', res.status, 'فحص الملف')
         return true
       }, signal)
     },
@@ -249,7 +249,7 @@ export function createS3Storage(config: S3SyncConfig): SyncStorage {
         const res = await send({ method: 'DELETE', objectKey: fullKey, signal })
         void res.body?.cancel()
         if (res.status === 404) return
-        if (!res.ok) throw formatHttpError('s3', res.status, '删除文件')
+        if (!res.ok) throw formatHttpError('s3', res.status, 'حذف الملف')
       }, signal)
     },
 

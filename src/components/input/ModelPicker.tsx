@@ -118,7 +118,7 @@ export default function ModelPicker({ value, groups, activeProfileId, canSwitchP
             setOpen((current) => !current)
           }}
           aria-expanded={open}
-          aria-label={`模型 ${value}`}
+          aria-label={`النموذج ${value}`}
           className={`flex w-full items-center gap-1 min-w-0 ${CHIP_BASE_CLASS} ${CHIP_IDLE_CLASS} ${open ? '!bg-fill-hover' : ''}`}
         >
           <span className="min-w-0 truncate">{value}</span>
@@ -150,7 +150,7 @@ export default function ModelPicker({ value, groups, activeProfileId, canSwitchP
                     longPress.cancel()
                     setQuery(event.target.value)
                   }}
-                  placeholder="搜索模型"
+                  placeholder="البحث عن نموذج"
                   className="min-w-0 flex-1 bg-transparent text-xs text-fg-body outline-none placeholder:text-fg-faint"
                 />
               </div>

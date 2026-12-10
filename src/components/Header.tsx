@@ -166,19 +166,19 @@ export default function Header() {
     } else {
       if (isIOS) {
         setConfirmDialog({
-          title: '安装为应用',
+          title: 'تثبيت كتطبيق',
           message: '在 Safari 浏览器中，点击底部「分享」按钮，选择「添加到主屏幕」即可安装此应用。',
           showCancel: false,
-          confirmText: '我知道了',
+          confirmText: 'فهمت',
           icon: 'info',
           action: () => {},
         })
       } else {
         setConfirmDialog({
-          title: '安装为应用',
+          title: 'تثبيت كتطبيق',
           message: '请在浏览器的菜单中选择「添加到主屏幕」或「安装应用」。\n\n（如果在微信等内置浏览器中，请先在外部浏览器打开）',
           showCancel: false,
-          confirmText: '我知道了',
+          confirmText: 'فهمت',
           icon: 'info',
           action: () => {},
         })
@@ -237,7 +237,7 @@ export default function Header() {
                 </TooltipButton>
               </span>
               <TooltipButton
-                tooltip="新对话"
+                tooltip="محادثة جديدة"
                 onClick={() => {
                   setAppMode('agent')
                   createConversation()
@@ -281,7 +281,7 @@ export default function Header() {
               onClick={() => setAppMode('gallery')}
               className={`px-4 py-1.5 rounded-lg text-sm transition-colors ${appMode === 'gallery' ? 'raised text-fg font-medium' : 'text-fg-muted hover:text-fg'}`}
             >
-              画廊
+              المعرض
             </button>
             <button
               type="button"
@@ -295,7 +295,7 @@ export default function Header() {
             {/* 有对应平台客户端下载入口时优先展示客户端，其余网页环境再显示 PWA 安装入口 */}
             {!isTauri && !isPwaInstalled && !SHOW_CLIENT_DOWNLOAD && (
               <TooltipButton
-                tooltip="安装为应用"
+                tooltip="تثبيت كتطبيق"
                 onClick={() => {
                   dismissAllTooltips()
                   void handleInstallClick()
@@ -317,7 +317,7 @@ export default function Header() {
                   rel="noopener noreferrer"
                   onClick={() => dismissAllTooltips()}
                   className="block p-2 rounded-lg hover:bg-fill transition-colors"
-                  aria-label="下载客户端"
+                  aria-label="تنزيلالعميل"
                 >
                   <DesktopDownloadIcon className="w-5 h-5 text-fg-secondary" />
                 </a>
@@ -328,8 +328,8 @@ export default function Header() {
             )}
             {syncConfig.enabled && (
               <TooltipButton
-                tooltip={canDirectSync ? '立即同步' : '配置云同步'}
-                ariaLabel="云同步"
+                tooltip={canDirectSync ? 'مزامنة الآن' : '配置云同步'}
+                ariaLabel="المزامنة السحابية"
                 onClick={handleQuickSyncClick}
                 disabled={syncing}
                 className="p-2 rounded-lg hover:bg-fill transition-colors disabled:opacity-50"
@@ -348,7 +348,7 @@ export default function Header() {
               <HelpCircleIcon className="w-5 h-5 text-fg-secondary" />
             </TooltipButton>
             <TooltipButton
-              tooltip="设置"
+              tooltip="الإعدادات"
               onClick={() => setShowSettings(true)}
               className="p-2 rounded-lg hover:bg-fill transition-colors"
             >
@@ -364,7 +364,7 @@ export default function Header() {
               onClick={() => setAppMode('gallery')}
               className={`px-4 py-1.5 rounded-lg text-sm transition-colors ${appMode === 'gallery' ? 'raised text-fg font-medium' : 'text-fg-muted hover:text-fg'}`}
             >
-              画廊
+              المعرض
             </button>
             <button
               type="button"

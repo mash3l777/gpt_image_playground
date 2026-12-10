@@ -192,7 +192,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
           return
         }
         void res.body?.cancel()
-        throw formatHttpError('webdav', res.status, '连接测试')
+        throw formatHttpError('webdav', res.status, 'اختبار الاتصال')
       }, signal)
     },
 
@@ -206,7 +206,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
         }
         if (!res.ok) {
           void res.body?.cancel()
-          throw formatHttpError('webdav', res.status, '下载文件')
+          throw formatHttpError('webdav', res.status, 'تنزيل الملف')
         }
         return new Uint8Array(await res.arrayBuffer())
       }, signal)
@@ -240,10 +240,10 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
             body: data as BodyInit,
           }, signal)
           void retryRes.body?.cancel()
-          if (!retryRes.ok) throw formatHttpError('webdav', retryRes.status, '上传文件')
+          if (!retryRes.ok) throw formatHttpError('webdav', retryRes.status, 'رفع ملف')
           return
         }
-        if (!res.ok) throw formatHttpError('webdav', res.status, '上传文件')
+        if (!res.ok) throw formatHttpError('webdav', res.status, 'رفع ملف')
       }
 
       const cleanupTemp = async (tmpUrl: string) => {
@@ -326,7 +326,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
         const res = await request(url, { method: 'HEAD', headers: buildHeaders() }, signal)
         void res.body?.cancel()
         if (res.status === 404) return false
-        if (!res.ok) throw formatHttpError('webdav', res.status, '检查文件')
+        if (!res.ok) throw formatHttpError('webdav', res.status, 'فحص الملف')
         return true
       }, signal)
     },
@@ -337,7 +337,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
         const res = await request(url, { method: 'DELETE', headers: buildHeaders() }, signal)
         void res.body?.cancel()
         if (res.status === 404) return
-        if (!res.ok) throw formatHttpError('webdav', res.status, '删除文件')
+        if (!res.ok) throw formatHttpError('webdav', res.status, 'حذف الملف')
       }, signal)
     },
 

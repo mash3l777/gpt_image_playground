@@ -364,7 +364,7 @@ describe('SVG editing and GIF masks', () => {
       settings: createSettings({ model: 'gpt-image-2.6-flare' }),
       prompt: 'animate', params: { ...DEFAULT_PARAMS, output_format: 'gif' },
       inputImageDataUrls: [], maskDataUrl: 'data:image/png;base64,aW1hZ2U=',
-    })).rejects.toThrow('GIF 不支持遮罩')
+    })).rejects.toThrow('GIF لا يدعم تحرير القناع')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 })

@@ -69,9 +69,9 @@ export default function ProxySettingsSection() {
               onChange={handleModeChange}
               disabled={!saved}
               options={[
-                { label: '跟随系统', value: 'system' },
+                { label: 'متابعة النظام', value: 'system' },
                 { label: '不使用代理', value: 'none' },
-                { label: '自定义', value: 'custom' },
+                { label: 'مخصص', value: 'custom' },
               ]}
               className={SETTING_SELECT_SM_CLASS}
             />

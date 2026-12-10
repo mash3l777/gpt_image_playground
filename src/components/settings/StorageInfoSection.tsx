@@ -28,8 +28,8 @@ export default function StorageInfoSection() {
     try {
       await openStorageDir()
     } catch (err) {
-      console.error('打开数据目录失败：', err)
-      showToast(err instanceof Error ? err.message : '打开数据目录失败', 'error')
+      console.error('فشل فتح مجلد البيانات: ', err)
+      showToast(err instanceof Error ? err.message : 'فتح مجلد البياناتفشل', 'error')
     }
   }
 
@@ -37,9 +37,9 @@ export default function StorageInfoSection() {
     const change = await pickDataDir().catch((err) => {
       console.error('选择数据目录失败：', err)
       setConfirmDialog({
-        title: '无法使用该目录',
+        title: 'لا يمكن استخدام هذا المجلد',
         message: err instanceof Error ? err.message : String(err),
-        confirmText: '我知道了',
+        confirmText: 'فهمت',
         showCancel: false,
       })
       return null
@@ -47,10 +47,10 @@ export default function StorageInfoSection() {
     if (!change) return
     if (change.blocked) {
       setConfirmDialog({
-        title: '无法使用该目录',
+        title: 'لا يمكن استخدام هذا المجلد',
         message: change.blocked,
         content: <PathBox rows={[['当前目录', change.from], ['所选目录', change.to]]} />,
-        confirmText: '我知道了',
+        confirmText: 'فهمت',
         showCancel: false,
       })
       return
@@ -86,9 +86,9 @@ export default function StorageInfoSection() {
 
   const rows = info
     ? [
-        ['数据库', formatBytes(info.dbBytes)],
-        ['原图', `${formatBytes(info.imageBytes)}（${info.imageCount} 张）`],
-        ['缩略图', formatBytes(info.thumbnailBytes)],
+        ['قاعدة البيانات', formatBytes(info.dbBytes)],
+        ['الصورة الأصلية', `${formatBytes(info.imageBytes)}（${info.imageCount} 张）`],
+        ['الصورة المصغرة', formatBytes(info.thumbnailBytes)],
       ]
     : []
 
@@ -104,11 +104,11 @@ export default function StorageInfoSection() {
         <div className="space-y-2 text-xs text-fg-muted">
           <div className="break-all">
             <span className="text-fg-secondary">数据目录：</span>
-            <span className="select-text">{info?.dataDir ?? '读取中…'}</span>
+            <span className="select-text">{info?.dataDir ?? 'جارٍ القراءة…'}</span>
             {info && (
               // 紧跟在路径末尾，与文字同高同色，悬停时才加深
               <TooltipButton
-                tooltip="打开数据目录"
+                tooltip="فتح مجلد البيانات"
                 onClick={handleOpen}
                 wrapperClassName="relative ml-1 inline-flex align-[-2px]"
                 className="inline-flex text-fg-faint transition hover:text-tone-blue"

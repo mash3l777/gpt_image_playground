@@ -110,7 +110,7 @@ async function callModelImagesApi(opts: CallApiOptions, profile: ApiProfile, out
 
 async function fetchBearerModels(profile: ApiProfile, useProxy: boolean, signal: AbortSignal, path: string, listPath: string, mapping?: CustomProviderDefinition['modelList']): Promise<string[]> {
   const base = profile.baseUrl.trim()
-  if (!useProxy && !base) throw new Error('请先填写 API URL')
+  if (!useProxy && !base) throw new Error('يرجى إدخال عنوان API أولاً')
   const apiKey = profile.apiKey.trim()
   return fetchPaginatedModels({
     endpoint: buildProfileApiUrl(profile, mapping?.path ?? path, readClientDevProxyConfig(), useProxy, profile.provider === 'bytedance' ? 'v3' : 'v1'),

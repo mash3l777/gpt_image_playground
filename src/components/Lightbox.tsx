@@ -238,12 +238,12 @@ export default function Lightbox() {
     }
 
     setConfirmDialog({
-      title: '编辑图片',
+      title: 'تحرير الصورة',
       message: '画板可在图片上手绘、评论，标注修改意图；遮罩可指定需要重绘的区域。\n若勾选下方选项，之后可在「设置 → 习惯配置」中修改。',
       checkbox: { label: '以后默认执行此选择' },
       buttons: [
         {
-          label: '遮罩',
+          label: 'القناع',
           tone: 'secondary',
           action: (checked) => {
             remember('mask', checked)
@@ -251,7 +251,7 @@ export default function Lightbox() {
           },
         },
         {
-          label: '画板',
+          label: 'لوحة الرسم',
           tone: 'primary',
           action: (checked) => {
             remember('sketch', checked)
@@ -297,7 +297,7 @@ export default function Lightbox() {
         onReplace={openReplaceFilePicker}
         onRemoveMask={maskDraft?.targetImageId === lightboxImageId && maskDisabledReason ? () => {
           clearMaskDraft()
-          showToast('已移除遮罩', 'success')
+          showToast('تمت إزالة القناع', 'success')
         } : undefined}
         onEdit={editInputImage}
       />
@@ -936,7 +936,7 @@ function LightboxInner({ src, comments, imageId, markupImageId, maskPreviewSrc, 
             onClick={onRemoveMask ?? onEdit}
           >
             {onRemoveMask ? <CloseIcon className="w-4 h-4" /> : <EditIcon className="w-4 h-4" />}
-            <span>{onRemoveMask ? '移除遮罩' : '编辑图片'}</span>
+            <span>{onRemoveMask ? 'إزالة القناع' : 'تحرير الصورة'}</span>
           </button>
         </div>
       )}

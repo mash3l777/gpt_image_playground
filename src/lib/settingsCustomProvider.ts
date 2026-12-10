@@ -5,7 +5,7 @@ export function serializeCustomProviderManifest({ id, template, ...manifest }: C
 }
 
 export const DEFAULT_CUSTOM_PROVIDER_JSON = JSON.stringify({
-  name: '自定义服务商',
+  name: 'مزود خدمة مخصص',
   submit: {
     path: 'images/generations',
     method: 'POST',

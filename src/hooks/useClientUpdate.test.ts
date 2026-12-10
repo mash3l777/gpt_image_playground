@@ -60,7 +60,7 @@ describe('client update install', () => {
   it('已下载的版本过旧时，取消保留安装包，也可改为下载新版本', async () => {
     requestClientUpdateInstall('1.3.0')
     const buttons = useStore.getState().confirmDialog?.buttons ?? []
-    expect(buttons.map((b) => b.label)).toEqual(['取消', '下载新版本', '继续安装'])
+    expect(buttons.map((b) => b.label)).toEqual(['إلغاء', '下载新版本', 'متابعةتثبيت'])
     buttons[0].action()
     expect(useClientUpdate.getState()).toMatchObject({ status: 'ready', readyVersion: '1.2.0' })
     expect(installUpdate).not.toHaveBeenCalled()
@@ -73,7 +73,7 @@ describe('client update install', () => {
     requestClientUpdateInstall('1.3.0')
     const dialog = useStore.getState().confirmDialog
     expect(dialog?.message.split('\n\n')).toEqual(['最新版本为 v1.3.0，已下载的是 v1.2.0。', '当前有任务或数据操作正在进行。', '安装更新会关闭客户端，并中断这些操作。'])
-    expect(dialog?.buttons?.find((b) => b.label === '继续安装')?.tone).toBe('warning')
+    expect(dialog?.buttons?.find((b) => b.label === 'متابعةتثبيت')?.tone).toBe('warning')
   })
 
   it('下载失败后用错误提示显示原因，并按磁盘上的实际情况显示安装包状态', async () => {

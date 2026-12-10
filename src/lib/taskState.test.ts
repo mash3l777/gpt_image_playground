@@ -57,9 +57,9 @@ describe('task lifecycle patches', () => {
       finishedAt: 4_000,
       elapsed: 3_000,
     })
-    expect(createTaskErrorPatch(source, '失败', 4_000)).toEqual({
+    expect(createTaskErrorPatch(source, 'فشل', 4_000)).toEqual({
       status: 'error',
-      error: '失败',
+      error: 'فشل',
       finishedAt: 4_000,
       elapsed: 3_000,
     })
@@ -68,7 +68,7 @@ describe('task lifecycle patches', () => {
   it('measures a retried attempt from its latest start without changing creation time', () => {
     const source = task({ createdAt: 1_000, startedAt: 7_000 })
     expect(createTaskDonePatch(source, 10_000).elapsed).toBe(3_000)
-    expect(createTaskErrorPatch(source, '失败', 10_000).elapsed).toBe(3_000)
+    expect(createTaskErrorPatch(source, 'فشل', 10_000).elapsed).toBe(3_000)
     expect(markInterruptedRunningTasks([{ ...source, status: 'running' }], 10_000).tasks[0].elapsed).toBe(3_000)
   })
 
@@ -134,7 +134,7 @@ describe('task lifecycle patches', () => {
     const mixed = { ...legacy, asyncJob: current }
     expect(normalizeTaskImageMetadata(mixed).asyncJob).toEqual(current)
     expect(getTaskRecoveryKind(mixed)).toBeNull()
-    for (const patch of [createTaskDonePatch(migrated, 10), createTaskErrorPatch(migrated, '失败', 10)]) {
+    for (const patch of [createTaskDonePatch(migrated, 10), createTaskErrorPatch(migrated, 'فشل', 10)]) {
       const terminal = { ...migrated, ...patch }
       expect(terminal.asyncJob).toEqual({ ...job, recoverable: false })
       expect(getTaskRecoveryKind(terminal)).toBeNull()

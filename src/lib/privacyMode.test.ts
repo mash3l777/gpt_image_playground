@@ -25,7 +25,7 @@ function task(overrides: Partial<TaskRecord> = {}): TaskRecord {
 }
 
 function conversation(overrides: Partial<AgentConversation> = {}): AgentConversation {
-  return { id: 'c', title: '新对话', activeRoundId: null, createdAt: 1, updatedAt: 1, rounds: [], messages: [], ...overrides }
+  return { id: 'c', title: 'محادثة جديدة', activeRoundId: null, createdAt: 1, updatedAt: 1, rounds: [], messages: [], ...overrides }
 }
 
 function sourceState() {

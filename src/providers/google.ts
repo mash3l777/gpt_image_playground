@@ -110,10 +110,10 @@ async function callGoogleImageApiSingle(
   const useHardMask = Boolean(binaryMaskDataUrl) && opts.inputImageDataUrls.length > 0
   const parts: Array<Record<string, unknown>> = [{ text: opts.prompt }]
   for (const [idx, url] of opts.inputImageDataUrls.entries()) {
-    const inlineData = requireImageDataUrl(url, '参考图')
+    const inlineData = requireImageDataUrl(url, 'الصورة المرجعية')
     if (useHardMask && idx === 0) {
       parts.push({ inlineData, imageMetadata: { referenceType: 'BASE_IMAGE' } })
-      parts.push({ inlineData: requireImageDataUrl(binaryMaskDataUrl!, '遮罩'), imageMetadata: { referenceType: 'MASK' } })
+      parts.push({ inlineData: requireImageDataUrl(binaryMaskDataUrl!, 'القناع'), imageMetadata: { referenceType: 'MASK' } })
       continue
     }
     parts.push({ inlineData })
@@ -201,7 +201,7 @@ async function callGoogleImageApiSingle(
     }, {
       stream: streaming,
       signals: [controller.signal],
-      errorFallback: 'Google 图像请求失败',
+      errorFallback: 'فشل طلب صور Google',
     })
 
     const svgImages = isSvg ? collectedImages.filter((item) => item.mime.toLowerCase().startsWith('image/svg+xml')) : []
@@ -230,7 +230,7 @@ async function callGoogleImageApiSingle(
     }
     return { images, actualParamsList, ...(mergedSearchGrounding ? { searchGrounding: [mergedSearchGrounding] } : {}) }
   } catch (err) {
-    console.warn('Google 图像请求失败', err)
+    console.warn('فشل طلب صور Google', err)
     rethrowTimeoutOrAbortError(err, controller, opts.signal)
   } finally {
     dispose()
@@ -239,7 +239,7 @@ async function callGoogleImageApiSingle(
 
 export async function fetchGoogleModels(profile: ApiProfile, useProxy: boolean, signal: AbortSignal, mapping?: CustomProviderDefinition['modelList']): Promise<string[]> {
   const base = profile.baseUrl.trim()
-  if (!useProxy && !base) throw new Error('请先填写 API URL')
+  if (!useProxy && !base) throw new Error('يرجى إدخال عنوان API أولاً')
   const apiKey = profile.apiKey.trim()
   const endpoint = buildApiUrl(base, mapping?.path ?? 'models', readClientDevProxyConfig(), useProxy, 'v1beta')
   return fetchPaginatedModels({

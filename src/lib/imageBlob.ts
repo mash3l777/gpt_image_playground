@@ -78,7 +78,7 @@ export async function fromImageRecord(rec: StoredImageRecord | undefined): Promi
   try {
     return { ...rest, dataUrl: await readBlobAsDataUrl(blob) }
   } catch (err) {
-    console.warn('读取图片失败', rec.id, err)
+    console.warn('فشل قراءة الصورة', rec.id, err)
     return undefined
   }
 }

@@ -125,19 +125,19 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
   if (gif) limit('output_format', { excluded: ['gif'] }, gif)
   if (svg) limit('output_format', { excluded: ['svg'] }, svg)
 
-  if (profile.codexCli && profile.provider !== 'fal') limit('mask', { allowed: [false] }, 'Codex CLI 不支持遮罩编辑')
-  else if (!fields.mask) limit('mask', { allowed: [false] }, '当前模型不支持遮罩编辑')
+  if (profile.codexCli && profile.provider !== 'fal') limit('mask', { allowed: [false] }, 'Codex CLI لا يدعم تحرير القناع')
+  else if (!fields.mask) limit('mask', { allowed: [false] }, 'النموذج الحالي لا يدعم تحرير القناع')
   else {
-    limit('mask', { allowed: [false] }, 'GIF 不支持遮罩编辑', { output_format: 'gif' })
-    if (hasExplicitSvg) limit('mask', { allowed: [false] }, 'SVG 输出不支持遮罩编辑', { output_format: 'svg' })
+    limit('mask', { allowed: [false] }, 'GIF لا يدعم تحرير القناع', { output_format: 'gif' })
+    if (hasExplicitSvg) limit('mask', { allowed: [false] }, 'إخراج SVG لا يدعم تحرير القناع', { output_format: 'svg' })
     if (request && !request.mask) limit('mask', { allowed: [false] }, '当前模型的编辑接口未映射遮罩', { mode: 'edit' })
   }
-  const pixelSize = '当前配置使用 size 设置具体宽高'
+  const pixelSize = 'يستخدم التكوين الحالي مقاس width و height المحدد عبر size'
   const allowedRatios = sizeMode === 'seedream' ? [...ratios, 'custom'] : ratios
   limit('aspect_ratio', allowedRatios.length ? { allowed: allowedRatios } : false,
-    sizeMode === 'pixels' ? pixelSize : ratios.length ? '当前模型不支持此比例' : '当前接口未映射比例参数')
+    sizeMode === 'pixels' ? pixelSize : ratios.length ? '当前模型不支持此比例' : 'الواجهة الحالية لا تُرسل معلمة النسبة')
   limit('resolution', resolutions.length ? { allowed: resolutions } : false,
-    sizeMode === 'pixels' ? pixelSize : resolutions.length ? '当前模型不支持此分辨率' : '当前接口不支持分辨率参数')
+    sizeMode === 'pixels' ? pixelSize : resolutions.length ? 'النموذج الحالي لا يدعم هذه الدقة' : 'الواجهة الحالية لا تدعم معلمة الدقة')
   if (!canSetPixels && sizeMode !== 'aspect-ratio') limit('size', false, '当前接口未映射尺寸参数')
   if (request && request.inputLimit < MAX_INPUT_IMAGES) {
     limit('input_image_count', { max: request.inputLimit }, `当前接口最多支持 ${request.inputLimit} 张参考图`, { mode: 'edit' })
@@ -148,12 +148,12 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
   if (moderation) limit('moderation', false, moderation)
   limit('safety_tolerance', safetyTolerance ? false : { allowed: IMAGE_SAFETY_TOLERANCES }, safetyTolerance ?? '当前模型不支持此安全容忍度')
   if (!quality) {
-    if (fields.qualityOptions) limit('quality', { allowed: fields.qualityOptions }, '当前模型不支持此质量')
+    if (fields.qualityOptions) limit('quality', { allowed: fields.qualityOptions }, 'النموذج الحالي لا يدعم هذه الجودة')
     if (isFal) rules.push({ params: { quality: { excluded: ['auto'] } }, reason: 'fal.ai 不支持 auto 质量参数', allowSubmissionFallback: true })
     if (!spec.supportsExtendedQuality && !family) rules.push({
       params: { quality: { allowed: ['auto', 'low', 'medium', 'high'] } }, allowSubmissionFallback: true,
       reason: isFal && spec.supportsGptImage26Plus ? 'fal.ai 的 GPT Image 2.6 最高只支持 high'
-        : isResponses ? '当前图像模型不支持此质量' : '当前模型不支持此质量',
+        : isResponses ? '当前图像模型不支持此质量' : 'النموذج الحالي لا يدعم هذه الجودة',
     })
   }
 
@@ -162,8 +162,8 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
   if (search.googleSearch) limit('google_search', false, search.googleSearch)
   if (search.imageSearch) limit('image_search', false, search.imageSearch)
   if (hasExplicitSvg) {
-    if (fields.google_search) limit('google_search', false, 'SVG 输出不支持搜索工具', { output_format: 'svg' })
-    if (fields.image_search) limit('image_search', false, 'SVG 输出不支持搜索工具', { output_format: 'svg' })
+    if (fields.google_search) limit('google_search', false, 'إخراج SVG لا يدعم أدوات البحث', { output_format: 'svg' })
+    if (fields.image_search) limit('image_search', false, 'إخراج SVG لا يدعم أدوات البحث', { output_format: 'svg' })
     if (fields.background) {
       rules.push({
         when: { output_format: 'svg' },
@@ -176,7 +176,7 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
   const watermark = !fields.watermark ? '当前模型不使用水印参数' : request && !request.watermark ? '当前接口未映射水印参数' : undefined
   if (watermark) limit('watermark', false, watermark)
   if (agent) {
-    limit('background', family === 'seedream' ? { allowed: ['auto'] } : false, 'Agent 模式不提供背景选项')
+    limit('background', family === 'seedream' ? { allowed: ['auto'] } : false, 'وضع الوكيل لا يوفر خيار الخلفية')
     limit('transparent_output', { allowed: [false] }, 'Agent 模式不提供透明背景选项')
   }
   // 原生 Grok 返回 JPEG，开启本地抠图后保存为 PNG。
@@ -192,12 +192,12 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
     reason: '原生透明背景仅支持 PNG 输出',
   })
   for (const [key, label, range] of [
-    ['frame_count', '帧数', GIF_FRAME_COUNT_RANGE],
-    ['frame_duration_ms', '每帧时长', GIF_FRAME_DURATION_RANGE],
+    ['frame_count', 'عدد الإطارات', GIF_FRAME_COUNT_RANGE],
+    ['frame_duration_ms', 'مدة الإطار', GIF_FRAME_DURATION_RANGE],
   ] as const) {
     const reason = request && !request.maps(`$params.${key}`) ? `当前接口未映射${label}` : gif
     limit(key, reason ? false : range, reason ?? `${label}须为 ${range.min}–${range.max} 的整数`, { output_format: 'gif' })
-    limit(key, false, `仅 GIF 输出可设置${label}`, { output_format: IMAGE_PARAMETER_VALUES.output_format.filter((format) => format !== 'gif') })
+    limit(key, false, `يمكن تعيين ${label} في إخراج GIF فقط`, { output_format: IMAGE_PARAMETER_VALUES.output_format.filter((format) => format !== 'gif') })
   }
 
   const compression = !fields.output_compression ? '当前模型不使用压缩率参数' : profile.provider === 'fal' ? 'fal.ai 不支持压缩率参数'
@@ -315,7 +315,7 @@ function getModeOptions(profile: ApiProfile, provider: CustomProviderDefinition 
       const concrete = Boolean(parseImageDimensions(size))
       const pixelsOnly = request && !mapped('size') && request.maps('$size.pixels')
       const invalidSize = sizeMode === 'pixels' && size !== 'auto' && !concrete && (!request || pixelsOnly || codexCliSize || SIZE_PATTERN.test(size))
-        ? 'size 必须是有效的具体宽高（如 1536x1024）' : undefined
+        ? 'يجب أن يكون size مقاس width و height المحدد عبر size صالحًا (مثل 1536x1024)' : undefined
       const requestSize = sizeDisabled ? undefined : sizeMode === 'aspect-ratio' ? ratioUsesSize ? ratio : undefined
         : !profile.codexCli && (mapped('size') || pixelsOnly && concrete) ? size : undefined
       return {
@@ -655,14 +655,14 @@ function buildControls(profile: ApiProfile, output: ReturnType<typeof getImageOu
     },
     aspect_ratio: {
       type: 'enum', visible: sizeMode !== 'pixels',
-      disabledReason: sizeMode === 'pixels' ? '当前配置使用 size 设置具体宽高'
-        : request && !request.aspectRatio ? '当前接口未映射比例参数' : output.disabledReason('aspect_ratio'),
+      disabledReason: sizeMode === 'pixels' ? 'يستخدم التكوين الحالي مقاس width و height المحدد عبر size'
+        : request && !request.aspectRatio ? 'الواجهة الحالية لا تُرسل معلمة النسبة' : output.disabledReason('aspect_ratio'),
       options: sizeMode === 'pixels' ? [] : modelOptions.ratios.map((value) => ({ label: value, value, disabledReason: output.valueReason('aspect_ratio', value) })),
     },
     resolution: {
       type: 'enum', visible: sizeMode !== 'pixels',
-      disabledReason: sizeMode === 'pixels' ? '当前配置使用 size 设置具体宽高' : !modelOptions.resolutions.length || request && !request.resolution ? '当前接口不支持分辨率参数' : output.disabledReason('resolution'),
-      options: sizeMode === 'pixels' ? [] : modelOptions.resolutionChoices.map((value) => ({ label: value, value, disabledReason: modelOptions.resolutions.includes(value) ? output.valueReason('resolution', value) : '当前模型不支持此分辨率' })),
+      disabledReason: sizeMode === 'pixels' ? 'يستخدم التكوين الحالي مقاس width و height المحدد عبر size' : !modelOptions.resolutions.length || request && !request.resolution ? 'الواجهة الحالية لا تدعم معلمة الدقة' : output.disabledReason('resolution'),
+      options: sizeMode === 'pixels' ? [] : modelOptions.resolutionChoices.map((value) => ({ label: value, value, disabledReason: modelOptions.resolutions.includes(value) ? output.valueReason('resolution', value) : 'النموذج الحالي لا يدعم هذه الدقة' })),
     },
     quality: {
       type: 'enum', visible: Boolean(fields.quality),
@@ -689,7 +689,7 @@ function buildControls(profile: ApiProfile, output: ReturnType<typeof getImageOu
     transparent_output: { type: 'boolean', visible: !fields.background && !context.agent, disabledReason: transparentReason, hint: !fields.background ? '使用本地后处理生成透明背景' : undefined },
     background: {
       type: 'enum', visible: Boolean(fields.background) && !context.agent, hint: localBackgroundHint,
-      disabledReason: !fields.background ? '当前配置通过 transparent_output 设置透明背景' : context.agent ? 'Agent 模式不提供背景选项' : output.disabledReason('background'),
+      disabledReason: !fields.background ? '当前配置通过 transparent_output 设置透明背景' : context.agent ? 'وضع الوكيل لا يوفر خيار الخلفية' : output.disabledReason('background'),
       options: IMAGE_BACKGROUNDS.map((value) => ({
         label: formatParameterOptionLabel('background', value),
         value,
@@ -714,7 +714,7 @@ function buildControls(profile: ApiProfile, output: ReturnType<typeof getImageOu
       disabledReason: output.disabledReason('frame_duration_ms'),
     },
   }
-  for (const [key, label] of [['n', '出图数量'], ['output_compression', '压缩率'], ['frame_count', '帧数'], ['frame_duration_ms', '每帧时长']] as const) {
+  for (const [key, label] of [['n', '出图数量'], ['output_compression', 'نسبة الضغط'], ['frame_count', 'عدد الإطارات'], ['frame_duration_ms', 'مدة الإطار']] as const) {
     const control = parameters[key]
     if (control.disabledReason) continue
     const range = output.range(key, control.min!, control.max!)

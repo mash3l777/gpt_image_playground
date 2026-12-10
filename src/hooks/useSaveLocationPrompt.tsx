@@ -21,8 +21,8 @@ let pending: Promise<boolean> | null = null
 async function askSaveLocation() {
   // 先读取地址再弹窗：调用方可能在其他确认框的按钮回调中同步发起保存，确认框随后会被关闭
   const dir = await getDefaultSaveDir().catch((err) => {
-    console.warn('读取默认保存地址失败：', err)
-    return typeof err === 'string' ? err : '读取失败'
+    console.warn('فشل قراءة عنوان الحفظ الافتراضي:', err)
+    return typeof err === 'string' ? err : 'فشل القراءة'
   })
   return await new Promise<boolean>((resolve) => {
     const choose = (mode: SaveLocationMode) => {
@@ -41,8 +41,8 @@ async function askSaveLocation() {
         </div>
       ),
       buttons: [
-        { label: '每次询问', tone: 'secondary', action: () => choose('ask') },
-        { label: '默认地址', tone: 'primary', action: () => choose('default') },
+        { label: 'السؤال في كل مرة', tone: 'secondary', action: () => choose('ask') },
+        { label: 'العنوان الافتراضي', tone: 'primary', action: () => choose('default') },
       ],
     }
     useStore.getState().setConfirmDialog(dialog)

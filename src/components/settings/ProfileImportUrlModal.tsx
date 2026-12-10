@@ -74,7 +74,7 @@ export default function ProfileImportUrlModal({ profile, customProvider, onClose
       showToast(isTauri ? `${message}，在其他设备的客户端中复制此链接后切回客户端即可导入` : message, 'success')
       onClose()
     } catch (err) {
-      showToast(getClipboardFailureMessage('复制导入 URL 失败', err), 'error')
+      showToast(getClipboardFailureMessage('نسخ رابط الاستيراد فشل', err), 'error')
     }
   }
 
@@ -94,7 +94,7 @@ export default function ProfileImportUrlModal({ profile, customProvider, onClose
           type="button"
           onClick={onClose}
           className="modal-close absolute right-4 top-4 shrink-0 p-1.5"
-          aria-label="关闭"
+          aria-label="إغلاق"
         >
           <CloseIcon className="h-5 w-5" />
         </button>
@@ -113,17 +113,17 @@ export default function ProfileImportUrlModal({ profile, customProvider, onClose
             <Checkbox
               checked={options.useNewApiAddress}
               onChange={(checked) => onOptionsChange({ useNewApiAddress: checked })}
-              label={<>使用 <code className="inline-code mx-0.5 px-1.5 text-[0.85em]">{'{address}'}</code> (不含 /v1)</>}
+              label={<>استخدام <code className="inline-code mx-0.5 px-1.5 text-[0.85em]">{'{address}'}</code> (不含 /v1)</>}
             />
             <Checkbox
               checked={options.useNewApiKey}
               onChange={(checked) => onOptionsChange({ useNewApiKey: checked })}
-              label={<>使用 <code className="inline-code mx-0.5 px-1.5 text-[0.85em]">{'{key}'}</code></>}
+              label={<>استخدام <code className="inline-code mx-0.5 px-1.5 text-[0.85em]">{'{key}'}</code></>}
             />
             <Checkbox
               checked={options.useNewApiModel}
               onChange={(checked) => onOptionsChange({ useNewApiModel: checked })}
-              label={<>使用 <code className="inline-code mx-0.5 px-1.5 text-[0.85em]">{'{model}'}</code></>}
+              label={<>استخدام <code className="inline-code mx-0.5 px-1.5 text-[0.85em]">{'{model}'}</code></>}
             />
           </div>
         </div>

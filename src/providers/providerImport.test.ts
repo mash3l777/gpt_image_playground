@@ -43,7 +43,7 @@ describe('providerImport', () => {
     expect(() => importCustomProviderSettingsFromJson(JSON.stringify({
       customProviders: [{ id: 'provider-a', name: 'Provider A', submit: { path: 'a' } }],
       profiles: [{ id: 'profile-a', provider: 'provider-missing', model: 'model-a' }],
-    }))).toThrow('API 配置「profile-a」引用了不存在的自定义服务商')
+    }))).toThrow('تكوين API「profile-a」يشير إلى مزود خدمة مخصص غير موجود')
   })
 
   it('rejects duplicate provider IDs before normalization', () => {
@@ -59,11 +59,11 @@ describe('providerImport', () => {
   it('rejects imported profiles containing unsupported models', () => {
     expect(() => importCustomProviderSettingsFromJson(JSON.stringify({
       profiles: [{ name: '旧模型', provider: 'openai', model: 'dall-e-3' }],
-    }))).toThrow('API 配置「旧模型」包含不支持的模型：dall-e-3')
+    }))).toThrow('تكوين API「旧模型」يتضمن النموذج غير مدعوم：dall-e-3')
 
     expect(() => importCustomProviderSettingsFromJson(JSON.stringify({
       profiles: [{ name: 'Google Imagen', provider: 'google', model: 'imagen-3.0-generate-002' }],
-    }))).toThrow('API 配置「Google Imagen」包含不支持的模型：imagen-3.0-generate-002')
+    }))).toThrow('تكوين API「Google Imagen」يتضمن النموذج غير مدعوم：imagen-3.0-generate-002')
   })
 
   it('validates preset agent textProfileId with unified Agent text model rules', () => {
@@ -459,7 +459,7 @@ describe('custom providers', () => {
 
   it('编辑或粘贴单份 Manifest 后再保存会保留尺寸和模型覆盖', () => {
     const manifest = {
-      id: 'custom-example', name: '示例', submit: { path: 'generate' },
+      id: 'custom-example', name: 'مثال', submit: { path: 'generate' },
       imageSize: { mode: 'aspect-ratio', ratios: ['1:1'], resolutions: ['2K'] },
       modelOverrides: [{ models: ['example-*'], submit: { path: 'other' } }],
     }

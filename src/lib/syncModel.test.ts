@@ -112,7 +112,7 @@ describe('syncModel', () => {
   })
 
   it('round-trips JSON with gzip compression', () => {
-    const payload = { version: 1, items: ['画廊', '同步', { ok: true }] }
+    const payload = { version: 1, items: ['المعرض', '同步', { ok: true }] }
     const compressed = gzipJson(payload)
     expect(compressed).toBeInstanceOf(Uint8Array)
     expect(gunzipJson<typeof payload>(compressed)).toEqual(payload)

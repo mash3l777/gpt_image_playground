@@ -14,16 +14,16 @@ export default function AppearanceSettingsTab({ draft, commitSettings }: Appeara
       <section className="space-y-4">
         <h4 className="text-sm font-bold text-fg">颜色</h4>
         <SettingRow
-          label="颜色模式"
+          label="وضع الألوان"
           control={(
             <div className="w-28 shrink-0">
               <Select
                 value={draft.colorMode}
                 onChange={(val) => commitSettings({ ...draft, colorMode: val as AppSettings['colorMode'] })}
                 options={[
-                  { label: '跟随系统', value: 'system' },
-                  { label: '浅色', value: 'light' },
-                  { label: '深色', value: 'dark' },
+                  { label: 'متابعة النظام', value: 'system' },
+                  { label: 'فاتح', value: 'light' },
+                  { label: 'داكن', value: 'dark' },
                 ]}
                 className={SETTING_SELECT_SM_CLASS}
               />
@@ -36,7 +36,7 @@ export default function AppearanceSettingsTab({ draft, commitSettings }: Appeara
         <h4 className="text-sm font-bold text-fg">字体</h4>
         <FontSettingField
           slot="ui"
-          label="界面字体"
+          label="خط الواجهة"
           description="内置字体为 HarmonyOS Sans SC；选择“系统字体”时使用系统默认的字体。"
           mode={draft.uiFont}
           name={draft.uiFontName}
@@ -44,7 +44,7 @@ export default function AppearanceSettingsTab({ draft, commitSettings }: Appeara
         />
         <FontSettingField
           slot="mono"
-          label="代码字体"
+          label="خط الشيفرة"
           description="内置字体为 Maple Mono NF CN，用于代码块。"
           mode={draft.monoFont}
           name={draft.monoFontName}

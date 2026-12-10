@@ -18,9 +18,9 @@ function formatReleaseDate(value: string) {
 }
 
 const CLIENT_UPDATE_LABELS = {
-  idle: '下载',
+  idle: 'تنزيل',
   downloading: '下载中…',
-  ready: '安装',
+  ready: 'تثبيت',
   installing: '安装中…',
 }
 
@@ -115,7 +115,7 @@ function UpdateModalContent() {
         ? { label: `检查失败：${checkError}`, text: 'text-tone-red', dot: 'bg-red-500 ring-red-500/20' }
         : { label: '当前已是最新版本', text: 'text-fg-muted', dot: 'bg-emerald-500 ring-emerald-500/20' }
   const pullText = loading
-    ? '正在加载…'
+    ? 'جارٍ التحميل…'
     : !hasMore
       ? '没有更早的版本了'
       : armed
@@ -162,7 +162,7 @@ function UpdateModalContent() {
             type="button"
             onClick={close}
             className="modal-close -mr-1 shrink-0"
-            aria-label="关闭"
+            aria-label="إغلاق"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
@@ -179,7 +179,7 @@ function UpdateModalContent() {
                 {loading ? '正在获取版本信息…' : error ? (
                   <>
                     <span>获取版本信息失败：{error}</span>
-                    <button type="button" onClick={() => void run(() => checkForUpdates(MANUAL_CHECK_MIN_INTERVAL_MS))} className="text-blue-500 hover:underline">重试</button>
+                    <button type="button" onClick={() => void run(() => checkForUpdates(MANUAL_CHECK_MIN_INTERVAL_MS))} className="text-blue-500 hover:underline">إعادة المحاولة</button>
                   </>
                 ) : '暂无版本信息'}
               </div>
@@ -210,7 +210,7 @@ function UpdateModalContent() {
                   {error && !loading ? (
                     <>
                       <span>加载失败：{error}</span>
-                      <button type="button" onClick={loadMore} className="text-blue-500 hover:underline">重试</button>
+                      <button type="button" onClick={loadMore} className="text-blue-500 hover:underline">إعادة المحاولة</button>
                     </>
                   ) : (
                     <>
@@ -263,7 +263,7 @@ function UpdateModalContent() {
               onClick={close}
               className="btn-secondary whitespace-nowrap rounded-xl px-3 py-2 text-sm sm:px-4"
             >
-              关闭
+              إغلاق
             </button>
             {!isTauri && (
               <button

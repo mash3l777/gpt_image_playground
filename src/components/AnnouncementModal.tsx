@@ -50,7 +50,7 @@ export default function AnnouncementModal({ ready }: { ready: boolean }) {
           type="button"
           onClick={close}
           className="absolute right-3 top-3 z-10 rounded-full bg-white/70 p-1 text-fg-faint backdrop-blur transition hover:bg-gray-100 hover:text-fg-secondary dark:bg-gray-900/60 dark:hover:bg-gray-800/80"
-          aria-label="关闭"
+          aria-label="إغلاق"
         >
           <CloseIcon className="h-5 w-5" />
         </button>
@@ -90,7 +90,7 @@ export default function AnnouncementModal({ ready }: { ready: boolean }) {
             onClick={next}
             className="btn-secondary whitespace-nowrap rounded-xl px-4 py-2 text-sm"
           >
-            {pending.length > 1 ? '下一条' : '知道了'}
+            {pending.length > 1 ? 'التالي' : 'حسناً'}
           </button>
           {announcement.action && (
             <a

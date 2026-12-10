@@ -91,7 +91,7 @@ describe('Lightbox 移动端触控与长按菜单交互', () => {
       vi.advanceTimersByTime(500)
       img.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 120, clientY: 160 }))
     })
-    expect(appLayer.textContent).toContain('下载')
+    expect(appLayer.textContent).toContain('تنزيل')
 
     act(() => {
       vi.advanceTimersByTime(100)
@@ -102,7 +102,7 @@ describe('Lightbox 移动端触控与长按菜单交互', () => {
     })
 
     expect(useStore.getState().lightboxImageId).toBe(imageId)
-    expect(appLayer.textContent).toContain('下载')
+    expect(appLayer.textContent).toContain('تنزيل')
   })
 
   it('长按弹出上下文菜单松手后立即点击菜单按钮不被全局点击抑制吞掉', () => {
@@ -119,11 +119,11 @@ describe('Lightbox 移动端触控与长按菜单交互', () => {
       vi.advanceTimersByTime(50)
     })
 
-    const copyButton = Array.from(appLayer.querySelectorAll('button')).find((btn) => btn.textContent?.includes('复制'))!
+    const copyButton = Array.from(appLayer.querySelectorAll('button')).find((btn) => btn.textContent?.includes('نسخ'))!
     act(() => {
       copyButton.click()
     })
-    expect(appLayer.textContent).not.toContain('下载')
+    expect(appLayer.textContent).not.toContain('تنزيل')
     expect(useStore.getState().lightboxImageId).toBe(imageId)
   })
 
@@ -145,7 +145,7 @@ describe('Lightbox 移动端触控与长按菜单交互', () => {
     })
 
     expect(useStore.getState().lightboxImageId).toBe(imageId)
-    expect(appLayer.textContent).toContain('下载')
+    expect(appLayer.textContent).toContain('تنزيل')
   })
 
   it('未派发 contextmenu 的长按松手也不关闭全屏预览', () => {
@@ -178,7 +178,7 @@ describe('Lightbox 移动端触控与长按菜单交互', () => {
     act(() => {
       img.dispatchEvent(createTouchEvent('touchend', [{ clientX: 120, clientY: 160 }]))
     })
-    expect(appLayer.textContent).toContain('下载')
+    expect(appLayer.textContent).toContain('تنزيل')
 
     // 第一次点按背景：只关闭菜单，保留全屏预览
     act(() => {
@@ -188,7 +188,7 @@ describe('Lightbox 移动端触控与长按菜单交互', () => {
     act(() => {
       vi.advanceTimersByTime(500)
     })
-    expect(appLayer.textContent).not.toContain('下载')
+    expect(appLayer.textContent).not.toContain('تنزيل')
     expect(useStore.getState().lightboxImageId).toBe(imageId)
 
     // 再次轻点图片：正常退出全屏预览

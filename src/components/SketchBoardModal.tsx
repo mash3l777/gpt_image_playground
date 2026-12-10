@@ -260,7 +260,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
       return
     }
     setConfirmDialog({
-      title: '关闭画板',
+      title: 'إغلاقلوحة الرسم',
       message: '当前草图尚未保存，确定要放弃吗？',
       confirmText: '放弃',
       tone: 'danger',
@@ -966,7 +966,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
     <EditorShell onBackdropClick={close}>
       <EditorTopBar
         left={
-          <TooltipButton tooltip="关闭" className={EDITOR_ICON_BUTTON_CLASS} disabled={isSaving} onClick={close}>
+          <TooltipButton tooltip="إغلاق" className={EDITOR_ICON_BUTTON_CLASS} disabled={isSaving} onClick={close}>
             <CloseIcon className="h-5 w-5" />
           </TooltipButton>
         }
@@ -977,7 +977,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
                 <path d="M5 4.5 19 11l-6.2 1.8L10 19z" />
               </svg>
             </TooltipButton>
-            <TooltipButton tooltip="画笔" className={getEditorToolButtonClass(tool === 'pen')} disabled={!isReady} onClick={() => selectTool('pen')}>
+            <TooltipButton tooltip="الفرشاة" className={getEditorToolButtonClass(tool === 'pen')} disabled={!isReady} onClick={() => selectTool('pen')}>
               <PenIcon />
             </TooltipButton>
             <TooltipButton tooltip="文字" className={getEditorToolButtonClass(tool === 'text')} disabled={!isReady} onClick={() => selectTool('text')}>
@@ -1025,7 +1025,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
                 </div>
               )}
             </div>
-            <TooltipButton tooltip="橡皮擦" className={getEditorToolButtonClass(tool === 'eraser')} disabled={!isReady} onClick={() => selectTool('eraser')}>
+            <TooltipButton tooltip="الممحاة" className={getEditorToolButtonClass(tool === 'eraser')} disabled={!isReady} onClick={() => selectTool('eraser')}>
               <EraserIcon />
             </TooltipButton>
             <TooltipButton tooltip="评论" className={getEditorToolButtonClass(tool === 'comment')} disabled={!isReady} onClick={() => selectTool('comment')}>
@@ -1037,10 +1037,10 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
         }
         right={
           <>
-            <TooltipButton tooltip="撤销" className={EDITOR_ICON_BUTTON_CLASS} disabled={!canUndo} onClick={undo}>
+            <TooltipButton tooltip="تراجع" className={EDITOR_ICON_BUTTON_CLASS} disabled={!canUndo} onClick={undo}>
               <UndoIcon />
             </TooltipButton>
-            <TooltipButton tooltip="重做" className={EDITOR_ICON_BUTTON_CLASS} disabled={!canRedo} onClick={redo}>
+            <TooltipButton tooltip="إعادة" className={EDITOR_ICON_BUTTON_CLASS} disabled={!canRedo} onClick={redo}>
               <RedoIcon />
             </TooltipButton>
             <TooltipButton tooltip="清空画布" wrapperClassName="relative hidden sm:inline-flex" className={EDITOR_ICON_BUTTON_CLASS} disabled={(elements.length === 0 && !hasVisibleMarkup) || isSaving} onClick={clearAll}>
@@ -1228,7 +1228,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
           className="flex h-10 flex-none items-center gap-1.5 rounded-xl btn-primary px-4 text-sm font-medium shadow-sm transition active:bg-blue-700 disabled:opacity-50"
         >
           <CheckIcon />
-          {isSaving ? '保存中...' : '完成'}
+          {isSaving ? 'جارٍ الحفظ...' : 'مكتمل'}
         </button>
       </div>
     </EditorShell>

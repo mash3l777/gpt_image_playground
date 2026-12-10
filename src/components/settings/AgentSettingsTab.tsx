@@ -82,7 +82,7 @@ export default function AgentSettingsTab({
   return (
     <div className="space-y-4">
       <SettingRow
-        label="使用独立的 API 配置"
+        label="استخدام تكوين API مستقل"
         control={(
           <div className="w-20 shrink-0">
             <Select
@@ -90,9 +90,9 @@ export default function AgentSettingsTab({
               disabled={isPresetAgentFieldLocked('apiConfigMode')}
               onChange={(value) => updateAgentApiConfigMode(value as AgentApiConfigMode)}
               options={[
-                { label: '关闭', value: 'off' },
-                { label: '原生', value: 'native' },
-                { label: '混合', value: 'hybrid' },
+                { label: 'إغلاق', value: 'off' },
+                { label: 'أصلي', value: 'native' },
+                { label: 'مختلط', value: 'hybrid' },
               ]}
               className={SETTING_SELECT_SM_CLASS}
             />
@@ -113,12 +113,12 @@ export default function AgentSettingsTab({
       {draft.agentApiConfigMode !== 'off' && (
         <>
           <SettingRow
-            label="文本模型 API 配置"
+            label="تكوين API للنموذج النصي"
             control={(
               <div className="w-40 shrink-0">
                 {agentTextProfileOptions.length > 0 ? (
                   <Select
-                    value={selectedAgentTextProfile?.id ?? '请选择配置'}
+                    value={selectedAgentTextProfile?.id ?? 'يرجى اختيار التكوين'}
                     disabled={isPresetAgentFieldLocked('textProfileId')}
                     onChange={(value) => commitSettings({ ...draft, agentTextProfileId: String(value) })}
                     options={agentTextProfileOptions}
@@ -127,24 +127,24 @@ export default function AgentSettingsTab({
                   />
                 ) : (
                   <div className="w-full rounded-xl border border-transparent bg-fill px-3 py-1.5 text-center text-xs text-fg-body transition-all duration-200">
-                    没有可用配置
+                    لا توجد تكوينات متاحة
                   </div>
                 )}
               </div>
             )}
             description={draft.agentApiConfigMode === 'hybrid'
-              ? '用于对话和调用工具，支持 Responses API、Google 或 New API 的文本模型配置。'
-              : '用于对话和调用工具，仅支持 Responses API 配置。'}
+              ? 'للمحادثة واستدعاء الأدوات؛ يدعم تكوين نموذج نصي عبر Responses API أو Google أو New API.'
+              : 'للمحادثة واستدعاء الأدوات؛ يدعم تكوين Responses API فقط.'}
           />
 
           {draft.agentApiConfigMode === 'hybrid' && (
             <SettingRow
-              label="图像模型 API 配置"
+              label="تكوين API لنموذج الصور"
               control={(
                 <div className="w-40 shrink-0">
                   {agentImageProfileOptions.length > 0 ? (
                     <Select
-                      value={selectedAgentImageProfile?.id ?? '请选择配置'}
+                      value={selectedAgentImageProfile?.id ?? 'يرجى اختيار التكوين'}
                       disabled={isPresetAgentFieldLocked('imageProfileId')}
                       onChange={(value) => commitSettings({ ...draft, agentImageProfileId: String(value) })}
                       options={agentImageProfileOptions}
@@ -153,7 +153,7 @@ export default function AgentSettingsTab({
                     />
                   ) : (
                     <div className="w-full rounded-xl border border-transparent bg-fill px-3 py-1.5 text-center text-xs text-fg-body transition-all duration-200">
-                      没有可用配置
+                      لا توجد تكوينات متاحة
                     </div>
                   )}
                 </div>
@@ -165,11 +165,11 @@ export default function AgentSettingsTab({
       )}
 
       <SettingRow
-        label="最大工具调用轮数"
+        label="الحد الأقصى لعدد جولات استدعاء الأدوات"
         control={(
           <div className="w-20 shrink-0">
             <BoundedNumberInput
-              label="最大工具调用轮数"
+              label="الحد الأقصى لعدد جولات استدعاء الأدوات"
               value={draft.agentMaxToolRounds}
               min={1}
               max={50}
@@ -183,12 +183,12 @@ export default function AgentSettingsTab({
       />
 
       <SettingRow
-        label="网络搜索"
+        label="البحث في الشبكة"
         control={(
           <Switch
             checked={draft.agentWebSearch}
             onChange={(checked) => commitSettings({ ...draft, agentWebSearch: checked })}
-            label="网络搜索"
+            label="البحث في الشبكة"
           />
         )}
         description="允许 Agent 搜索互联网或读取网页内容（需所用模型和接口支持）；可能产生额外计费。"

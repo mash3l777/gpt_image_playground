@@ -20,18 +20,18 @@ describe('parseAnnouncements', () => {
   it('保留合法字段并去掉首尾空白，条件原样保留', () => {
     expect(parseAnnouncements([{
       id: ' a ',
-      title: ' 标题 ',
+      title: ' العنوان ',
       content: '正文',
       note: ' 说明 ',
       when: { platform: 'web' },
-      action: { label: '下载', url: 'https://example.com/' },
+      action: { label: 'تنزيل', url: 'https://example.com/' },
     }])).toEqual([{
       id: 'a',
-      title: '标题',
+      title: 'العنوان',
       content: '正文',
       note: '说明',
       when: { platform: 'web' },
-      action: { label: '下载', url: 'https://example.com/' },
+      action: { label: 'تنزيل', url: 'https://example.com/' },
     }])
   })
 
@@ -54,7 +54,7 @@ describe('parseAnnouncements', () => {
   it('按钮缺少文字或地址不是 http(s) 时只去掉按钮', () => {
     expect(parseAnnouncements([
       { id: 'a', title: 't', content: '', action: { label: '', url: 'https://example.com/' } },
-      { id: 'b', title: 't', content: '', action: { label: '打开', url: 'javascript:alert(1)' } },
+      { id: 'b', title: 't', content: '', action: { label: 'فتح', url: 'javascript:alert(1)' } },
       { id: 'c', title: 't', content: '', action: 'https://example.com/' },
     ]).map((item) => item.action)).toEqual([undefined, undefined, undefined])
   })

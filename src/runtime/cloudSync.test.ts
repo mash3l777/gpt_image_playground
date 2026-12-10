@@ -150,7 +150,7 @@ describe('cloudSync end-to-end incremental sync', () => {
     useStore.setState({
       tasks: [],
       agentConversations: [],
-      favoriteCollections: [{ id: 'default', name: '默认收藏夹', createdAt: 1, updatedAt: 1 }],
+      favoriteCollections: [{ id: 'default', name: 'افتراضيالمفضلة', createdAt: 1, updatedAt: 1 }],
       defaultFavoriteCollectionId: 'default',
       settings: { ...DEFAULT_SETTINGS },
       syncConfig: TEST_SYNC_CONFIG,

@@ -104,6 +104,6 @@ export function useAutoUpdateCheck(enabled: boolean) {
   useEffect(() => {
     if (!enabled || autoChecked) return
     autoChecked = true
-    checkForUpdates().catch((err) => console.warn('检查更新失败：', err))
+    checkForUpdates().catch((err) => console.warn('فشل التحقق من التحديث: ', err))
   }, [enabled])
 }

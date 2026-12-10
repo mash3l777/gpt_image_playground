@@ -182,7 +182,7 @@ describe('buildGeminiAgentContents', () => {
       { role: 'user', content: [{ type: 'input_text', text: '第一轮画猫' }] },
       { type: 'function_call', call_id: 'hist_fc', name: 'generate_image', arguments: '{"id":"hist","prompt":"cat"}' },
       { type: 'function_call_output', call_id: 'hist_fc', output: '{"id":"hist","status":"done"}' },
-      { role: 'assistant', content: [{ type: 'output_text', text: '第一轮完成' }] },
+      { role: 'assistant', content: [{ type: 'output_text', text: 'الجولة الأولىمكتمل' }] },
       // 当前回合：step 1 缺失签名（并行两个 function_call），step 2 已有真实签名，step 3 再次缺失签名
       { role: 'user', content: [{ type: 'input_text', text: '第二轮画多只狗' }] },
       { type: 'function_call', call_id: 'cur_fc_1', name: 'generate_image', arguments: '{"id":"d1","prompt":"dog 1"}' },
@@ -555,7 +555,7 @@ describe('callGeminiAgentApi', () => {
       candidates: [{
         content: {
           role: 'model',
-          parts: [{ text: '参考资料：https://already.example.com' }],
+          parts: [{ text: 'مراجع:https://already.example.com' }],
         },
         groundingMetadata: {
           webSearchQueries: ['example'],
@@ -578,7 +578,7 @@ describe('callGeminiAgentApi', () => {
       status: 'completed',
       action: { type: 'search' },
     })
-    expect(result.text).toBe('参考资料：https://already.example.com\n\n来源：[Extra Source](https://extra.example.com)')
+    expect(result.text).toBe('مراجع:https://already.example.com\\n\\nالمصدر:[Extra Source](https://extra.example.com)')
     const messageItem = (result.outputItems ?? []).find((item) => item.type === 'message')
     expect(messageItem?.content?.[0].annotations).toEqual([
       { type: 'url_citation', url: 'https://extra.example.com', title: 'Extra Source' },
@@ -603,7 +603,7 @@ describe('callGeminiAgentApi', () => {
       settings: { ...DEFAULT_SETTINGS, agentApiConfigMode: 'hybrid' },
       profile: createGeminiProfile({ streamImages: false }),
       input: 'hello',
-    })).rejects.toThrow('Gemini 请求被拦截：SAFETY')
+    })).rejects.toThrow('تم اعتراض طلب Gemini: SAFETY')
 
     await expect(callGeminiAgentApi({
       settings: { ...DEFAULT_SETTINGS, agentApiConfigMode: 'hybrid' },
@@ -652,7 +652,7 @@ describe('callGeminiAgentApi', () => {
     expect(body.generationConfig).toEqual({ thinkingConfig: { thinkingLevel: 'MEDIUM' } })
     expect(title).toBe('橘猫赛博头像')
 
-    await expect(callGeminiAgentTitleApi({ profile, prompt: 'invalid' })).rejects.toThrow('Agent 标题接口返回格式无效')
+    await expect(callGeminiAgentTitleApi({ profile, prompt: 'invalid' })).rejects.toThrow('تنسيق غير صالح من واجهة توليد عنوان الوكيل')
 
     const abortController = new AbortController()
     const pending = callGeminiAgentTitleApi({ profile, prompt: 'abort me', signal: abortController.signal })

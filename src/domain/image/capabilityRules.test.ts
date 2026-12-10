@@ -29,7 +29,7 @@ describe('模型能力规则', () => {
   it('缺省的上下文字段不匹配 false，遮罩的开关值可分别限制', () => {
     const rules: ImageCapabilityRule[] = [{ when: { google_search: false }, params: { mask: { allowed: [true] } } }]
     expect(evaluateImageCapabilities(rules, data).validate()).toBeUndefined()
-    expect(evaluateImageCapabilities(rules, { ...data, google_search: false }).validate()).toBe('当前接口需要遮罩')
+    expect(evaluateImageCapabilities(rules, { ...data, google_search: false }).validate()).toBe('يتطلب قناعًا')
     expect(evaluateImageCapabilities([{ params: { mask: false } }], data).validate()).toBeUndefined()
   })
 
@@ -89,30 +89,30 @@ describe('模型能力规则', () => {
 
   it('提交回落适用于任意参数，其他规则仍可阻止提交', () => {
     const result = evaluateImageCapabilities([
-      { allowSubmissionFallback: true, params: { quality: { allowed: ['auto'] }, n: { max: 1 }, mask: false }, reason: '使用默认值' },
+      { allowSubmissionFallback: true, params: { quality: { allowed: ['auto'] }, n: { max: 1 }, mask: false }, reason: 'استخدام القيمة الافتراضية' },
       { params: { n: { max: 3 } }, reason: '最多三张' },
     ], { n: 2 })
-    expect(result.validate()).toBe('使用默认值')
+    expect(result.validate()).toBe('استخدام القيمة الافتراضية')
     for (const [key, value] of [['quality', 'high'], ['n', 2], ['mask', true]] as const) {
-      expect(result.valueReason(key, value)).toBe('使用默认值')
+      expect(result.valueReason(key, value)).toBe('استخدام القيمة الافتراضية')
       expect(result.valueReason(key, value, true)).toBeUndefined()
     }
     expect(result.valueReason('n', 4, true)).toBe('最多三张')
     expect(result.maxOutputImages).toBe(1)
-    expect(result.disabledReason('mask')).toBe('使用默认值')
+    expect(result.disabledReason('mask')).toBe('استخدام القيمة الافتراضية')
   })
 
   it('禁用格式、单张输出、空参考图和关闭遮罩时允许提交', () => {
     const result = evaluateImageCapabilities([{ params: { output_format: false, n: false, input_image_count: false, mask: false } }],
       { output_format: 'webp', n: 1, input_image_count: 0, mask: false })
     expect(result.validate()).toBeUndefined()
-    expect(result.disabledReason('output_format')).toBe('当前接口不支持参数 output_format')
+    expect(result.disabledReason('output_format')).toBe('الواجهة الحالية لا تدعم المعلمة output_format')
     expect(result.range('n', 1, 5)).toEqual({ allowedValues: [] })
     expect(result.range('input_image_count', 0, 5)).toEqual({ min: 0, max: 0 })
     expect(result.maxInputImages).toBe(0)
     expect(result.maxOutputImages).toBe(1)
     for (const [key, value] of [['mask', true], ['n', 2], ['input_image_count', 1]] as const) {
-      expect(result.valueReason(key, value)).toBe(`当前接口不支持参数 ${key}`)
+      expect(result.valueReason(key, value)).toBe(`الواجهة الحالية لا تدعم المعلمة ${key}`)
     }
   })
 
@@ -121,7 +121,7 @@ describe('模型能力规则', () => {
     const result = evaluateImageCapabilities(rules, { input_image_count: 3, output_format: 'svg', mask: true })
     expect(result.maxInputImages).toBe(2)
     expect(result.validate()).toBe('当前模型最多支持 2 张参考图')
-    expect(result.valueReason('mask', true)).toBe('当前接口不支持遮罩编辑')
+    expect(result.valueReason('mask', true)).toBe('لا يدعم تحرير القناع')
     expect(result.valueReason('output_format', 'svg')).toBe('当前接口不支持 SVG 输出')
     const required = evaluateImageCapabilities([{ params: { n: false } }, { params: { n: { required: true } } }], { n: 1 })
     expect(required.valueReason('n', null)).toBe('当前接口需要参数 n')
@@ -204,10 +204,10 @@ describe('自定义规则 JSON 校验', () => {
 
 describe('自定义服务商模板', () => {
   const profile: ApiProfile = {
-    id: 'example', name: '示例', provider: 'example', baseUrl: '', apiKey: '', model: 'example-image',
+    id: 'example', name: 'مثال', provider: 'example', baseUrl: '', apiKey: '', model: 'example-image',
     timeout: 60, apiMode: 'images', codexCli: false, apiProxy: false, transparentBackgroundMethod: 'local',
   }
-  const provider: CustomProviderDefinition = { id: 'example', name: '示例', submit: { path: '/generate' } }
+  const provider: CustomProviderDefinition = { id: 'example', name: 'مثال', submit: { path: '/generate' } }
 
   it('路径忽略空段，仅数组下标忽略前导零', () => {
     const data = { images: [null, { url: 'second' }], keyed: { '01': 'key' } }

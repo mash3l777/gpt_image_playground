@@ -75,9 +75,9 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
       // 手动检查只复用一分钟内的缓存；有新版本时直接打开更新弹窗（即使该版本已被忽略）
       const next = await checkForUpdates(MANUAL_CHECK_MIN_INTERVAL_MS)
       if (next && compareVersions(next.version, __APP_VERSION__) > 0) setUpdateModalOpen(true)
-      else showToast('已是最新版本', 'success')
+      else showToast('أحدث إصدار', 'success')
     } catch (err) {
-      showToast(`检查更新失败：${err instanceof Error ? err.message : String(err)}`, 'error')
+      showToast(`فشل التحقق من التحديث: ${err instanceof Error ? err.message : String(err)}`, 'error')
     } finally {
       setChecking(false)
     }
@@ -89,7 +89,7 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
   ) : checkError ? (
     <span className="shrink-0 text-xs text-tone-red">检查失败</span>
   ) : latest ? (
-    <span className="shrink-0 text-xs text-fg-muted">已是最新版本</span>
+    <span className="shrink-0 text-xs text-fg-muted">أحدث إصدار</span>
   ) : null
 
   return (
@@ -171,7 +171,7 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
             highlight
             icon={<RefreshIcon className="h-4 w-4" />}
             title="发现新版本"
-            subtitle={`当前版本 v${__APP_VERSION__}`}
+            subtitle={`الإصدار الحالي v${__APP_VERSION__}`}
             onClick={() => setUpdateModalOpen(true)}
             right={(
               <span className="flex shrink-0 items-center gap-1">
@@ -183,8 +183,8 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
         ) : (
           <AboutRow
             icon={<RefreshIcon className={`h-4 w-4 ${checking ? 'animate-spin' : ''}`} />}
-            title="检查更新"
-            subtitle={checkError && !checking ? checkError : `当前版本 v${__APP_VERSION__}`}
+            title="التحقق من التحديث"
+            subtitle={checkError && !checking ? checkError : `الإصدار الحالي v${__APP_VERSION__}`}
             onClick={() => void handleCheck()}
             disabled={checking}
             right={checkStatus}
@@ -192,26 +192,26 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
         )}
         <AboutRow
           icon={<HistoryIcon className="h-4 w-4" />}
-          title="更新日志"
+          title="سجل التغييرات"
           onClick={() => setUpdateModalOpen(true)}
           right={CHEVRON}
         />
       </AboutCard>
 
-      <AboutCard icon={<HeartIcon className="h-4 w-4" />} title="支持与反馈">
+      <AboutCard icon={<HeartIcon className="h-4 w-4" />} title="الدعم والملاحظات">
         <AboutRow
           icon={(
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
             </svg>
           )}
-          title="反馈问题"
+          title="الإبلاغ عن مشكلة"
           href="https://github.com/CookSleep/gpt_image_playground/issues"
           right={EXTERNAL}
         />
         <AboutRow
           icon={<HeartIcon className="h-4 w-4" />}
-          title="赞助作者"
+          title="دعم المطوّر"
           href="https://www.ifdian.net/a/cooksleep"
           right={EXTERNAL}
         />
@@ -224,8 +224,8 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
             </svg>
           )}
-          title="开源协议"
-          subtitle="本软件以 MIT 协议开源"
+          title="رخصة المصدر المفتوح"
+          subtitle="هذا البرنامج مفتوح المصدر بموجب رخصة MIT"
           href={LICENSE_URL}
           right={EXTERNAL}
         />
@@ -235,8 +235,8 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
           )}
-          title="第三方许可"
-          subtitle="本软件使用的字体与依赖库的许可"
+          title="ترخ الطرف الثالث"
+          subtitle="تراخ الخطوط ومكتبات الاعتماديات المستخدمة"
           onClick={onOpenFontLicenses}
           right={CHEVRON}
         />

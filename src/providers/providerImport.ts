@@ -29,7 +29,7 @@ export function normalizeDeploymentProfileEntries(input: unknown, customProvider
     const label = name ? `「${name}」` : ''
     const id = typeof record.id === 'string' ? record.id.trim() : ''
     if (typeof record.provider !== 'string' || (!BUILT_IN_PROVIDER_IDS.has(record.provider) && !customProviderIds.has(record.provider))) {
-      throw new Error(`API 配置${label || (id ? `「${id}」` : '')}引用了不存在的自定义服务商「${record.provider ?? ''}」`)
+      throw new Error(`تكوين API${label || (id ? `「${id}」` : '')}يشير إلى مزود خدمة مخصص غير موجود「${record.provider ?? ''}」`)
     }
     if (id && usedIds.has(id)) throw new Error(`API 配置${label}的 id「${id}」重复`)
     if (id) usedIds.add(id)
@@ -72,8 +72,8 @@ export function normalizePresetAgent(value: unknown, profiles: ApiProfile[]): Pr
     const textProfile = profiles.find((p) => p.id === value.textProfileId)
     if (!textProfile || !hasSupportedAgentTextModel(textProfile, mode)) {
       throw new Error(mode === 'hybrid'
-        ? `agent.textProfileId「${value.textProfileId}」必须引用包含文本模型的 Responses API、Google 或 New API 配置`
-        : `agent.textProfileId「${value.textProfileId}」必须引用包含文本模型的 Responses API 配置`)
+        ? `agent.textProfileId「${value.textProfileId}」يجب أن يشير إلى تكوين Responses API أو Google أو New API يتضمن نموذجًا نصيًا`
+        : `agent.textProfileId「${value.textProfileId}」يجب أن يشير إلى تكوين Responses API يتضمن نموذجًا نصيًا`)
     }
   }
   if (value.imageProfileId !== undefined && !profiles.some((p) => p.id === value.imageProfileId)) {
@@ -91,12 +91,12 @@ function validateImportedProfileModels(profile: ApiProfile, customProvider: Cust
   if (!warnings.length) return
   const label = profile.name.trim() ? `「${profile.name.trim()}」` : ''
   const firstField = warnings[0].field
-  const fieldName = firstField === 'imageGenerationModel' ? '图像模型' : firstField === 'svgModel' ? 'SVG 编写模型' : '模型'
+  const fieldName = firstField === 'imageGenerationModel' ? 'نموذج الصور' : firstField === 'svgModel' ? 'نموذج كتابة SVG' : 'النموذج'
   const detail = warnings
     .filter((item) => item.field === firstField)
     .map((item) => `${item.model}（${item.reason}）`)
     .join('、')
-  throw new Error(`API 配置${label}包含不支持的${fieldName}：${detail}`)
+  throw new Error(`تكوين API${label}يتضمن ${fieldName} غير مدعوم：${detail}`)
 }
 
 function stripMarkdownCodeFence(text: string): string {

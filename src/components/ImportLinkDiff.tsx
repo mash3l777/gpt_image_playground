@@ -74,7 +74,7 @@ export default function ImportLinkDiff({ desc }: { desc: ReturnType<typeof descr
           </div>
           {group.warnings && group.warnings.length > 0 && (
             <div className="mt-2.5 rounded-xl bg-amber-500/[0.1] px-2.5 py-2 text-xs leading-relaxed text-amber-700 dark:bg-amber-500/[0.14] dark:text-amber-400/90">
-              <div className="font-medium">包含不支持的模型：</div>
+              <div className="font-medium">يتضمن نماذج غير مدعومة:</div>
               <ul className="mt-1 space-y-1">
                 {group.warnings.map((warning, warningIdx) => (
                   <li key={`${warning.label}-${warning.model}-${warningIdx}`} className="break-all">

@@ -324,7 +324,7 @@ export function normalizeCustomProviderDefinition(input: unknown, usedIds = new 
   const template = record.template == null ? 'http-image' : isCustomProviderTemplate(record.template) ? record.template : null
   if (!template || !isRecord(record.submit)) return null
 
-  const rawName = typeof record.name === 'string' && record.name.trim() ? record.name.trim() : '自定义服务商'
+  const rawName = typeof record.name === 'string' && record.name.trim() ? record.name.trim() : 'مزود خدمة مخصص'
   const id = explicitId && !usedIds.has(explicitId)
     ? explicitId
     : createCustomProviderId(rawName, reservedIds)

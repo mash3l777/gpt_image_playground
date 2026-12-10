@@ -7,7 +7,7 @@ import { useStore } from '../../store'
 import CustomProviderModal from './CustomProviderModal'
 
 const initial = useStore.getState()
-const provider = { id: 'example', name: '示例', submit: { path: 'generate' } }
+const provider = { id: 'example', name: 'مثال', submit: { path: 'generate' } }
 const readText = vi.fn<() => Promise<string>>()
 let root: Root
 let layer: HTMLDivElement
@@ -40,8 +40,8 @@ async function click(label: string) {
 }
 
 it.each([
-  ['创建并使用', null, '无法创建自定义服务商'],
-  ['保存修改', provider, '无法保存自定义服务商'],
+  ['إنشاء واستخدام', null, '无法创建自定义服务商'],
+  ['حفظ التعديلات', provider, '无法保存自定义服务商'],
 ] as const)('手动编辑无效 Manifest 后点击「%s」显示错误原因', async (button, editing, title) => {
   render(editing)
   const field = layer.querySelector('textarea')!
@@ -51,7 +51,7 @@ it.each([
   })
   await click(button)
   expect(useStore.getState().confirmDialog).toMatchObject({
-    title, message: '自定义服务商配置无效。', icon: 'error', confirmText: '我知道了', showCancel: false,
+    title, message: '自定义服务商配置无效。', icon: 'error', confirmText: 'فهمت', showCancel: false,
   })
   expect(useStore.getState().showToast).not.toHaveBeenCalled()
 })
@@ -65,7 +65,7 @@ it.each([
   readText.mockResolvedValueOnce(json)
   await click('从剪贴板粘贴并导入')
   expect(useStore.getState().confirmDialog).toMatchObject({
-    title: '无法导入自定义服务商', message, icon: 'error', confirmText: '我知道了', showCancel: false,
+    title: '无法导入自定义服务商', message, icon: 'error', confirmText: 'فهمت', showCancel: false,
   })
   expect(useStore.getState().showToast).not.toHaveBeenCalled()
 })

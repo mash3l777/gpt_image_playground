@@ -70,7 +70,7 @@ const task = (id: string, outputImages: string[], inputImageIds: string[] = []):
   elapsed: 200,
 })
 
-describe('exportImages（客户端）', () => {
+describe('exportImages（العميل）', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })

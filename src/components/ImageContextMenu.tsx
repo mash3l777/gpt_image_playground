@@ -100,10 +100,10 @@ export default function ImageContextMenu() {
     setMenuInfo(null)
     try {
       await copyImageSourceToClipboard(getOriginalImageSrc())
-      showToast('图片已复制', 'success')
+      showToast('تم نسخ الصورة', 'success')
     } catch (err) {
       console.error(err)
-      showToast(getClipboardFailureMessage('复制失败', err), 'error')
+      showToast(getClipboardFailureMessage('فشل النسخ', err), 'error')
     }
   }
 
@@ -129,7 +129,7 @@ export default function ImageContextMenu() {
       }
 
       const result = await downloadImageIds([imageId || src], fileNameBase)
-      notifyDownloadResult(result, showToast, '下载成功')
+      notifyDownloadResult(result, showToast, 'تم التنزيل بنجاح')
     } catch (err) {
       console.error(err)
       showToast(getDownloadErrorMessage(err), 'error')
@@ -177,7 +177,7 @@ export default function ImageContextMenu() {
       setDetailTaskId(null)
       setLightboxImageId(null)
       setMaskEditorImageId(null)
-      showToast('已加入参考图', 'success')
+      showToast('أُضيفت إلى الصور المرجعية', 'success')
     } catch (err) {
       console.error(err)
       showToast(`加入参考图失败：${err instanceof Error ? err.message : String(err)}`, 'error')
@@ -212,7 +212,7 @@ export default function ImageContextMenu() {
           className="w-full px-4 py-2 text-left text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
         >
           <CopyIcon className="w-4 h-4 flex-shrink-0" />
-          复制
+          نسخ
         </button>
       )}
       <button
@@ -220,7 +220,7 @@ export default function ImageContextMenu() {
         className="w-full px-4 py-2 text-left text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
       >
         <DownloadIcon className="w-4 h-4 flex-shrink-0" />
-        下载
+        تنزيل
       </button>
       {showDownloadAll && (
         <button
@@ -228,7 +228,7 @@ export default function ImageContextMenu() {
           className="w-full px-4 py-2 text-left text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
         >
           <DownloadIcon className="w-4 h-4 flex-shrink-0" />
-          下载全部
+          تنزيل الكل
         </button>
       )}
       <button
@@ -236,7 +236,7 @@ export default function ImageContextMenu() {
         className="w-full px-4 py-2 text-left text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
       >
         <EditIcon className="w-4 h-4 flex-shrink-0" />
-        编辑
+        تعديل
       </button>
     </div>,
     menuInfo.layer,

@@ -125,7 +125,7 @@ export default function CustomProviderModal({
 
       const provider = imported.customProviders[0]
       setJson(serializeCustomProviderManifest(provider))
-      showToast('JSON 配置已导入', 'success')
+      showToast('JSON تم استيراد التكوين', 'success')
     } catch (err) {
       if (isRecord(err) && err.name === 'NotAllowedError') {
         showToast('无法读取剪贴板，请允许浏览器访问剪贴板，或直接粘贴到输入框中', 'error')
@@ -144,14 +144,14 @@ export default function CustomProviderModal({
       <div className="relative z-10 w-full max-w-md modal-panel p-5 animate-modal-in flex flex-col h-[85vh] sm:h-[680px] max-h-[90vh] overflow-hidden">
         <div className="mb-5 flex items-center justify-between gap-4 shrink-0">
           <h3 className="text-base font-bold text-fg">
-            {provider ? '编辑自定义服务商' : '创建自定义服务商'}
+            {provider ? 'تعديلمزود خدمة مخصص' : 'إنشاء مزود خدمة مخصص'}
           </h3>
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onClose}
               className="modal-close"
-              aria-label="关闭"
+              aria-label="إغلاق"
             >
               <CloseIcon className="h-5 w-5" />
             </button>
@@ -189,7 +189,7 @@ export default function CustomProviderModal({
                 {isImportingJson ? (
                   <>
                     <SpinnerIcon className="w-3.5 h-3.5 animate-spin" />
-                    导入中...
+                    جارٍ الاستيراد...
                   </>
                 ) : (
                   '从剪贴板粘贴并导入'
@@ -215,14 +215,14 @@ export default function CustomProviderModal({
             onClick={onClose}
             className="btn-secondary rounded-xl px-4 py-2 text-sm"
           >
-            取消
+            إلغاء
           </button>
           <button
             type="button"
             onClick={saveCustomProvider}
             className="rounded-xl btn-primary px-4 py-2 text-sm font-medium transition"
           >
-            {provider ? '保存修改' : '创建并使用'}
+            {provider ? 'حفظ التعديلات' : 'إنشاء واستخدام'}
           </button>
         </div>
       </div>

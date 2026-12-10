@@ -124,7 +124,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
   const handleSyncNow = async () => {
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
     if (hasRunningOperations) {
-      showToast('有任务正在进行，完成或停止后再同步', 'error')
+      showToast('توجد مهمة قيد التنفيذ؛ أكملها أو أوقفها قبل المزامنة', 'error')
       return
     }
     onBeforeSync?.()
@@ -142,36 +142,36 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
         </div>
 
         <SettingRow
-          label="启用云同步"
+          label="تفعيل المزامنة السحابية"
           control={(
             <Switch
               checked={syncConfig.enabled}
               onChange={(checked) => updateConfig({ enabled: checked })}
-              label="启用云同步"
+              label="تفعيل المزامنة السحابية"
             />
           )}
           description="开启后会在顶栏显示同步入口，通过 S3 兼容存储或 WebDAV 在多台设备间增量同步数据。"
         />
 
         <SettingRow
-          label="启动时自动同步"
+          label="المزامنة التلقائية عند البدء"
           control={(
             <Switch
               checked={syncConfig.autoSyncOnStartup}
               onChange={(checked) => updateConfig({ autoSyncOnStartup: checked })}
               disabled={!syncConfig.enabled}
-              label="启动时自动同步"
+              label="المزامنة التلقائية عند البدء"
             />
           )}
           description="关闭时仅在手动点击同步按钮后执行同步。"
         />
 
         <SettingRow
-          label="传输并发数"
+          label="عدد العمليات المتوازية"
           control={(
             <div className="w-20 shrink-0">
               <BoundedNumberInput
-                label="传输并发数"
+                label="عدد العمليات المتوازية"
                 value={syncConfig.concurrency}
                 min={MIN_SYNC_CONCURRENCY}
                 max={MAX_SYNC_CONCURRENCY}
@@ -191,13 +191,13 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
               <Checkbox
                 checked={syncConfig.syncSettings}
                 onChange={(checked) => updateConfig({ syncSettings: checked })}
-                label="包含配置"
+                label="تضمين التكوين"
               />
             )}
             <Checkbox
               checked={syncConfig.syncTasks}
               onChange={(checked) => updateConfig({ syncTasks: checked })}
-              label="包含任务和图片"
+              label="تضمين المهام والصور"
             />
           </div>
         </div>
@@ -421,7 +421,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                 测试中…
               </>
             ) : (
-              '测试连接'
+              'اختبار الاتصال'
             )}
           </button>
           <button
@@ -436,7 +436,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                 同步中…
               </>
             ) : (
-              '立即同步'
+              'مزامنة الآن'
             )}
           </button>
         </div>
@@ -445,7 +445,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
       <section className={`${SETTING_CARD_CLASS} space-y-4`}>
         <div className="mb-1 flex items-center gap-2">
           <SparklesIcon className="h-4 w-4 text-fg-body" />
-          <h4 className="text-sm font-bold text-fg">清理云端未引用图片</h4>
+          <h4 className="text-sm font-bold text-fg">تنظيف الصور غير المستخدمة في السحابة</h4>
         </div>
         <p className="text-xs leading-relaxed text-fg-muted">同步删除历史记录时会自动清理不再被引用的云端原图，此操作可手动扫描并清除因中断残留的孤立图片</p>
         <button
@@ -453,7 +453,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
           onClick={() => {
             if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
             setConfirmDialog({
-              title: '清理云端未引用图片',
+              title: 'تنظيف الصور غير المستخدمة في السحابة',
               message: '将扫描云端历史记录并清理不再被引用的孤立原图和临时文件。',
               confirmText: '开始清理',
               action: () => void cleanupUnusedCloudImages({ configOverride: useStore.getState().syncConfig }),
@@ -469,7 +469,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
       <section className={`${SETTING_DANGER_CARD_CLASS} space-y-4`}>
         <div className="mb-1 flex items-center gap-2">
           <TrashIcon className="h-4 w-4 text-tone-red" />
-          <h4 className="text-sm font-bold text-tone-red">清空云端数据</h4>
+          <h4 className="text-sm font-bold text-tone-red">مسح بيانات السحابة</h4>
         </div>
         <p className="text-xs leading-relaxed text-tone-red/70">删除当前云端存储目录下的全部同步数据，不影响本机已保存的数据</p>
         <button
@@ -477,9 +477,9 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
           onClick={() => {
             if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
             setConfirmDialog({
-              title: '清空云端数据',
+              title: 'مسح بيانات السحابة',
               message: '确定要删除当前云端存储目录下的全部同步数据吗？此操作不可恢复，不会删除本机已保存的数据。',
-              confirmText: '确认清空',
+              confirmText: 'تأكيدمسح',
               tone: 'danger',
               action: () => void clearCloudSyncData({ configOverride: useStore.getState().syncConfig }),
             })
@@ -487,7 +487,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
           disabled={!canOperate || syncStatus.syncing}
           className={SETTING_BLOCK_DANGER_BUTTON_CLASS}
         >
-          清空云端数据
+          مسح بيانات السحابة
         </button>
       </section>
     </div>

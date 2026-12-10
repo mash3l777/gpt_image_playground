@@ -58,7 +58,7 @@ export function getClipboardFailureMessage(fallback: string, err: unknown) {
   }
 
   if (err instanceof Error && err.message.startsWith('当前浏览器不支持')) {
-    return `复制失败：${err.message}`
+    return `فشل النسخ：${err.message}`
   }
 
   return fallback

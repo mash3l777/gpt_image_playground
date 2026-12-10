@@ -7,8 +7,8 @@ import { deleteFavoriteCollection, useStore } from '../store'
 import { resetStoreTestState, task } from '../test/storeTestHarness'
 
 describe('favorite collection deletion', () => {
-  const collectionA = { id: 'collection-a', name: '收藏夹 A', createdAt: 1, updatedAt: 1 }
-  const collectionB = { id: 'collection-b', name: '收藏夹 B', createdAt: 1, updatedAt: 1 }
+  const collectionA = { id: 'collection-a', name: 'المفضلة A', createdAt: 1, updatedAt: 1 }
+  const collectionB = { id: 'collection-b', name: 'المفضلة B', createdAt: 1, updatedAt: 1 }
 
   beforeEach(async () => {
     await resetStoreTestState({

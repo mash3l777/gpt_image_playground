@@ -86,7 +86,7 @@ describe('内置服务商', () => {
   })
 })
 
-describe('自定义服务商', () => {
+describe('مزود خدمة مخصص', () => {
   const definition: CustomProviderDefinition = { id: 'custom-example', name: 'Example', submit: { path: 'image' } }
 
   it('按当前 Manifest 提供代理、模型列表和恢复能力', async () => {

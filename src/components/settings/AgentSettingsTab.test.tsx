@@ -62,7 +62,7 @@ describe('AgentSettingsTab', () => {
     }
     const hybridHtml = renderToStaticMarkup(<AgentSettingsTab draft={hybridDraft} commitSettings={vi.fn()} />)
     expect(hybridHtml).toContain('切换为「混合」模式，由文本模型驱动任意图像模型')
-    expect(hybridHtml).toContain('支持 Responses API、Google 或 New API 的文本模型配置')
+    expect(hybridHtml).toContain('تكوين نموذج نصي يدعم Responses API أو Google أو New API')
     expect(hybridHtml).toContain('允许 Agent 搜索互联网或读取网页内容（需所用模型和接口支持）')
     expect(hybridHtml).toContain('Google 文本 · Google · gemini-3-pro')
     expect(hybridHtml).toContain('fal 图像 · fal.ai · google/nano-banana-2.1')
@@ -81,8 +81,8 @@ describe('AgentSettingsTab', () => {
       agentApiConfigMode: 'native',
     })
     const nativeHtml = renderToStaticMarkup(<AgentSettingsTab draft={nativeDraft} commitSettings={vi.fn()} />)
-    expect(nativeHtml).toContain('仅支持 Responses API 配置')
-    expect(nativeHtml).toContain('没有可用配置')
+    expect(nativeHtml).toContain('يدعم تكوين Responses API فقط')
+    expect(nativeHtml).toContain('لا توجد تكوينات متاحة')
   })
 
   it('从关闭切换到混合模式时自动选中可用的 Gemini 文本配置', () => {
@@ -104,7 +104,7 @@ describe('AgentSettingsTab', () => {
     })
     const trigger = container.querySelector<HTMLElement>('.cursor-pointer')!
     act(() => trigger.click())
-    const hybridOption = Array.from(container.querySelectorAll('span')).find((el) => el.textContent === '混合')!
+    const hybridOption = Array.from(container.querySelectorAll('span')).find((el) => el.textContent === 'مختلط')!
     act(() => hybridOption.click())
     expect(commitSettings).toHaveBeenCalledWith(expect.objectContaining({
       agentApiConfigMode: 'hybrid',
@@ -151,7 +151,7 @@ describe('AgentSettingsTab', () => {
     }
     act(() => { root.render(<AgentSettingsTab draft={draftWithoutResp} commitSettings={commitEmpty} />) })
     act(() => { container.querySelector<HTMLElement>('.cursor-pointer')!.click() })
-    act(() => { Array.from(container.querySelectorAll('span')).find((el) => el.textContent === '原生')!.click() })
+    act(() => { Array.from(container.querySelectorAll('span')).find((el) => el.textContent === 'أصلي')!.click() })
     expect(commitEmpty).toHaveBeenCalledWith(expect.objectContaining({
       agentApiConfigMode: 'native',
       agentTextProfileId: null,
@@ -160,7 +160,7 @@ describe('AgentSettingsTab', () => {
     // 场景 1.5：同配置混放文本与图像模型，以及包含旧模型时，文本与图像下拉分别显示实际会选用的受支持模型
     const mixedGoogle = createDefaultOpenAIProfile({
       id: 'mixed-google',
-      name: 'Google 混合',
+      name: 'Google مختلط',
       provider: 'google',
       apiKey: 'AIza-key',
       model: 'gemini-2.5-pro, gemini-4-hydrogen, gemini-nano-banana-3',
@@ -174,8 +174,8 @@ describe('AgentSettingsTab', () => {
       agentImageProfileId: mixedGoogle.id,
     })
     act(() => { root.render(<AgentSettingsTab draft={draftMixed} commitSettings={vi.fn()} />) })
-    expect(container.textContent).toContain('Google 混合 · Google · gemini-4-hydrogen')
-    expect(container.textContent).toContain('Google 混合 · Google · gemini-nano-banana-3')
+    expect(container.textContent).toContain('Google مختلط · Google · gemini-4-hydrogen')
+    expect(container.textContent).toContain('Google مختلط · Google · gemini-nano-banana-3')
 
     // 场景 2：存在 Responses 配置 -> 切到 native 自动选中 openai-resp
     const commitWithResp = vi.fn()
@@ -189,7 +189,7 @@ describe('AgentSettingsTab', () => {
     }
     act(() => { root.render(<AgentSettingsTab draft={draftWithResp} commitSettings={commitWithResp} />) })
     act(() => { container.querySelector<HTMLElement>('.cursor-pointer')!.click() })
-    act(() => { Array.from(container.querySelectorAll('span')).find((el) => el.textContent === '原生')!.click() })
+    act(() => { Array.from(container.querySelectorAll('span')).find((el) => el.textContent === 'أصلي')!.click() })
     expect(commitWithResp).toHaveBeenCalledWith(expect.objectContaining({
       agentApiConfigMode: 'native',
       agentTextProfileId: 'openai-resp',

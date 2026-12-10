@@ -393,10 +393,10 @@ export async function prepareImagePipelineRequest(
     if (inputImageUrls) inputImageUrls[0] = null
     markupDataUrl = undefined
   }
-  const prefix = settings.imagePromptHints && usesNativeGeminiApi(profile) ? '生成图像：' : ''
+  const prefix = settings.imagePromptHints && usesNativeGeminiApi(profile) ? 'توليد صورة:' : ''
   const suffix = settings.imagePromptHints ? [
-    prepared.params.google_search ? '请使用 google:search 搜索相关信息。' : '',
-    prepared.params.image_search ? '请使用 google:image_search 搜索图片，作为生成图像的参考。' : '',
+    prepared.params.google_search ? 'يرجى استخدام google:search للبحث عن معلومات ذات صلة.' : '',
+    prepared.params.image_search ? 'يرجى استخدام google:image_search للبحث عن صور كمرجع لتوليد الصورة.' : '',
   ].filter(Boolean).join('\n') : ''
   opts.onPromptHintsPrepared?.(prefix || suffix ? { prefix, suffix } : undefined)
   const hintedPrompt = `${prefix ? `${prefix}\n` : ''}${opts.prompt}${suffix ? `\n${suffix}` : ''}`

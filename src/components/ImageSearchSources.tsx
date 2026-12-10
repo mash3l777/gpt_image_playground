@@ -51,7 +51,7 @@ function SourceLink({ source }: { source: ImageSearchGrounding['sources'][number
               />
             )}
             {status !== 'loaded' && (
-              <span className="absolute text-gray-400">{status === 'error' ? '预览加载失败' : '加载中'}</span>
+              <span className="absolute text-gray-400">{status === 'error' ? 'فشل تحميل المعاينة' : 'جارٍ التحميل'}</span>
             )}
           </div>
           <div className="mt-1.5 truncate text-gray-300">{source.domain || source.title}</div>

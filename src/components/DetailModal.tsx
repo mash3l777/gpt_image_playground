@@ -115,8 +115,8 @@ export default function DetailModal() {
   const handleDelete = () => {
     setDetailTaskId(null)
     setConfirmDialog({
-      title: '删除任务',
-      message: '确定要删除这个任务吗？关联的图片资源也会被清理（如果没有其他任务引用）。',
+      title: 'حذف المهمة',
+      message: 'هل تريد حذف هذه المهمة؟ ستُنظَّف موارد الصور المرتبطة أيضًا (إن لم تكن مستخدمة في مهام أخرى).',
       action: () => removeTask(task),
     })
   }
@@ -129,16 +129,16 @@ export default function DetailModal() {
     if (!task.prompt) return
     try {
       await copyTextToClipboard(displayedPrompt)
-      showToast('提示词已复制', 'success')
+      showToast('تم نسخ التوجيه', 'success')
     } catch (err) {
-      showToast(getClipboardFailureMessage('复制提示词失败', err), 'error')
+      showToast(getClipboardFailureMessage('فشل نسخ التوجيه', err), 'error')
     }
   }
 
   const handleShowPromptWarning = () => {
     showCodexCliPrompt(
       true,
-      currentRevisedPrompt ? '接口返回的提示词已被改写' : '接口没有返回官方 API 会返回的部分信息',
+      currentRevisedPrompt ? 'تمت إعادة صياغة التوجيه الذي أرجعته الواجهة' : 'الواجهة لم تُرجِع بعض المعلومات التي يرجعها API الرسمي',
     )
   }
 
@@ -148,10 +148,10 @@ export default function DetailModal() {
     if (!src) return
     try {
       await copyImageSourceToClipboard(src)
-      showToast('参考图已复制', 'success')
+      showToast('تم نسخ الصورة المرجعية', 'success')
     } catch (err) {
       console.error(err)
-      showToast(getClipboardFailureMessage('复制参考图失败', err), 'error')
+      showToast(getClipboardFailureMessage('فشل نسخ الصورة المرجعية', err), 'error')
     }
   }
 
@@ -170,7 +170,7 @@ export default function DetailModal() {
           <button
             onClick={() => setDetailTaskId(null)}
             className="modal-close"
-            aria-label="关闭"
+            aria-label="إغلاق"
           >
             <CloseIcon className="w-6 h-6" />
           </button>
@@ -196,7 +196,7 @@ export default function DetailModal() {
           <button
             onClick={() => setDetailTaskId(null)}
             className="modal-close absolute top-3 right-3 hidden z-10 md:block"
-            aria-label="关闭"
+            aria-label="إغلاق"
           >
             <CloseIcon className="w-5 h-5" />
           </button>
@@ -204,11 +204,11 @@ export default function DetailModal() {
           <div data-selectable-text className="flex-1">
             <div className="flex items-center gap-1.5 mb-2">
               <h3 className="text-xs font-medium text-fg-faint uppercase tracking-wider">
-                输入内容
+                مدخلات
               </h3>
               {task.prompt && !showPendingPrompt && (
                 <TooltipButton
-                  tooltip="复制提示词"
+                  tooltip="نسخ التوجيه"
                   onClick={handleCopyPrompt}
                   className="p-1 rounded text-fg-faint hover:bg-fill transition"
                 >
@@ -221,7 +221,7 @@ export default function DetailModal() {
                     type="button"
                     className="p-1 rounded text-amber-500 hover:bg-tint-amber dark:text-yellow-300 transition"
                     onClick={handleShowPromptWarning}
-                    aria-label="提示词已被改写"
+                    aria-label="تمت إعادة صياغة التوجيه"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
@@ -232,12 +232,12 @@ export default function DetailModal() {
             </div>
             {showPendingPrompt ? (
               <div className="mb-4 leading-relaxed">
-                <p className="text-sm text-fg-body">正在生成……</p>
-                <p className="mt-1 text-xs text-fg-muted">输入内容将在响应完成时接收</p>
+                <p className="text-sm text-fg-body">جارٍ التوليد……</p>
+                <p className="mt-1 text-xs text-fg-muted">ستُستلم المدخلات عند اكتمال الاستجابة</p>
               </div>
             ) : (
               <p className="text-sm text-fg-body leading-relaxed whitespace-pre-wrap mb-4">
-                {displayedPrompt || '(无提示词)'}
+                {displayedPrompt || '(بدون توجيه)'}
               </p>
             )}
             {showRevisedPrompt && currentRevisedPrompt && (
@@ -254,11 +254,11 @@ export default function DetailModal() {
               <div className="mb-4">
                 <div className="flex items-center gap-1.5 mb-2">
                   <h3 className="text-xs font-medium text-fg-faint uppercase tracking-wider">
-                    参考图
+                    الصورة المرجعية
                   </h3>
                   {allInputImageIds.length > 0 && (
                     <TooltipButton
-                      tooltip="复制参考图"
+                      tooltip="نسخ الصورة المرجعية"
                       onClick={handleCopyInputImage}
                       className="p-1 rounded text-fg-faint hover:bg-fill transition"
                     >
@@ -304,7 +304,7 @@ export default function DetailModal() {
                 )}
                 {isAgentTask && (
                   <div className={`${allInputImageIds.length > 0 ? 'mt-2 ' : ''}text-xs text-fg-muted`}>
-                    {allInputImageIds.length > 0 ? '由模型自主选择，可能包含其他图片' : '由模型自主选择'}
+                    {allInputImageIds.length > 0 ? 'يختارها النموذج تلقائيًا، وقد تشمل صورًا أخرى' : 'يختارها النموذج تلقائيًا'}
                   </div>
                 )}
               </div>
@@ -323,7 +323,7 @@ export default function DetailModal() {
                     type="button"
                     {...retriedAtTooltip.handlers}
                     className="inline-flex text-fg-faint transition hover:text-fg-secondary"
-                    aria-label="查看重试时间"
+                    aria-label="عرض وقت إعادة المحاولة"
                   >
                     <InfoCircleIcon className="h-3.5 w-3.5" />
                   </button>
@@ -339,8 +339,8 @@ export default function DetailModal() {
             {isTauri && (
               <div className="mb-2 space-y-0.5 text-xs leading-5 text-fg-faint">
                 {[
-                  { label: '任务 ID', id: task.id, tooltip: copyTaskIdTooltip },
-                  { label: '图片 ID', id: currentOutputImageId, tooltip: copyImageIdTooltip },
+                  { label: 'معرّف المهمة', id: task.id, tooltip: copyTaskIdTooltip },
+                  { label: 'معرّف الصورة', id: currentOutputImageId, tooltip: copyImageIdTooltip },
                 ].filter((item) => item.id).map(({ label, id, tooltip }) => (
                   <div key={label} className="grid min-w-0 grid-cols-[3rem_minmax(0,1fr)_1.5rem] items-center gap-2">
                     <span>{label}</span>
@@ -352,11 +352,11 @@ export default function DetailModal() {
                         onClick={() => {
                           tooltip.handlers.onClick()
                           copyTextToClipboard(id).then(
-                            () => showToast(`${label}已复制`, 'success'),
-                            (err) => showToast(getClipboardFailureMessage(`复制${label}失败`, err), 'error'),
+                            () => showToast(`${label}تم النسخ`, 'success'),
+                            (err) => showToast(getClipboardFailureMessage(`نسخ${label}فشل`, err), 'error'),
                           )
                         }}
-                        aria-label={`复制${label}`}
+                        aria-label={`نسخ${label}`}
                         className="flex h-5 w-6 items-center justify-center rounded hover:bg-fill hover:text-fg-secondary transition-colors"
                       >
                         <CopyIcon className="h-3.5 w-3.5" />
@@ -395,11 +395,11 @@ export default function DetailModal() {
               className={`${privacyMode ? 'col-span-4' : 'col-span-3'} sm:flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-tint-red text-tone-red hover:bg-tint-red-strong transition text-sm font-medium whitespace-nowrap`}
             >
               <TrashIcon className="w-4 h-4 flex-shrink-0" />
-              删除任务
+              حذف المهمة
             </button>
             {!privacyMode && (
               <TooltipButton
-                tooltip={task.isFavorite ? '编辑收藏夹' : '收藏任务'}
+                tooltip={task.isFavorite ? 'تعديل المجموعة' : 'حفظ المهمة في المفضلة'}
                 onClick={handleToggleFavorite}
                 wrapperClassName="relative col-span-1 sm:flex-none sm:w-11 w-full flex"
                 className={`w-full flex items-center justify-center rounded-xl transition ${

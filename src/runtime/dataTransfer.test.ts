@@ -203,7 +203,7 @@ describe('agent conversation persistence', () => {
     const deployment = { profiles: [{ ...local, baseUrl: 'https://preset.example.test/v1', apiKey: '', isDefault: true }], customProviders: [] }
     const original = task({ id: 'old-task', apiProfileId: local.id, apiProvider: local.provider })
     const conversation = agentConversation({ rounds: [{
-      id: 'round', index: 1, userMessageId: 'message', prompt: '示例', inputImageIds: [], outputTaskIds: [original.id],
+      id: 'round', index: 1, userMessageId: 'message', prompt: 'مثال', inputImageIds: [], outputTaskIds: [original.id],
       textProfile: { id: local.id, model: local.model }, status: 'done', error: null, createdAt: 1, finishedAt: 2,
     }] })
     await putDbTask(original)
@@ -811,7 +811,7 @@ describe('data import', () => {
     useStore.getState().setActiveAgentRoundId(before.id, 'b')
     expect(useStore.getState().prompt).toBe('B 的追问')
     await editAgentRoundMessage(before.id, rounds[1], 'b')
-    useStore.getState().setPrompt('编辑 B')
+    useStore.getState().setPrompt('تعديل B')
     expect(await load([rounds[0]])).toBe(true)
     expect(useStore.getState()).toMatchObject({ agentEditingRoundId: null, prompt: 'A 的追问' })
     expect(useStore.getState().agentInputDrafts[agentDraftKey(before.id, 'edit', 'b')]).toBeUndefined()
@@ -1122,7 +1122,7 @@ describe('data import', () => {
     expect(await importData(file, { importTasks: true, importConfig })).toBe(!importConfig)
     if (importConfig) {
       expect(useStore.getState().setConfirmDialog).toHaveBeenCalledExactlyOnceWith({
-        title: '备份导入失败', icon: 'error', confirmText: '我知道了', showCancel: false,
+        title: '备份导入失败', icon: 'error', confirmText: 'فهمت', showCancel: false,
         message: '自定义服务商的 id「google」与内置服务商冲突，请修改自定义服务商 ID 及其引用，或直接使用对应的内置服务商。\n\n取消勾选「导入配置」后，仍可单独导入任务和图片。',
       })
       expect(useStore.getState().showToast).not.toHaveBeenCalled()

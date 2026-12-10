@@ -51,7 +51,7 @@ export function prepareSettingsForCommit(draft: AppSettings): AppSettings {
     const defaultModel = typeof defaults.defaultModel === 'string' ? defaults.defaultModel : defaults.defaultModel(profile.apiMode)
     return {
       ...profile,
-      name: profile.name.trim() || (profile.id === defaultProfileId ? '默认' : '新配置'),
+      name: profile.name.trim() || (profile.id === defaultProfileId ? 'افتراضي' : 'تكوين جديد'),
       baseUrl,
       model: profile.model.trim() || defaultModel,
       timeout: Number(profile.timeout) || DEFAULT_SETTINGS.timeout,

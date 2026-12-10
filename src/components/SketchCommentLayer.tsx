@@ -164,7 +164,7 @@ export default function SketchCommentLayer({
             className="min-w-0 flex-1 bg-transparent px-1.5 text-sm text-fg outline-none placeholder:text-fg-faint"
           />
           <TooltipButton
-            tooltip="完成"
+            tooltip="مكتمل"
             wrapperClassName="relative inline-flex flex-none"
             className="flex h-8 w-8 items-center justify-center rounded-xl btn-primary shadow-sm transition"
             onClick={onFinish}

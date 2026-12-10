@@ -64,8 +64,8 @@ describe('createProfileImportUrl', () => {
       customProviders,
       profiles: [{ ...current.profiles[0], id: undefined }],
     }) })
-    expect(() => buildSettingsFromUrlParams(current, params)).toThrow('不存在的服务商「custom-provider」')
-    expect(() => describeImportLink(params, current)).toThrow('不存在的服务商「custom-provider」')
+    expect(() => buildSettingsFromUrlParams(current, params)).toThrow('مزود خدمة مخصص غير موجود «custom-provider»')
+    expect(() => describeImportLink(params, current)).toThrow('مزود خدمة مخصص غير موجود «custom-provider»')
   })
 
   it('does not give ID-less profiles an ID set explicitly in the same payload', () => {
@@ -296,7 +296,7 @@ describe('内置服务商分享链接', () => {
     expect(next.profiles.find((item) => item.id === next.activeProfileId)?.baseUrl).toBe(profile.baseUrl)
   })
 
-  it.each([{ description: '配置说明' }, { selectedModel: 'second' }, { apiProxy: true }, { providerDrafts: { fal: { model: 'example' } } }])('通过 JSON 保留复杂字段 %j', (patch) => {
+  it.each([{ description: 'شرح التكوين' }, { selectedModel: 'second' }, { apiProxy: true }, { providerDrafts: { fal: { model: 'example' } } }])('通过 JSON 保留复杂字段 %j', (patch) => {
     const source = normalizeApiProfile({ provider: 'openai', model: 'first, second', apiKey: 'example', ...patch })
     const params = new URL(createProfileImportUrl('https://example.test', source, undefined, SHARE_OPTIONS)).searchParams
     expect(JSON.parse(params.get('settings')!).profiles[0]).toMatchObject(patch)
@@ -377,7 +377,7 @@ it('部署 Key 仅用于初始配置，无 Key 的分享链接预览和导入均
     const params = new URL(link).searchParams
     expect(JSON.parse(params.get('settings')!).profiles[0]).not.toHaveProperty('apiKey')
     const preview = describeImportLink(params, DEFAULT_SETTINGS)
-    expect(preview.groups[0].rows).toContainEqual({ label: 'API Key', note: '链接中未包含 API Key' })
+    expect(preview.groups[0].rows).toContainEqual({ label: 'API Key', note: 'لا يتضمن الرابط مفتاح API' })
     const next = buildSettingsFromUrlParams(DEFAULT_SETTINGS, params)
     expect(next.profiles?.find((p) => p.id === next.activeProfileId)).toMatchObject({ provider, apiKey: '' })
   }

@@ -34,8 +34,8 @@ export function getAgentTextModelIssue(
     return {
       kind: 'unsupported-profile',
       reason: mode === 'hybrid'
-        ? '混合 Agent 模式需要选择支持 Responses API、Google 或 New API 的文本模型配置'
-        : '原生 Agent 模式需要使用支持 Responses API 的文本模型配置，或在「设置 → Agent 配置」中切换为「混合」模式',
+        ? 'يحتاج وضع الوكيل المختلط إلى تكوين نموذج نصي يدعم Responses API أو Google أو New API'
+        : 'يحتاج وضع الوكيل الأصلي إلى تكوين نموذج نصي يدعم Responses API، أو التبديل إلى وضع «مختلط» من «الإعدادات → تكوين الوكيل»',
     }
   }
   const textReason = getUnsupportedModelReason(profile, model, { role: 'text', customProvider })
@@ -44,7 +44,7 @@ export function getAgentTextModelIssue(
     return { kind: isSupportedImageModel ? 'image-model' : 'unsupported-model', reason: textReason }
   }
   if (!isAgentTextModel(model)) {
-    return { kind: 'image-model', reason: '此模型为图像模型，不支持作为文本模型使用' }
+    return { kind: 'image-model', reason: 'هذا نموذج الصور ولا يمكن استخدامه كنموذج نصي' }
   }
   if (mode === 'hybrid') {
     return !isResponses && !isGeminiTextModel(model)
@@ -54,7 +54,7 @@ export function getAgentTextModelIssue(
   if (isGeminiTextModel(model)) {
     return {
       kind: 'native-gemini-text',
-      reason: '原生 Agent 模式仅支持 Responses API 文本模型，请切换为 Responses API 文本模型，或将 Agent 模式设为「混合」',
+      reason: 'وضع الوكيل الأصلي يدعم نماذج Responses API النصية فقط؛ يرجى التبديل إلى نموذج نصي عبر Responses API، أو ضبط وضع الوكيل على «مختلط»',
     }
   }
   return null
@@ -140,12 +140,12 @@ export function getProfileUnsupportedModelWarnings(
   const checkImageGenerationModel = supportsResponsesApi(profile.provider)
     && (options.checkImageGenerationModel ?? profile.apiMode === 'responses')
   const checks: Array<{ field: UnsupportedProfileModelWarning['field']; label: string; models: string[]; role: 'any' | 'image' | 'text' }> = [
-    { field: 'model', label: '模型 ID', models: splitModelList(profile.model), role: getProfileModelListCheckRole(profile) },
+    { field: 'model', label: 'معرّف النموذج', models: splitModelList(profile.model), role: getProfileModelListCheckRole(profile) },
     ...(checkImageGenerationModel && profile.imageGenerationModel?.trim()
-      ? [{ field: 'imageGenerationModel' as const, label: '图像模型 ID', models: [profile.imageGenerationModel.trim()], role: 'image' as const }]
+      ? [{ field: 'imageGenerationModel' as const, label: 'معرّف نموذج الصورة', models: [profile.imageGenerationModel.trim()], role: 'image' as const }]
       : []),
     ...(getProfileOptions(profile.provider).supportsSvgModel && profile.svgModel?.trim()
-      ? [{ field: 'svgModel' as const, label: 'SVG 编写模型 ID', models: [profile.svgModel.trim()], role: 'text' as const }]
+      ? [{ field: 'svgModel' as const, label: 'معرّف نموذج كتابة SVG', models: [profile.svgModel.trim()], role: 'text' as const }]
       : []),
   ]
   const warnings: UnsupportedProfileModelWarning[] = []

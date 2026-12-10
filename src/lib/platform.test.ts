@@ -30,10 +30,10 @@ function fakeBackend(head: Record<string, unknown>, chunks: Array<ArrayBuffer | 
     if (cmd === 'http_send') return { status: 200, statusText: 'OK', headers: [], url: 'https://api.example.com/v1', ...head }
     if (cmd === 'http_cancel') {
       canceled = true
-      cancelPending?.('请求已取消')
+      cancelPending?.('تم إلغاء الطلب')
       return
     }
-    if (canceled) throw '请求已取消'
+    if (canceled) throw 'تم إلغاء الطلب'
     const next = chunks.shift() ?? new ArrayBuffer(0)
     if (next instanceof Error) throw next.message
     if (next !== 'hang') return next
@@ -43,7 +43,7 @@ function fakeBackend(head: Record<string, unknown>, chunks: Array<ArrayBuffer | 
 
 const sendCall = () => invoke.mock.calls.find((call) => call[0] === 'http_send')!
 
-describe('apiFetch（客户端）', () => {
+describe('apiFetch（العميل）', () => {
   afterEach(() => {
     vi.unstubAllGlobals()
     invoke.mockReset()
@@ -190,7 +190,7 @@ describe('apiFetch（客户端）', () => {
     const pending = apiFetch('https://api.example.com', { signal: controller.signal })
     await vi.waitFor(() => expect(invoke).toHaveBeenCalledWith('http_send', expect.anything(), expect.anything()))
     controller.abort()
-    rejectSend('请求已取消')
+    rejectSend('تم إلغاء الطلب')
 
     await expect(pending).rejects.toMatchObject({ name: 'AbortError' })
     expect(invoke.mock.calls.filter((call) => call[0] === 'http_cancel')).toHaveLength(1)

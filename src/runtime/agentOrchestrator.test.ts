@@ -48,7 +48,7 @@ describe('agent context for removed outputs', () => {
         profiles: [profile],
         activeProfileId: profile.id,
       }),
-      prompt: '继续',
+      prompt: 'متابعة',
       appMode: 'agent',
       tasks: [task({
         id: 'task-live',
@@ -403,8 +403,8 @@ describe('agent context for removed outputs', () => {
   })
 
   it('clears only failed gallery tasks', async () => {
-    const failedA = task({ id: 'failed-a', status: 'error', error: '生成失败', outputImages: ['failed-image-a'] })
-    const failedB = task({ id: 'failed-b', status: 'error', error: '生成失败', outputImages: ['failed-image-b'] })
+    const failedA = task({ id: 'failed-a', status: 'error', error: 'فشل التوليد', outputImages: ['failed-image-a'] })
+    const failedB = task({ id: 'failed-b', status: 'error', error: 'فشل التوليد', outputImages: ['failed-image-b'] })
     const done = task({ id: 'done-task', status: 'done', outputImages: ['done-image'] })
     const running = task({ id: 'running-task', status: 'running', finishedAt: null, elapsed: null })
     useStore.setState({
@@ -487,8 +487,8 @@ describe('agent context for removed outputs', () => {
   })
 
   it('keeps failed tasks created after the cleanup snapshot', async () => {
-    const failedAtConfirmOpen = task({ id: 'failed-at-confirm-open', status: 'error', error: '生成失败' })
-    const failedAfterConfirmOpen = task({ id: 'failed-after-confirm-open', status: 'error', error: '生成失败' })
+    const failedAtConfirmOpen = task({ id: 'failed-at-confirm-open', status: 'error', error: 'فشل التوليد' })
+    const failedAfterConfirmOpen = task({ id: 'failed-after-confirm-open', status: 'error', error: 'فشل التوليد' })
     useStore.setState({ tasks: [failedAtConfirmOpen] })
     const failedTaskIds = useStore.getState().tasks
       .filter((item) => item.status === 'error')
@@ -545,7 +545,7 @@ describe('agent built-in image tool failure', () => {
       model: 'gpt-image-2, gemini-example-image, text-example', selectedModel: 'gemini-example-image' }
     useStore.setState({ settings: normalizeSettings({ profiles: [responsesProfile, mixed], activeProfileId: mixed.id,
       agentApiConfigMode: 'hybrid', agentTextProfileId: mixed.id, agentImageProfileId: mixed.id }) })
-    vi.mocked(callAgentResponsesApi).mockResolvedValueOnce({ text: '完成', images: [], outputItems: [] })
+    vi.mocked(callAgentResponsesApi).mockResolvedValueOnce({ text: 'مكتمل', images: [], outputItems: [] })
     await submitAgentMessage()
     await vi.waitFor(() => expect(callAgentResponsesApi).toHaveBeenCalledWith(expect.objectContaining({
       profile: expect.objectContaining({ id: 'mixed', model: 'text-example', apiMode: 'responses' }),
@@ -562,7 +562,7 @@ describe('agent built-in image tool failure', () => {
       .mockResolvedValueOnce({ text: '', images: [], outputItems: [{
         type: 'function_call', name: 'generate_image', call_id: 'example-call', arguments: JSON.stringify({ id: 'example', prompt: 'example' }),
       }] })
-      .mockResolvedValueOnce({ text: '完成', images: [], outputItems: [] })
+      .mockResolvedValueOnce({ text: 'مكتمل', images: [], outputItems: [] })
     const remote = { requestIndex: 0, url: 'https://images.example.com/a.png', downloadError: '图片 URL 下载失败：HTTP 404', revisedPrompt: '改写', actualParams: { quality: 'high' as const } }
     vi.mocked(callImageApi).mockResolvedValueOnce({ images: [], remoteOutputs: [remote] })
     await submitAgentMessage()
@@ -592,7 +592,7 @@ describe('agent built-in image tool failure', () => {
         ? [first, second].map((item) => ({ type: 'function_call', name, call_id: item.id, arguments: JSON.stringify(item) }))
         : [{ type: 'function_call', name, call_id: 'example-batch', arguments: JSON.stringify({ images: [first, second] }) }],
       })
-      .mockResolvedValueOnce({ text: '完成', images: [], outputItems: [] })
+      .mockResolvedValueOnce({ text: 'مكتمل', images: [], outputItems: [] })
     vi.mocked(callImageApi).mockResolvedValue({ images: [imageA.dataUrl] })
 
     await submitAgentMessage()
@@ -628,7 +628,7 @@ describe('agent built-in image tool failure', () => {
         type: 'function_call', name: 'generate_image', call_id: id, arguments: JSON.stringify({ id, prompt }),
       }] })
     }
-    vi.mocked(callAgentResponsesApi).mockResolvedValueOnce({ text: '完成', images: [], outputItems: [] })
+    vi.mocked(callAgentResponsesApi).mockResolvedValueOnce({ text: 'مكتمل', images: [], outputItems: [] })
     vi.mocked(callImageApi).mockImplementationOnce(async (request) => {
       request.onCustomTaskEnqueued?.({ taskId: 'example-job' })
       throw new TypeError('Failed to fetch')
@@ -771,7 +771,7 @@ describe('agent built-in image tool failure', () => {
             : { images: [{ id: 'deleted', prompt: 'deleted prompt' }, { id: 'live', prompt: 'live prompt' }] }),
         }],
       })
-      .mockResolvedValueOnce({ text: '完成', images: [], outputItems: [], responseId: 'prepare-done' })
+      .mockResolvedValueOnce({ text: 'مكتمل', images: [], outputItems: [], responseId: 'prepare-done' })
     vi.mocked(callImageApi).mockResolvedValue({ images: ['data:image/png;base64,live'], actualParams: {} })
     const db = await import('../lib/db')
     const original = db.putTask
@@ -1320,7 +1320,7 @@ describe('agent built-in image tool failure', () => {
       const signal = opts.signal
       if (!signal) throw new Error('Abort signal was not provided')
       return new Promise((_, reject) => {
-        const abort = () => reject(new DOMException('Agent 请求已停止', 'AbortError'))
+        const abort = () => reject(new DOMException('Agent تم إيقاف الطلب', 'AbortError'))
         if (signal.aborted) abort()
         else signal.addEventListener('abort', abort, { once: true })
       })
@@ -1331,12 +1331,12 @@ describe('agent built-in image tool failure', () => {
     stopAgentResponse('conversation-a')
     await vi.waitFor(() => {
       const round = useStore.getState().agentConversations[0].rounds[0]
-      expect(round).toMatchObject({ status: 'error', error: '已停止生成。' })
+      expect(round).toMatchObject({ status: 'error', error: 'تم إيقاف التوليد.' })
       expect(JSON.stringify(round.responseOutput)).not.toContain('ig-deleted-abort')
     })
 
     const round = useStore.getState().agentConversations[0].rounds[0]
-    expect(round).toMatchObject({ status: 'error', error: '已停止生成。' })
+    expect(round).toMatchObject({ status: 'error', error: 'تم إيقاف التوليد.' })
     expect(JSON.stringify(round.responseOutput)).not.toContain('ig-deleted-abort')
     expect(JSON.stringify(round.responseOutput)).not.toContain('late-abort-base64')
   })
@@ -1352,7 +1352,7 @@ describe('agent built-in image tool failure', () => {
     stopAgentResponse('conversation-a')
     expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({
       status: 'error',
-      error: '已停止生成。',
+      error: 'تم إيقاف التوليد.',
     })
 
     const result = await deleteAgentRound('conversation-a', roundId)
@@ -1499,11 +1499,11 @@ describe('agent batch reference resolution', () => {
         ],
         messages: [
           { id: 'user-1', role: 'user', content: '画基础图', roundId: 'round-1', createdAt: 1 },
-          { id: 'assistant-1', role: 'assistant', content: '完成', roundId: 'round-1', createdAt: 2 },
+          { id: 'assistant-1', role: 'assistant', content: 'مكتمل', roundId: 'round-1', createdAt: 2 },
           { id: 'user-2-a', role: 'user', content: '分支 A', roundId: 'round-2-a', createdAt: 3 },
-          { id: 'assistant-2-a', role: 'assistant', content: '完成', roundId: 'round-2-a', outputTaskIds: ['task-branch-a'], createdAt: 4 },
+          { id: 'assistant-2-a', role: 'assistant', content: 'مكتمل', roundId: 'round-2-a', outputTaskIds: ['task-branch-a'], createdAt: 4 },
           { id: 'user-2-b', role: 'user', content: '分支 B', roundId: 'round-2-b', createdAt: 5 },
-          { id: 'assistant-2-b', role: 'assistant', content: '完成', roundId: 'round-2-b', outputTaskIds: ['task-branch-b'], createdAt: 6 },
+          { id: 'assistant-2-b', role: 'assistant', content: 'مكتمل', roundId: 'round-2-b', outputTaskIds: ['task-branch-b'], createdAt: 6 },
         ],
       })],
       activeAgentConversationId: 'conversation-a',
@@ -1528,7 +1528,7 @@ describe('agent batch reference resolution', () => {
       : round.id === 'round-1' ? { ...round, inputImageIds: [imageB.id] } : round) }] })
     const pending = deferred<Awaited<ReturnType<typeof callAgentResponsesApi>>>()
     vi.mocked(callAgentResponsesApi).mockImplementationOnce(() => pending.promise)
-      .mockResolvedValue({ text: '完成', outputItems: [], images: [], responseId: 'done' })
+      .mockResolvedValue({ text: 'مكتمل', outputItems: [], images: [], responseId: 'done' })
     vi.mocked(callImageApi).mockResolvedValue({ images: [imageB.dataUrl] })
     vi.mocked(callBatchImageSingle).mockResolvedValue({ batchItemId: 'item', image: { dataUrl: imageB.dataUrl }, error: null })
 
@@ -1568,7 +1568,7 @@ describe('agent batch reference resolution', () => {
   })
 
   it('keeps ancestor references stable while preparing a new round', async () => {
-    vi.mocked(callAgentResponsesApi).mockResolvedValueOnce({ text: '完成', images: [], outputItems: [] })
+    vi.mocked(callAgentResponsesApi).mockResolvedValueOnce({ text: 'مكتمل', images: [], outputItems: [] })
     const submission = submitAgentMessage()
     const state = useStore.getState()
     expect(state.agentConversations[0].rounds.some((round) => round.status === 'running')).toBe(false)
@@ -1611,9 +1611,9 @@ describe('agent batch reference resolution', () => {
         responseId: 'response-1',
       })
       .mockResolvedValueOnce({
-        text: '完成',
+        text: 'مكتمل',
         images: [],
-        outputItems: [{ type: 'message', content: [{ type: 'output_text', text: '完成' }] }],
+        outputItems: [{ type: 'message', content: [{ type: 'output_text', text: 'مكتمل' }] }],
         responseId: 'response-2',
       })
 
@@ -1647,9 +1647,9 @@ describe('agent batch reference resolution', () => {
         responseId: 'response-1',
       })
       .mockResolvedValueOnce({
-        text: '完成',
+        text: 'مكتمل',
         images: [],
-        outputItems: [{ type: 'message', content: [{ type: 'output_text', text: '完成' }] }],
+        outputItems: [{ type: 'message', content: [{ type: 'output_text', text: 'مكتمل' }] }],
         responseId: 'response-2',
       })
 
@@ -1706,7 +1706,7 @@ describe('agent assistant regeneration', () => {
           }],
           messages: [
             { id: 'user-a', role: 'user', content: '画一只猫', roundId: 'round-a', inputImageIds: [imageA.id], createdAt: 1 },
-            { id: 'assistant-a', role: 'assistant', content: '已完成。', roundId: 'round-a', createdAt: 2 },
+            { id: 'assistant-a', role: 'assistant', content: 'مكتمل.', roundId: 'round-a', createdAt: 2 },
           ],
         }),
       ],
@@ -1719,9 +1719,9 @@ describe('agent assistant regeneration', () => {
 
   afterEach(async () => {
     response.resolve({
-      text: '已完成。',
+      text: 'مكتمل.',
       images: [],
-      outputItems: [{ type: 'message', content: [{ type: 'output_text', text: '已完成。' }] }],
+      outputItems: [{ type: 'message', content: [{ type: 'output_text', text: 'مكتمل.' }] }],
       responseId: 'response-regenerated',
     })
     await response.promise
@@ -1795,7 +1795,7 @@ describe('agent assistant regeneration', () => {
       const image = { toolCallId: 'same-call', dataUrl: `data:image/png;base64,${useStore.getState().tasks.length}` }
       await opts.onImageToolStarted?.({ toolCallId: image.toolCallId })
       await opts.onImageToolCompleted?.(image)
-      return { images: [image], text: '完成', outputItems: [], responseId: 'response' }
+      return { images: [image], text: 'مكتمل', outputItems: [], responseId: 'response' }
     })
     for (let i = 0; i < 2; i++) {
       await retryAgentMessage('conversation-a', 'round-a', 'assistant')
@@ -1839,7 +1839,7 @@ describe('agent assistant regeneration', () => {
     const conversation = () => useStore.getState().agentConversations.find((item) => item.id === id)!
     const api = vi.mocked(callAgentResponsesApi)
     api.mockResolvedValue({ text: '收到', images: [], outputItems: [], responseId: 'reply' })
-    for (const prompt of ['第一轮', '第二轮']) {
+    for (const prompt of ['الجولة الأولى', 'الجولة الثانية']) {
       state.setPrompt(prompt)
       await submitAgentMessage()
       await vi.waitFor(() => expect(conversation().rounds.every((round) => round.status === 'done')).toBe(true))
@@ -1855,9 +1855,9 @@ describe('agent assistant regeneration', () => {
     expect(conversation().rounds[2].parentRoundId).toBe(second.id)
     await vi.waitFor(() => expect(api).toHaveBeenCalledTimes(3))
     expect(api.mock.calls[2][0].input).toMatchObject([
-      { role: 'user', content: [{ text: '第一轮' }] },
+      { role: 'user', content: [{ text: 'الجولة الأولى' }] },
       { role: 'assistant', content: [{ text: '收到' }] },
-      { role: 'user', content: [{ text: '第二轮' }] },
+      { role: 'user', content: [{ text: 'الجولة الثانية' }] },
       { role: 'assistant', content: [{ text: '收到' }] },
       { role: 'user', content: [{ text: '继续追问' }] },
     ])
@@ -1870,11 +1870,11 @@ describe('agent assistant regeneration', () => {
     useStore.setState({ agentConversations: [{ ...conversation, rounds: [original, other] }] })
     const loading = deferred<Awaited<ReturnType<typeof getImage>>>()
     vi.mocked(getImage).mockImplementationOnce(() => loading.promise)
-    const pending = editAgentRoundMessage(conversation.id, original, '编辑 A')
-    await editAgentRoundMessage(conversation.id, other, '编辑 B')
+    const pending = editAgentRoundMessage(conversation.id, original, 'تعديل A')
+    await editAgentRoundMessage(conversation.id, other, 'تعديل B')
     loading.resolve(undefined)
     await pending
-    expect(useStore.getState()).toMatchObject({ agentEditingRoundId: other.id, prompt: '编辑 B', inputImages: [] })
+    expect(useStore.getState()).toMatchObject({ agentEditingRoundId: other.id, prompt: 'تعديل B', inputImages: [] })
   })
 
   it('keeps the visible draft when the historical mask is unavailable and blocks a submit while it loads', async () => {
@@ -1969,7 +1969,7 @@ describe('agent assistant regeneration', () => {
     useStore.getState().setBatchProgress({ started: 1, finished: 0, total: 2 })
     try {
       await retryAgentMessage('conversation-a', 'round-a', role)
-      expect(useStore.getState().showToast).toHaveBeenCalledWith('画廊批量任务进行中，请等待完成或回到画廊停止后再提交', 'error')
+      expect(useStore.getState().showToast).toHaveBeenCalledWith('مهمة دفعة المعرض قيد التنفيذ؛ انتظر اكتمالها أو عد إلى المعرض لإيقافها قبل الإرسال', 'error')
       expect(useStore.getState().agentConversations[0].rounds).toHaveLength(1)
       expect(callAgentResponsesApi).not.toHaveBeenCalled()
     } finally {
@@ -2027,13 +2027,13 @@ describe('agent assistant regeneration', () => {
             inputImageIds: [imageA.id],
             outputTaskIds: ['task-a'],
             status: 'error',
-            error: '失败',
+            error: 'فشل',
             createdAt: 1,
             finishedAt: 2,
           }],
           messages: [
             { id: 'user-a', role: 'user', content: '画一只猫', roundId: 'round-a', inputImageIds: [imageA.id], createdAt: 1 },
-            { id: 'assistant-a', role: 'assistant', content: '请求失败：失败', roundId: 'round-a', outputTaskIds: ['task-a'], createdAt: 2 },
+            { id: 'assistant-a', role: 'assistant', content: 'فشل الطلب:فشل', roundId: 'round-a', outputTaskIds: ['task-a'], createdAt: 2 },
           ],
         }),
       ],
@@ -2044,8 +2044,8 @@ describe('agent assistant regeneration', () => {
     const conversation = useStore.getState().agentConversations[0]
     expect(conversation.rounds).toHaveLength(2)
     const [original, retry] = conversation.rounds
-    expect(original).toMatchObject({ status: 'error', error: '失败', outputTaskIds: ['task-a'] })
-    expect(conversation.messages.find((message) => message.id === 'assistant-a')?.content).toBe('请求失败：失败')
+    expect(original).toMatchObject({ status: 'error', error: 'فشل', outputTaskIds: ['task-a'] })
+    expect(conversation.messages.find((message) => message.id === 'assistant-a')?.content).toBe('فشل الطلب:فشل')
     expect(conversation.activeRoundId).toBe(retry.id)
     expect(retry.userBranchId).toBe(role === 'assistant' ? original.userMessageId : retry.userMessageId)
     expect(retry.userMessageId).not.toBe(original.userMessageId)

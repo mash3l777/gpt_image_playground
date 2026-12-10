@@ -135,7 +135,7 @@ const defaultCreateTransparentOutputMeta = (prompt: string) => ({
   effectivePrompt: `transparent:${prompt}`,
 })
 const defaultRemoveKeyedBackgroundFromDataUrl = async (dataUrl: string) => `transparent:${dataUrl}`
-const defaultCallAgentConversationTitleApi = async () => '标题'
+const defaultCallAgentConversationTitleApi = async () => 'العنوان'
 const defaultCallAgentResponsesApi = () => new Promise<never>(() => {})
 const defaultCallBatchImageSingle = async (opts: { batchItemId: string; prompt: string }) => ({
   batchItemId: opts.batchItemId,
@@ -261,7 +261,7 @@ export const imageB = { id: 'image-b', dataUrl: 'data:image/png;base64,b' }
 export function agentConversation(overrides: Partial<AgentConversation> = {}): AgentConversation {
   return {
     id: 'conversation-a',
-    title: '新对话',
+    title: 'محادثة جديدة',
     activeRoundId: null,
     createdAt: 1,
     updatedAt: 1,

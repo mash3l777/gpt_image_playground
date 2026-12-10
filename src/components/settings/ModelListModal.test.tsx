@@ -105,9 +105,9 @@ describe('ModelListModal', () => {
       search.dispatchEvent(new Event('input', { bubbles: true }))
     })
     const button = (text: string) => Array.from(document.body.querySelectorAll('button')).find((el) => el.textContent === text)!
-    act(() => button('清除').click())
+    act(() => button('مسح').click())
     expect(Array.from(document.body.querySelectorAll<HTMLInputElement>('label input[type="checkbox"]')).map((el) => el.checked)).toEqual([false, false, false, false])
-    act(() => button('全选').click())
+    act(() => button('تحديد الكل').click())
     expect(Array.from(document.body.querySelectorAll<HTMLInputElement>('label input[type="checkbox"]')).map((el) => el.checked)).toEqual([true, true, false, false])
   })
 
@@ -123,9 +123,9 @@ describe('ModelListModal', () => {
       Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(textarea, 'gemini-3.1-flash-image\nimagen-3.0-generate-002\nveo-2.0-generate-001')
       textarea.dispatchEvent(new Event('input', { bubbles: true }))
     })
-    act(() => button('保存').click())
+    act(() => button('حفظ').click())
     expect(onSave).not.toHaveBeenCalled()
-    expect(useStore.getState().confirmDialog?.title).toBe('包含不支持的模型')
+    expect(useStore.getState().confirmDialog?.title).toBe('يتضمن نماذج غير مدعومة')
     expect(document.body.textContent).toContain('imagen-3.0-generate-002')
     expect(document.body.textContent).toContain('veo-2.0-generate-001')
 
@@ -135,8 +135,8 @@ describe('ModelListModal', () => {
     expect(useStore.getState().confirmDialog).toBeNull()
 
     // 再次保存并点击「移除不支持的模型并保存」
-    act(() => button('保存').click())
-    act(() => button('移除不支持的模型并保存').click())
+    act(() => button('حفظ').click())
+    act(() => button('إزالة النماذج غير المدعومة والحفظ').click())
     expect(onSave).toHaveBeenCalledExactlyOnceWith(['gemini-3.1-flash-image'])
   })
 
@@ -166,14 +166,14 @@ describe('ModelListModal', () => {
       Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(textarea2, 'imagen-3.0-generate-002')
       textarea2.dispatchEvent(new Event('input', { bubbles: true }))
     })
-    act(() => button('保存')!.click())
-    expect(useStore.getState().confirmDialog?.title).toBe('包含不支持的模型')
-    expect(button('移除不支持的模型并保存')).toBeUndefined()
+    act(() => button('حفظ')!.click())
+    expect(useStore.getState().confirmDialog?.title).toBe('يتضمن نماذج غير مدعومة')
+    expect(button('إزالة النماذج غير المدعومة والحفظ')).toBeUndefined()
     expect(button('返回修改')).toBeDefined()
 
     act(() => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) })
     expect(useStore.getState().confirmDialog).toBeNull()
     expect(onClose).not.toHaveBeenCalled()
-    expect(document.body.querySelector('[aria-label="获取模型列表"]')).not.toBeNull()
+    expect(document.body.querySelector('[aria-label="جلب قائمة النماذج"]')).not.toBeNull()
   })
 })

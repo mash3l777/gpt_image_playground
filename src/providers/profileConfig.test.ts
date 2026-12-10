@@ -177,7 +177,7 @@ describe('JSON 导入与部署合并', () => {
     [JSON.stringify({ ...manifest, id: 'fal' }), '与内置服务商冲突'],
     [JSON.stringify({ customProviders: [manifest, manifest] }), '重复'],
     [JSON.stringify({ ...manifest, submit: { taskIdPath: 'id' } }), '缺少 poll'],
-    [JSON.stringify({ profiles: [{ provider: 'missing' }] }), '引用了不存在的自定义服务商'],
+    [JSON.stringify({ profiles: [{ provider: 'missing' }] }), 'مزود خدمة مخصص غير موجود'],
     [JSON.stringify({ profiles: [{ provider: 'openai' }, { provider: 'fal' }] }), '必须且只能有一项'],
     [JSON.stringify({ profiles: [{ provider: 'openai', baseUrl: '[link](https://example.com)' }] }), '包含 Markdown 链接'],
   ])('保留导入失败的原因 %s', (json, message) => {
@@ -598,7 +598,7 @@ describe('Agent 混合模式与 Gemini 文本/图像自动选择', () => {
     const profileWithSize = profiles.createDefaultOpenAIProfile({ provider: 'custom-sized', apiKey: 'k', model: 'gpt-image-1' })
     const profileWithoutSize = profiles.createDefaultOpenAIProfile({ provider: 'custom-builtin', apiKey: 'k', model: 'gpt-image-1' })
     expect(profiles.validateApiProfile(profileWithSize, customWithSize)).toBeNull()
-    expect(profiles.validateApiProfile(profileWithoutSize, customWithoutSize)).toBe('仅支持 GPT Image 2 及以上图像模型')
+    expect(profiles.validateApiProfile(profileWithoutSize, customWithoutSize)).toBe('نماذج الصور المدعومة: GPT Image 2 فأحدث')
 
     const openaiProfile = profiles.createDefaultOpenAIProfile({ apiMode: 'responses', reasoningEffort: 'xhigh', streamPartialImages: 3 })
     const toGoogle = profiles.switchApiProfileProvider(openaiProfile, 'google')
@@ -673,8 +673,8 @@ describe('Agent 混合模式与 Gemini 文本/图像自动选择', () => {
     })
     expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-4-hydrogen', 'hybrid')).toBeNull()
     expect(getAgentTextModelUnsupportedReason(newApiImages, 'gpt-6.2-sol', 'hybrid')).toContain('仅支持 Gemini 文本模型')
-    expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-nano-banana-3', 'hybrid')).toContain('图像模型')
-    expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-4-hydrogen', 'native')).toContain('支持 Responses API')
+    expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-nano-banana-3', 'hybrid')).toContain('نموذج الصور')
+    expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-4-hydrogen', 'native')).toContain('يدعم Responses API')
     expect(hasSupportedAgentTextModel(newApiImages, 'hybrid')).toBe(true)
     expect(hasSupportedAgentTextModel(newApiImages, 'native')).toBe(false)
     expect(getHybridPreferredImageModel(newApiImages)).toBe('gemini-nano-banana-3')
@@ -684,9 +684,9 @@ describe('Agent 混合模式与 Gemini 文本/图像自动选择', () => {
       apiMode: 'responses',
       model: 'gemini-3-pro, gpt-6.2-sol',
     })
-    expect(getAgentTextModelUnsupportedReason(openaiResp, 'gemini-3-pro', 'native')).toContain('原生 Agent 模式仅支持 Responses API 文本模型')
+    expect(getAgentTextModelUnsupportedReason(openaiResp, 'gemini-3-pro', 'native')).toContain('وضع الوكيل الأصلي يدعم نماذج Responses API النصية فقط')
     expect(getAgentTextModelUnsupportedReason(openaiResp, 'gemini-3-pro', 'hybrid')).toBeNull()
-    expect(getAgentTextModelUnsupportedReason(openaiResp, 'gpt-4o', 'native')).toContain('不支持过旧的文本模型')
+    expect(getAgentTextModelUnsupportedReason(openaiResp, 'gpt-4o', 'native')).toContain('النماذج النصية القديمة غير مدعومة')
     expect(getHybridPreferredImageModel(openaiResp)).toBeUndefined()
   })
 })

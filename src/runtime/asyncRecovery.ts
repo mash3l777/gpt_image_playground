@@ -73,7 +73,7 @@ export function pauseTaskForRecovery(task: TaskRecord, err: unknown) {
   if (task.status !== 'running' || !isNetworkRecoverableError(err)) return false
   const job = getRecoverableTaskJob(task)
   if (!job || !isCurrentRecovery(task)) return false
-  const source = job.kind === 'fal' ? ' fal.ai ' : '自定义异步任务'
+  const source = job.kind === 'fal' ? ' fal.ai ' : 'مهمة غير متزامنة مخصصة'
   useStore.getState().setTaskStreamPreview(task.id)
   updateTaskInStore(task.id, {
     asyncJob: { ...job, recoverable: true },
@@ -101,7 +101,7 @@ async function completeRecoveredTask(task: TaskRecord, profile: ApiProfile, resu
   let fields: Partial<TaskRecord> & Pick<TaskRecord, 'outputImages'>
   if (agent) {
     const image = getHybridAgentImage(result)
-    if (!image) throw new Error(result.failedRequests?.[0]?.error ?? '接口未返回图片数据')
+    if (!image) throw new Error(result.failedRequests?.[0]?.error ?? 'لم تُرجِع الواجهة بيانات الصورة')
     fields = await storeAgentImageResult(image)
   } else {
     fields = await storeGalleryResult(task, profile, result)
@@ -119,10 +119,10 @@ async function completeRecoveredTask(task: TaskRecord, profile: ApiProfile, resu
   state.setTaskStreamPreview(task.id)
   void deleteUnreferencedImageIds(partialImageIds)
   if (!isTaskHiddenByPrivacyMode(task)) {
-    const source = job.kind === 'fal' ? 'fal.ai 任务' : '自定义异步任务'
+    const source = job.kind === 'fal' ? 'fal.ai 任务' : 'مهمة غير متزامنة مخصصة'
     const message = fields.remoteOutputs?.length ? `图片已生成，其中 ${fields.remoteOutputs.length} 张未下载` : `${source}已恢复，共 ${fields.outputImages.length} 张图片`
     state.showToast(message, fields.remoteOutputs?.length ? 'warning' : 'success')
-    if (!agent) showTaskCompletionNotification('图像生成完成', `${message}。`)
+    if (!agent) showTaskCompletionNotification('اكتمل توليد الصورة', `${message}。`)
   }
   if (agent) void continueAgentRound?.(task.id)
 }

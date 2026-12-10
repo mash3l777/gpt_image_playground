@@ -58,7 +58,7 @@ export function isConversationHiddenByPrivacyMode(conversationId: string) {
 export function showTaskFailureNotification(task: TaskRecord) {
   // Agent 任务由所在回合统一通知，批量任务在整批结束时汇总失败数量
   if (isAgentTask(task) || activeBatch?.taskIds.has(task.id) || isTaskHiddenByPrivacyMode(task)) return
-  showTaskCompletionNotification('图像生成失败', '请回到应用查看详情。', 'task-failure')
+  showTaskCompletionNotification('فشل توليد الصورة', 'يرجى العودة إلى التطبيق لعرض التفاصيل.', 'task-failure')
 }
 
 export function skipSupportPromptForImportedData(tasks: TaskRecord[]) {
@@ -126,7 +126,7 @@ export function taskMatchesSearchQuery(task: TaskRecord, query: string) {
   return prompt.includes(q) || paramStr.includes(q) || errorStr.includes(q)
 }
 
-export function showCodexCliPrompt(force = false, reason = '接口返回的提示词已被改写') {
+export function showCodexCliPrompt(force = false, reason = 'تمت إعادة صياغة التوجيه الذي أرجعته الواجهة') {
   const state = useStore.getState()
   const settings = state.settings
   const promptKey = getCodexCliPromptKey(settings)
@@ -138,7 +138,7 @@ export function showCodexCliPrompt(force = false, reason = '接口返回的提�
   state.setConfirmDialog({
     title: '检测到 Codex CLI API',
     message: `${reason}，当前 API 来源很可能是 Codex CLI。\n\n是否开启 Codex CLI 兼容模式？开启后会禁用在此处无效的质量参数，并在 Images API 多图生成时使用并发请求，解决该 API 数量参数无效的问题。${promptRewriteGuardMessage}`,
-    confirmText: '开启',
+    confirmText: 'تفعيل',
     action: () => {
       const state = useStore.getState()
       state.dismissCodexCliPrompt(promptKey)
@@ -153,7 +153,7 @@ export function getTaskApiProfile(settings: AppSettings, task: TaskRecord): ApiP
 }
 
 export function getTaskApiProfileName(task: TaskRecord) {
-  return task.apiProfileName || task.apiModel || '未知配置'
+  return task.apiProfileName || task.apiModel || 'تكوين غير معروف'
 }
 
 export { isNetworkRecoverableError }
@@ -183,7 +183,7 @@ export function getApiRequestNetworkErrorHint(
 
   // 客户端的连接错误已由 Rust 侧给出具体原因，只有兜底的“无法连接到服务器”仍追加通用提示；
   // 超时、域名解析等发生在建立连接时，与网关超时无关，只有连接被重置或未响应就关闭才可能是等待较久后被网关断开
-  if (err instanceof FetchConnectError && !err.message.startsWith('无法连接到服务器')) {
+  if (err instanceof FetchConnectError && !err.message.startsWith('لا يمكن الاتصال بالخادم')) {
     if (elapsedSeconds <= 15 || !/^(连接被服务器重置|服务器未返回响应就关闭了连接)/.test(err.message)) return null
   }
 
@@ -197,7 +197,7 @@ export function getApiRequestNetworkErrorHint(
       : ''
     // 客户端不受跨域限制，不提示跨域原因
     const corsHint = isTauri ? '' : '\n· 接口不支持浏览器跨域请求，可使用 Docker 部署版或本地运行版并配置 API 代理解决'
-    return `提示：请求立即失败，可能原因：\n· API 服务器不可达或地址有误，请检查 API URL 是否正确、服务是否正常运行${unsupportedApiHint}${corsHint}`
+    return `تلميح: طلب فشل فورًا، الأسباب المحتملة:\\n· تعذر الوصول إلى خادم API أو العنوان غير صحيح؛ تحقق من صحة عنوان API وتشغيل الخدمة ${unsupportedApiHint}${corsHint}`
   }
 
   if (elapsedSeconds >= 55 && elapsedSeconds <= 75) {

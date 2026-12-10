@@ -124,7 +124,7 @@ describe('模型列表触摸交互', () => {
     act(() => { disabledBtn.dispatchEvent(new MouseEvent('mouseout', { bubbles: true })) })
 
     // 搜索过滤后组内仍保持支持模型在前、不支持模型在后
-    const search = container.querySelector<HTMLInputElement>('input[placeholder="搜索模型"]')!
+    const search = container.querySelector<HTMLInputElement>('input[placeholder="البحث عن نموذج"]')!
     act(() => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(search, '2')
       search.dispatchEvent(new Event('input', { bubbles: true }))

@@ -92,7 +92,7 @@ describe('prompt image mentions', () => {
     })
 
     it('marks removed image mentions as unavailable', () => {
-      expect(remapImageMentionsForOrder(`用 ${getSelectedImageMentionLabel(1)}`, images, [images[0]])).toBe('用 @已移除图片')
+      expect(remapImageMentionsForOrder(`用 ${getSelectedImageMentionLabel(1)}`, images, [images[0]])).toBe('用 @الصورة التي أُزيلت')
     })
 
     it('keeps mentions attached when an image id is replaced with an equivalent id', () => {
@@ -130,7 +130,7 @@ describe('prompt image mentions', () => {
   })
 
   describe('image comment mentions', () => {
-    const comments = [{ x: 0.52, y: 0.41, text: '改成红色 "引号"' }, { x: 0.1, y: 0.8, text: '删除' }]
+    const comments = [{ x: 0.52, y: 0.41, text: '改成红色 "引号"' }, { x: 0.1, y: 0.8, text: 'حذف' }]
 
     it('round-trips comments and hides the data segment from visible text', () => {
       const prompt = `参考${getImageCommentMention(1, comments)}调整`
@@ -181,10 +181,10 @@ describe('prompt image mentions', () => {
         '',
         '@图1 notes:',
         '1. (X=52%, Y=41%) 改成红色 "引号"',
-        '2. (X=10%, Y=80%) 删除',
+        '2. (X=10%, Y=80%) حذف',
         '',
         '@图2 notes:',
-        '1. (X=10%, Y=80%) 删除',
+        '1. (X=10%, Y=80%) حذف',
         '',
         '整体偏暖色调',
       ].join('\n'))
@@ -193,7 +193,7 @@ describe('prompt image mentions', () => {
 
     it('shows the exact request text for task records', () => {
       const prompt = `参考 ${getSelectedImageMentionLabel(0)} ${getImageCommentMention(0, [comments[1]])}`
-      expect(getTaskPromptText(prompt, 1)).toBe('参考 [image 1]\n\n[image 1] notes:\n1. (X=10%, Y=80%) 删除')
+      expect(getTaskPromptText(prompt, 1)).toBe('参考 [image 1]\\n\\n[image 1] notes:\\n1. (X=10%, Y=80%) حذف')
       // 原本就空了一行时不再重复补空行
       expect(getTaskPromptText(`前\n\n${getImageCommentMention(0, [comments[1]])}\n\n后`, 1)).toBe('前\n\n[image 1] notes:\n1. (X=10%, Y=80%) 删除\n\n后')
     })

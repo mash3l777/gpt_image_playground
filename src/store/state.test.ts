@@ -384,7 +384,7 @@ describe('agent draft lifecycle', () => {
     const state = useStore.getState()
     state.setAgentEditingRoundId('round-a')
     expect(useStore.getState()).toMatchObject({ prompt: '', inputImages: [], maskDraft: null, maskEditorImageId: null })
-    state.setPrompt('编辑 A')
+    state.setPrompt('تعديل A')
     state.setInputImages([imageA])
     state.setAgentEditingRoundId('round-b')
     expect(useStore.getState()).toMatchObject({ prompt: '', inputImages: [], agentInputDrafts: {} })
@@ -591,7 +591,7 @@ describe('privacy mode', () => {
       filterFavorite: true,
       showSettings: true,
       detailTaskId: 'old-task',
-      confirmDialog: { title: '确认', message: '内容' },
+      confirmDialog: { title: 'تأكيد', message: '内容' },
       showToast: vi.fn(),
     })
   })
@@ -741,12 +741,12 @@ describe('getAgentProfileValidationError', () => {
       agentTextProfileId: geminiResponses.id,
     })
     expect(nativeSettings.agentTextProfileId).toBeNull()
-    expect(getAgentProfileValidationError(nativeSettings)?.message).toContain('原生 Agent 模式需要使用支持 Responses API')
+    expect(getAgentProfileValidationError(nativeSettings)?.message).toContain('يحتاج وضع الوكيل الأصلي')
     expect(getAgentProfileValidationError(normalizeSettings({
       profiles: [geminiResponses],
       activeProfileId: geminiResponses.id,
       agentApiConfigMode: 'off',
-    }))?.message).toContain('原生 Agent 模式仅支持 Responses API 文本模型')
+    }))?.message).toContain('وضع الوكيل الأصلي يدعم نماذج Responses API النصية فقط')
 
     const legacyText = createDefaultOpenAIProfile({
       id: 'legacy-text',
@@ -765,14 +765,14 @@ describe('getAgentProfileValidationError', () => {
       activeProfileId: legacyText.id,
       agentApiConfigMode: 'native',
       agentTextProfileId: legacyText.id,
-    }))?.message).toContain('不支持过旧的文本模型')
+    }))?.message).toContain('النماذج النصية القديمة غير مدعومة')
     expect(getAgentProfileValidationError(normalizeSettings({
       profiles: [createDefaultOpenAIProfile({ id: 'text', apiMode: 'responses', apiKey: 'sk-key' }), legacyImage],
       activeProfileId: 'text',
       agentApiConfigMode: 'hybrid',
       agentTextProfileId: 'text',
       agentImageProfileId: legacyImage.id,
-    }))?.message).toContain('仅支持 Seedream 5.5 及以上模型')
+    }))?.message).toContain('النماذج المدعومة: Seedream 5.5 فأحدث')
 
     const customWithSize = { id: 'custom-sized', name: 'Sized', imageSize: { mode: 'pixels' as const }, submit: { path: 'generate' } }
     const customLegacyImage = createDefaultOpenAIProfile({ id: 'custom-img', provider: 'custom-sized', apiKey: 'sk-key', model: 'gpt-image-1' })
@@ -801,7 +801,7 @@ describe('getAgentProfileValidationError', () => {
       agentApiConfigMode: 'hybrid',
       agentTextProfileId: 'text',
       agentImageProfileId: openaiImagesGemini.id,
-    }))?.message).toContain('不支持直接生成图像')
+    }))?.message).toContain('لا يدعم توليد الصور مباشرة')
 
     // 混合模式下 textProfile 残留未使用的旧 imageGenerationModel 不应误拦
     const textWithLegacyImgGen = createDefaultOpenAIProfile({
@@ -852,7 +852,7 @@ describe('getAgentProfileValidationError', () => {
       profiles: [imagesOnly],
       activeProfileId: imagesOnly.id,
       agentApiConfigMode: 'off',
-    }))?.message).toContain('原生 Agent 模式需要使用支持 Responses API 的文本模型配置')
+    }))?.message).toContain('يحتاج وضع الوكيل الأصلي إلى تكوين نموذج نصي')
 
     // Responses 配置选中过旧图像模型时优先报模型不受支持，而非仅提示切换到文本模型
     const respLegacyImage = createDefaultOpenAIProfile({ id: 'resp-old-img', apiMode: 'responses', apiKey: 'sk-key', model: 'gpt-image-1' })
@@ -861,7 +861,7 @@ describe('getAgentProfileValidationError', () => {
       activeProfileId: respLegacyImage.id,
       agentApiConfigMode: 'native',
       agentTextProfileId: respLegacyImage.id,
-    }))?.message).toContain('仅支持 GPT Image 2 及以上图像模型')
+    }))?.message).toContain('نماذج الصور المدعومة: GPT Image 2 فأحدث')
 
     // 混合模式下 Google 图像配置使用过旧 Gemini 文本模型时，直接报版本不受支持
     const googleLegacyText = createDefaultOpenAIProfile({ id: 'g-old', provider: 'google', apiKey: 'AIza-key', model: 'gemini-2.5-pro' })
@@ -871,7 +871,7 @@ describe('getAgentProfileValidationError', () => {
       agentApiConfigMode: 'hybrid',
       agentTextProfileId: textWithLegacyImgGen.id,
       agentImageProfileId: googleLegacyText.id,
-    }))?.message).toContain('仅支持 Gemini 3 及以上文本模型')
+    }))?.message).toContain('النماذج النصية المدعومة: Gemini 3 فأحدث')
 
     // 混合模式下 new-api Images 配置仅含非 Gemini 文本模型时，文本侧校验给出明确提示
     const newApiImagesGpt = createDefaultOpenAIProfile({
@@ -894,7 +894,7 @@ describe('getAgentProfileValidationError', () => {
     const savedResp = createDefaultOpenAIProfile({ id: 'same-id', apiMode: 'responses', apiKey: 'sk-key', model: 'gpt-6.2-sol' })
     const savedRespSettings = normalizeSettings({ profiles: [savedResp], activeProfileId: savedResp.id, agentApiConfigMode: 'native' })
     expect(getAgentProfileValidationError(savedRespSettings, { ...savedResp, apiMode: 'images' })?.message)
-      .toContain('原生 Agent 模式需要使用支持 Responses API 的文本模型配置')
+      .toContain('يحتاج وضع الوكيل الأصلي إلى تكوين نموذج نصي')
   })
 })
 
@@ -924,11 +924,11 @@ it.each([
   useStore.getState().setAppMode('agent')
   const dialog = useStore.getState().confirmDialog
   expect(useStore.getState().appMode).toBe('gallery')
-  expect(dialog?.title).toBe('当前配置不支持原生 Agent 模式')
-  expect(dialog?.message).toContain('设置 → Agent 配置')
-  expect(dialog?.message).toContain('混合')
-  expect(dialog?.message).toContain('文本模型配置驱动当前图像模型')
-  expect(dialog?.confirmText).toBe('前往 Agent 配置')
+  expect(dialog?.title).toBe('التكوين الحالي لا يدعم وضع الوكيل الأصلي')
+  expect(dialog?.message).toContain('الإعدادات → تكوين الوكيل')
+  expect(dialog?.message).toContain('مختلط')
+  expect(dialog?.message).toContain('تكوين نموذج نصي')
+  expect(dialog?.confirmText).toBe('الانتقال إلى تكوين الوكيل')
   dialog?.action?.()
   expect(setShowSettings).toHaveBeenCalledWith(true, 'agent')
 })
@@ -953,8 +953,8 @@ it('off 模式下多模型配置与 Google 文本配置切入 Agent 时按实际
     setShowSettings,
   })
   useStore.getState().setAppMode('agent')
-  expect(useStore.getState().confirmDialog?.title).toBe('当前配置不支持原生 Agent 模式')
-  expect(useStore.getState().confirmDialog?.message).toContain('切换为支持 Responses API 的文本模型')
+  expect(useStore.getState().confirmDialog?.title).toBe('التكوين الحالي لا يدعم وضع الوكيل الأصلي')
+  expect(useStore.getState().confirmDialog?.message).toContain('يدعم Responses API')
   useStore.getState().confirmDialog?.action?.()
   expect(setShowSettings).toHaveBeenLastCalledWith(true, 'agent')
 
@@ -972,7 +972,7 @@ it('off 模式下多模型配置与 Google 文本配置切入 Agent 时按实际
     confirmDialog: null,
   })
   useStore.getState().setAppMode('agent')
-  expect(useStore.getState().confirmDialog?.title).toBe('Agent API 配置不完整')
+  expect(useStore.getState().confirmDialog?.title).toBe('تكوين API للوكيل غير مكتمل')
   expect(useStore.getState().confirmDialog?.message).toContain('缺少 API Key')
 
   // Google 文本配置不应建议“在当前配置中切换 Responses API 文本模型”
@@ -987,7 +987,7 @@ it('off 模式下多模型配置与 Google 文本配置切入 Agent 时按实际
     confirmDialog: null,
   })
   useStore.getState().setAppMode('agent')
-  expect(useStore.getState().confirmDialog?.title).toBe('当前配置不支持原生 Agent 模式')
-  expect(useStore.getState().confirmDialog?.message).toContain('所属的服务商不支持原生 Agent 模式')
-  expect(useStore.getState().confirmDialog?.message).not.toContain('切换为支持 Responses API 的文本模型')
+  expect(useStore.getState().confirmDialog?.title).toBe('التكوين الحالي لا يدعم وضع الوكيل الأصلي')
+  expect(useStore.getState().confirmDialog?.message).toContain('لا يدعم وضع الوكيل الأصلي')
+  expect(useStore.getState().confirmDialog?.message).not.toContain('يدعم Responses API')
 })

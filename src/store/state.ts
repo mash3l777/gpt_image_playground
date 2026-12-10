@@ -38,7 +38,7 @@ export type ToastType = 'info' | 'success' | 'warning' | 'error'
 
 export function getErrorToastMessage(message: string): string {
   const text = message.trim()
-  if (!text) return '操作失败'
+  if (!text) return 'فشلت العملية'
 
   const firstLine = text.split(/\r?\n/)[0]?.trim() ?? ''
   const separatorIndex = firstLine.search(/[：:]/)
@@ -48,7 +48,7 @@ export function getErrorToastMessage(message: string): string {
   }
 
   if (firstLine.length > ERROR_TOAST_MAX_LENGTH) return '操作失败，请查看详情'
-  return firstLine || '操作失败'
+  return firstLine || 'فشلت العملية'
 }
 
 function getToastMessage(message: string, type: ToastType): string {
@@ -91,8 +91,8 @@ export function getAgentProfileValidationError(settings: AppSettings, textProfil
     return {
       profile: null,
       message: mode === 'hybrid'
-        ? '混合 Agent 模式需要选择支持 Responses API、Google 或 New API 的文本模型配置。'
-        : '原生 Agent 模式需要使用支持 Responses API 的文本模型配置，或在「设置 → Agent 配置」中切换为「混合」模式。',
+        ? 'يحتاج وضع الوكيل المختلط إلى تكوين نموذج نصي يدعم Responses API أو Google أو New API.'
+        : 'يحتاج وضع الوكيل الأصلي إلى تكوين نموذج نصي يدعم Responses API، أو التبديل إلى وضع «مختلط» من «الإعدادات → تكوين الوكيل».',
     }
   }
   // resolveApiProfileModel 会将多模型 Responses 配置中选中的图像模型降级为 images，图像模型提示需保留原配置的 apiMode
@@ -133,7 +133,7 @@ export function getAgentProfileValidationError(settings: AppSettings, textProfil
 export function createAgentConversation(now = Date.now()): AgentConversation {
   return {
     id: genId(),
-    title: '新对话',
+    title: 'محادثة جديدة',
     activeRoundId: null,
     createdAt: now,
     updatedAt: now,
@@ -496,20 +496,20 @@ export const useStore = create<AppState>()(
         if (activeTextIssue?.kind === 'unsupported-profile' || activeTextIssue?.kind === 'native-gemini-text') {
           const isUnsupportedNativeText = activeTextIssue.kind === 'native-gemini-text'
           const reasonLine = isUnsupportedNativeText
-            ? `当前配置「${activeProfile.name}」选中的文本模型不支持原生 Agent 模式。`
+            ? `النموذج النصي المحدد في التكوين الحالي «${activeProfile.name}» لا يدعم وضع الوكيل الأصلي.`
             : supportsResponsesApi(activeProfile.provider)
-              ? `当前配置「${activeProfile.name}」使用的是 Images API，仅支持生成图片，不支持原生 Agent 模式。`
-              : `当前配置「${activeProfile.name}」所属的服务商不支持原生 Agent 模式。`
+              ? `التكوين الحالي «${activeProfile.name}» يستخدم Images API ويدعم توليد الصور فقط ولا يدعم وضع الوكيل الأصلي.`
+              : `المزود الذي ينتمي إليه التكوين الحالي «${activeProfile.name}» لا يدعم وضع الوكيل الأصلي.`
           const nativeOption = isUnsupportedNativeText
-            ? '2. 或在「设置 → API 配置」中切换为支持 Responses API 的文本模型。'
+            ? '2. أو التبديل إلى تكوين نموذج نصي يدعم Responses API من «الإعدادات → تكوين API».'
             : supportsResponsesApi(activeProfile.provider)
-              ? '2. 或在「设置 → API 配置」中将当前配置调整为 Responses API，或切换/新建支持 Responses API 的配置。'
-              : '2. 或在「设置 → API 配置」中切换/新建一个支持原生 Agent 的 Responses API 配置。'
+              ? '2. أو ضبط التكوين الحالي على Responses API من «الإعدادات → تكوين API»، أو التبديل إلى تكوين يدعم Responses API أو إنشاء واحد.'
+              : '2. أو التبديل إلى تكوين Responses API يدعم الوكيل الأصلي أو إنشاء واحد من «الإعدادات → تكوين API».'
           state.setConfirmDialog({
-            title: '当前配置不支持原生 Agent 模式',
-            message: `${reasonLine}\n\n你可以任选以下方式使用 Agent：\n1. 前往「设置 → Agent 配置」，将「使用独立的 API 配置」切换为「混合」模式，用一个文本模型配置驱动当前图像模型；\n${nativeOption}`,
-            confirmText: '前往 Agent 配置',
-            cancelText: '取消',
+            title: 'التكوين الحالي لا يدعم وضع الوكيل الأصلي',
+            message: `${reasonLine}\n\nيمكنك استخدام الوكيل بإحدى الطرق التالية:\n1. الانتقال إلى «الإعدادات → تكوين الوكيل» وتبديل «استخدام تكوين API مستقل» إلى وضع «مختلط»، لقيادة نموذج الصور الحالي بتكوين نموذج نصي;\n${nativeOption}`,
+            confirmText: 'الانتقال إلى تكوين الوكيل',
+            cancelText: 'إلغاء',
             action: () => {
               useStore.getState().setShowSettings(true, 'agent')
             },
@@ -519,10 +519,10 @@ export const useStore = create<AppState>()(
 
         if (settings.agentApiConfigMode !== 'off') {
           state.setConfirmDialog({
-            title: 'Agent API 配置不完整',
-            message: `${agentValidationError.message}\n\n请在「设置 → Agent 配置」中选择或调整可用配置。`,
-            confirmText: '去设置',
-            cancelText: '取消',
+            title: 'تكوين API للوكيل غير مكتمل',
+            message: `${agentValidationError.message}\n\nيرجى اختيار تكوين متاح أو ضبطه من «الإعدادات → تكوين الوكيل».`,
+            confirmText: 'فتح الإعدادات',
+            cancelText: 'إلغاء',
             action: () => {
               useStore.getState().setShowSettings(true, 'agent')
             },
@@ -531,10 +531,10 @@ export const useStore = create<AppState>()(
         }
 
         state.setConfirmDialog({
-          title: 'Agent API 配置不完整',
+          title: 'تكوين API للوكيل غير مكتمل',
           message: `${agentValidationError.message}\n\n你也可以前往「设置 → Agent 配置」将「使用独立的 API 配置」切换为「混合」模式，用一个文本模型配置驱动当前图像模型。`,
-          confirmText: '去设置',
-          cancelText: '取消',
+          confirmText: 'فتح الإعدادات',
+          cancelText: 'إلغاء',
           action: () => {
             useStore.getState().setShowSettings(true, 'api')
           },
