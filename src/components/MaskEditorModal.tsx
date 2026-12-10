@@ -556,7 +556,7 @@ function MaskEditor({ imageId }: { imageId: string }) {
       {/* 底部说明与操作 */}
       <div className="flex flex-none items-center justify-between gap-3 px-3 py-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-1.5 pl-1">
-          <span className="text-sm font-semibold text-fg">编辑遮罩</span>
+          <span className="text-sm font-semibold text-fg">تحرير القناع</span>
           <span className="relative inline-flex" {...infoTooltip.handlers}>
             <button
               type="button"

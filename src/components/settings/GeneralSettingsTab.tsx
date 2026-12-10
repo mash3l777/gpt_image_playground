@@ -39,7 +39,7 @@ export default function GeneralSettingsTab({
 
   const showNotificationPermissionMessage = (result: Exclude<BrowserNotificationPermissionResult, { ok: true }>) => {
     if (result.reason === 'unsupported') {
-      showToast(isTauri ? '当前环境不支持系统通知' : '当前浏览器不支持系统通知', 'error')
+      showToast(isTauri ? '当前环境不支持系统通知' : 'المتصفح الحالي لا يدعم إشعارات النظام', 'error')
     } else if (result.reason === 'insecure') {
       showToast('系统通知需要 HTTPS 或 localhost 安全上下文', 'error')
     } else if (result.reason === 'denied') {
@@ -378,7 +378,7 @@ export default function GeneralSettingsTab({
       </section>
       {isTauri && <ProxySettingsSection />}
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">更新</h4>
+        <h4 className="text-sm font-bold text-fg">تحديث</h4>
         <SettingRow
           label="التحقق التلقائي من التحديثات"
           control={(

@@ -98,7 +98,7 @@ function matchValue(kind: VariableKind, actual: unknown, spec: unknown): boolean
   if (Array.isArray(spec)) return spec.map((item) => equals(kind, actual, item)).some(Boolean)
   if (!isPlainObject(spec)) return equals(kind, actual, spec)
   const ops = Object.entries(spec)
-  if (!ops.length) invalid('比较对象为空')
+  if (!ops.length) invalid('كائن المقارنة فارغ')
   return ops.map(([op, expected]) => {
     switch (op) {
       case 'eq': return equals(kind, actual, expected)

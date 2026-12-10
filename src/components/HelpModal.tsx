@@ -41,7 +41,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
         <div className="mb-5 flex items-center justify-between gap-4">
           <h3 className="text-base font-bold text-fg flex items-center gap-2">
             <HelpCircleIcon className="w-5 h-5 text-blue-500" />
-            操作指南
+            دليل الاستخدام
           </h3>
           <div className="flex items-center gap-3">
             <button
@@ -60,7 +60,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
               <section>
                 <div className="space-y-4">
                   <ul className="list-disc pl-4 space-y-2">
-                    <li>原生模式使用 Responses API 配置；其他图像接口可在<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中将“使用独立的 API 配置”切换为<strong className="font-semibold">「混合」</strong>模式，由文本模型驱动任意图像模型。</li>
+                    <li>原生模式使用 Responses API 配置；其他图像接口可在<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中将“使用独立的 API 配置”切换为<strong className="font-semibold">«مختلط»</strong>模式，由文本模型驱动任意图像模型。</li>
                     <li>如需 Agent 搜索互联网或读取网页内容，可在<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中开启“网络搜索”（需所用模型和接口支持）。</li>
                     <li>الإدخال <strong className="text-tone-blue font-medium">@</strong> 可引用参考图或前面轮次生成的图片；Agent 也会自行参考上下文中的图片。</li>
                     <li>重新发送或编辑用户消息后，可在用户卡片上切换分支。重新生成回复后，可在模型卡片上切换同一条消息的不同回复。</li>
@@ -76,7 +76,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                   <svg className="w-4 h-4 text-fg-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h7" />
                   </svg>
-                  多选收藏夹
+                  تحديد متعدد للمجموعات
                 </h4>
                 <div className="space-y-4">
                   {isMobile ? (
@@ -97,7 +97,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                   عمليات جماعية
                 </h4>
                 <div className="space-y-4">
-                  <p>选中一个或多个收藏夹后，页面底部会出现操作栏，支持<strong className="text-fg-muted font-medium">إلغاء التحديد</strong>、<strong className="text-tone-blue font-medium">全选收藏夹</strong>、<strong className="text-tone-purple font-medium">反选收藏夹</strong>、<strong className="text-tone-green font-medium">تنزيل المحدد</strong>، و<strong className="text-tone-red font-medium">حذف المحدد</strong>。</p>
+                  <p>选中一个或多个收藏夹后，页面底部会出现操作栏，支持<strong className="text-fg-muted font-medium">إلغاء التحديد</strong>、<strong className="text-tone-blue font-medium">全选收藏夹</strong>、<strong className="text-tone-purple font-medium">إلغاء تحديد المجموعات</strong>、<strong className="text-tone-green font-medium">تنزيل المحدد</strong>، و<strong className="text-tone-red font-medium">حذف المحدد</strong>。</p>
                 </div>
               </section>
             </>
@@ -157,11 +157,11 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
             <section>
               <h4 className="mb-4 text-sm font-bold text-fg flex items-center gap-1.5">
                 <LinkIcon className="w-4 h-4 text-fg-faint" />
-                导入配置链接
+                رابط استيراد التكوين
               </h4>
               <ul className="list-disc pl-4 space-y-2">
                 <li>在浏览器或其他地方<strong className="text-tone-blue font-medium">复制导入链接</strong>后切回客户端，客户端会提示导入，确认后才会导入。</li>
-                <li>点击 <code className="inline-code text-[0.85em]">gpt-image-playground://</code> 开头的链接可以直接唤起客户端并提示导入。</li>
+                <li>انقر <code className="inline-code text-[0.85em]">gpt-image-playground://</code> 开头的链接可以直接唤起客户端并提示导入。</li>
               </ul>
             </section>
           )}

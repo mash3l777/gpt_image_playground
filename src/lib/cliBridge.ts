@@ -276,13 +276,13 @@ async function deleteTaskResult(args: Record<string, unknown>) {
 
 function describeParameters(args: Record<string, unknown>) {
   const settings = getSettings()
-  if (args.all && (args.profile_id !== undefined || args.model !== undefined)) throw new Error('--all 不与 --profile、--model 同时使用')
+  if (args.all && (args.profile_id !== undefined || args.model !== undefined)) throw new Error('--all لا يُستخدم مع --profile أو --model')
   const selected = settings.profiles.find((profile) => profile.id === (args.profile_id ?? settings.activeProfileId))
   if (!args.all && !selected) throw new Error(`找不到 API 配置：${args.profile_id}`)
   const draft = useStore.getState().params
   const count = args.input_image_count ?? (args.has_input_images ? 1 : 0)
   if (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0) throw new Error('参考图数量必须是非负整数')
-  if (args.has_input_images && args.input_image_count !== undefined) throw new Error('--with-images 不与 --input-count 同时使用')
+  if (args.has_input_images && args.input_image_count !== undefined) throw new Error('--with-images لا يُستخدم مع --input-count')
   const context = { inputImageCount: count }
   const patch = parseCliParameterPatch(args)
   const profiles = args.all ? settings.profiles : [selected!]

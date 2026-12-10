@@ -11,7 +11,7 @@ export default function DragUploadOverlay({ visible, maxImages }: { visible: boo
         </div>
         <div className="text-center">
           <p className="text-lg font-semibold text-fg-body">释放以上传图片</p>
-          <p className="text-sm text-fg-faint mt-1">当前模型每次最多使用 {maxImages} 张，超限图片会保留并置灰</p>
+          <p className="text-sm text-fg-faint mt-1">يستخدم النموذج الحالي {maxImages} صورة كحد أقصى لكل طلب؛ الصور الزائدة تبقى معتمّة</p>
         </div>
       </div>
     </div>

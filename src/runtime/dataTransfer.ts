@@ -83,7 +83,7 @@ export async function initStore(applyPresetSettings?: () => Promise<void>) {
     getAllTasks(),
     getAllAgentConversations(),
     getAllImageIds({ includeThumbnails: true }).catch((err) => {
-      console.warn('读取图片清理列表失败', err)
+      console.warn('فشل قائمة تنظيف الصور', err)
       return [] as string[]
     }),
     refreshSyncStatusFromStorage().catch((err) => {
@@ -191,7 +191,7 @@ export async function initStore(applyPresetSettings?: () => Promise<void>) {
           if (dataUrl) cacheImage(img.id, dataUrl)
           images.set(img.id, dataUrl)
         } catch (err) {
-          console.warn('读取草稿图片失败', err)
+          console.warn('فشل قراءة صورة المسودة', err)
           draftImageReadFailed = true
         }
       }
@@ -391,7 +391,7 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
       }
       console.error('exportData failed', e)
       const detail = e instanceof Error ? e.message.trim() : String(e).trim()
-      useStore.getState().showToast(detail ? `导出失败，${detail}` : '导出失败', 'error')
+      useStore.getState().showToast(detail ? `导出失败，${detail}` : 'فشل التصدير', 'error')
     } finally {
       endDataProgress()
     }
@@ -477,7 +477,7 @@ export async function setPresetImportedSettings(
         return { pendingProfileReferences: pending.length ? Object.fromEntries(pending) : undefined }
       })
     } catch (err) {
-      console.warn('保存配置迁移后的历史记录失败', err)
+      console.warn('فشل حفظ السجل بعد ترحيل التكوين', err)
       useStore.getState().showToast('历史配置引用将在下次启动时重新保存', 'warning')
     }
   }
@@ -562,7 +562,7 @@ export async function importData(
         validateIncomingSettingsSafety(
           () => normalizeSettings(manifest.settings).profiles,
           manifest.settings?.customProviders,
-          { sourceLabel: '备份中的配置', checkPresetOnly: true },
+          { sourceLabel: 'التكوين في النسخة الاحتياطية', checkPresetOnly: true },
         )
       }
       const importedTasks = selected.flatMap((part) => part.manifest.tasks ?? [])
@@ -579,7 +579,7 @@ export async function importData(
         const fileTotal = selected.reduce((sum, part) => sum + Object.keys(part.manifest.imageFiles ?? {}).length + Object.keys(part.manifest.thumbnailFiles ?? {}).length, 0)
         let filesDone = 0
         for (const [idx, part] of selected.entries()) {
-          updateDataProgress(selected.length > 1 ? `读取备份（第 ${idx + 1} / ${selected.length} 个）` : '读取备份', filesDone, fileTotal, 'file')
+          updateDataProgress(selected.length > 1 ? `读取备份（第 ${idx + 1} / ${selected.length} 个）` : 'قراءة النسخة الاحتياطية', filesDone, fileTotal, 'file')
           const { manifest, files: zipFiles } = await readExportZip(new Uint8Array(await part.file.arrayBuffer()))
           for (const [id, info] of Object.entries(manifest.imageFiles ?? {})) {
             // 先计入当前文件，写到最后一个时进度到 100%
@@ -672,7 +672,7 @@ export async function importData(
         current.setSettings(settings)
       }
 
-      let msg = '导入完成'
+      let msg = 'اكتمل الاستيراد'
       if (options.importTasks && hasTaskData) {
         msg = `已导入 ${importedTasks.length} 个任务`
       } else if (settingsManifests.length) {
@@ -691,9 +691,9 @@ export async function importData(
         return false
       }
       console.error('importData failed', e)
-      const dialog = createErrorDialog('备份导入失败', e)
+      const dialog = createErrorDialog('فشل استيراد النسخة الاحتياطية', e)
       if (options.importConfig && e instanceof SettingsConflictError) {
-        dialog.message += '\n\n取消勾选「导入配置」后，仍可单独导入任务和图片。'
+        dialog.message += '\n\nبعد إلغاء تحديد 「استيراد التكوين」، يمكنك استيراد المهام والصور بشكل منفصل.'
       }
       useStore.getState().setConfirmDialog(dialog)
       return false

@@ -27,8 +27,8 @@ export default function ProxySettingsSection() {
         setUrl(setting.url)
       })
       .catch((err) => {
-        console.error('读取代理设置失败：', err)
-        setError(typeof err === 'string' ? err : '读取代理设置失败')
+        console.error('فشل قراءة إعدادات الوكيل:', err)
+        setError(typeof err === 'string' ? err : 'فشل قراءة إعدادات الوكيل')
       })
   }, [])
 
@@ -41,8 +41,8 @@ export default function ProxySettingsSection() {
       setError('')
       setEditing(false)
     } catch (err) {
-      console.warn('保存代理设置失败：', err)
-      setError(typeof err === 'string' ? err : '保存代理设置失败')
+      console.warn('فشل حفظ إعدادات الوكيل:', err)
+      setError(typeof err === 'string' ? err : 'فشل حفظ إعدادات الوكيل')
       if (!saved || next.mode !== 'custom') return
       setMode(saved.mode)
       setEditing(true)

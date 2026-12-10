@@ -26,7 +26,7 @@ describe('自定义模板的参考图、尺寸和数量', () => {
     await expect(callImageApi({ ...opts, inputImageDataUrls: [...images, images[0]] })).rejects.toThrow('最多支持 2 张')
     const inputImageUrls = ['https://example.com/first.png', null]
     const controls = resolveImageSpec(config, profile, DEFAULT_PARAMS, { inputImageCount: 2, inputImageUrls })
-    expect(controls.error).toContain('1 张参考图')
+    expect(controls.error).toContain('有 1 张参考图不是通过链接添加的')
     await expect(callImageApi({ ...opts, inputImageUrls })).rejects.toThrow(controls.error!)
     expect(fetch).not.toHaveBeenCalled()
     await callImageApi({ ...opts, inputImageUrls: [null, 'https://example.com/second.png'] })
@@ -68,7 +68,7 @@ describe('自定义模板的参考图、尺寸和数量', () => {
     const params = { ...DEFAULT_PARAMS, n: 3, size: '1024x1024' }
     const controls = resolveImageSpec(config, getActiveApiProfile(config), params, { inputImageCount: 2 })
     expect(controls.controls.n.max).toBe(1)
-    expect(controls.controls.size.disabledReason).toContain('未映射尺寸')
+    expect(controls.controls.size.disabledReason).toContain('لم تُربِ الواجهة الحالية معلمة المقاس')
     expect(controls.params).toMatchObject({ n: 1, size: 'auto' })
     await callImageApi({ settings: config, params, prompt: 'example', inputImageDataUrls: images })
     const form = fetch.mock.calls.find(([, init]) => init?.body instanceof FormData)![1]!.body as FormData
@@ -398,8 +398,8 @@ describe('自定义提交模板的可选省略规则', () => {
     const edit = getImageEditSupport(getActiveApiProfile(config), DEFAULT_PARAMS, config)
     const request = callImageApi({ settings: config, params: DEFAULT_PARAMS, prompt: '猫', inputImageDataUrls: [mask], maskDataUrl: mask })
     if (!mapped) {
-      expect(edit.maskDisabledReason).toContain('未映射遮罩')
-      await expect(request).rejects.toThrow('未映射遮罩')
+      expect(edit.maskDisabledReason).toContain('لم يُربِ واجهة التحرير في النموذج الحالي القناع')
+      await expect(request).rejects.toThrow('لم يُربِ واجهة التحرير في النموذج الحالي القناع')
       expect(fetch).not.toHaveBeenCalled()
       return
     }

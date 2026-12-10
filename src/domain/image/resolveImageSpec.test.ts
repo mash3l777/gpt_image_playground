@@ -125,7 +125,7 @@ describe('parameter compatibility', () => {
 
   it('only disables automatic size for fal.ai GPT Image generation', () => {
     const profile = createDefaultFalProfile({ model: 'openai/gpt-image-2.6/sunburst' })
-    expect(resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS).output.valueReason('size', 'auto')).toBe('当前模型的文生图模式不支持自动尺寸')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS).output.valueReason('size', 'auto')).toBe('لا يدعم وضع توليد الصور من النص في النموذج الحالي المقاس التلقائي')
     expect(resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS, { hasInputImages: true }).output.valueReason('size', 'auto')).toBeUndefined()
   })
 
@@ -487,7 +487,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     expect(svgEdit.controls.safety_tolerance).toMatchObject({
       visible: true,
       disabledReason: undefined,
-      hint: '1 最严格，6 最宽松，默认为 4',
+      hint: '1 الأصرم، 6 الأكثر تساهلًا، والافتراضي 4',
     })
     expect(svgEdit.controls.safety_tolerance.options?.map((option) => option.value)).toEqual(['1', '2', '3', '4', '5', '6'])
     expect(svgEdit.output.inputImageLimit).toBe(14)
@@ -528,7 +528,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
       expect(fallback.controls.safety_tolerance).toMatchObject({
         visible: true,
         disabledReason: undefined,
-        hint: '1 最严格，6 最宽松，默认为 4',
+        hint: '1 الأصرم، 6 الأكثر تساهلًا، والافتراضي 4',
       })
       expect(fallback.controls.safety_tolerance.options).toEqual(
         ['1', '2', '3', '4', '5', '6'].map((value) => ({ label: value, value, disabledReason: undefined })),
@@ -550,7 +550,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
       expect(spec.draftChanges.safety_tolerance).toBeUndefined()
       expect('safety_tolerance' in spec.draftChanges).toBe(true)
       expect(spec.controls.safety_tolerance.visible).toBe(false)
-      expect(spec.controls.safety_tolerance.disabledReason).toBe('当前模型不使用安全容忍度参数')
+      expect(spec.controls.safety_tolerance.disabledReason).toBe('لا يستخدم النموذج الحالي معلمة عتبة التسامح مع الأمان')
       expect(spec.controls.safety_tolerance.hint).toBeUndefined()
       const clean = resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS)
       expect(clean.params.safety_tolerance).toBeUndefined()

@@ -308,7 +308,7 @@ export function getImageSearchSupport(profile: ApiProfile, maps?: (param: string
 }
 
 export function getImageThinkingSupport(profile: ApiProfile, maps?: (param: string) => boolean): { levels: string[]; reason?: string } {
-  if (!getImageModelFields(getImageModelFamily(profile)).thinking_level) return { levels: [], reason: '当前模型不提供思考等级选项' }
+  if (!getImageModelFields(getImageModelFamily(profile)).thinking_level) return { levels: [], reason: 'لا يوفر النموذج الحالي مستويات تفكير' }
   const variant = getGeminiImageVariant(profile.model)
   if (profile.provider === 'fal') {
     const nanoBanana = isNanoBananaAlias(profile.model)

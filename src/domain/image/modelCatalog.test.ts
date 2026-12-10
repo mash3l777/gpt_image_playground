@@ -145,7 +145,7 @@ it('自定义请求只开放已映射且模型提供的参数', () => {
   expect(spec.thinkingSupport).toEqual({ levels: [], reason: '当前服务商未映射思考等级参数' })
   const other = resolveModelSpec(profile('example', 'unknown'), { maps })
   expect(other.searchSupport).toEqual({ googleSearch: MODEL_GOOGLE, imageSearch: MODEL_IMAGE })
-  expect(other.thinkingSupport).toEqual({ levels: [], reason: '当前模型不提供思考等级选项' })
+  expect(other.thinkingSupport).toEqual({ levels: [], reason: 'لا يوفر النموذج الحالي مستويات تفكير' })
 })
 
 describe.each([

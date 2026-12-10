@@ -28,7 +28,7 @@ describe('图像搜索', () => {
       const output = getImageOutputOptions({ ...DEFAULT_SETTINGS, customProviders: [provider] }, profile, DEFAULT_PARAMS)
       expect(Boolean(output.search.googleSearch)).toBe(key === 'google_search')
       expect(Boolean(output.search.imageSearch)).toBe(key === 'image_search')
-      if (key === 'thinking_level') expect(output.thinking.reason).toBe('当前模型不提供思考等级选项')
+      if (key === 'thinking_level') expect(output.thinking.reason).toBe('لا يوفر النموذج الحالي مستويات تفكير')
     }
   })
 

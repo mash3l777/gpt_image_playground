@@ -105,12 +105,12 @@ export default function SkillSettingsSection() {
                 {s.state === 'added' && (
                   <span className="mr-1 inline-flex items-center gap-1 text-xs text-tone-green">
                     <CheckIcon className="h-3.5 w-3.5" strokeWidth={2.5} />
-                    已安装
+                    مثبّت
                   </span>
                 )}
                 {(s.state === 'absent' || s.state === 'outdated') && (
-                  <button type="button" className={SMALL_BUTTON} disabled={busy === key} onClick={() => act(key, () => installSkill(s.id), 'skill_install', s.state === 'absent' ? '已安装' : '已更新')}>
-                    {s.state === 'absent' ? 'تثبيت' : '更新'}
+                  <button type="button" className={SMALL_BUTTON} disabled={busy === key} onClick={() => act(key, () => installSkill(s.id), 'skill_install', s.state === 'absent' ? 'مثبّت' : '已更新')}>
+                    {s.state === 'absent' ? 'تثبيت' : 'تحديث'}
                   </button>
                 )}
                 {(s.state === 'added' || s.state === 'outdated') && (

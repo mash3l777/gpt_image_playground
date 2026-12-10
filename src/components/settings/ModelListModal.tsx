@@ -202,7 +202,7 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
                       </ViewportTooltip>
                     </div>
                   ))}
-                  {!matched.length && <p className="px-3 py-6 text-center text-sm text-fg-muted">{query ? '没有匹配的模型' : '供应商未返回模型'}</p>}
+                  {!matched.length && <p className="px-3 py-6 text-center text-sm text-fg-muted">{query ? 'لا توجد نماذج مطابقة' : 'لم يرجع المزود نماذج'}</p>}
                 </div>
               </div>
             )}

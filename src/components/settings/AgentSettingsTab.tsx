@@ -103,7 +103,7 @@ export default function AgentSettingsTab({
             {(['apiConfigMode', 'textProfileId', 'imageProfileId'] as const).some(isPresetAgentFieldLocked) && (
               <div>部分选项由部署配置锁定。</div>
             )}
-            <div>当前配置不支持原生 Agent 时，可切换为「混合」模式，由文本模型驱动任意图像模型。</div>
+            <div>عند عدم دعم التكوين الحالي للوكيل الأصلي، يمكن التبديل إلى وضع «مختلط» حيث يقود نموذج النص أي نموذج صور.</div>
             <div>原生：使用 Responses API 配置，通过 <code className="inline-code text-[10px]">image_generation</code> 工具生成图片。</div>
             <div>混合：文本模型与图像模型分开配置，文本模型通过自定义工具调用任意图像模型。</div>
           </div>

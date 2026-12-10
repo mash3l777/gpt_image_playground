@@ -332,7 +332,7 @@ export default function DetailModal() {
                   </ViewportTooltip>
                 </span>
               )}
-              {duration && <span> · 耗时 {duration}</span>}
+              {duration && <span> · المدة {duration}</span>}
             </div>
 
             {/* 仅客户端：任务 ID 和图片 ID，可复制给使用命令行的 AI 工具，让它直接引用图片而不必重新上传 */}
@@ -380,7 +380,7 @@ export default function DetailModal() {
               <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
               </svg>
-              复用配置
+              إعادة استخدام التكوين
             </button>
             <button
               onClick={handleEdit}
@@ -388,7 +388,7 @@ export default function DetailModal() {
               className="col-span-2 sm:flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-tint-green text-tone-green hover:bg-tint-green-strong disabled:opacity-40 disabled:cursor-not-allowed transition text-sm font-medium whitespace-nowrap"
             >
               <EditIcon className="w-4 h-4 flex-shrink-0" />
-              编辑输出
+              تحرير المخرجات
             </button>
             <button
               onClick={handleDelete}

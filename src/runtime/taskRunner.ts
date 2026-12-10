@@ -186,7 +186,7 @@ export async function submitTask(options: { allowFullMask?: boolean; useCurrentA
       if (coverage === 'full' && !options.allowFullMask) {
         setConfirmDialog({
           title: '确认编辑整张图片？',
-          message: '当前遮罩覆盖了整张图片，提交后可能会重绘全部内容。是否继续？',
+          message: 'القناع الحالي يغطي الصورة كاملة؛ قد يُعاد رسم المحتوى كله بعد الإرسال. هل تريد المتابعة؟',
           confirmText: '继续提交',
           tone: 'warning',
           action: () => {

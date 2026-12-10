@@ -70,7 +70,7 @@ export default function ProfileImportUrlModal({ profile, customProvider, onClose
       await copyTextToClipboard(url)
       // 客户端切回窗口时会检查剪贴板，本机刚复制的链接不再提示导入
       handledImportLinks.add(url)
-      const message = includeApiKey ? '导入 URL 已复制（包含 API Key）' : '导入 URL 已复制'
+      const message = includeApiKey ? 'تم نسخ رابط الاستيراد (يتضمن مفتاح API)' : 'تم نسخ رابط الاستيراد'
       showToast(isTauri ? `${message}，在其他设备的客户端中复制此链接后切回客户端即可导入` : message, 'success')
       onClose()
     } catch (err) {
@@ -113,7 +113,7 @@ export default function ProfileImportUrlModal({ profile, customProvider, onClose
             <Checkbox
               checked={options.useNewApiAddress}
               onChange={(checked) => onOptionsChange({ useNewApiAddress: checked })}
-              label={<>استخدام <code className="inline-code mx-0.5 px-1.5 text-[0.85em]">{'{address}'}</code> (不含 /v1)</>}
+              label={<>استخدام <code className="inline-code mx-0.5 px-1.5 text-[0.85em]">{'{address}'}</code> (بدون /v1)</>}
             />
             <Checkbox
               checked={options.useNewApiKey}
@@ -139,7 +139,7 @@ export default function ProfileImportUrlModal({ profile, customProvider, onClose
             onClick={() => onCopy(true)}
             className="flex-1 py-2 rounded-xl btn-primary text-sm font-medium transition shadow-sm shadow-blue-500/20"
           >
-            包含 API Key
+            يتضمن مفتاح API
           </button>
         </div>
       </div>

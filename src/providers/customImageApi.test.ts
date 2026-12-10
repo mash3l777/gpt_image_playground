@@ -886,7 +886,7 @@ describe('自定义请求按模型、模式和格式读取能力', () => {
     expect(normalizeParamsForSettings({ ...opts.params, size: '512x512', quality: 'high', frame_count: 8, frame_duration_ms: 140 }, settings, { hasInputImages: true })).toMatchObject({ size: '816x816', quality: 'high', frame_count: 8, frame_duration_ms: 140 })
     const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ image: 'YQ==' })))
     await expect(callImageApi({ ...opts, inputImageDataUrls: [image, image] })).rejects.toThrow('最多支持 1 张')
-    await expect(callImageApi({ ...opts, params: { ...opts.params, output_format: 'svg' } })).rejects.toThrow('不支持参考图')
+    await expect(callImageApi({ ...opts, params: { ...opts.params, output_format: 'svg' } })).rejects.toThrow('لا تدعم صيغة المخرجات هذه في النموذج الحالي الصور المرجعية')
     expect(fetch).not.toHaveBeenCalled()
     await callImageApi({ ...opts, params: { ...opts.params, size: '832x832', frame_count: 8 } })
     expect(new Headers(fetch.mock.calls[0][1]?.headers).get('Content-Type')).toBe('application/json')

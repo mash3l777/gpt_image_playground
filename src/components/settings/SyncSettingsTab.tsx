@@ -325,7 +325,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
             <SettingRow
               label={(
                 <span className="inline-flex items-center gap-1">
-                  使用路径风格地址（Path-Style）
+                  استخدام نمط المسار (Path-Style)
                   <InfoHint
                     label="了解路径风格地址"
                     text="Cloudflare R2、MinIO 等多数自建或第三方 S3 兼容服务建议开启。"
@@ -336,7 +336,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                 <Switch
                   checked={syncConfig.s3.forcePathStyle}
                   onChange={(checked) => updateConfig({ s3: { ...syncConfig.s3, forcePathStyle: checked } })}
-                  label="使用路径风格地址（Path-Style）"
+                  label="استخدام نمط المسار (Path-Style)"
                 />
               )}
             />
@@ -455,14 +455,14 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
             setConfirmDialog({
               title: 'تنظيف الصور غير المستخدمة في السحابة',
               message: '将扫描云端历史记录并清理不再被引用的孤立原图和临时文件。',
-              confirmText: '开始清理',
+              confirmText: 'بدء التنظيف',
               action: () => void cleanupUnusedCloudImages({ configOverride: useStore.getState().syncConfig }),
             })
           }}
           disabled={!canOperate || syncStatus.syncing}
           className={SETTING_BLOCK_BUTTON_CLASS}
         >
-          开始清理
+          بدء التنظيف
         </button>
       </section>
 

@@ -235,7 +235,7 @@ describe('任务详情参数', () => {
     const text = renderTask({ apiProvider: 'fal', params: { ...DEFAULT_PARAMS, output_format: 'webp' } })
     expect(text).not.toContain('نسبة الضغط')
     expect(text).not.toContain('مراجعة')
-    expect(text).not.toContain('安全容忍度')
+    expect(text).not.toContain('عتبة التسامح مع الأمان')
   })
 
   it('仅 fal.ai Nano Banana 新任务在详情中展示安全容忍度，历史缺字段任务不误显示', () => {
@@ -244,22 +244,22 @@ describe('任务详情参数', () => {
       apiModel: 'google/nano-banana-3',
       params: { ...DEFAULT_PARAMS, output_format: 'svg', safety_tolerance: '6', resolution: '8K', aspect_ratio: '16:9' },
     })
-    expect(explicit).toContain('安全容忍度6')
-    expect(explicit.indexOf('安全容忍度6')).toBeLessThan(explicit.indexOf('العدد'))
+    expect(explicit).toContain('عتبة التسامح مع الأمان6')
+    expect(explicit.indexOf('عتبة التسامح مع الأمان6')).toBeLessThan(explicit.indexOf('العدد'))
 
     const defaultVal = renderTask({
       apiProvider: 'fal',
       apiModel: 'fal-ai/nano-banana-2',
       params: { ...DEFAULT_PARAMS, safety_tolerance: '4', aspect_ratio: '1:1', resolution: '2K' },
     })
-    expect(defaultVal).toContain('安全容忍度4')
+    expect(defaultVal).toContain('عتبة التسامح مع الأمان4')
 
     const legacy = renderTask({
       apiProvider: 'fal',
       apiModel: 'fal-ai/nano-banana-2',
       params: { ...DEFAULT_PARAMS, safety_tolerance: undefined, aspect_ratio: '1:1', resolution: '2K' },
     })
-    expect(legacy).not.toContain('安全容忍度')
+    expect(legacy).not.toContain('عتبة التسامح مع الأمان')
 
     for (const source of [
       { apiProvider: 'google', apiModel: 'gemini-nano-banana-3' },
@@ -269,7 +269,7 @@ describe('任务详情参数', () => {
       { apiProvider: 'fal', apiModel: 'xai/grok-imagine-image/v2.0' },
     ]) {
       const text = renderTask({ ...source, params: { ...DEFAULT_PARAMS, safety_tolerance: '6' } })
-      expect(text).not.toContain('安全容忍度')
+      expect(text).not.toContain('عتبة التسامح مع الأمان')
     }
   })
 

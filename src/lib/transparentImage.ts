@@ -43,7 +43,7 @@ export async function removeKeyedBackgroundFromDataUrl(
   canvas.width = image.naturalWidth
   canvas.height = image.naturalHeight
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
-  if (!ctx) throw new Error('当前浏览器不支持 Canvas，无法执行透明背景后处理')
+  if (!ctx) throw new Error('المتصفح الحالي لا يدعم Canvas؛ تعذر تنفيذ المعالجة اللاحقة للخلفية الشفافة')
 
   ctx.drawImage(image, 0, 0)
   const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)

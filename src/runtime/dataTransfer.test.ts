@@ -641,8 +641,8 @@ describe('data import', () => {
   it('restores favorite collections and default collection when importing task data', async () => {
     await clearTasks()
     const importedCollections = [
-      { id: 'imported-collection-a', name: '导入收藏夹 A', createdAt: 1, updatedAt: 1 },
-      { id: 'imported-collection-b', name: '导入收藏夹 B', createdAt: 2, updatedAt: 2 },
+      { id: 'imported-collection-a', name: 'استيرادالمفضلة A', createdAt: 1, updatedAt: 1 },
+      { id: 'imported-collection-b', name: 'استيرادالمفضلة B', createdAt: 2, updatedAt: 2 },
     ]
     const importedTask = task({
       id: 'imported-favorite-task',
@@ -1122,8 +1122,8 @@ describe('data import', () => {
     expect(await importData(file, { importTasks: true, importConfig })).toBe(!importConfig)
     if (importConfig) {
       expect(useStore.getState().setConfirmDialog).toHaveBeenCalledExactlyOnceWith({
-        title: '备份导入失败', icon: 'error', confirmText: 'فهمت', showCancel: false,
-        message: '自定义服务商的 id「google」与内置服务商冲突，请修改自定义服务商 ID 及其引用，或直接使用对应的内置服务商。\n\n取消勾选「导入配置」后，仍可单独导入任务和图片。',
+        title: 'فشل استيراد النسخة الاحتياطية', icon: 'error', confirmText: 'فهمت', showCancel: false,
+        message: '自定义服务商的 id「google」与内置服务商冲突，请修改自定义服务商 ID 及其引用，或直接使用对应的内置服务商。\n\nبعد إلغاء تحديد 「استيراد التكوين」، يمكنك استيراد المهام والصور بشكل منفصل.',
       })
       expect(useStore.getState().showToast).not.toHaveBeenCalled()
     } else {
@@ -1155,8 +1155,8 @@ describe('data import', () => {
 
       expect(await importData(file)).toBe(false)
       expect(useStore.getState().confirmDialog).toMatchObject({
-        title: '备份导入失败',
-        message: '备份中的配置「备份配置」与当前预置配置目标不一致。\n\n取消勾选「导入配置」后，仍可单独导入任务和图片。',
+        title: 'فشل استيراد النسخة الاحتياطية',
+        message: 'التكوين في النسخة الاحتياطية 「备份配置」 لا يطابق هدف التكوين الافتراضي الحالي。\n\nبعد إلغاء تحديد 「استيراد التكوين」، يمكنك استيراد المهام والصور بشكل منفصل.',
       })
       expect(await getAllTasks()).toEqual([])
       expect(await getImage('backup-image')).toBeUndefined()

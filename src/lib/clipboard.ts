@@ -26,7 +26,7 @@ export async function copyImageSourceToClipboard(src: string | Promise<string | 
     throw new Error('Clipboard image API is not available')
   }
   if (!isClipboardTypeSupported('image/png')) {
-    throw new Error('当前浏览器不支持图像剪贴板写入')
+    throw new Error('المتصفح الحالي لا يدعم الكتابة إلى حافظة الصور')
   }
 
   // write() 之前不能有 await：Chromium 在调用 write() 时检查用户激活，取图耗时过长会弹出剪贴板权限框并挂起，
@@ -57,7 +57,7 @@ export function getClipboardFailureMessage(fallback: string, err: unknown) {
     return '复制失败：内嵌页面未授予剪贴板权限'
   }
 
-  if (err instanceof Error && err.message.startsWith('当前浏览器不支持')) {
+  if (err instanceof Error && err.message.startsWith('المتصفح الحالي لا يدعم')) {
     return `فشل النسخ：${err.message}`
   }
 

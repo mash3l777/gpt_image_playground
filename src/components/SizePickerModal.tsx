@@ -213,7 +213,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
               onClick={() => setMode('ratio')}
               className={`flex-1 rounded-lg py-1.5 text-sm font-medium transition ${mode === 'ratio' ? 'raised text-fg' : 'text-fg-muted hover:text-fg-body'}`}
             >
-              按比例
+              حسب النسبة
             </button>
             <button
               onClick={() => setMode('resolution')}
@@ -356,10 +356,10 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                   <div className="mb-4 text-xs font-medium text-fg-faint">输入具体像素值</div>
                   <div className="flex items-center gap-4">
                     <div className="flex-1">
-                      <span className="mb-1.5 block text-xs text-fg-muted">宽度 (Width)</span>
+                      <span className="mb-1.5 block text-xs text-fg-muted">العرض (Width)</span>
                       <input
                         type="number"
-                        aria-label="宽度 (Width)"
+                        aria-label="العرض (Width)"
                         value={customW}
                         onChange={(e) => setCustomW(e.target.value)}
                         className="input-field w-full px-3 py-2 text-sm"
@@ -370,10 +370,10 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                       <CloseIcon className="h-4 w-4" />
                     </div>
                     <div className="flex-1">
-                      <span className="mb-1.5 block text-xs text-fg-muted">高度 (Height)</span>
+                      <span className="mb-1.5 block text-xs text-fg-muted">الارتفاع (Height)</span>
                       <input
                         type="number"
-                        aria-label="高度 (Height)"
+                        aria-label="الارتفاع (Height)"
                         value={customH}
                         onChange={(e) => setCustomH(e.target.value)}
                         className="input-field w-full px-3 py-2 text-sm"

@@ -219,7 +219,7 @@ export function AgentMessageItem({
   const handleReuse = (task: TaskRecord) => {
     setConfirmDialog({
       title: 'التبديل إلى وضع المعرض؟',
-      message: '复用参数会应用到画廊输入区。切换到画廊模式后，当前 Agent 对话仍会保留。',
+      message: 'ستُطبق المعلمات المعاد استخدامها على منطقة إدخال المعرض؛ وعند التبديل إلى وضع المعرض تبقى محادثة الوكيل الحالية.',
       confirmText: 'تبديل وإعادة استخدام',
       cancelText: 'إلغاء',
       action: () => {
@@ -259,7 +259,7 @@ export function AgentMessageItem({
         >
           <div className="mb-2 flex items-center justify-between gap-4 text-sm text-fg-muted">
             <span className="font-medium">
-              <span className={isAssistant ? 'text-tone-blue font-semibold' : 'text-fg-body font-semibold'}>{isAssistant ? 'Agent' : 'المستخدم'}</span> <span className="opacity-60 font-normal ml-1">· 第 {round?.index ?? '?'} 轮</span>
+              <span className={isAssistant ? 'text-tone-blue font-semibold' : 'text-fg-body font-semibold'}>{isAssistant ? 'Agent' : 'المستخدم'}</span> <span className="opacity-60 font-normal ml-1">· الجولة {round?.index ?? '?'}</span>
             </span>
           </div>
 
@@ -492,7 +492,7 @@ export function AgentMessageItem({
         <div className="mb-6 flex w-full flex-col items-start gap-2">
           <article className="flex min-w-[16rem] max-w-[95%] flex-col rounded-2xl rounded-tl-sm border border-transparent bg-fill p-4 md:max-w-[85%] lg:max-w-[75%]">
             <div className="mb-2 text-sm text-fg-muted">
-              <span className="text-tone-blue font-semibold">Agent</span> <span className="ml-1 font-normal opacity-60">· 第 {round.index} 轮</span>
+              <span className="text-tone-blue font-semibold">Agent</span> <span className="ml-1 font-normal opacity-60">· الجولة {round.index}</span>
             </div>
             <div className="inline-flex items-center gap-1.5 text-sm text-fg-muted">
               جارٍ إنشاء الرد

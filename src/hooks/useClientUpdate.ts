@@ -67,7 +67,7 @@ export async function startClientUpdateInstall() {
     // 成功时应用会退出并由安装程序重新打开，不会返回
     await installUpdate()
   } catch (err) {
-    console.warn('安装客户端更新失败：', err)
+    console.warn('فشل تثبيت تحديث العميل:', err)
     // 安装包可能已在 Rust 侧校验失败并被删除，重新确认后决定显示“安装”还是“下载”
     const version = await readReady()
     useClientUpdate.setState({ status: version ? 'ready' : 'idle', readyVersion: version ?? '' })
@@ -85,10 +85,10 @@ export function requestClientUpdateInstall(latestVersion: string) {
   const busy = hasInterruptibleOperations(state.tasks, state.agentConversations, state.batchProgress)
   const outdated = compareVersions(readyVersion, latestVersion) < 0
   if (!busy && !outdated) return void startClientUpdateInstall()
-  const warning = '当前有任务或数据操作正在进行。\n\n安装更新会关闭客户端，并中断这些操作。'
+  const warning = 'توجد مهمة أو عملية بيانات قيد التنفيذ.\n\nتثبيت التحديث سيغلق العميل ويقطع هذه العمليات.'
   if (!outdated) {
     state.setConfirmDialog({
-      title: '安装更新',
+      title: 'تثبيت التحديث',
       message: warning,
       confirmText: 'تثبيت',
       tone: 'warning',
@@ -97,12 +97,12 @@ export function requestClientUpdateInstall(latestVersion: string) {
     return
   }
   state.setConfirmDialog({
-    title: '发现更新的版本',
+    title: 'تم العثور على إصدار أحدث',
     message: `最新版本为 v${latestVersion}，已下载的是 v${readyVersion}。${busy ? `\n\n${warning}` : ''}`,
     buttons: [
       { label: 'إلغاء', tone: 'secondary', action: () => {} },
-      { label: '下载新版本', tone: 'secondary', action: () => void startClientUpdateDownload(latestVersion) },
-      { label: 'متابعةتثبيت', tone: busy ? 'warning' : 'primary', action: () => void startClientUpdateInstall() },
+      { label: 'تنزيل الإصدار الجديد', tone: 'secondary', action: () => void startClientUpdateDownload(latestVersion) },
+      { label: 'متابعة التثبيت', tone: busy ? 'warning' : 'primary', action: () => void startClientUpdateInstall() },
     ],
   })
 }

@@ -27,7 +27,7 @@ export function FavoriteCollectionPickerModal() {
       title={(
         <>
           <FavoriteIcon filled className="h-5 w-5 shrink-0 text-yellow-500" />
-          保存到收藏夹
+          حفظ في المجموعة
         </>
       )}
       description="取消勾选会将任务从对应的收藏夹中移除。"

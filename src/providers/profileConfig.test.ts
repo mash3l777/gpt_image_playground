@@ -672,7 +672,7 @@ describe('Agent 混合模式与 Gemini 文本/图像自动选择', () => {
       model: 'gpt-6.2-sol, gemini-4-hydrogen, gemini-nano-banana-3',
     })
     expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-4-hydrogen', 'hybrid')).toBeNull()
-    expect(getAgentTextModelUnsupportedReason(newApiImages, 'gpt-6.2-sol', 'hybrid')).toContain('仅支持 Gemini 文本模型')
+    expect(getAgentTextModelUnsupportedReason(newApiImages, 'gpt-6.2-sol', 'hybrid')).toContain('وضع المختلط يدعم نماذج نصية Gemini فقط')
     expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-nano-banana-3', 'hybrid')).toContain('نموذج الصور')
     expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-4-hydrogen', 'native')).toContain('يدعم Responses API')
     expect(hasSupportedAgentTextModel(newApiImages, 'hybrid')).toBe(true)

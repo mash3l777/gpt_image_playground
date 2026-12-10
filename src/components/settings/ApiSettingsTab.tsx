@@ -252,9 +252,9 @@ export default function ApiSettingsTab({
           {apiProxyEnabled ? (
             <span className="text-yellow-600 dark:text-yellow-500">已开启代理，实际请求目标由部署端决定，此处设置被忽略。</span>
           ) : activeProfile.provider === 'new-api' ? (
-            <span>填写 New API 站点地址，末尾的 <code className="bg-fill px-1 py-0.5 rounded">/v1</code>、<code className="bg-fill px-1 py-0.5 rounded">/v1beta</code> 等后缀会自动去除。</span>
+            <span>填写 New API 站点地址，末尾的 <code className="bg-fill px-1 py-0.5 rounded">/v1</code>、<code className="bg-fill px-1 py-0.5 rounded">/v1beta</code> ستُزال اللواحق مثلها تلقائيًا.</span>
           ) : activeProfile.provider === 'fal' ? (
-            <span>默认使用 <code className="bg-fill px-1 py-0.5 rounded">{defaults.baseUrl}</code>；填写自定义地址时将作为 fal.ai 代理 URL。</span>
+            <span>默认使用 <code className="bg-fill px-1 py-0.5 rounded">{defaults.baseUrl}</code>؛ وعند إدخال عنوان مخصص سيُستخدم كوكيل (proxy) لـ fal.ai.</span>
           ) : defaults.apiVersion !== 'v1' ? (
             <span>ينتهي بـ <code className="bg-fill px-1 py-0.5 rounded">/</code> عند ذلك يُستخدم العنوان مباشرة لربط الواجهة دون إضافة <code className="bg-fill px-1 py-0.5 rounded">/{defaults.apiVersion}</code> 前缀；可通过配置分享链接导入。</span>
           ) : (
@@ -351,15 +351,15 @@ export default function ApiSettingsTab({
               content="支持 [GPT Image](https://fal.ai/explore/search?q=gpt-image)、[Gemini（Nano Banana）](https://fal.ai/explore/search?q=nano-banana)、[Grok](https://fal.ai/explore/search?q=grok-imagine-image) 和 [Seedream 5.5](https://fal.ai/explore/search?q=seedream)，点击模型名称查看相关模型 ID，添加参考图后自动使用编辑接口。"
             />
           ) : activeProfile.provider === 'google' ? (
-            <>支持 Gemini 图像模型（如 <code className="rounded bg-fill px-1 py-0.5">{defaultModel}</code>）和文本模型（可用于混合 Agent）。</>
+            <>支持 Gemini 图像模型（如 <code className="rounded bg-fill px-1 py-0.5">{defaultModel}</code>) ونماذج النص (تصلح لـ الوكيل المختلط).</>
           ) : activeProfile.provider === 'new-api' && isResponsesProfile ? (
-            <>填写文本模型（如 <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>），也可同时填入 GPT Image、Gemini、Grok 和 Seedream 5.5 图像模型。</>
+            <>填写文本模型（如 <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>)، ويمكن أيضًا إدخال نماذج صور GPT Image وGemini وGrok وSeedream 5.5 معًا.</>
           ) : activeProfile.provider === 'new-api' ? (
             <>支持 GPT Image、Gemini、Grok 和 Seedream 5.5 图像模型，也可填入 Gemini 文本模型用于混合 Agent。</>
           ) : !features.openAICompatible ? (
             <>图像模型，例如 <code className="rounded bg-fill px-1 py-0.5">{defaultModel}</code>。</>
           ) : activeCustomProvider ? (
-            <>当前使用 <code className="rounded bg-fill px-1 py-0.5">{activeCustomProvider.name}</code>。</>
+            <>قيد الاستخدام حاليًا <code className="rounded bg-fill px-1 py-0.5">{activeCustomProvider.name}</code>。</>
           ) : isResponsesProfile ? (
             <>填写用于调用图像工具的文本模型，例如 <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>。</>
           ) : (
@@ -505,10 +505,10 @@ export default function ApiSettingsTab({
                     onChange={(value) => updateActiveProfile({ streamPartialImages: normalizeStreamPartialImages(value) }, true)}
                     disabled={!activeProfile.streamImages || activeProfileLocked}
                     options={[
-                      { label: '0，不请求', value: 0 },
-                      { label: '1 张', value: 1 },
-                      { label: '2 张', value: 2 },
-                      { label: '3 张', value: 3 },
+                      { label: '0، بلا طلب', value: 0 },
+                      { label: '1 صورة', value: 1 },
+                      { label: '2 صورتان', value: 2 },
+                      { label: '3 صور', value: 3 },
                     ]}
                     className={SETTING_SELECT_SM_CLASS}
                   />
@@ -516,7 +516,7 @@ export default function ApiSettingsTab({
               )}
               description={(
                 <>
-                  对应 <code className="rounded bg-fill px-1 py-0.5">partial_images</code> 参数（0-3）。建议设为 2 或 3 以避免长时间生成时连接超时断开。实际返回的每张中间图像会产生少量额外计费。设为 0 时不请求中间步骤图像，连接可能因无数据传输而被断开。
+                  مقابل <code className="rounded bg-fill px-1 py-0.5">partial_images</code> 参数（0-3）。建议设为 2 或 3 以避免长时间生成时连接超时断开。实际返回的每张中间图像会产生少量额外计费。设为 0 时不请求中间步骤图像，连接可能因无数据传输而被断开。
                 </>
               )}
             />
@@ -544,7 +544,7 @@ export default function ApiSettingsTab({
           <>
             {supportsNativeTransparent
               ? `API 原生会请求接口直接生成透明背景，需当前接口支持；本地后处理会生成纯色背景并在${isTauri ? '本地' : '浏览器中'}去除。`
-              : activeImageFamily ? '当前图像模型使用本地后处理生成透明背景。' : <>当前自定义服务商 Manifest 未映射 <code className="rounded bg-fill px-1 py-0.5">$params.background</code>，无法使用 API 原生透明背景。</>}
+              : activeImageFamily ? 'ينشئ نموذج الصور الحالي الخلفية الشفافة عبر معالجة محلية لاحقة.' : <>لم يُربَط Manifest بعد لمزود الخدمة المخصص الحالي <code className="rounded bg-fill px-1 py-0.5">$params.background</code>، لذا لا يمكن استخدام الخلفية الشفافة الأصلية عبر API.</>}
           </>
         )}
       />

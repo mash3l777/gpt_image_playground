@@ -32,7 +32,7 @@ function loadLocalFamilies() {
       return Array.from(new Set(fonts.map((font) => font.family))).sort((a, b) => a.localeCompare(b))
     } catch (err) {
       // 不支持、被拒绝或失败时静默退回手动输入
-      console.warn('读取本机字体失败：', err)
+      console.warn('فشل قراءة خطوط الجهاز:', err)
       return []
     }
   })()
@@ -135,7 +135,7 @@ export default function FontSettingField({ slot, label, description, mode, name,
                 setActiveIdx(-1)
               }
             }}
-            placeholder="本机已安装的字体名称"
+            placeholder="أسماء الخطوط المثبتة على الجهاز"
             aria-label={`${label}الاسم`}
             role="combobox"
             aria-expanded={showList}

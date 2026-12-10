@@ -61,10 +61,10 @@ export function promptImportLink(input: string | URLSearchParams, opened = false
     await waitIdle()
     const desc = describeImportLink(params, useStore.getState().settings)
     const dialog: NonNullable<ReturnType<typeof useStore.getState>['confirmDialog']> = {
-      title: '导入配置',
+      title: 'استيراد التكوين',
       message: desc.summary,
       content: desc.notes.length || desc.groups.length ? createElement(ImportLinkDiff, { desc }) : undefined,
-      confirmText: '导入',
+      confirmText: 'استيراد',
       icon: 'info',
       awaitAction: true,
       action: async () => {
@@ -80,7 +80,7 @@ export function promptImportLink(input: string | URLSearchParams, opened = false
             && JSON.stringify(normalizeSettings({ ...after, activeProfileId: before.activeProfileId })) === JSON.stringify(before)
           state.showToast(switched ? `已切换到「${after.profiles.find((profile) => profile.id === after.activeProfileId)?.name}」` : 'تم استيراد التكوين', 'success')
         } catch (err) {
-          console.error('导入链接中的配置失败：', err)
+          console.error('فشل استيراد التكوين من الرابط:', err)
           useStore.getState().showToast(err instanceof Error ? err.message : 'فشل استيراد التكوين', 'error')
         }
       },
@@ -122,7 +122,7 @@ export function useImportLinks(ready: boolean) {
       launchLinkChecked = true
       getCurrent()
         .then((urls) => urls?.forEach((url) => promptImportLink(url, true)))
-        .catch((err) => console.warn('读取启动链接失败：', err))
+        .catch((err) => console.warn('فشل قراءة رابط البدء:', err))
     }
     checkClipboard()
 

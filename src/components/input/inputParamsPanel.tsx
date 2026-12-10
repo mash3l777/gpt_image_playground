@@ -204,7 +204,7 @@ export default function InputParamsPanel({
     more.background && !parameterControls.background.disabledReason && `الخلفية ${backgroundProps.options.find((option) => option.value === background)?.label ?? 'تلقائي'}`,
     more.compression && !parameterControls.output_compression.disabledReason && `压缩 ${compression.input || '默认'}`,
     more.moderation && !moderationDisabled && `مراجعة ${params.moderation}`,
-    more.safetyTolerance && !safetyToleranceDisabled && `安全容忍度 ${safetyToleranceValue}`,
+    more.safetyTolerance && !safetyToleranceDisabled && `عتبة التسامح مع الأمان ${safetyToleranceValue}`,
   ].filter(Boolean).join(' · ')
   const prefix = (text: string) => <span className="mr-1.5 text-fg-faint">{text}</span>
 
@@ -504,7 +504,7 @@ export default function InputParamsPanel({
             <HintBox hint={safetyToleranceHintText} focusable={safetyToleranceDisabled} clickToShow={safetyToleranceDisabled} className={ROW_CLASS}>
               {(onOpenChange) => (
                 <>
-                  <span className={ROW_LABEL_CLASS}>安全容忍度</span>
+                  <span className={ROW_LABEL_CLASS}>عتبة التسامح مع الأمان</span>
                   <div className="w-28">
                     <Select
                       value={safetyToleranceDisabled ? '4' : safetyToleranceValue}
@@ -553,20 +553,20 @@ export default function InputParamsPanel({
               </div>
               {batchMode === 'concurrent' && (
                 <div className={ROW_CLASS}>
-                  <span className={ROW_LABEL_CLASS}>限制并发数</span>
+                  <span className={ROW_LABEL_CLASS}>تحديد عدد المتوازي</span>
                   <Switch
                     checked={batchConcurrencyLimited}
                     disabled={Boolean(batchProgress)}
-                    label="限制并发数"
+                    label="تحديد عدد المتوازي"
                     onChange={(checked) => onBatchChange({ batchPromptConcurrencyLimited: checked })}
                   />
                 </div>
               )}
               {batchMode === 'concurrent' && batchConcurrencyLimited && (
                 <div className={ROW_CLASS}>
-                  <span className={ROW_LABEL_CLASS}>并发数</span>
+                  <span className={ROW_LABEL_CLASS}>عدد المتوازي</span>
                   <BoundedNumberInput
-                    label="并发数"
+                    label="عدد المتوازي"
                     value={batchConcurrency}
                     min={1}
                     disabled={Boolean(batchProgress)}

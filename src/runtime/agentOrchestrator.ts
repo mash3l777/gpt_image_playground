@@ -213,10 +213,10 @@ export async function editAgentRoundMessage(conversationId: string, round: Agent
       maskDraft: mask && target ? { targetImageId: target, maskDataUrl: mask, updatedAt: Date.now() } : null,
     }))
   } catch (err) {
-    console.warn('读取待编辑消息的附件失败', err)
+    console.warn('فشل قراءة مرفقات الرسالة المراد تحريرها', err)
     const latest = useStore.getState()
     if (pendingAgentEdit === request && isAgentEditComposerCurrent(initial, latest)) {
-      latest.showToast(err instanceof Error ? err.message : '读取消息图片失败，请重新编辑', 'error')
+      latest.showToast(err instanceof Error ? err.message : 'فشل قراءة صورة الرسالة؛ أعد التحرير', 'error')
     }
   } finally {
     if (pendingAgentEdit === request) pendingAgentEdit = null

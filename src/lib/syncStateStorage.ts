@@ -90,7 +90,7 @@ async function readRaw(strict = false): Promise<{ raw: string | null; failed: bo
     return { raw: null, failed: false }
   } catch (err) {
     if (strict) throw err
-    console.warn('读取同步状态失败', err)
+    console.warn('فشل قراءة حالة المزامنة', err)
     return { raw: readLegacyLocalStorage(), failed: true }
   }
 }
@@ -295,7 +295,7 @@ export function recordSyncDeletion(entityType: SyncDeleteEntityType, ids: Iterab
       }
       await writeRaw(JSON.stringify(nextState))
     } catch (err) {
-      console.warn('保存删除标记失败', err)
+      console.warn('فشل حفظ علامة الحذف', err)
     }
   })
 }

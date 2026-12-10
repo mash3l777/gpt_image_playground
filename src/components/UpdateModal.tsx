@@ -21,7 +21,7 @@ const CLIENT_UPDATE_LABELS = {
   idle: 'تنزيل',
   downloading: '下载中…',
   ready: 'تثبيت',
-  installing: '安装中…',
+  installing: 'جارٍ التثبيت…',
 }
 
 // 下载进度更新频繁，按钮单独订阅 store，避免整个弹窗随之重渲染
@@ -107,13 +107,13 @@ function UpdateModalContent() {
   // 没有版本列表时正文已显示加载中或失败详情，标题下只给简短状态，不重复
   const status = !releases.length
     ? !loading && (error || checkError)
-      ? { label: '检查失败', text: 'text-tone-red', dot: 'bg-red-500 ring-red-500/20' }
-      : { label: '当前版本', text: 'text-fg-muted', dot: 'bg-gray-300 ring-gray-300/25 dark:bg-gray-600 dark:ring-gray-600/30' }
+      ? { label: 'فشل الفحص', text: 'text-tone-red', dot: 'bg-red-500 ring-red-500/20' }
+      : { label: 'الإصدار الحالي', text: 'text-fg-muted', dot: 'bg-gray-300 ring-gray-300/25 dark:bg-gray-600 dark:ring-gray-600/30' }
     : hasUpdate
       ? { label: '有新版本可用', text: 'font-medium text-tone-blue', dot: 'bg-blue-500 ring-blue-500/20' }
       : checkError
         ? { label: `检查失败：${checkError}`, text: 'text-tone-red', dot: 'bg-red-500 ring-red-500/20' }
-        : { label: '当前已是最新版本', text: 'text-fg-muted', dot: 'bg-emerald-500 ring-emerald-500/20' }
+        : { label: 'الإصدار الحالي محدّث', text: 'text-fg-muted', dot: 'bg-emerald-500 ring-emerald-500/20' }
   const pullText = loading
     ? 'جارٍ التحميل…'
     : !hasMore
@@ -137,7 +137,7 @@ function UpdateModalContent() {
         <div className="flex shrink-0 items-start gap-3 border-b border-line px-5 py-4">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-3">
-              <h3 className="text-base font-bold text-fg">版本更新</h3>
+              <h3 className="text-base font-bold text-fg">تحديث الإصدار</h3>
               {isTauri && (
                 <button
                   type="button"
@@ -176,12 +176,12 @@ function UpdateModalContent() {
           >
             {releases.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center gap-3 text-sm text-fg-muted">
-                {loading ? '正在获取版本信息…' : error ? (
+                {loading ? 'جارٍ جلب معلومات الإصدار…' : error ? (
                   <>
                     <span>获取版本信息失败：{error}</span>
                     <button type="button" onClick={() => void run(() => checkForUpdates(MANUAL_CHECK_MIN_INTERVAL_MS))} className="text-blue-500 hover:underline">إعادة المحاولة</button>
                   </>
-                ) : '暂无版本信息'}
+                ) : 'لا تتوفر معلومات الإصدار'}
               </div>
             ) : (
               <div className="space-y-4">
@@ -196,7 +196,7 @@ function UpdateModalContent() {
                       <div className="mb-3 flex flex-wrap items-center gap-2">
                         <h4 className="text-sm font-bold text-fg">{release.tag}</h4>
                         {idx === 0 && cmp > 0 && <span className="text-xs font-medium text-tone-blue">最新</span>}
-                        {cmp === 0 && <span className="text-xs text-fg-faint">当前版本</span>}
+                        {cmp === 0 && <span className="text-xs text-fg-faint">الإصدار الحالي</span>}
                         <span className="ml-auto text-xs text-fg-faint">{formatReleaseDate(release.publishedAt)}</span>
                       </div>
                       <div data-selectable-text className="text-sm leading-relaxed text-fg-body">

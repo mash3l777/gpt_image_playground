@@ -29,7 +29,7 @@ describe('BoundedNumberInput', () => {
     const onCommit = props.onCommit ?? vi.fn()
     act(() => root.render(
       <BoundedNumberInput
-        label="并发数"
+        label="عدد المتوازي"
         value={4}
         min={1}
         max={16}
@@ -39,7 +39,7 @@ describe('BoundedNumberInput', () => {
     ))
     return {
       onCommit,
-      input: container.querySelector<HTMLInputElement>('input[aria-label="并发数"]')!,
+      input: container.querySelector<HTMLInputElement>('input[aria-label="عدد المتوازي"]')!,
       tooltip: () => container.querySelector('[data-tooltip]')?.textContent ?? null,
     }
   }

@@ -43,7 +43,7 @@ export function useAgentConversationActions(opts: UseAgentConversationActionsOpt
   const startRename = (e: MouseEvent | TouchEvent, id: string, currentTitle: string) => {
     e.stopPropagation()
     if (agentGeneratingTitleIds[id]) {
-      if (opts.toastWhenGeneratingTitle) showToast('标题生成中，暂不能修改标题', 'info')
+      if (opts.toastWhenGeneratingTitle) showToast('العنوان قيد التوليد؛ لا يمكن تعديله الآن', 'info')
       return
     }
     setEditingId(id)

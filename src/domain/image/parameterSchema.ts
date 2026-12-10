@@ -57,7 +57,7 @@ const schema = {
   quality: { key: 'quality', label: 'الجودة', kind: 'enum', choices: IMAGE_PARAMETER_VALUES.quality, defaultValue: 'auto' },
   complexity: { key: 'complexity', label: 'التعقيد', kind: 'enum', choices: IMAGE_COMPLEXITIES, defaultValue: 'auto', omitAuto: true },
   moderation: { key: 'moderation', label: '审核等级', kind: 'enum', choices: IMAGE_PARAMETER_VALUES.moderation, defaultValue: 'auto' },
-  safety_tolerance: { key: 'safety_tolerance', label: '安全容忍度', kind: 'enum', choices: IMAGE_SAFETY_TOLERANCES, defaultValue: undefined },
+  safety_tolerance: { key: 'safety_tolerance', label: 'عتبة التسامح مع الأمان', kind: 'enum', choices: IMAGE_SAFETY_TOLERANCES, defaultValue: undefined },
   frame_count: { key: 'frame_count', label: 'عدد الإطارات', kind: 'integer', range: GIF_FRAME_COUNT_RANGE, defaultValue: 9 },
   frame_duration_ms: { key: 'frame_duration_ms', label: 'مدة الإطار', kind: 'integer', range: GIF_FRAME_DURATION_RANGE, defaultValue: 200 },
   output_compression: { key: 'output_compression', label: 'نسبة الضغط', kind: 'integer', range: OUTPUT_COMPRESSION_RANGE, defaultValue: null, nullable: true },

@@ -451,7 +451,7 @@ export default function TaskCard({
                 </TooltipButton>
               )}
               <TooltipButton
-                tooltip="复用配置"
+                tooltip="إعادة استخدام التكوين"
                 onClick={onReuse}
                 className="p-1.5 rounded-md hover:bg-tint-blue text-fg-faint hover:text-blue-500 transition"
               >
@@ -470,7 +470,7 @@ export default function TaskCard({
                 </svg>
               </TooltipButton>
               <TooltipButton
-                tooltip="编辑输出"
+                tooltip="تحرير المخرجات"
                 onClick={onEditOutputs}
                 className="p-1.5 rounded-md hover:bg-tint-green text-fg-faint hover:text-green-500 transition disabled:opacity-30"
                 disabled={!task.outputImages?.length}

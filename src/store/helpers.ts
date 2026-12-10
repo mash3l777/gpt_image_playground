@@ -132,7 +132,7 @@ export function showCodexCliPrompt(force = false, reason = 'تمت إعادة ص
   const promptKey = getCodexCliPromptKey(settings)
   if (!force && (settings.codexCli || state.dismissedCodexCliPrompts.includes(promptKey))) return
   const promptRewriteGuardMessage = settings.allowPromptRewrite
-    ? '当前已允许模型改写优化提示词，因此不会额外加入不改写要求。'
+    ? 'سُمح للنموذج بإعادة صياغة التوجيه وتحسينه بالفعل؛ لذا لن تُضاف مطالبة منع إعادة الصياغة.'
     : '同时，提示词文本开头会加入简短的不改写要求，避免模型重写提示词，偏离原意。'
 
   state.setConfirmDialog({

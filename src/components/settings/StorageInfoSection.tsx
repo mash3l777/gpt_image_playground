@@ -19,7 +19,7 @@ export default function StorageInfoSection() {
     getStorageInfo()
       .then(setInfo)
       .catch((err) => {
-        console.error('读取存储信息失败：', err)
+        console.error('فشل قراءة معلومات التخزين:', err)
         setError(err instanceof Error ? err.message : String(err))
       })
   }, [])
@@ -49,14 +49,14 @@ export default function StorageInfoSection() {
       setConfirmDialog({
         title: 'لا يمكن استخدام هذا المجلد',
         message: change.blocked,
-        content: <PathBox rows={[['当前目录', change.from], ['所选目录', change.to]]} />,
+        content: <PathBox rows={[['المجلد الحالي', change.from], ['所选目录', change.to]]} />,
         confirmText: 'فهمت',
         showCancel: false,
       })
       return
     }
     setConfirmDialog({
-      title: '更改数据目录',
+      title: 'تغيير مجلد البيانات',
       message: `将 **${change.files}** 个文件（${formatBytes(change.bytes)}）复制到新目录，然后重启客户端。`,
       content: (
         <div className="space-y-3">
@@ -77,7 +77,7 @@ export default function StorageInfoSection() {
           return false
         } catch (err) {
           console.error('更改数据目录失败：', err)
-          showToast(err instanceof Error ? err.message : '更改数据目录失败', 'error')
+          showToast(err instanceof Error ? err.message : 'تغيير مجلد البياناتفشل', 'error')
           return true
         }
       },
@@ -96,7 +96,7 @@ export default function StorageInfoSection() {
     <div className={`${SETTING_CARD_CLASS} space-y-4`}>
       <div className="flex items-center gap-2 mb-1">
         <DatabaseIcon className="w-4 h-4 text-fg-body" />
-        <h4 className="text-sm font-bold text-fg">本地存储</h4>
+        <h4 className="text-sm font-bold text-fg">التخزين المحلي</h4>
       </div>
       {error ? (
         <p className="text-xs text-tone-red break-all">{error}</p>
@@ -136,7 +136,7 @@ export default function StorageInfoSection() {
         onClick={handleChange}
         className={SETTING_BLOCK_BUTTON_CLASS}
       >
-        更改数据目录
+        تغيير مجلد البيانات
       </button>
     </div>
   )

@@ -6,7 +6,7 @@ import { formatBytes } from '../lib/formatBytes'
 import { isTauri } from '../lib/platform'
 import { useStore } from '../store'
 
-const UNIT_LABELS = { image: '张图片', file: '个文件' }
+const UNIT_LABELS = { image: ' صورة', file: ' ملف' }
 const MODE_TITLES = {
   export: 'جارٍ تصدير البيانات',
   import: 'جارٍ استيراد البيانات',

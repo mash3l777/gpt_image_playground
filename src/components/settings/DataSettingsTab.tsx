@@ -94,7 +94,7 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
       <div className={`${SETTING_CARD_CLASS} space-y-4`}>
         <div className="flex items-center gap-2 mb-1">
           <ExportIcon className="w-4 h-4 text-fg-body" />
-          <h4 className="text-sm font-bold text-fg">导出数据</h4>
+          <h4 className="text-sm font-bold text-fg">تصدير البيانات</h4>
         </div>
         <p className="text-xs leading-relaxed text-fg-muted">{isTauri ? `受文件大小限制，过大的备份将自动分卷，${draft.saveLocationMode === 'default' ? '全部分卷保存到默认保存地址' : '导出时选择一个文件夹保存全部分卷'}` : '受浏览器文件大小限制，过大的备份将自动分卷导出，请允许浏览器下载多个文件'}</p>
         <div className="flex flex-wrap gap-x-6 gap-y-3">
@@ -117,10 +117,10 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
           {isExportingData ? (
             <>
               <SpinnerIcon className="w-4 h-4 animate-spin" />
-              导出中...
+              جارٍ التصدير...
             </>
           ) : (
-            '导出所选数据'
+            'تصدير البيانات المحددة'
           )}
         </button>
       </div>
@@ -128,7 +128,7 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
       <div className={`${SETTING_CARD_CLASS} space-y-4`}>
         <div className="flex items-center gap-2 mb-1">
           <ImportIcon className="w-4 h-4 text-fg-body" />
-          <h4 className="text-sm font-bold text-fg">导入数据</h4>
+          <h4 className="text-sm font-bold text-fg">استيراد البيانات</h4>
         </div>
         <p className="text-xs leading-relaxed text-fg-muted">支持一次导入多个普通备份；分卷备份请一次性选中同一批次的全部分卷</p>
         <div className="flex flex-wrap gap-x-6 gap-y-3">
@@ -189,7 +189,7 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
         <button
           onClick={() =>
             setConfirmDialog({
-              title: '清空所选数据',
+              title: 'مسح البيانات المحددة',
               message: syncEnabled
                 ? '确定要清空本机所选的数据吗？此操作不可恢复，不会影响已同步到云端的数据。'
                 : '确定要清空所选的数据吗？此操作不可恢复。',
@@ -199,7 +199,7 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
           disabled={(!options.clearConfig && !options.clearTasks) || isDataBusy}
           className={SETTING_BLOCK_DANGER_BUTTON_CLASS}
         >
-          清空所选数据
+          مسح البيانات المحددة
         </button>
       </div>
     </div>

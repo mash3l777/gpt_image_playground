@@ -48,7 +48,7 @@ export function getAgentTextModelIssue(
   }
   if (mode === 'hybrid') {
     return !isResponses && !isGeminiTextModel(model)
-      ? { kind: 'unsupported-profile', reason: '当前配置为 Images API，混合模式仅支持 Gemini 文本模型' }
+      ? { kind: 'unsupported-profile', reason: 'التكوين الحالي Images API؛ وضع المختلط يدعم نماذج نصية Gemini فقط' }
       : null
   }
   if (isGeminiTextModel(model)) {

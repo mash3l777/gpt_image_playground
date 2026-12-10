@@ -338,7 +338,7 @@ export default function Header() {
               </TooltipButton>
             )}
             <TooltipButton
-              tooltip="操作指南"
+              tooltip="دليل الاستخدام"
               onClick={() => {
                 dismissAllTooltips()
                 setShowHelp(true)

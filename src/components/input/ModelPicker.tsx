@@ -157,7 +157,7 @@ export default function ModelPicker({ value, groups, activeProfileId, canSwitchP
             </div>
             <div className={`${DROPDOWN_SCROLL_CLASS} flex-1 rounded-none`}>
               {visibleGroups.length === 0 && (
-                <div className="px-3 py-6 text-center text-xs text-fg-faint">没有匹配的模型</div>
+                <div className="px-3 py-6 text-center text-xs text-fg-faint">لا توجد نماذج مطابقة</div>
               )}
               {visibleGroups.map((group) => (
                 <div key={group.profileId}>

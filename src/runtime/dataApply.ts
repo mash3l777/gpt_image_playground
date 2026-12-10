@@ -187,7 +187,7 @@ export function validateIncomingSettingsSafety(
   const paramsLocked = isPresetConfigParamsLocked()
   const presetConfigOnly = Boolean(options.checkPresetOnly && isPresetConfigOnlyEnabled())
   if (!paramsLocked && !presetConfigOnly) return
-  const sourceLabel = options.sourceLabel ?? '云端配置'
+  const sourceLabel = options.sourceLabel ?? 'التكوين السحابي'
   const resolvedProfiles = typeof profiles === 'function' ? profiles() : profiles
   for (const incoming of resolvedProfiles) {
     const preset = getPresetProfile(incoming.id)
@@ -197,8 +197,8 @@ export function validateIncomingSettingsSafety(
       : preset.provider === incoming.provider
     if (!sameTarget) {
       const message = options.sourceLabel
-        ? `${sourceLabel}「${incoming.name || preset.name}」与当前预置配置目标不一致`
-        : `${sourceLabel}「${incoming.name || preset.name}」的服务商或接口地址与当前部署锁定的预置配置不一致，无法覆盖`
+        ? `${sourceLabel} 「${incoming.name || preset.name}」 لا يطابق هدف التكوين الافتراضي الحالي`
+        : `${sourceLabel} 「${incoming.name || preset.name}」 لا يطابق التكوين الافتراضي المقفل للنشر الحالي؛ لا يمكن الكتابة فوقه`
       throw new SettingsConflictError(message)
     }
   }

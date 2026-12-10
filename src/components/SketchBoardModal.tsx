@@ -107,7 +107,7 @@ const PALETTE = [
   { value: '#0d9488', label: '青绿色' },
   { value: '#06b6d4', label: '青色' },
   { value: '#2563eb', label: '蓝色' },
-  { value: '#4f46e5', label: '靛蓝色' },
+  { value: '#4f46e5', label: 'أزرق نيلي' },
   { value: '#9333ea', label: '紫色' },
   { value: '#db2777', label: '粉色' },
 ]
@@ -1205,12 +1205,12 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
                 onChange={(e) => previewCustomColor(e.target.value)}
                 onBlur={commitCustomColor}
                 className="absolute inset-0 cursor-pointer opacity-0"
-                aria-label="自定义颜色"
+                aria-label="لون مخصص"
               />
             </label>
-            <ViewportTooltip visible={customColorTooltip.visible} className="whitespace-nowrap">自定义颜色</ViewportTooltip>
+            <ViewportTooltip visible={customColorTooltip.visible} className="whitespace-nowrap">لون مخصص</ViewportTooltip>
           </span>
-          {[{ value: inkColor, label: isDark ? '白色' : '黑色' }, ...PALETTE].map((item) => (
+          {[{ value: inkColor, label: isDark ? 'أبيض' : '黑色' }, ...PALETTE].map((item) => (
             <TooltipButton
               key={item.value}
               tooltip={item.label}

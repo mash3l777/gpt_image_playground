@@ -81,7 +81,7 @@ export function applyFont(slot: FontSlot, font: ResolvedFont, source = BUILTIN_F
     document.head.appendChild(el)
   }
   // 本地样式表加载后无法移除，但只有切到其他字体时才会出现，此时 CSS 变量已不再引用内置字体
-  if (font.source === 'builtin' && source === 'local') cfg.loadLocal().catch((err) => console.error('本地字体加载失败：', err))
+  if (font.source === 'builtin' && source === 'local') cfg.loadLocal().catch((err) => console.error('فشل تحميل الخط المحلي:', err))
   document.documentElement.style.setProperty(cfg.cssVar, buildFontStack(slot, font))
 }
 

@@ -17,7 +17,7 @@ const MALICIOUS_MARKDOWN = [
   '<style>body { display: none }</style>',
   '<object data="https://example.com/x.swf"></object>',
   '<a href="javascript:alert(1)">原始 HTML 链接</a>',
-  '<div onclick="window.__xss = 1">点击</div>',
+  '<div onclick="window.__xss = 1">انقر</div>',
   '<div style="color: red" class="fixed inset-0" id="root">样式</div>',
   '<img src="https://example.com/raw.png" alt="远程">',
   '',

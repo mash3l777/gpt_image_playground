@@ -141,7 +141,7 @@ export default function InputBar() {
     if (reason) return reason
     if (appMode === 'agent' && settings.agentApiConfigMode === 'hybrid'
       && isAgentTextModel(model) && getHybridPreferredImageModel(profile, customProvider)) {
-      return '当前配置已包含图像模型，混合模式将优先使用图像模型'
+      return 'التكوين الحالي يتضمن نموذج صور بالفعل؛ ستُعطى الأولوية لنموذج الصور في وضع المختلط'
     }
     return null
   }, [settings, appMode])

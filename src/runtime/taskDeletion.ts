@@ -232,7 +232,7 @@ export async function removeTaskOutput(taskId: string, output: { imageId: string
   try {
     await putTask(updated)
   } catch (err) {
-    console.error('保存结果删除失败', err)
+    console.error('فشل حذف نتيجة الحفظ', err)
     useStore.setState((state) => ({ tasks: state.tasks.map((item) => item === updated ? task : item) }))
     useStore.getState().showToast('删除失败，请重试', 'error')
     return false

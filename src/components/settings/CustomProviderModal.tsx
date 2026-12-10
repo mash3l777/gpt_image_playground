@@ -199,9 +199,9 @@ export default function CustomProviderModal({
           </div>
 
           <div className="flex-1 flex flex-col min-h-0">
-            <span className="mb-1 shrink-0 block text-xs text-fg-muted">手动编辑 (仅接口映射 Manifest)</span>
+            <span className="mb-1 shrink-0 block text-xs text-fg-muted">تحرير يدوي (Manifest لتخطيط الواجهة فقط)</span>
             <textarea
-              aria-label="手动编辑 (仅接口映射 Manifest)"
+              aria-label="تحرير يدوي (Manifest لتخطيط الواجهة فقط)"
               value={json}
               onChange={(e) => setJson(e.target.value)}
               spellCheck={false}

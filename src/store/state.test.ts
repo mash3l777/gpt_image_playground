@@ -888,7 +888,7 @@ describe('getAgentProfileValidationError', () => {
       agentApiConfigMode: 'hybrid',
       agentImageProfileId: nb3.id,
     })
-    expect(getAgentProfileValidationError(hybridWithNewApiImages, newApiImagesGpt, nb3)?.message).toContain('仅支持 Gemini 文本模型')
+    expect(getAgentProfileValidationError(hybridWithNewApiImages, newApiImagesGpt, nb3)?.message).toContain('وضع المختلط يدعم نماذج نصية Gemini فقط')
 
     // 显式传入覆写的 textProfile 时直接校验其自身 apiMode，不误读 settings.profiles 中同 id 的旧 apiMode
     const savedResp = createDefaultOpenAIProfile({ id: 'same-id', apiMode: 'responses', apiKey: 'sk-key', model: 'gpt-6.2-sol' })

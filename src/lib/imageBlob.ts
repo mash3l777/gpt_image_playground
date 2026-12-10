@@ -31,7 +31,7 @@ export function disableBlobStorage(reason: unknown, persist = false) {
   }
   if (!blobStorageEnabled) return
   blobStorageEnabled = false
-  console.warn('当前浏览器无法在 IndexedDB 中可靠地保存 Blob，改为保存 dataUrl 字符串', reason)
+  console.warn('تعذر على المتصفح الحالي حفظ Blob بثبات في IndexedDB؛ سيُحفظ نص dataUrl بدلاً منه', reason)
 }
 
 /**
@@ -89,7 +89,7 @@ export async function fromThumbnailRecord(rec: StoredThumbnailRecord | undefined
   try {
     return { ...rest, thumbnailDataUrl: await readBlobAsDataUrl(blob) }
   } catch (err) {
-    console.warn('读取缩略图失败', rec.id, err)
+    console.warn('فشل قراءة الصورة المصغرة', rec.id, err)
     return undefined
   }
 }
@@ -165,7 +165,7 @@ async function verifyRecord(storeName: string, field: 'dataUrl' | 'thumbnailData
   try {
     if (await readBlobAsDataUrl(rec.blob) === written.original) return true
   } catch (err) {
-    console.warn('读回转换后的图片失败', id, err)
+    console.warn('فشل قراءة الصورة المحوّلة بعد التحويل', id, err)
   }
   await openDB().then((db) => new Promise<void>((resolve, reject) => {
     const tx = db.transaction(storeName, 'readwrite')

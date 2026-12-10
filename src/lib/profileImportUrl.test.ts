@@ -13,7 +13,7 @@ afterEach(() => {
   vi.unstubAllEnvs()
 })
 
-describe('New API 配置导入', () => {
+describe('New تكوين APIاستيراد', () => {
   it('通过聊天系统变量导入，可定向更新同一配置', () => {
     const params = new URLSearchParams({ provider: 'new-api', apiUrl: 'https://example.test/prefix/', apiKey: 'example', model: 'gemini-3.1-flash-image' })
     const settings = normalizeSettings(buildSettingsFromUrlParams(DEFAULT_SETTINGS, params))

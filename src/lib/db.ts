@@ -62,7 +62,7 @@ async function saveImageDimensions(id: string, size: { width: number; height: nu
   try {
     return await updateImageDimensions(id, size.width, size.height) ? size : undefined
   } catch (err) {
-    console.warn('保存图片尺寸失败', id, err)
+    console.warn('فشل حفظ مقاس الصورة', id, err)
     return size
   }
 }

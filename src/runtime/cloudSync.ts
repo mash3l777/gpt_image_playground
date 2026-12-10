@@ -286,7 +286,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
         throwIfAborted(signal)
 
         // 3. 合并任务+图片域与配置域（先以本机时钟标记本机离线变更，合并后再吸收远端 HLC）
-        updateDataProgress('对比本地与云端变更')
+        updateDataProgress('مقارنة تغييرات المحلي والسحابة')
         if (syncTasks) await flushAgentConversations()
         const latestStore = useStore.getState()
         const knownRemoteBlobs = new Set(localSync.knownRemoteBlobs)
@@ -379,7 +379,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
         if (uploadedTasks) summaryParts.push(`上传 ${uploadedTasks} 个任务`)
         if (downloadedTasks) summaryParts.push(`拉取 ${downloadedTasks} 个任务`)
         if (uploadedImages) summaryParts.push(`上传 ${uploadedImages} 张图片`)
-        if (downloadedImages) summaryParts.push(`下载 ${downloadedImages} 张图片`)
+        if (downloadedImages) summaryParts.push(`تنزيل ${downloadedImages}  صورة`)
         if (settingsUpdated) summaryParts.push('已更新配置')
         const hasAnySyncedChange = Boolean(outboundTaskDelta || outboundSettingsDelta || taskResult?.hasEntityChanges || settingsUpdated)
         const summary = summaryParts.length ? summaryParts.join('，') : (hasAnySyncedChange ? '已同步变更' : 'الإصدار محدّث')
@@ -641,7 +641,7 @@ export async function cleanupUnusedCloudImages(
               })
             }
           } catch (saveErr) {
-            console.warn('保存清理后的同步状态失败', saveErr)
+            console.warn('فشل حفظ حالة المزامنة بعد التنظيف', saveErr)
           }
         }
       }

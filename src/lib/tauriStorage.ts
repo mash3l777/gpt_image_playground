@@ -22,7 +22,7 @@ export async function loadTauriStorage() {
   } catch (err) {
     // 没读到已有设置时不能回写，否则默认值会覆盖库中的设置
     loadError = err as Error & { code?: string }
-    console.error('读取本地设置失败：', err)
+    console.error('فشل قراءة الإعدادات المحلية:', err)
   }
 }
 
@@ -61,7 +61,7 @@ export function flushTauriStorageBeforeExit() {
   let limit: ReturnType<typeof setTimeout> | undefined
   const timeout = new Promise<void>((resolve) => {
     limit = setTimeout(() => {
-      console.warn('保存本地设置超时，继续退出')
+      console.warn('انتهت مهلة حفظ الإعدادات المحلية؛ سيواصل الخروج')
       resolve()
     }, EXIT_FLUSH_TIMEOUT_MS)
   })

@@ -49,7 +49,7 @@ export default function FontLicensesModal({ onClose }: FontLicensesModalProps) {
 
         <div className="flex-1 overflow-y-auto px-6 pb-6 pt-2 custom-scrollbar min-h-0">
           {text === null ? (
-            <div className="py-8 text-center text-sm text-fg-muted">{failed ? '许可清单加载失败，请刷新页面后重试' : 'جارٍ التحميل…'}</div>
+            <div className="py-8 text-center text-sm text-fg-muted">{failed ? 'فشل تحميل قائمة التراخيص؛ حدّث الصفحة وأعد المحاولة' : 'جارٍ التحميل…'}</div>
           ) : (
             <pre
               data-selectable-text

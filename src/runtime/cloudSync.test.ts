@@ -747,7 +747,7 @@ describe('cloudSync end-to-end incremental sync', () => {
 
       const res = await lockedSync({ reason: 'manual', configOverride: withSettingsConfig, storageOverride: remote })
       expect(res.synced).toBe(false)
-      expect(lockedStore.getState().confirmDialog?.message).toContain('服务商或接口地址与当前部署锁定的预置配置不一致')
+      expect(lockedStore.getState().confirmDialog?.message).toContain('لا يطابق التكوين الافتراضي المقفل للنشر الحالي')
       expect(lockedStore.getState().confirmDialog?.message).toContain('取消勾选「包含配置」')
     } finally {
       vi.unstubAllEnvs()

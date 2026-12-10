@@ -114,7 +114,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
   return (
     <>
       <div className="mb-1.5 flex items-center gap-1.5">
-        <span className="block text-sm text-fg-secondary">当前配置</span>
+        <span className="block text-sm text-fg-secondary">التكوين الحالي</span>
         <TooltipButton
           tooltip="نسخ رابط الاستيراد"
           ariaLabel={`复制导入配置「${activeProfile.name}」的 URL`}
@@ -125,7 +125,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
         </TooltipButton>
         {!presetConfigOnly && (
           <TooltipButton
-            tooltip="复制当前配置"
+            tooltip="نسخالتكوين الحالي"
             ariaLabel={`复制一份配置「${activeProfile.name}」`}
             onClick={duplicateActiveProfile}
             className="flex h-5 w-5 items-center justify-center rounded-md text-fg-faint transition hover:bg-fill hover:text-fg-secondary"

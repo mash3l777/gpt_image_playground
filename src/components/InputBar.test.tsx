@@ -303,7 +303,7 @@ describe('参考图超限提示', () => {
     }))
     const button = (label: string) => Array.from(container.querySelectorAll('button')).find((el) => el.textContent === label)!
     act(() => button('المقاس2K').click())
-    act(() => button('按比例').click())
+    act(() => button('حسب النسبة').click())
     expect(button('16:9').disabled).toBe(true)
     act(() => button('1K').click())
     expect(button('16:9').disabled).toBe(false)
@@ -327,7 +327,7 @@ describe('参考图超限提示', () => {
     }))
     const button = (label: string) => Array.from(container.querySelectorAll('button')).find((el) => el.textContent === label)!
     act(() => button('المقاس2K').click())
-    act(() => button('按比例').click())
+    act(() => button('حسب النسبة').click())
     expect(button('1.5K').disabled).toBe(true)
     act(() => button('16:9').click())
     expect(container.textContent).toContain('2730x1536')
@@ -933,21 +933,21 @@ describe('参考图超限提示', () => {
       })
     })
     const moreBtn = Array.from(container.querySelectorAll('button')).find((el) => el.textContent?.startsWith('المزيد'))!
-    expect(moreBtn.textContent).toMatch(/安全容忍度 4$/)
+    expect(moreBtn.textContent).toMatch(/عتبة التسامح مع الأمان 4$/)
     act(() => moreBtn.click())
     const panel = container.querySelector<HTMLElement>('.popover-panel')!
     const lastRow = panel.lastElementChild as HTMLElement
-    expect(lastRow.textContent).toContain('安全容忍度')
+    expect(lastRow.textContent).toContain('عتبة التسامح مع الأمان')
 
     // 悬停显示说明气泡，展开下拉菜单后隐藏气泡
     act(() => { lastRow.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })) })
-    expect(lastRow.querySelector('[data-tooltip]')?.textContent).toBe('1 最严格，6 最宽松，默认为 4')
+    expect(lastRow.querySelector('[data-tooltip]')?.textContent).toBe('1 الأصرم، 6 الأكثر تساهلًا، والافتراضي 4')
     act(() => lastRow.querySelector<HTMLElement>('.cursor-pointer')!.click())
     expect(lastRow.querySelector('[data-tooltip]')).toBeNull()
     const option6 = Array.from(lastRow.querySelectorAll('span')).find((el) => el.textContent === '6')!
     act(() => option6.click())
     expect(useStore.getState().params.safety_tolerance).toBe('6')
-    expect(moreBtn.textContent).toMatch(/安全容忍度 6$/)
+    expect(moreBtn.textContent).toMatch(/عتبة التسامح مع الأمان 6$/)
 
     // 切到 Google 原生后隐藏安全容忍度并清理参数，切回 fal.ai Nano Banana 后恢复默认 4
     act(() => {
@@ -958,7 +958,7 @@ describe('参考图超限提示', () => {
         }),
       })
     })
-    expect(moreBtn.textContent).not.toContain('安全容忍度')
+    expect(moreBtn.textContent).not.toContain('عتبة التسامح مع الأمان')
     expect(useStore.getState().params.safety_tolerance).toBeUndefined()
 
     act(() => {
@@ -970,6 +970,6 @@ describe('参考图超限提示', () => {
       })
     })
     expect(useStore.getState().params.safety_tolerance).toBe('4')
-    expect(moreBtn.textContent).toMatch(/安全容忍度 4$/)
+    expect(moreBtn.textContent).toMatch(/عتبة التسامح مع الأمان 4$/)
   })
 })

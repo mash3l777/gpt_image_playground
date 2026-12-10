@@ -21,7 +21,7 @@ import {
 } from './parameterSchema'
 
 export function getInputImageLimitError(count: number, limit: number) {
-  if (count > 0 && limit === 0) return '当前模型的此输出格式不支持参考图，请移除参考图或切换格式'
+  if (count > 0 && limit === 0) return 'لا تدعم صيغة المخرجات هذه في النموذج الحالي الصور المرجعية؛ أزل الصور المرجعية أو بدّل الصيغة'
   return count > limit ? `当前模型最多支持 ${limit} 张参考图，请移除超限图片或切换模型` : null
 }
 
@@ -98,21 +98,21 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
   const providerFormat = spec.fixedProviderOutputFormat
   const fixedOutputFormat: TaskParams['output_format'] | undefined = providerFormat && !transparent ? providerFormat : codexCli || !fields.output_format ? 'png' : undefined
   const outputFormat = codexCli ? 'Codex CLI 的输出格式固定为 PNG' : providerFormat ? '输出格式由接口决定'
-    : fixedOutputFormat ? '当前模型的输出格式固定为 PNG'
-    : request && !request.maps('$params.output_format') ? '当前接口未映射输出格式参数' : undefined
+    : fixedOutputFormat ? 'صيغة المخرجات ثابتة (PNG) في النموذج الحالي'
+    : request && !request.maps('$params.output_format') ? 'لم تُربِ الواجهة الحالية معلمة صيغة المخرجات' : undefined
   // Agent 的图片会进入对话上下文继续编辑，只用位图格式
   const bitmapReason = codexCli ? outputFormat : agent ? 'Agent 模式只能输出位图格式'
     : spec.supportsGptImage26Plus || hasExplicitSvg ? undefined
-    : isResponses ? '当前图像模型不支持此格式' : '当前模型不支持此格式'
-  const gif = bitmapReason ?? (fields.gif ? undefined : '当前模型不支持 GIF 输出')
+    : isResponses ? 'لا يدعم نموذج الصور الحالي هذه الصيغة' : 'لا يدعم النموذج الحالي هذه الصيغة'
+  const gif = bitmapReason ?? (fields.gif ? undefined : 'لا يدعم النموذج الحالي مخرجات GIF')
   const svg = bitmapReason ?? (isFal && edit && !hasExplicitSvg ? 'fal.ai 的参考图编辑不支持 SVG' : undefined)
   const falAutoSize = isFal && !family && !edit
-  const quality = request && !request.quality ? '当前接口未映射质量参数' : !fields.quality ? '当前模型不使用质量参数'
-    : !spec.supportsQuality ? '当前模型不支持质量参数' : codexCli ? 'Codex CLI 不支持质量参数' : undefined
-  const moderation = !fields.moderation ? '当前模型不使用审核参数' : isFal ? 'fal.ai 不支持审核参数' : codexCli ? 'Codex CLI 不支持审核参数' : request && !request.maps('$params.moderation') ? '当前接口未映射审核参数' : undefined
-  const safetyTolerance = !fields.safety_tolerance ? '当前模型不使用安全容忍度参数' : request && !request.maps('$params.safety_tolerance') ? '当前接口未映射安全容忍度参数' : undefined
-  const complexity = !fields.complexity ? '当前模型不使用复杂度参数' : codexCli ? 'Codex CLI 不支持复杂度参数' : request && !request.maps('$params.complexity') ? '当前接口未映射复杂度参数' : spec.supportsGptImage26Plus ? undefined
-    : isResponses ? '当前图像模型不支持复杂度参数' : '当前模型不支持复杂度参数'
+  const quality = request && !request.quality ? 'لم تُربِ الواجهة الحالية معلمة الجودة' : !fields.quality ? 'لا يستخدم النموذج الحالي معلمة الجودة'
+    : !spec.supportsQuality ? 'لا يدعم النموذج الحالي معلمة الجودة' : codexCli ? 'Codex CLI 不支持质量参数' : undefined
+  const moderation = !fields.moderation ? 'لا يستخدم النموذج الحالي معلمة المراجعة' : isFal ? 'fal.ai 不支持审核参数' : codexCli ? 'Codex CLI 不支持审核参数' : request && !request.maps('$params.moderation') ? 'لم تُربِ الواجهة الحالية معلمة المراجعة' : undefined
+  const safetyTolerance = !fields.safety_tolerance ? 'لا يستخدم النموذج الحالي معلمة عتبة التسامح مع الأمان' : request && !request.maps('$params.safety_tolerance') ? 'لم تُربِ الواجهة الحالية معلمة عتبة التسامح مع الأمان' : undefined
+  const complexity = !fields.complexity ? 'لا يستخدم النموذج الحالي معلمة التعقيد' : codexCli ? 'Codex CLI 不支持复杂度参数' : request && !request.maps('$params.complexity') ? 'لم تُربِ الواجهة الحالية معلمة التعقيد' : spec.supportsGptImage26Plus ? undefined
+    : isResponses ? 'لا يدعم نموذج الصور الحالي معلمة التعقيد' : 'لا يدعم النموذج الحالي معلمة التعقيد'
   const model = request?.model
   const rules: ImageModelRule[] = []
   function limit(key: ImageCapabilityParameter, values: false | ImageParameterLimit, reason: string, when?: ImageCapabilityRule['when']) {
@@ -130,30 +130,30 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
   else {
     limit('mask', { allowed: [false] }, 'GIF لا يدعم تحرير القناع', { output_format: 'gif' })
     if (hasExplicitSvg) limit('mask', { allowed: [false] }, 'إخراج SVG لا يدعم تحرير القناع', { output_format: 'svg' })
-    if (request && !request.mask) limit('mask', { allowed: [false] }, '当前模型的编辑接口未映射遮罩', { mode: 'edit' })
+    if (request && !request.mask) limit('mask', { allowed: [false] }, 'لم يُربِ واجهة التحرير في النموذج الحالي القناع', { mode: 'edit' })
   }
   const pixelSize = 'يستخدم التكوين الحالي مقاس width و height المحدد عبر size'
   const allowedRatios = sizeMode === 'seedream' ? [...ratios, 'custom'] : ratios
   limit('aspect_ratio', allowedRatios.length ? { allowed: allowedRatios } : false,
-    sizeMode === 'pixels' ? pixelSize : ratios.length ? '当前模型不支持此比例' : 'الواجهة الحالية لا تُرسل معلمة النسبة')
+    sizeMode === 'pixels' ? pixelSize : ratios.length ? 'لا يدعم النموذج الحالي هذه النسبة' : 'الواجهة الحالية لا تُرسل معلمة النسبة')
   limit('resolution', resolutions.length ? { allowed: resolutions } : false,
     sizeMode === 'pixels' ? pixelSize : resolutions.length ? 'النموذج الحالي لا يدعم هذه الدقة' : 'الواجهة الحالية لا تدعم معلمة الدقة')
-  if (!canSetPixels && sizeMode !== 'aspect-ratio') limit('size', false, '当前接口未映射尺寸参数')
+  if (!canSetPixels && sizeMode !== 'aspect-ratio') limit('size', false, 'لم تُربِ الواجهة الحالية معلمة المقاس')
   if (request && request.inputLimit < MAX_INPUT_IMAGES) {
     limit('input_image_count', { max: request.inputLimit }, `当前接口最多支持 ${request.inputLimit} 张参考图`, { mode: 'edit' })
   }
-  if (falAutoSize) limit('size', { excluded: ['auto'] }, '当前模型的文生图模式不支持自动尺寸')
+  if (falAutoSize) limit('size', { excluded: ['auto'] }, 'لا يدعم وضع توليد الصور من النص في النموذج الحالي المقاس التلقائي')
   if (quality) limit('quality', false, quality)
   if (complexity) limit('complexity', false, complexity)
   if (moderation) limit('moderation', false, moderation)
-  limit('safety_tolerance', safetyTolerance ? false : { allowed: IMAGE_SAFETY_TOLERANCES }, safetyTolerance ?? '当前模型不支持此安全容忍度')
+  limit('safety_tolerance', safetyTolerance ? false : { allowed: IMAGE_SAFETY_TOLERANCES }, safetyTolerance ?? 'لا يدعم النموذج الحالي عتبة التسامح هذه')
   if (!quality) {
     if (fields.qualityOptions) limit('quality', { allowed: fields.qualityOptions }, 'النموذج الحالي لا يدعم هذه الجودة')
     if (isFal) rules.push({ params: { quality: { excluded: ['auto'] } }, reason: 'fal.ai 不支持 auto 质量参数', allowSubmissionFallback: true })
     if (!spec.supportsExtendedQuality && !family) rules.push({
       params: { quality: { allowed: ['auto', 'low', 'medium', 'high'] } }, allowSubmissionFallback: true,
       reason: isFal && spec.supportsGptImage26Plus ? 'fal.ai 的 GPT Image 2.6 最高只支持 high'
-        : isResponses ? '当前图像模型不支持此质量' : 'النموذج الحالي لا يدعم هذه الجودة',
+        : isResponses ? 'لا يدعم نموذج الصور الحالي هذه الجودة' : 'النموذج الحالي لا يدعم هذه الجودة',
     })
   }
 
@@ -172,8 +172,8 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
       })
     }
   }
-  limit('thinking_level', thinking.reason ? false : { allowed: ['auto', ...thinking.levels] }, thinking.reason ?? '当前模型不支持此思考等级')
-  const watermark = !fields.watermark ? '当前模型不使用水印参数' : request && !request.watermark ? '当前接口未映射水印参数' : undefined
+  limit('thinking_level', thinking.reason ? false : { allowed: ['auto', ...thinking.levels] }, thinking.reason ?? 'لا يدعم النموذج الحالي مستوى التفكير هذا')
+  const watermark = !fields.watermark ? 'لا يستخدم النموذج الحالي معلمة العلامة المائية' : request && !request.watermark ? 'لم تُربِ الواجهة الحالية معلمة العلامة المائية' : undefined
   if (watermark) limit('watermark', false, watermark)
   if (agent) {
     limit('background', family === 'seedream' ? { allowed: ['auto'] } : false, 'وضع الوكيل لا يوفر خيار الخلفية')
@@ -200,8 +200,8 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
     limit(key, false, `يمكن تعيين ${label} في إخراج GIF فقط`, { output_format: IMAGE_PARAMETER_VALUES.output_format.filter((format) => format !== 'gif') })
   }
 
-  const compression = !fields.output_compression ? '当前模型不使用压缩率参数' : profile.provider === 'fal' ? 'fal.ai 不支持压缩率参数'
-    : profile.codexCli ? 'Codex CLI 不支持压缩率参数' : request && !request.maps('$params.output_compression') ? '当前接口未映射压缩率参数' : undefined
+  const compression = !fields.output_compression ? 'لا يستخدم النموذج الحالي معلمة نسبة الضغط' : profile.provider === 'fal' ? 'fal.ai 不支持压缩率参数'
+    : profile.codexCli ? 'Codex CLI 不支持压缩率参数' : request && !request.maps('$params.output_compression') ? 'لم تُربِ الواجهة الحالية معلمة نسبة الضغط' : undefined
   if (compression) limit('output_compression', false, compression)
   else {
     limit('output_compression', false, '仅 JPEG 和 WebP 支持压缩率', { output_format: IMAGE_PARAMETER_VALUES.output_format.filter((format) => !supportsOutputCompression(format)) })
@@ -209,7 +209,7 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
   }
 
   if (profile.provider === 'fal') {
-    limit('n', { max: 4 }, '当前接口最多生成 4 张图片')
+    limit('n', { max: 4 }, 'تولّد الواجهة الحالية 4 صور كحد أقصى')
     limit('n', { max: 1 }, 'SVG 最多生成 1 张图片', { output_format: 'svg' })
   }
   const max = spec.inputLimit
@@ -356,7 +356,7 @@ function getModeOptions(profile: ApiProfile, provider: CustomProviderDefinition 
       let capability = evaluateImageCapabilities(rules, facts)
       const canSplit = canSplitImageRequest(profile, input.output_format, { request, rules, requestData: facts, maxOutputImages: capability.maxOutputImages })
       if (singleImage && !canSplit) {
-        const single: ImageModelRule = { params: { n: { max: 1 } }, reason: '当前接口未映射出图数量参数，每次只能生成 1 张图片' }
+        const single: ImageModelRule = { params: { n: { max: 1 } }, reason: 'لم تُربِ الواجهة الحالية معلمة عدد المخرجات؛ يمكن توليد صورة واحدة فقط في كل طلب' }
         capability = evaluateImageCapabilities([...rules, single], facts)
       }
       const localBackground = !native && fields.background && mapsBackground
@@ -373,7 +373,7 @@ function getModeOptions(profile: ApiProfile, provider: CustomProviderDefinition 
         return capability.valueReason(key, actual, forSubmission) ?? (omittedAuto ? capability.valueReason(key, undefined) : undefined) ?? (key === 'aspect_ratio' && ratioUsesSize && (ratioOnlyUsesSize || !capability.disabledReason('size'))
           ? capability.valueReason('size', value, forSubmission) : undefined)
       }
-      const transparentReason = valueReason('transparent_output', true) ?? (!native && !localBackground && fields.background && mapsBackground ? '当前接口没有可用于本地透明处理的背景选项'
+      const transparentReason = valueReason('transparent_output', true) ?? (!native && !localBackground && fields.background && mapsBackground ? 'لا يوجد خيار خلفية للمعالجة المحلية للشفافية عبر الواجهة الحالية'
         : valueReason('background', 'transparent') ?? (isVectorOrAnimatedFormat(input.output_format) && !mapsBackground
           ? '当前自定义服务商未映射 $params.background，SVG 和 GIF 无法使用透明背景，请关闭透明背景或换用 PNG、WebP' : undefined))
       const backgroundOptions = IMAGE_BACKGROUNDS.filter((value) => !(transparentReason && value === 'transparent') && !valueReason('background', value))
@@ -535,7 +535,7 @@ export function getImageOutputOptions(settings: AppSettings, profile: ApiProfile
   ).find(Boolean)
   const parameterError = current.invalidSize ?? (current.promptSize ? current.valueReason('size', current.promptSize) : undefined) ?? detailError ?? current.dimensionError ?? current.requestedDimensionError
     ?? (current.requestedBackground && !context.agent && !disabledReason('background') && !backgroundOptions.length ? '当前接口没有可用的背景选项' : undefined)
-    ?? (!thinking.reason && !thinking.levels.length && valueReason('thinking_level', 'auto') ? '当前接口没有可用的思考等级' : undefined)
+    ?? (!thinking.reason && !thinking.levels.length && valueReason('thinking_level', 'auto') ? 'لا تتوفر مستويات تفكير عبر الواجهة الحالية' : undefined)
     ?? (!safetyToleranceReason && !safetyToleranceOptions.length ? '当前接口没有可用的安全容忍度选项' : undefined)
   return {
     provider, family, fields: current.modelFields, request, canSplit: current.canSplit, concurrent: current.count > 1 && current.canSplit,
@@ -559,7 +559,7 @@ export function getImageOutputOptions(settings: AppSettings, profile: ApiProfile
 function resolveEditSupport(editing: ReturnType<typeof getModeOptions>, format: TaskParams['output_format']) {
   const formatError = getFormatError(editing.formats, format)
   const inputImageLimit = formatError ? 0 : editing.capability.maxInputImages
-  const maskDisabledReason = editing.capability.valueReason('mask', true) ?? formatError ?? (inputImageLimit === 0 ? '当前输出格式不支持参考图' : undefined)
+  const maskDisabledReason = editing.capability.valueReason('mask', true) ?? formatError ?? (inputImageLimit === 0 ? 'لا تدعم صيغة المخرجات الحالية الصور المرجعية' : undefined)
   return { inputImageLimit, maskDisabledReason, urlSlots: editing.request?.urlSlots }
 }
 
@@ -603,7 +603,7 @@ export function resolveImageSpec(settings: AppSettings, profile: ApiProfile, par
   }
   const maskError = context.hasMask && output.maskDisabledReason
   const error = unsupportedReason
-    ?? (maskError ? `${maskError}，请移除遮罩或切换模型／格式` : undefined) ?? output.formatError ?? output.parameterError
+    ?? (maskError ? `${maskError}، يرجى إزالة القناع أو تبديل النموذج /الصيغة` : undefined) ?? output.formatError ?? output.parameterError
     ?? getInputImageLimitError(context.inputImageCount ?? Number(Boolean(context.hasInputImages)), output.inputImageLimit) ?? output.urlError ?? output.capabilityError ?? null
   const preferred = getImageSearchPreferences(params)
   const overrides: Pick<TaskParams, 'google_search' | 'image_search'> = {}
@@ -642,7 +642,7 @@ function buildControls(profile: ApiProfile, output: ReturnType<typeof getImageOu
   const parameters: Record<keyof TaskParams, ImageParameterControl> = {
     size: {
       type: 'string', visible: sizeMode !== 'aspect-ratio',
-      disabledReason: sizeMode === 'aspect-ratio' ? '当前配置使用 aspect_ratio 和 resolution' : output.disabledReason('size'),
+      disabledReason: sizeMode === 'aspect-ratio' ? 'يستخدم التكوين الحالي aspect_ratio و resolution' : output.disabledReason('size'),
       options: sizeMode === 'aspect-ratio' ? [] : [
         { label: 'auto', value: 'auto', disabledReason: sizeMode === 'seedream' ? output.resolveSizeSelection({ size: 'auto', aspect_ratio: 'auto' }, 'ratio').error : output.sizeError({ size: 'auto' }) },
         ...(sizeMode === 'seedream' ? modelOptions.resolutions.map((value) => ({ label: value, value, disabledReason: output.resolveSizeSelection({ size: value, aspect_ratio: 'auto', resolution: value }, 'tier').error }))
@@ -683,13 +683,13 @@ function buildControls(profile: ApiProfile, output: ReturnType<typeof getImageOu
     moderation: { type: 'enum', visible: Boolean(fields.moderation), options: output.choices.moderation.options, disabledReason: output.disabledReason('moderation') },
     safety_tolerance: {
       type: 'enum', visible: Boolean(fields.safety_tolerance), disabledReason: output.safetyToleranceReason,
-      hint: fields.safety_tolerance ? '1 最严格，6 最宽松，默认为 4' : undefined,
+      hint: fields.safety_tolerance ? '1 الأصرم، 6 الأكثر تساهلًا، والافتراضي 4' : undefined,
       options: IMAGE_SAFETY_TOLERANCES.map((value) => ({ label: value, value, disabledReason: output.valueReason('safety_tolerance', value) })),
     },
     transparent_output: { type: 'boolean', visible: !fields.background && !context.agent, disabledReason: transparentReason, hint: !fields.background ? '使用本地后处理生成透明背景' : undefined },
     background: {
       type: 'enum', visible: Boolean(fields.background) && !context.agent, hint: localBackgroundHint,
-      disabledReason: !fields.background ? '当前配置通过 transparent_output 设置透明背景' : context.agent ? 'وضع الوكيل لا يوفر خيار الخلفية' : output.disabledReason('background'),
+      disabledReason: !fields.background ? 'يضبط التكوين الحالي الخلفية الشفافة عبر transparent_output' : context.agent ? 'وضع الوكيل لا يوفر خيار الخلفية' : output.disabledReason('background'),
       options: IMAGE_BACKGROUNDS.map((value) => ({
         label: formatParameterOptionLabel('background', value),
         value,

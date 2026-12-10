@@ -87,7 +87,7 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
   const checkStatus = checking ? (
     <span className="shrink-0 text-xs text-fg-muted">正在检查…</span>
   ) : checkError ? (
-    <span className="shrink-0 text-xs text-tone-red">检查失败</span>
+    <span className="shrink-0 text-xs text-tone-red">فشل الفحص</span>
   ) : latest ? (
     <span className="shrink-0 text-xs text-fg-muted">أحدث إصدار</span>
   ) : null
@@ -145,7 +145,7 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
             </a>
           </p>
           <p data-selectable-text className="mt-3 text-xs leading-relaxed text-fg-muted">
-            本项目的成长离不开每一位用户的使用、反馈、贡献与支持，感谢一路有你。
+            لم ينمو هذا المشروع إلا باستخدام كل مستخدم وتغذيته وإسهامه ودعمه؛ شكرًا لك على كل الطريق.
           </p>
         </div>
         <span className="relative inline-flex shrink-0" {...githubTooltip.handlers}>
@@ -153,19 +153,19 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
             href="https://github.com/CookSleep/gpt_image_playground"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub 仓库"
+            aria-label="مستودع GitHub"
             onClick={() => githubTooltip.dismiss()}
             className="rounded-lg p-1 text-fg-faint outline-none transition-colors hover:text-fg-body focus-visible:text-fg-body focus-visible:ring-2 focus-visible:ring-blue-500/40"
           >
             <GithubIcon className="h-6 w-6" />
           </a>
           <ViewportTooltip visible={githubTooltip.visible} className="whitespace-nowrap">
-            GitHub 仓库
+            مستودع GitHub
           </ViewportTooltip>
         </span>
       </div>
 
-      <AboutCard icon={<RefreshIcon className="h-4 w-4" />} title="版本与更新">
+      <AboutCard icon={<RefreshIcon className="h-4 w-4" />} title="الإصدار والتحديث">
         {hasUpdate && !checking ? (
           <AboutRow
             highlight

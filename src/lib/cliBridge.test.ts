@@ -347,7 +347,7 @@ describe('CLI 比例与档位', () => {
       profiles: [{ id: 'example', provider: 'custom-example', model: 'seedream-5-5', baseUrl: 'https://example.com', apiKey: 'example' }],
       customProviders: [{ id: 'custom-example', name: 'Example', submit: { path: 'example', body: { size } }, capabilityRules: [{ params: { n: { max: 1 } } }] }],
     })
-    for (const [args, reason] of [[{ n: 4 }, '最大值为 1'], [{ watermark: true }, '未映射水印参数']] as const) {
+    for (const [args, reason] of [[{ n: 4 }, '最大值为 1'], [{ watermark: true }, 'لم تُربِ الواجهة الحالية معلمة العلامة المائية']] as const) {
       expect((await send('generate_image', { prompt: '测试', ...args })).error).toContain(reason)
     }
     expect(mocks.submitTask).not.toHaveBeenCalled()
@@ -417,8 +417,8 @@ describe('CLI خلفية شفافة', () => {
   it.each([
     { model: 'gpt-image-2.6-sunburst', output_format: 'svg', args: { transparent_output: true }, reason: '未映射 $params.background' },
     { model: 'gpt-image-2.6-sunburst', output_format: 'gif', args: { background: 'transparent' }, reason: '未映射 $params.background' },
-    { model: 'gpt-image-2', output_format: 'svg', args: { background: 'transparent' }, reason: '不支持此格式' },
-    { model: 'gpt-image-2', output_format: 'gif', args: { transparent_output: true }, reason: '不支持此格式' },
+    { model: 'gpt-image-2', output_format: 'svg', args: { background: 'transparent' }, reason: 'لا يدعم النموذج الحالي هذه الصيغة' },
+    { model: 'gpt-image-2', output_format: 'gif', args: { transparent_output: true }, reason: 'لا يدعم النموذج الحالي هذه الصيغة' },
   ])('按最终格式校验未映射背景的 $model 请求：$output_format', async ({ model, output_format, args, reason }) => {
     state.settings = normalizeSettings({
       profiles: [createDefaultOpenAIProfile({ id: 'custom', provider: 'custom-test', model, apiKey: 'test-key', transparentBackgroundMethod: 'local' })],
@@ -526,7 +526,7 @@ describe('CLI 显式参数校验', () => {
     [{ frame_count: 5 }, 'يمكن تعيين عدد الإطارات في إخراج GIF فقط'],
     [{ quality: 'max' }, 'لا يدعم هذه الجودة'],
     [{ output_compression: 50 }, '仅 JPEG 和 WebP 支持压缩率'],
-    [{ watermark: false }, '不使用水印参数'],
+    [{ watermark: false }, 'لا يستخدم النموذج الحالي معلمة العلامة المائية'],
   ] as const)('设置和生成均在写入前拒绝禁用项 %o', async (params, reason) => {
     const original = { ...state.params }
     const saved = await send('update_settings', { active_profile_id: 'gpt', params })
@@ -546,7 +546,7 @@ describe('CLI 显式参数校验', () => {
     delete fields.gif
     state.settings = normalizeSettings({ profiles: [createDefaultOpenAIProfile({ model: 'gpt-image-2.6-example', apiKey: 'example' })] })
     const model = (await send('get_parameters', { output_format: 'gif' })).result.data.profiles[0].models[0]
-    expect(model.unavailable_reason).toBe('当前模型不支持 GIF 输出')
+    expect(model.unavailable_reason).toBe('لا يدعم النموذج الحالي مخرجات GIF')
     expect((await send('generate_image', { prompt: 'example', output_format: 'gif' })).error).toBe(model.unavailable_reason)
     expect((await send('get_parameters', { output_format: 'svg' })).result.data.profiles[0].models[0].unavailable_reason).toBeUndefined()
     expect(mocks.submitTask).not.toHaveBeenCalled()
@@ -832,7 +832,7 @@ describe('CLI 参数查询', () => {
     expect((await send('generate_image', { prompt: 'example', reference_images: ['example-local'] })).error).toContain('只接受链接参考图')
     expect((await send('generate_image', { prompt: 'example', reference_images: ['first', 'second'] })).error).toContain('最多支持 1 张')
     expect((await send('generate_image', { prompt: 'example', n: 2 })).error).toContain('最大值为 1')
-    expect((await send('update_settings', { params: { size: '1024x1024' } })).error).toContain('未映射尺寸')
+    expect((await send('update_settings', { params: { size: '1024x1024' } })).error).toContain('لم تُربِ الواجهة الحالية معلمة المقاس')
     expect(mocks.submitTask).not.toHaveBeenCalled()
   })
 
@@ -880,10 +880,10 @@ describe('CLI 参数查询', () => {
     expect(saved.error).toBeUndefined()
     expect(state.params).toMatchObject({ google_search: true, image_search: true, thinking_level: 'high' })
     const invalid = await send('update_settings', { params: { thinking_level: 'medium' } })
-    expect(invalid.error).toContain('不支持此思考等级')
+    expect(invalid.error).toContain('لا يدعم النموذج الحالي مستوى التفكير هذا')
     expect(state.params.thinking_level).toBe('high')
     expect(reply.result.data.profiles[0].models[0].parameters.safety_tolerance).toMatchObject({ visible: false, enabled: false, value: null })
-    expect((await send('update_settings', { params: { safety_tolerance: '6' } })).error).toContain('安全容忍度')
+    expect((await send('update_settings', { params: { safety_tolerance: '6' } })).error).toContain('عتبة التسامح مع الأمان')
   })
 
   it('查询、设置和生成支持 fal.ai Nano Banana 的 safety_tolerance 并校验取值', async () => {
@@ -898,7 +898,7 @@ describe('CLI 参数查询', () => {
       value: '4',
       visible: true,
       enabled: true,
-      hint: '1 最严格，6 最宽松，默认为 4',
+      hint: '1 الأصرم، 6 الأكثر تساهلًا، والافتراضي 4',
     })
     expect(query.result.data.profiles[0].models[0].parameters.safety_tolerance.options.map((o: { value: string }) => o.value)).toEqual(['1', '2', '3', '4', '5', '6'])
 

@@ -672,7 +672,7 @@ describe('mergePresetImportedSettings', () => {
     const current = initial.settings
     current.profiles[0] = {
       ...current.profiles[0],
-      name: '本地名称',
+      name: 'محليالاسم',
       baseUrl: 'https://local.example.com/v1',
       apiKey: 'user-key',
       timeout: 900,
@@ -693,7 +693,7 @@ describe('mergePresetImportedSettings', () => {
     }).settings
 
     expect(merged.profiles[0]).toMatchObject({
-      name: '本地名称',
+      name: 'محليالاسم',
       baseUrl: 'https://new.example.com/v1',
       apiKey: 'user-key',
       model: 'model-v2',
