@@ -37,7 +37,7 @@ describe('图像参数定义', () => {
     expect(IMAGE_PARAMETER_VALUES.output_format.map((value) => formatParameterOptionLabel('output_format', value)))
       .toEqual(['PNG', 'JPEG', 'WebP', 'SVG', 'GIF'])
     expect(PARAMETER_DEFS.enums.background.map((value) => formatParameterOptionLabel('background', value)))
-      .toEqual(['自动', '透明', '不透明'])
+      .toEqual(['تلقائي', 'شفاف', 'معتم'])
     expect(formatParameterOptionLabel('aspect_ratio', '3:2')).toBe('3:2')
     expect(isImageParameterValue(IMAGE_PARAMETER_VALUES.quality, 'max')).toBe(true)
     expect(isImageParameterValue(IMAGE_PARAMETER_VALUES.quality, 'MAX')).toBe(false)
@@ -102,17 +102,17 @@ describe('parseCliParameterPatch', () => {
   })
 
   it.each([
-    [{ size: '', resolution: null }, 'size 与 aspect_ratio、resolution 请分开设置'],
-    [{ size: 'auto', aspect_ratio: '' }, 'size 与 aspect_ratio、resolution 请分开设置'],
-    [{ size: '  ' }, 'size 必须是非空字符串'],
-    [{ size: null }, 'size 必须是非空字符串'],
-    [{ aspect_ratio: false }, 'aspect_ratio 必须是字符串'],
-    [{ resolution: 2 }, 'resolution 必须是字符串'],
-    [{ background: 'opaque', transparent_output: true }, 'background 与 transparent_output 的设置冲突'],
-    [{ background: 'auto', transparent_output: true }, 'background 与 transparent_output 的设置冲突'],
-    [{ background: 'transparent', transparent_output: false }, 'background 与 transparent_output 的设置冲突'],
-    [{ output_format: null, quality: null }, 'output_format 只能是 png、jpeg、webp、svg、gif'],
-    [{ background: 'auto', transparent_output: true, google_search: 1 }, 'background 与 transparent_output 的设置冲突'],
+    [{ size: '', resolution: null }, 'يرجى ضبط size وaspect_ratio وresolution بشكل منفصل.'],
+    [{ size: 'auto', aspect_ratio: '' }, 'يرجى ضبط size وaspect_ratio وresolution بشكل منفصل.'],
+    [{ size: '  ' }, 'يجب أن يكون size سلسلة غير فارغة'],
+    [{ size: null }, 'يجب أن يكون size سلسلة غير فارغة'],
+    [{ aspect_ratio: false }, 'يجب أن يكون aspect_ratio سلسلة'],
+    [{ resolution: 2 }, 'يجب أن يكون resolution سلسلة'],
+    [{ background: 'opaque', transparent_output: true }, 'إعدادات background وtransparent_output تتعارض'],
+    [{ background: 'auto', transparent_output: true }, 'إعدادات background وtransparent_output تتعارض'],
+    [{ background: 'transparent', transparent_output: false }, 'إعدادات background وtransparent_output تتعارض'],
+    [{ output_format: null, quality: null }, 'output_format يمكن أن يكون png、jpeg、webp、svg、gif فقط'],
+    [{ background: 'auto', transparent_output: true, google_search: 1 }, 'إعدادات background وtransparent_output تتعارض'],
   ] as const)('对 %j 返回对应的首个错误', (args, message) => {
     expect(() => parseCliParameterPatch(args)).toThrowError(new Error(message))
   })
@@ -124,7 +124,7 @@ describe('parseCliParameterPatch', () => {
   ])('%s 严格匹配枚举值并列出可用选项', (key, list) => {
     for (const value of list.split('、')) expect(parseCliParameterPatch({ [key]: value })).toStrictEqual({ [key]: value })
     for (const value of ['AUTO', null, 0]) {
-      expect(() => parseCliParameterPatch({ [key]: value })).toThrowError(new Error(`${key} 只能是 ${list}`))
+      expect(() => parseCliParameterPatch({ [key]: value })).toThrowError(new Error(`${key} يمكن أن يكون ${list} فقط`))
     }
   })
 
@@ -133,14 +133,14 @@ describe('parseCliParameterPatch', () => {
       expect(parseCliParameterPatch({ safety_tolerance: value })).toStrictEqual({ safety_tolerance: String(value) })
     }
     for (const value of [0, 7, 6.5, -1]) {
-      expect(() => parseCliParameterPatch({ safety_tolerance: value })).toThrowError(new Error('safety_tolerance 只能是 1、2、3、4、5、6'))
+      expect(() => parseCliParameterPatch({ safety_tolerance: value })).toThrowError(new Error('safety_tolerance يمكن أن يكون 1、2、3、4、5、6 فقط'))
     }
   })
 
   it.each(['transparent_output', 'watermark', 'google_search', 'image_search'])('%s 只接受布尔值', (key) => {
     for (const value of [true, false]) expect(parseCliParameterPatch({ [key]: value })).toStrictEqual({ [key]: value })
     for (const value of ['false', null, 0]) {
-      expect(() => parseCliParameterPatch({ [key]: value })).toThrowError(new Error(`${key} 必须是 true 或 false`))
+      expect(() => parseCliParameterPatch({ [key]: value })).toThrowError(new Error(`يجب أن يكون ${key} true أو false`))
     }
   })
 
@@ -148,7 +148,7 @@ describe('parseCliParameterPatch', () => {
     '%s 接受整数边界并拒绝越界值', (key, min, max) => {
       for (const value of [min, max]) expect(parseCliParameterPatch({ [key]: value })).toStrictEqual({ [key]: value })
       const nullable = key === 'output_compression'
-      const error = new Error(`${key} 必须是 ${min}–${max} 的整数${nullable ? '或 null' : ''}`)
+      const error = new Error(`يجب أن يكون ${key} عددًا صحيحًا من ${min} – ${max} ${nullable ? 'أو null' : ''}`)
       for (const value of [min - 1, max + 1, min + 0.5, String(min), Infinity, NaN]) {
         expect(() => parseCliParameterPatch({ [key]: value })).toThrowError(error)
       }
@@ -160,7 +160,7 @@ describe('parseCliParameterPatch', () => {
   it('数量接受超过参考上限的正整数', () => {
     for (const n of [1, 10, 11]) expect(parseCliParameterPatch({ n })).toStrictEqual({ n })
     for (const n of [-1, 0, null, '1', 1.5, Infinity, NaN]) {
-      expect(() => parseCliParameterPatch({ n })).toThrowError(new Error('n 必须是正整数'))
+      expect(() => parseCliParameterPatch({ n })).toThrowError(new Error('يجب أن يكون n عددًا صحيحًا موجبًا'))
     }
   })
 })

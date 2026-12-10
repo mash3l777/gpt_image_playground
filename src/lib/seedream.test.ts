@@ -28,7 +28,7 @@ describe('Seedream 5.5', () => {
   it.each([false, true])('keeps successful direct requests when one fails (edit=%s)', async (edit) => {
     let count = 0
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
-      if (count++ === 1) return Response.json({ error: { message: '生成失败' } }, { status: 400 })
+      if (count++ === 1) return Response.json({ error: { message: 'تعذّر توليد الصورة' } }, { status: 400 })
       return Response.json({ data: [{ b64_json: 'aW1hZ2U=' }] })
     })
     const profile = switchApiProfileProvider(createDefaultOpenAIProfile({ apiKey: 'test-key' }), 'bytedance')
@@ -44,7 +44,7 @@ describe('Seedream 5.5', () => {
       expect(body.image).toEqual(edit ? inputImageDataUrls : undefined)
     }
     expect(result.images).toHaveLength(2)
-    expect(result.failedRequests).toEqual([{ requestIndex: 1, error: expect.stringContaining('生成失败') }])
+    expect(result.failedRequests).toEqual([{ requestIndex: 1, error: expect.stringContaining('تعذّر توليد الصورة') }])
   })
 
   it.each([false, true])('submits a custom batch once with its mapped count (async=%s)', async (asyncTask) => {
@@ -237,7 +237,7 @@ describe('Seedream 5.5', () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch')
     const profile = switchApiProfileProvider(createDefaultOpenAIProfile(), 'bytedance')
     const settings = normalizeSettings({ ...DEFAULT_SETTINGS, profiles: [profile], activeProfileId: profile.id })
-    await expect(callImageApi({ settings, prompt: '测试', params: DEFAULT_PARAMS, inputImageDataUrls: Array(11).fill('data:image/png;base64,aW1hZ2U=') })).rejects.toThrow('最多支持 10 张参考图')
+    await expect(callImageApi({ settings, prompt: '测试', params: DEFAULT_PARAMS, inputImageDataUrls: Array(11).fill('data:image/png;base64,aW1hZ2U=') })).rejects.toThrow('حتى 10 من الصور المرجعية')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 })

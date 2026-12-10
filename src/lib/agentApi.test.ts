@@ -127,7 +127,7 @@ describe('callBatchImageSingle', () => {
     expect(result).toMatchObject({
       batchItemId: 'image_1',
       image: null,
-      error: "Tool choice 'required' must be specified with 'tools' parameter.\n提示：当前使用的 API 可能未正确转发图像生成工具，请尝试更换支持该工具的接口或模型。",
+      error: "Tool choice 'required' must be specified with 'tools' parameter.\nتلميح: قد لا يقوم API المستخدم حاليًا بإعادة توجيه أداة إنشاء الصور بشكل صحيح، يرجى محاولة تغيير الواجهة أو النموذج الذي يدعم هذه الأداة.",
     })
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
@@ -183,7 +183,7 @@ describe('callBatchImageSingle', () => {
     expect(maskResult).toMatchObject({
       batchItemId: 'oversized_mask',
       image: null,
-      error: expect.stringContaining('遮罩文件过大'),
+      error: expect.stringContaining('ملف القناع كبير جدًا'),
     })
 
     const largeRef = `data:image/png;base64,${'A'.repeat(50 * 1024 * 1024)}`
@@ -198,7 +198,7 @@ describe('callBatchImageSingle', () => {
     expect(payloadResult).toMatchObject({
       batchItemId: 'oversized_payload',
       image: null,
-      error: expect.stringContaining('图像输入有效负载总大小过大'),
+      error: expect.stringContaining('الحجم الإجمالي لحمولة إدخال الصورة كبير جدًا'),
     })
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -251,7 +251,7 @@ describe('callBatchImageSingle', () => {
     await expect(timedOut).resolves.toMatchObject({
       batchItemId: 'timeout_item',
       image: null,
-      error: '请求超时：超过 1 秒仍未完成，请稍后重试或提高超时时间。',
+      error: 'مهلة الطلب: لم يتم إكمالها لأكثر من 1 ثانية. يرجى المحاولة مرة أخرى لاحقًا أو زيادة المهلة.',
     })
 
     const caller = new AbortController()
@@ -267,7 +267,7 @@ describe('callBatchImageSingle', () => {
     await expect(cancelled).resolves.toMatchObject({
       batchItemId: 'cancelled_item',
       image: null,
-      error: '请求已取消',
+      error: 'تم إلغاء الطلب',
     })
   })
 })
@@ -299,7 +299,7 @@ describe('callAgentResponsesApi', () => {
       input: 'prompt',
     }).catch((e) => e)
 
-    expect(err).toMatchObject({ name: 'AbortError', message: '请求超时：超过 0.05 秒仍未完成，请稍后重试或提高超时时间。' })
+    expect(err).toMatchObject({ name: 'AbortError', message: 'مهلة الطلب: لم يتم إكمالها لأكثر من 0.05 ثانية. يرجى المحاولة مرة أخرى لاحقًا أو زيادة المهلة.' })
   })
 
   it('streams Agent text and requests configured partial images', async () => {

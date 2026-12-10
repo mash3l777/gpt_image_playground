@@ -75,7 +75,7 @@ export function openDB(): Promise<IDBDatabase> {
       reject(req.error)
     }
     req.onblocked = () => {
-      console.warn('数据库升级等待其他标签页关闭旧连接')
+      console.warn('تنتظر ترقية قاعدة البيانات علامات التبويب الأخرى لإغلاق الاتصالات القديمة')
       setBlocked(true)
     }
   })

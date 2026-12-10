@@ -10,10 +10,10 @@ export function getParameterError(spec: ReturnType<typeof resolveImageSpec>, key
   const control = spec.controls[key]
   if (control.disabledReason) return `${key}：${control.disabledReason}`
   if (control.type === 'integer' && typeof value === 'number' && control.max !== undefined && value > control.max) {
-    return `${key} 最大值为 ${control.max}`
+    return `الحد الأقصى لقيمة ${key} هو ${control.max}`
   }
   if (control.type === 'integer' && typeof value === 'number' && control.min !== undefined && value < control.min) {
-    return `${key} 最小值为 ${control.min}`
+    return `الحد الأدنى لقيمة ${key} هو ${control.min}`
   }
   const option = control.options?.find((item) => item.value === value)
   if (option?.disabledReason) return `${key}=${value}：${option.disabledReason}`
@@ -23,7 +23,7 @@ export function getParameterError(spec: ReturnType<typeof resolveImageSpec>, key
   }
   if (key === 'background' && value === 'transparent' && spec.output.transparentReason) return spec.output.transparentReason
   const allowed = control.options?.filter((item) => !item.disabledReason).map((item) => item.value)
-  return allowed?.length ? `${key} 只能是 ${allowed.join('、')}` : `当前配置不支持 ${key}=${value}`
+  return allowed?.length ? `${key} يمكن أن يكون ${allowed.join('、')} فقط` : `التكوين الحالي لا يدعم ${key} = ${value}`
 }
 
 /** 查询、设置和生成共用显式参数及其别名的校验结果。 */
@@ -50,7 +50,7 @@ export function resolveCliParams(
       patch.aspect_ratio = 'custom'
       patch.resolution = undefined
     } else {
-      explicitError = `Seedream size 必须是 auto、${SEEDREAM_RESOLUTIONS.join('、')} 或正整数宽高（如 1281x721）`
+      explicitError = `Seedream size يجب أن يكون auto أو ${SEEDREAM_RESOLUTIONS.join('、')} أو عدد صحيح موجب للعرض والارتفاع (مثل 1281x721)`
     }
   } else if (sizeMode === 'seedream' && patch.resolution !== undefined && draft.aspect_ratio === 'custom' && patch.aspect_ratio === undefined) {
     patch.aspect_ratio = 'auto'

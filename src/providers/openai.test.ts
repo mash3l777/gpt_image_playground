@@ -176,7 +176,7 @@ describe('callImageApi (OpenAI)', () => {
       prompt: 'prompt',
       params: { ...DEFAULT_PARAMS },
       inputImageDataUrls: [],
-    })).rejects.toThrow(/^Tool choice 'required' must be specified with 'tools' parameter\.\n提示：当前使用的 API 可能未正确转发图像生成工具，请尝试更换支持该工具的接口或模型。$/)
+    })).rejects.toThrow(/^Tool choice 'required' must be specified with 'tools' parameter\.\nتلميح: قد لا يقوم API المستخدم حاليًا بإعادة توجيه أداة إنشاء الصور بشكل صحيح، يرجى محاولة تغيير الواجهة أو النموذج الذي يدعم هذه الأداة\.$/)
 
     expect(fetchMock).toHaveBeenCalledTimes(1)
     expect(JSON.parse(String((fetchMock.mock.calls[0][1] as RequestInit).body)).tool_choice).toBe('required')
@@ -285,7 +285,7 @@ describe('callImageApi (OpenAI)', () => {
       params: { ...DEFAULT_PARAMS, size: '1024x1024', output_compression: 10, moderation: 'low' as const, complexity: 'high' as const },
       inputImageDataUrls: [],
     }
-    await expect(callImageApi({ ...opts, params: { ...opts.params, output_format: 'webp' } })).rejects.toThrow('不支持 WEBP 输出')
+    await expect(callImageApi({ ...opts, params: { ...opts.params, output_format: 'webp' } })).rejects.toThrow('لا تدعم إخراج WEBP')
     expect(fetchMock).not.toHaveBeenCalled()
     await callImageApi(opts)
 
@@ -307,7 +307,7 @@ describe('callImageApi (OpenAI)', () => {
       params: DEFAULT_PARAMS,
       inputImageDataUrls: [],
       maskDataUrl: 'data:image/png;base64,bWFzaw==',
-    })).rejects.toThrow('Codex CLI 不支持遮罩编辑')
+    })).rejects.toThrow('Codex CLI لا يدعم تحرير القناع')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
@@ -477,7 +477,7 @@ describe('callImageApi (OpenAI)', () => {
       prompt: 'prompt',
       params: { ...DEFAULT_PARAMS },
       inputImageDataUrls: [],
-    } as any)).rejects.toThrow('invalid character \':\' looking for beginning of value\n提示：当前使用的 API 可能不支持流式传输，请尝试关闭「流式传输」功能。')
+    } as any)).rejects.toThrow('invalid character \':\' looking for beginning of value\nتلميح: قد لا يدعم API الذي تستخدمه حاليًا البث، يرجى محاولة إيقاف تشغيل وظيفة "البث".')
   })
 
   it('preserves malformed stream event text when suggesting disabling streaming', async () => {
@@ -497,7 +497,7 @@ describe('callImageApi (OpenAI)', () => {
       prompt: 'prompt',
       params: { ...DEFAULT_PARAMS },
       inputImageDataUrls: [],
-    } as any)).rejects.toThrow('invalid character \':\' looking for beginning of value\n提示：API 返回了无法解析的流式数据格式，请尝试关闭「流式传输」功能。')
+    } as any)).rejects.toThrow('invalid character \':\' looking for beginning of value\nتلميح: قام API بإرجاع تنسيق بيانات دفق غير قابل للتحليل، يرجى محاولة إيقاف تشغيل وظيفة "البث".')
   })
 
   it('reports malformed event-stream responses without data events', async () => {
@@ -517,7 +517,7 @@ describe('callImageApi (OpenAI)', () => {
       prompt: 'prompt',
       params: { ...DEFAULT_PARAMS },
       inputImageDataUrls: [],
-    } as any)).rejects.toThrow('未从流式响应中解析到有效的 data 事件\n提示：API 返回了无法解析的流式数据格式，请尝试关闭「流式传输」功能。')
+    } as any)).rejects.toThrow('لم يتم تحليل حدث data صالح من استجابة البث\nتلميح: قام API بإرجاع تنسيق بيانات دفق غير قابل للتحليل، يرجى محاولة إيقاف تشغيل وظيفة "البث".')
   })
 
   it('does not expect revised prompts on official Images API stream completed events', async () => {

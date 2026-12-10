@@ -82,7 +82,7 @@ export default function AgentSettingsTab({
   return (
     <div className="space-y-4">
       <SettingRow
-        label="使用独立的 API 配置"
+        label="باستخدام تكوين API مستقل"
         control={(
           <div className="w-20 shrink-0">
             <Select
@@ -90,9 +90,9 @@ export default function AgentSettingsTab({
               disabled={isPresetAgentFieldLocked('apiConfigMode')}
               onChange={(value) => updateAgentApiConfigMode(value as AgentApiConfigMode)}
               options={[
-                { label: '关闭', value: 'off' },
-                { label: '原生', value: 'native' },
-                { label: '混合', value: 'hybrid' },
+                { label: 'إغلاق', value: 'off' },
+                { label: 'أصلي', value: 'native' },
+                { label: 'مختلط', value: 'hybrid' },
               ]}
               className={SETTING_SELECT_SM_CLASS}
             />
@@ -101,11 +101,11 @@ export default function AgentSettingsTab({
         description={(
           <div className="space-y-1">
             {(['apiConfigMode', 'textProfileId', 'imageProfileId'] as const).some(isPresetAgentFieldLocked) && (
-              <div>部分选项由部署配置锁定。</div>
+              <div>يتم تأمين بعض الخيارات بواسطة تكوين النشر.</div>
             )}
-            <div>当前配置不支持原生 Agent 时，可切换为「混合」模式，由文本模型驱动任意图像模型。</div>
-            <div>原生：使用 Responses API 配置，通过 <code className="inline-code text-[10px]">image_generation</code> 工具生成图片。</div>
-            <div>混合：文本模型与图像模型分开配置，文本模型通过自定义工具调用任意图像模型。</div>
+            <div>إذا لم يدعم الاتصال الحالي الوضع الأصلي، اختر الوضع المختلط. عندها يستخدم النموذج النصي نموذج الصور الذي تختاره.</div>
+            <div>أصلي: استخدم تكوين Responses API، عبر <code className="inline-code text-[10px]">image_generation</code> أدوات توليد الصور.</div>
+            <div>مختلط: يتم تكوين نموذج النص ونموذج الصورة بشكل منفصل، ويقوم نموذج النص باستدعاء أي نموذج صورة من خلال أدوات مخصصة.</div>
           </div>
         )}
       />
@@ -113,12 +113,12 @@ export default function AgentSettingsTab({
       {draft.agentApiConfigMode !== 'off' && (
         <>
           <SettingRow
-            label="文本模型 API 配置"
+            label="تكوين نموذج النص API"
             control={(
               <div className="w-40 shrink-0">
                 {agentTextProfileOptions.length > 0 ? (
                   <Select
-                    value={selectedAgentTextProfile?.id ?? '请选择配置'}
+                    value={selectedAgentTextProfile?.id ?? 'الرجاء تحديد التكوين'}
                     disabled={isPresetAgentFieldLocked('textProfileId')}
                     onChange={(value) => commitSettings({ ...draft, agentTextProfileId: String(value) })}
                     options={agentTextProfileOptions}
@@ -127,24 +127,24 @@ export default function AgentSettingsTab({
                   />
                 ) : (
                   <div className="w-full rounded-xl border border-transparent bg-fill px-3 py-1.5 text-center text-xs text-fg-body transition-all duration-200">
-                    没有可用配置
+                    لا يوجد تكوين متاح
                   </div>
                 )}
               </div>
             )}
             description={draft.agentApiConfigMode === 'hybrid'
-              ? '用于对话和调用工具，支持 Responses API、Google 或 New API 的文本模型配置。'
-              : '用于对话和调用工具，仅支持 Responses API 配置。'}
+              ? 'يُستخدم النموذج النصي للمحادثة واستدعاء الأدوات. يدعم Responses API أو Google أو New API.'
+              : 'يستخدم لأدوات الحوار والاتصال، ويدعم فقط تكوين Responses API.'}
           />
 
           {draft.agentApiConfigMode === 'hybrid' && (
             <SettingRow
-              label="图像模型 API 配置"
+              label="تكوين نموذج الصورة API"
               control={(
                 <div className="w-40 shrink-0">
                   {agentImageProfileOptions.length > 0 ? (
                     <Select
-                      value={selectedAgentImageProfile?.id ?? '请选择配置'}
+                      value={selectedAgentImageProfile?.id ?? 'الرجاء تحديد التكوين'}
                       disabled={isPresetAgentFieldLocked('imageProfileId')}
                       onChange={(value) => commitSettings({ ...draft, agentImageProfileId: String(value) })}
                       options={agentImageProfileOptions}
@@ -153,23 +153,23 @@ export default function AgentSettingsTab({
                     />
                   ) : (
                     <div className="w-full rounded-xl border border-transparent bg-fill px-3 py-1.5 text-center text-xs text-fg-body transition-all duration-200">
-                      没有可用配置
+                      لا يوجد تكوين متاح
                     </div>
                   )}
                 </div>
               )}
-              description="用于生成图像，支持所有类型的 API 配置。"
+              description="يستخدم لإنشاء الصور، ويدعم جميع أنواع تكوينات API."
             />
           )}
         </>
       )}
 
       <SettingRow
-        label="最大工具调用轮数"
+        label="الحد الأقصى لعدد جولات استدعاء الأداة"
         control={(
           <div className="w-20 shrink-0">
             <BoundedNumberInput
-              label="最大工具调用轮数"
+              label="الحد الأقصى لعدد جولات استدعاء الأداة"
               value={draft.agentMaxToolRounds}
               min={1}
               max={50}
@@ -179,19 +179,19 @@ export default function AgentSettingsTab({
             />
           </div>
         )}
-        description={`默认 ${DEFAULT_AGENT_MAX_TOOL_ROUNDS}。用于限制 Agent 连续调用工具时的最大轮数，防止无限循环。`}
+        description={`الافتراضي ${DEFAULT_AGENT_MAX_TOOL_ROUNDS}. يستخدم لتحديد الحد الأقصى لعدد الجولات عندما يستدعي Agent الأدوات بشكل مستمر لمنع الحلقات اللانهائية.`}
       />
 
       <SettingRow
-        label="网络搜索"
+        label="البحث على شبكة الإنترنت"
         control={(
           <Switch
             checked={draft.agentWebSearch}
             onChange={(checked) => commitSettings({ ...draft, agentWebSearch: checked })}
-            label="网络搜索"
+            label="البحث على شبكة الإنترنت"
           />
         )}
-        description="允许 Agent 搜索互联网或读取网页内容（需所用模型和接口支持）；可能产生额外计费。"
+        description="يتيح للمساعد البحث في الويب أو قراءة صفحات الإنترنت إذا كان النموذج والمزوّد يدعمان ذلك. قد تترتب رسوم إضافية."
       />
     </div>
   )

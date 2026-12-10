@@ -30,14 +30,14 @@ it.each<[ApiMode, string, string, boolean]>([
     proxy={{ available: false, locked: false, checked: false }} updateActiveProfile={vi.fn()} commitSettings={vi.fn()}
     onEditProvider={vi.fn()} onOpenModelList={vi.fn()} onCopyImportUrl={vi.fn()}
   />)
-  expect(html.includes('>模型 ID<')).toBe(true)
-  expect(html.includes('Images API 直接请求图像模型；Responses API 由文本模型调用图像生成工具。')).toBe(true)
-  expect(html.includes('>推理强度<')).toBe(apiMode === 'responses')
-  expect(html.includes('aria-label="图像模型 ID"')).toBe(apiMode === 'responses')
-  expect(html.includes('aria-label="SVG 编写模型 ID"')).toBe(svg)
+  expect(html.includes('>معرّف النموذج<')).toBe(true)
+  expect(html.includes('Images API يطلب نموذج الصورة مباشرة؛ يستدعي Responses API أداة إنشاء الصور من نموذج النص.')).toBe(true)
+  expect(html.includes('>قوة المنطق<')).toBe(apiMode === 'responses')
+  expect(html.includes('aria-label="معرّف نموذج الصور"')).toBe(apiMode === 'responses')
+  expect(html.includes('aria-label="نموذج الكتابة SVG ID"')).toBe(svg)
   // New API 同时配置了 Gemini 与 GPT/Responses 模型时，按全量配置展示流式与中间图数
-  expect(html.includes('>流式传输<')).toBe(true)
-  expect(html.includes('>请求中间步骤图像数<')).toBe(true)
+  expect(html.includes('>البث التدريجي<')).toBe(true)
+  expect(html.includes('>اطلب عدد صور الخطوة المتوسطة<')).toBe(true)
 })
 
 it('Google 与含 Gemini 文本模型的配置展示流式传输（无 partial_images）与推理强度', () => {
@@ -47,13 +47,13 @@ it('Google 与含 Gemini 文本模型的配置展示流式传输（无 partial_i
     proxy={{ available: false, locked: false, checked: false }} updateActiveProfile={vi.fn()} commitSettings={vi.fn()}
     onEditProvider={vi.fn()} onOpenModelList={vi.fn()} onCopyImportUrl={vi.fn()}
   />)
-  expect(imageHtml).toContain('aria-label="请求超时 (秒)"')
+  expect(imageHtml).toContain('aria-label="مهلة الطلب (بالثواني)"')
   expect(imageHtml).toContain('value="120"')
-  expect(imageHtml).toContain('>流式传输<')
-  expect(imageHtml).not.toContain('>请求中间步骤图像数<')
-  expect(imageHtml).not.toContain('>推理强度<')
+  expect(imageHtml).toContain('>البث التدريجي<')
+  expect(imageHtml).not.toContain('>اطلب عدد صور الخطوة المتوسطة<')
+  expect(imageHtml).not.toContain('>قوة المنطق<')
   expect(imageHtml).toContain('gemini-nano-banana-3')
-  expect(imageHtml).toContain('流式预览中间图像')
+  expect(imageHtml).toContain('معاينة الصور المتوسطة أثناء البث')
 
   const googleText = normalizeSettings({ profiles: [{ provider: 'google', model: 'gemini-nano-banana-2.1, gemini-3-pro' }] })
   const textHtml = renderToStaticMarkup(<ApiSettingsTab
@@ -61,7 +61,7 @@ it('Google 与含 Gemini 文本模型的配置展示流式传输（无 partial_i
     proxy={{ available: false, locked: false, checked: false }} updateActiveProfile={vi.fn()} commitSettings={vi.fn()}
     onEditProvider={vi.fn()} onOpenModelList={vi.fn()} onCopyImportUrl={vi.fn()}
   />)
-  expect(textHtml).toContain('>推理强度<')
+  expect(textHtml).toContain('>قوة المنطق<')
 
   const newApiGeminiText = normalizeSettings({ profiles: [{ provider: 'new-api', apiMode: 'images', model: 'gemini-3-pro' }] })
   const newApiHtml = renderToStaticMarkup(<ApiSettingsTab
@@ -69,10 +69,10 @@ it('Google 与含 Gemini 文本模型的配置展示流式传输（无 partial_i
     proxy={{ available: false, locked: false, checked: false }} updateActiveProfile={vi.fn()} commitSettings={vi.fn()}
     onEditProvider={vi.fn()} onOpenModelList={vi.fn()} onCopyImportUrl={vi.fn()}
   />)
-  expect(newApiHtml).toContain('>推理强度<')
-  expect(newApiHtml).toContain('>流式传输<')
-  expect(newApiHtml).not.toContain('>请求中间步骤图像数<')
-  expect(newApiHtml).not.toContain('>返回 Base64 图片数据<')
+  expect(newApiHtml).toContain('>قوة المنطق<')
+  expect(newApiHtml).toContain('>البث التدريجي<')
+  expect(newApiHtml).not.toContain('>اطلب عدد صور الخطوة المتوسطة<')
+  expect(newApiHtml).not.toContain('>إرجاع بيانات الصورة Base64<')
 
   // 纯 OpenAI 兼容配置流式说明不含 Gemini 文案
   const openaiOnly = normalizeSettings({ profiles: [{ provider: 'openai', apiMode: 'images', model: 'gpt-image-2' }] })
@@ -81,8 +81,8 @@ it('Google 与含 Gemini 文本模型的配置展示流式传输（无 partial_i
     proxy={{ available: false, locked: false, checked: false }} updateActiveProfile={vi.fn()} commitSettings={vi.fn()}
     onEditProvider={vi.fn()} onOpenModelList={vi.fn()} onCopyImportUrl={vi.fn()}
   />)
-  expect(openaiHtml).toContain('>流式传输<')
-  expect(openaiHtml).toContain('>请求中间步骤图像数<')
+  expect(openaiHtml).toContain('>البث التدريجي<')
+  expect(openaiHtml).toContain('>اطلب عدد صور الخطوة المتوسطة<')
   expect(openaiHtml).not.toContain('中间草图预览')
 })
 
@@ -131,19 +131,19 @@ it('模型 ID、图像模型 ID、SVG 编写模型 ID 失焦遇到不支持模�
   }
 
   // 模型 ID 失焦弹窗并点击移除
-  const modelInput = container.querySelector<HTMLInputElement>('input[aria-label="文本模型 ID"]')!
+  const modelInput = container.querySelector<HTMLInputElement>('input[aria-label="معرّف النموذج النصي"]')!
   act(() => { modelInput.dispatchEvent(new FocusEvent('focusout', { bubbles: true })) })
-  expect(useStore.getState().confirmDialog?.title).toBe('文本模型 ID 包含不支持的模型')
+  expect(useStore.getState().confirmDialog?.title).toBe('يحتوي معرّف النموذج النصي على نماذج غير مدعومة')
   expect(document.body.textContent).toContain('dall-e-3')
-  clickButton('移除不支持的模型')
+  clickButton('إزالة النماذج غير المدعومة')
   expect(updateActiveProfile).toHaveBeenLastCalledWith({ model: 'gpt-6.2-sol' }, true, 'resp')
 
   // 图像模型 ID 失焦弹窗并点击移除
-  const imageInput = container.querySelector<HTMLInputElement>('input[aria-label="图像模型 ID"]')!
+  const imageInput = container.querySelector<HTMLInputElement>('input[aria-label="معرّف نموذج الصور"]')!
   act(() => { imageInput.dispatchEvent(new FocusEvent('focusout', { bubbles: true })) })
-  expect(useStore.getState().confirmDialog?.title).toBe('图像模型 ID 包含不支持的模型')
+  expect(useStore.getState().confirmDialog?.title).toBe('يحتوي معرّف نموذج الصور على نماذج غير مدعومة')
   expect(document.body.textContent).toContain('dall-e-2')
-  clickButton('移除不支持的模型')
+  clickButton('إزالة النماذج غير المدعومة')
   expect(updateActiveProfile).toHaveBeenLastCalledWith({ imageGenerationModel: '' }, true, 'resp')
 
   // SVG 编写模型 ID 失焦弹窗并点击保留
@@ -169,11 +169,11 @@ it('模型 ID、图像模型 ID、SVG 编写模型 ID 失焦遇到不支持模�
       </>,
     )
   })
-  const svgInput = container.querySelector<HTMLInputElement>('input[aria-label="SVG 编写模型 ID"]')!
+  const svgInput = container.querySelector<HTMLInputElement>('input[aria-label="نموذج الكتابة SVG ID"]')!
   updateActiveProfile.mockClear()
   act(() => { svgInput.dispatchEvent(new FocusEvent('focusout', { bubbles: true })) })
-  expect(useStore.getState().confirmDialog?.title).toBe('SVG 编写模型 ID 包含不支持的模型')
-  clickButton('保留')
+  expect(useStore.getState().confirmDialog?.title).toBe('يحتوي نموذج الكتابة SVG ID على نماذج غير مدعومة')
+  clickButton('احتياطي')
   expect(updateActiveProfile).toHaveBeenCalledTimes(1)
 
   act(() => root.unmount())

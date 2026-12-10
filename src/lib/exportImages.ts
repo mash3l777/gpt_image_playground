@@ -104,7 +104,7 @@ export async function readLocalImageBytes(id: string): Promise<LocalImageBytes |
         createdAt: rec.createdAt,
       }
     } catch (err) {
-      console.warn('读取图片失败', id, err)
+      console.warn('فشل في قراءة الصورة', id, err)
       return null
     }
   }

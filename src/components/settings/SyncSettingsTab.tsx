@@ -38,7 +38,7 @@ interface SyncSettingsTabProps {
 }
 
 function formatSyncTime(timestamp: number) {
-  return new Date(timestamp).toLocaleString('zh-CN', {
+  return new Date(timestamp).toLocaleString('ar', {
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
@@ -55,7 +55,7 @@ function InfoHint({ text, label }: { text: string; label: string }) {
       tooltip={text}
       ariaLabel={label}
       showOnClick
-      tooltipClassName="w-64 max-w-[calc(100vw-1rem)] whitespace-normal text-left"
+      tooltipClassName="w-64 max-w-[calc(100vw-1rem)] whitespace-normal text-start"
       wrapperClassName="relative inline-flex align-middle"
       className="inline-flex rounded-full p-0.5 text-fg-faint transition hover:text-fg-secondary"
     >
@@ -111,7 +111,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
     setTestError('')
     try {
       await testCloudSyncConnection(latestConfig)
-      showToast('连接测试成功', 'success')
+      showToast('تم اختبار الاتصال بنجاح', 'success')
     } catch (testErr) {
       const msg = testErr instanceof Error ? testErr.message : String(testErr)
       setTestError(msg)
@@ -124,7 +124,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
   const handleSyncNow = async () => {
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
     if (hasRunningOperations) {
-      showToast('有任务正在进行，完成或停止后再同步', 'error')
+      showToast('هناك مهمة قيد التقدم، قم بمزامنتها مرة أخرى بعد الانتهاء أو التوقف', 'error')
       return
     }
     onBeforeSync?.()
@@ -138,40 +138,40 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
       <section className={`${SETTING_CARD_CLASS} space-y-4`}>
         <div className="mb-1 flex items-center gap-2">
           <SettingsIcon className="h-4 w-4 text-fg-body" />
-          <h4 className="text-sm font-bold text-fg">同步设置</h4>
+          <h4 className="text-sm font-bold text-fg">إعدادات المزامنة</h4>
         </div>
 
         <SettingRow
-          label="启用云同步"
+          label="تمكين المزامنة السحابية"
           control={(
             <Switch
               checked={syncConfig.enabled}
               onChange={(checked) => updateConfig({ enabled: checked })}
-              label="启用云同步"
+              label="تمكين المزامنة السحابية"
             />
           )}
-          description="开启后会在顶栏显示同步入口，通过 S3 兼容存储或 WebDAV 在多台设备间增量同步数据。"
+          description="بعد تشغيله، سيتم عرض بوابة المزامنة في الشريط العلوي، ويمكن مزامنة البيانات بشكل متزايد بين أجهزة متعددة من خلال التخزين المتوافق مع S3 أو WebDAV."
         />
 
         <SettingRow
-          label="启动时自动同步"
+          label="المزامنة تلقائيًا عند بدء التشغيل"
           control={(
             <Switch
               checked={syncConfig.autoSyncOnStartup}
               onChange={(checked) => updateConfig({ autoSyncOnStartup: checked })}
               disabled={!syncConfig.enabled}
-              label="启动时自动同步"
+              label="المزامنة تلقائيًا عند بدء التشغيل"
             />
           )}
-          description="关闭时仅在手动点击同步按钮后执行同步。"
+          description="عند إيقاف التشغيل، لا يتم تنفيذ المزامنة إلا بعد النقر يدويًا على زر المزامنة."
         />
 
         <SettingRow
-          label="传输并发数"
+          label="عدد عمليات الإرسال المتزامنة"
           control={(
             <div className="w-20 shrink-0">
               <BoundedNumberInput
-                label="传输并发数"
+                label="عدد عمليات الإرسال المتزامنة"
                 value={syncConfig.concurrency}
                 min={MIN_SYNC_CONCURRENCY}
                 max={MAX_SYNC_CONCURRENCY}
@@ -181,23 +181,23 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
               />
             </div>
           )}
-          description={`同时上传或下载图片的最大请求数（${MIN_SYNC_CONCURRENCY}–${MAX_SYNC_CONCURRENCY}，默认 ${DEFAULT_SYNC_CONCURRENCY}），若网盘限流可适当调低此值。`}
+          description={`الحد الأقصى لعدد طلبات تحميل أو تنزيل الصور في نفس الوقت (${MIN_SYNC_CONCURRENCY} - ${MAX_SYNC_CONCURRENCY}، ${DEFAULT_SYNC_CONCURRENCY} الافتراضي)، يمكن خفض هذه القيمة بشكل مناسب إذا كان تيار قرص الشبكة محدودًا.`}
         />
 
         <div className="block">
-          <span className="mb-2 block text-sm text-fg-secondary">同步内容</span>
+          <span className="mb-2 block text-sm text-fg-secondary">مزامنة المحتوى</span>
           <div className="flex flex-wrap gap-x-6 gap-y-2.5">
             {!presetConfigOnly && (
               <Checkbox
                 checked={syncConfig.syncSettings}
                 onChange={(checked) => updateConfig({ syncSettings: checked })}
-                label="包含配置"
+                label="يحتوي على التكوين"
               />
             )}
             <Checkbox
               checked={syncConfig.syncTasks}
               onChange={(checked) => updateConfig({ syncTasks: checked })}
-              label="包含任务和图片"
+              label="يحتوي على المهام والصور"
             />
           </div>
         </div>
@@ -206,18 +206,18 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
       <section className={`${SETTING_CARD_CLASS} space-y-4`}>
         <div className="mb-1 flex items-center gap-2">
           <CloudSyncIcon className="h-4 w-4 text-fg-body" />
-          <h4 className="text-sm font-bold text-fg">存储服务</h4>
+          <h4 className="text-sm font-bold text-fg">خدمة التخزين</h4>
         </div>
 
         <SettingRow
-          label="存储协议"
+          label="بروتوكول التخزين"
           control={(
             <div className="w-32 shrink-0">
               <Select
                 value={syncConfig.protocol}
                 onChange={(val) => updateConfig({ protocol: val as SyncProtocol })}
                 options={[
-                  { label: 'S3 兼容存储', value: 's3' },
+                  { label: 'تخزين متوافق مع S3', value: 's3' },
                   { label: 'WebDAV', value: 'webdav' },
                 ]}
                 className={SETTING_SELECT_SM_CLASS}
@@ -230,15 +230,15 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
           <div className="space-y-4">
             <div className="block">
               <div className="mb-1.5 flex items-center gap-1 text-sm text-fg-secondary">
-                <label>服务端点（Endpoint）</label>
+                <label>نقطة نهاية الخدمة (Endpoint)</label>
                 {!isTauri && (
                   <InfoHint
-                    label="查看网页版 CORS 配置说明"
-                    text="网页版直连 S3 / R2 / MinIO 时，需在存储桶中为当前站点配置 CORS 规则，允许 GET、PUT、HEAD、DELETE 方法及 Authorization、Content-Type、x-amz-date、x-amz-content-sha256 请求头（或 *）。"
+                    label="عرض إصدار الويب لتعليمات تكوين CORS"
+                    text="عندما يتصل إصدار الويب مباشرة بـ S3 / R2 / MinIO، تحتاج إلى تكوين قاعدة CORS للموقع الحالي في المجموعة، مما يسمح بأساليب GET وPUT وHEAD وDELETE وAuthorization وContent-Type وx-amz-date وx-amz-content-sha256 لرؤوس الطلب (أو *)."
                   />
                 )}
               </div>
-              <input
+              <input dir="ltr"
                 type="text"
                 value={syncConfig.s3.endpoint}
                 onChange={(e) => updateConfig({ s3: { ...syncConfig.s3, endpoint: e.target.value } })}
@@ -252,8 +252,8 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_8rem]">
               <div className="block">
-                <label className="mb-1.5 block text-sm text-fg-secondary">存储桶（Bucket）</label>
-                <input
+                <label className="mb-1.5 block text-sm text-fg-secondary">دلو (Bucket)</label>
+                <input dir="auto"
                   type="text"
                   value={syncConfig.s3.bucket}
                   onChange={(e) => updateConfig({ s3: { ...syncConfig.s3, bucket: e.target.value } })}
@@ -265,8 +265,8 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                 />
               </div>
               <div className="block">
-                <label className="mb-1.5 block text-sm text-fg-secondary">区域（Region）</label>
-                <input
+                <label className="mb-1.5 block text-sm text-fg-secondary">المنطقة (Region)</label>
+                <input dir="auto"
                   type="text"
                   value={syncConfig.s3.region}
                   onChange={(e) => updateConfig({ s3: { ...syncConfig.s3, region: e.target.value } })}
@@ -281,8 +281,8 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="block">
-                <label className="mb-1.5 block text-sm text-fg-secondary">Access Key ID</label>
-                <input
+                <label className="mb-1.5 block text-sm text-fg-secondary">معرّف مفتاح الوصول</label>
+                <input dir="ltr"
                   type="text"
                   value={syncConfig.s3.accessKeyId}
                   onChange={(e) => updateConfig({ s3: { ...syncConfig.s3, accessKeyId: e.target.value } })}
@@ -294,23 +294,23 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                 />
               </div>
               <div className="block">
-                <label className="mb-1.5 block text-sm text-fg-secondary">Secret Access Key</label>
+                <label className="mb-1.5 block text-sm text-fg-secondary">مفتاح الوصول السري</label>
                 <PasswordInput
                   value={syncConfig.s3.secretAccessKey}
                   onChange={(e) => updateConfig({ s3: { ...syncConfig.s3, secretAccessKey: e.target.value } })}
                   placeholder="••••••••"
                   spellCheck={false}
                   autoComplete="off"
-                  showLabel="显示密钥"
-                  hideLabel="隐藏密钥"
+                  showLabel="إظهار المفتاح"
+                  hideLabel="إخفاء المفتاح"
                   className={SETTING_INPUT_CLASS}
                 />
               </div>
             </div>
 
             <div className="block">
-              <label className="mb-1.5 block text-sm text-fg-secondary">目录前缀（可选）</label>
-              <input
+              <label className="mb-1.5 block text-sm text-fg-secondary">بادئة الدليل (اختياري)</label>
+              <input dir="auto"
                 type="text"
                 value={syncConfig.s3.prefix}
                 onChange={(e) => updateConfig({ s3: { ...syncConfig.s3, prefix: e.target.value } })}
@@ -325,10 +325,10 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
             <SettingRow
               label={(
                 <span className="inline-flex items-center gap-1">
-                  使用路径风格地址（Path-Style）
+                  استخدام عناوين نمط المسار (Path-Style)
                   <InfoHint
-                    label="了解路径风格地址"
-                    text="Cloudflare R2、MinIO 等多数自建或第三方 S3 兼容服务建议开启。"
+                    label="فهم عناوين نمط المسار"
+                    text="يوصى بتمكين معظم الخدمات المتوافقة مع S3 المبنية ذاتيًا أو التابعة لجهات خارجية مثل Cloudflare وR2 وMinIO."
                   />
                 </span>
               )}
@@ -336,7 +336,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                 <Switch
                   checked={syncConfig.s3.forcePathStyle}
                   onChange={(checked) => updateConfig({ s3: { ...syncConfig.s3, forcePathStyle: checked } })}
-                  label="使用路径风格地址（Path-Style）"
+                  label="استخدام عناوين نمط المسار (Path-Style)"
                 />
               )}
             />
@@ -345,15 +345,15 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
           <div className="space-y-4">
             <div className="block">
               <div className="mb-1.5 flex items-center gap-1 text-sm text-fg-secondary">
-                <label>WebDAV 目录地址</label>
+                <label>عنوان الدليل WebDAV</label>
                 {!isTauri && (
                   <InfoHint
-                    label="查看网页版 WebDAV 跨域说明"
-                    text="网页版访问 WebDAV 受浏览器跨域（CORS）限制。坚果云等公有网盘通常不支持网页直连，建议在桌面客户端中使用，或通过同域反向代理访问自建 WebDAV，也可改用 S3 兼容存储。"
+                    label="عرض إصدار الويب لتعليمات WebDAV عبر النطاقات"
+                    text="يخضع الوصول إلى إصدار الويب إلى WebDAV لقيود المتصفح عبر النطاق (CORS). عادةً لا تدعم أقراص الشبكة العامة، مثل Nut Cloud، الاتصال المباشر بصفحات الويب. يوصى باستخدامه في عميل سطح المكتب، أو الوصول إلى WebDAV المدمج ذاتيًا من خلال وكيل عكسي في نفس المجال، أو استخدام وحدة تخزين متوافقة مع S3 بدلاً من ذلك."
                   />
                 )}
               </div>
-              <input
+              <input dir="ltr"
                 type="text"
                 value={syncConfig.webdav.url}
                 onChange={(e) => updateConfig({ webdav: { ...syncConfig.webdav, url: e.target.value } })}
@@ -367,8 +367,8 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="block">
-                <label className="mb-1.5 block text-sm text-fg-secondary">用户名（可选）</label>
-                <input
+                <label className="mb-1.5 block text-sm text-fg-secondary">اسم المستخدم (اختياري)</label>
+                <input dir="auto"
                   type="text"
                   value={syncConfig.webdav.username}
                   onChange={(e) => updateConfig({ webdav: { ...syncConfig.webdav, username: e.target.value } })}
@@ -380,15 +380,15 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                 />
               </div>
               <div className="block">
-                <label className="mb-1.5 block text-sm text-fg-secondary">密码或应用专用密码（可选）</label>
+                <label className="mb-1.5 block text-sm text-fg-secondary">كلمة المرور أو كلمة المرور الخاصة بالتطبيق (اختياري)</label>
                 <PasswordInput
                   value={syncConfig.webdav.password}
                   onChange={(e) => updateConfig({ webdav: { ...syncConfig.webdav, password: e.target.value } })}
                   placeholder="••••••••"
                   spellCheck={false}
                   autoComplete="off"
-                  showLabel="显示密码"
-                  hideLabel="隐藏密码"
+                  showLabel="إظهار كلمة المرور"
+                  hideLabel="إخفاء كلمة المرور"
                   className={SETTING_INPUT_CLASS}
                 />
               </div>
@@ -404,7 +404,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
 
         {showLastSync && syncStatus.lastSyncAt && (
           <p data-selectable-text className="text-xs leading-relaxed text-fg-muted">
-            上次同步：{formatSyncTime(syncStatus.lastSyncAt)}{syncStatus.lastSyncSummary ? `（${syncStatus.lastSyncSummary}）` : ''}
+            آخر مزامنة:{formatSyncTime(syncStatus.lastSyncAt)}{syncStatus.lastSyncSummary ? `（${syncStatus.lastSyncSummary}）` : ''}
           </p>
         )}
 
@@ -418,10 +418,10 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
             {testing ? (
               <>
                 <SpinnerIcon className="h-4 w-4 animate-spin" />
-                测试中…
+                اختبار…
               </>
             ) : (
-              '测试连接'
+              'اتصال الاختبار'
             )}
           </button>
           <button
@@ -433,10 +433,10 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
             {syncStatus.syncing ? (
               <>
                 <SpinnerIcon className="h-4 w-4 animate-spin" />
-                同步中…
+                جارٍ المزامنة...
               </>
             ) : (
-              '立即同步'
+              'المزامنة الآن'
             )}
           </button>
         </div>
@@ -445,41 +445,41 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
       <section className={`${SETTING_CARD_CLASS} space-y-4`}>
         <div className="mb-1 flex items-center gap-2">
           <SparklesIcon className="h-4 w-4 text-fg-body" />
-          <h4 className="text-sm font-bold text-fg">清理云端未引用图片</h4>
+          <h4 className="text-sm font-bold text-fg">تنظيف الصور غير المرجعية في السحابة</h4>
         </div>
-        <p className="text-xs leading-relaxed text-fg-muted">同步删除历史记录时会自动清理不再被引用的云端原图，此操作可手动扫描并清除因中断残留的孤立图片</p>
+        <p className="text-xs leading-relaxed text-fg-muted">عند حذف السجل في وقت واحد، سيتم مسح الصور السحابية الأصلية التي لم تعد مرجعية تلقائيًا. يمكن لهذه العملية مسح الصور اليتيمة المتبقية بسبب الانقطاعات ومسحها يدويًا.</p>
         <button
           type="button"
           onClick={() => {
             if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
             setConfirmDialog({
-              title: '清理云端未引用图片',
-              message: '将扫描云端历史记录并清理不再被引用的孤立原图和临时文件。',
-              confirmText: '开始清理',
+              title: 'تنظيف الصور غير المرجعية في السحابة',
+              message: 'سيتم فحص سجل السحابة وسيتم تنظيف النسخ الأصلية المعزولة والملفات المؤقتة التي لم تعد مرجعية.',
+              confirmText: 'ابدأ بالتنظيف',
               action: () => void cleanupUnusedCloudImages({ configOverride: useStore.getState().syncConfig }),
             })
           }}
           disabled={!canOperate || syncStatus.syncing}
           className={SETTING_BLOCK_BUTTON_CLASS}
         >
-          开始清理
+          ابدأ بالتنظيف
         </button>
       </section>
 
       <section className={`${SETTING_DANGER_CARD_CLASS} space-y-4`}>
         <div className="mb-1 flex items-center gap-2">
           <TrashIcon className="h-4 w-4 text-tone-red" />
-          <h4 className="text-sm font-bold text-tone-red">清空云端数据</h4>
+          <h4 className="text-sm font-bold text-tone-red">مسح البيانات السحابية</h4>
         </div>
-        <p className="text-xs leading-relaxed text-tone-red/70">删除当前云端存储目录下的全部同步数据，不影响本机已保存的数据</p>
+        <p className="text-xs leading-relaxed text-tone-red/70">احذف جميع البيانات المتزامنة في دليل التخزين السحابي الحالي دون التأثير على البيانات المحفوظة على هذا الجهاز.</p>
         <button
           type="button"
           onClick={() => {
             if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
             setConfirmDialog({
-              title: '清空云端数据',
-              message: '确定要删除当前云端存储目录下的全部同步数据吗？此操作不可恢复，不会删除本机已保存的数据。',
-              confirmText: '确认清空',
+              title: 'مسح البيانات السحابية',
+              message: 'هل أنت متأكد من أنك تريد حذف جميع البيانات المتزامنة في دليل التخزين السحابي الحالي؟ هذه العملية لا رجعة فيها ولن تحذف البيانات المحفوظة على هذا الجهاز.',
+              confirmText: 'تأكيد المقاصة',
               tone: 'danger',
               action: () => void clearCloudSyncData({ configOverride: useStore.getState().syncConfig }),
             })
@@ -487,7 +487,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
           disabled={!canOperate || syncStatus.syncing}
           className={SETTING_BLOCK_DANGER_BUTTON_CLASS}
         >
-          清空云端数据
+          مسح البيانات السحابية
         </button>
       </section>
     </div>

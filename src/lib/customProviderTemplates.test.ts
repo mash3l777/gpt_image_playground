@@ -23,10 +23,10 @@ describe('自定义模板的参考图、尺寸和数量', () => {
     const profile = getActiveApiProfile(config)
     expect(getImageEditSupport(profile, DEFAULT_PARAMS, config).inputImageLimit).toBe(2)
     const opts = { settings: config, params: DEFAULT_PARAMS, prompt: 'example', inputImageDataUrls: images }
-    await expect(callImageApi({ ...opts, inputImageDataUrls: [...images, images[0]] })).rejects.toThrow('最多支持 2 张')
+    await expect(callImageApi({ ...opts, inputImageDataUrls: [...images, images[0]] })).rejects.toThrow('حتى 2 من الصور المرجعية')
     const inputImageUrls = ['https://example.com/first.png', null]
     const controls = resolveImageSpec(config, profile, DEFAULT_PARAMS, { inputImageCount: 2, inputImageUrls })
-    expect(controls.error).toContain('1 张参考图')
+    expect(controls.error).toContain('صور مرجعية 1')
     await expect(callImageApi({ ...opts, inputImageUrls })).rejects.toThrow(controls.error!)
     expect(fetch).not.toHaveBeenCalled()
     await callImageApi({ ...opts, inputImageUrls: [null, 'https://example.com/second.png'] })
@@ -68,7 +68,7 @@ describe('自定义模板的参考图、尺寸和数量', () => {
     const params = { ...DEFAULT_PARAMS, n: 3, size: '1024x1024' }
     const controls = resolveImageSpec(config, getActiveApiProfile(config), params, { inputImageCount: 2 })
     expect(controls.controls.n.max).toBe(1)
-    expect(controls.controls.size.disabledReason).toContain('未映射尺寸')
+    expect(controls.controls.size.disabledReason).toContain('لم يُربط معامل الأبعاد')
     expect(controls.params).toMatchObject({ n: 1, size: 'auto' })
     await callImageApi({ settings: config, params, prompt: 'example', inputImageDataUrls: images })
     const form = fetch.mock.calls.find(([, init]) => init?.body instanceof FormData)![1]!.body as FormData
@@ -204,7 +204,7 @@ describe('自定义提交模板的可选省略规则', () => {
     const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ image: 'aW1hZ2U=' })))
     const config = settings({ path: 'generate', disabledParameterValues: { output_format: ['jpeg', 'svg', 'gif'] }, body: { format: '$params.output_format' } }, 'gpt-image-2.6-example')
     const opts = { settings: config, prompt: '猫', inputImageDataUrls: [] }
-    await expect(callImageApi({ ...opts, params: { ...DEFAULT_PARAMS, output_format: 'svg' } })).rejects.toThrow('当前接口不支持 SVG 输出')
+    await expect(callImageApi({ ...opts, params: { ...DEFAULT_PARAMS, output_format: 'svg' } })).rejects.toThrow('الواجهة الحالية لا تدعم إخراج SVG')
     expect(fetch).not.toHaveBeenCalled()
     await callImageApi({ ...opts, params: { ...DEFAULT_PARAMS, output_format: 'webp' } })
     expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toEqual({ format: 'webp' })
@@ -242,7 +242,7 @@ describe('自定义提交模板的可选省略规则', () => {
     const edit = { ...opts, inputImageDataUrls: ['data:image/png;base64,YQ=='] }
     const params = { ...DEFAULT_PARAMS, complexity: 'high' as const, moderation: 'low' as const }
     for (const request of [opts, edit]) {
-      await expect(callImageApi({ ...request, params: { ...params, output_format: 'svg' } })).rejects.toThrow('不支持 SVG')
+      await expect(callImageApi({ ...request, params: { ...params, output_format: 'svg' } })).rejects.toThrow('لا تدعم إخراج SVG')
       await expect(callImageApi({ ...request, params: { ...params, quality: 'max' } })).rejects.toThrow('quality=max')
     }
     await expect(callImageApi({ ...edit, params })).rejects.toThrow('complexity=high')
@@ -318,7 +318,7 @@ describe('自定义提交模板的可选省略规则', () => {
     const config = settings({ path: 'example', disabledParameterValues: { moderation: ['auto', 'low'] }, body: { moderation: '$params.moderation' } })
     const params = normalizeParamsForSettings(DEFAULT_PARAMS, config)
     const fetch = vi.spyOn(globalThis, 'fetch')
-    await expect(callImageApi({ settings: config, params, prompt: '测试', inputImageDataUrls: [] })).rejects.toThrow('没有可用的 moderation 选项')
+    await expect(callImageApi({ settings: config, params, prompt: '测试', inputImageDataUrls: [] })).rejects.toThrow('خيارات moderation متاحة')
     expect(fetch).not.toHaveBeenCalled()
   })
 
@@ -353,8 +353,8 @@ describe('自定义提交模板的可选省略规则', () => {
     const request = { settings: config, prompt: 'example', inputImageDataUrls: [image], params }
     await expect(callImageApi({ ...request, inputImageDataUrls: [] })).rejects.toThrow('aspect_ratio')
     await expect(callImageApi({ ...request, params: { ...params, aspect_ratio: '16:9' } })).rejects.toThrow('aspect_ratio')
-    await expect(callImageApi({ ...request, inputImageDataUrls: [image, image] })).rejects.toThrow('最多支持 1 张')
-    await expect(callImageApi({ ...request, maskDataUrl: image })).rejects.toThrow('不支持遮罩')
+    await expect(callImageApi({ ...request, inputImageDataUrls: [image, image] })).rejects.toThrow('حتى 1 من الصور المرجعية')
+    await expect(callImageApi({ ...request, maskDataUrl: image })).rejects.toThrow('لا تدعم تحرير القناع')
     await callImageApi(request)
     expect(fetch).toHaveBeenCalledTimes(1)
     expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toEqual({ ratio: 'match_input_image', resolution: '2k', count: 1, images: [image] })
@@ -398,8 +398,8 @@ describe('自定义提交模板的可选省略规则', () => {
     const edit = getImageEditSupport(getActiveApiProfile(config), DEFAULT_PARAMS, config)
     const request = callImageApi({ settings: config, params: DEFAULT_PARAMS, prompt: '猫', inputImageDataUrls: [mask], maskDataUrl: mask })
     if (!mapped) {
-      expect(edit.maskDisabledReason).toContain('未映射遮罩')
-      await expect(request).rejects.toThrow('未映射遮罩')
+      expect(edit.maskDisabledReason).toContain('لم يُربط القناع')
+      await expect(request).rejects.toThrow('لم يُربط القناع')
       expect(fetch).not.toHaveBeenCalled()
       return
     }

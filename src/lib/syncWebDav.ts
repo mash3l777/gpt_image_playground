@@ -35,7 +35,7 @@ function decodePathname(pathname: string): string {
 }
 
 function parsePropfindEntries(xmlText: string, requestUrl: string, basePathname: string): { files: string[]; dirs: string[] } {
-  const doc = parseXmlDocument(xmlText, '解析 WebDAV 目录列表失败，服务器返回了无效的 XML。')
+  const doc = parseXmlDocument(xmlText, 'فشل تحليل قائمة دليل WebDAV وقام الخادم بإرجاع XML غير صالح.')
 
   const normalizedBase = decodePathname(basePathname).replace(/\/+$/, '')
   const reqPath = decodePathname(new URL(requestUrl).pathname).replace(/\/+$/, '')
@@ -105,7 +105,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
       await mkcol(url, signal, false)
       return
     }
-    throw formatHttpError('webdav', res.status, '创建目录')
+    throw formatHttpError('webdav', res.status, 'إنشاء الدليل')
   }
 
   const ensureDir = async (dirPath: string, signal?: AbortSignal) => {
@@ -153,7 +153,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
       }
       if (res.status !== 200 && res.status !== 207) {
         void res.body?.cancel()
-        throw formatHttpError('webdav', res.status, '列举目录')
+        throw formatHttpError('webdav', res.status, 'قائمة الدلائل')
       }
       return parsePropfindEntries(await res.text(), targetUrl, basePathname)
     }, signal)
@@ -184,7 +184,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
         }
         if (res.status === 200) {
           // 防止误连普通 HTML 页面返回 200 时误判为 WebDAV 成功
-          const errMsg = '目标地址未返回有效的 WebDAV 响应，请检查 WebDAV 地址是否正确。'
+          const errMsg = 'لم يُرجع العنوان الهدف استجابة WebDAV صالحة، برجاء التحقق مما إذا كان عنوان WebDAV صحيحًا.'
           const doc = parseXmlDocument(await res.text(), errMsg)
           if (doc.getElementsByTagNameNS('*', 'multistatus').length === 0) {
             throw new SyncStorageError(errMsg)
@@ -192,7 +192,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
           return
         }
         void res.body?.cancel()
-        throw formatHttpError('webdav', res.status, '连接测试')
+        throw formatHttpError('webdav', res.status, 'اختبار الاتصال')
       }, signal)
     },
 
@@ -206,7 +206,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
         }
         if (!res.ok) {
           void res.body?.cancel()
-          throw formatHttpError('webdav', res.status, '下载文件')
+          throw formatHttpError('webdav', res.status, 'تنزيل الملف')
         }
         return new Uint8Array(await res.arrayBuffer())
       }, signal)
@@ -240,10 +240,10 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
             body: data as BodyInit,
           }, signal)
           void retryRes.body?.cancel()
-          if (!retryRes.ok) throw formatHttpError('webdav', retryRes.status, '上传文件')
+          if (!retryRes.ok) throw formatHttpError('webdav', retryRes.status, 'تحميل الملفات')
           return
         }
-        if (!res.ok) throw formatHttpError('webdav', res.status, '上传文件')
+        if (!res.ok) throw formatHttpError('webdav', res.status, 'تحميل الملفات')
       }
 
       const cleanupTemp = async (tmpUrl: string) => {
@@ -312,7 +312,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
             await rawPut(targetUrl)
             return
           }
-          throw formatHttpError('webdav', moveRes.status, '移动临时文件')
+          throw formatHttpError('webdav', moveRes.status, 'نقل الملفات المؤقتة')
         } catch (err) {
           await removeTempIfNeeded()
           throw err
@@ -326,7 +326,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
         const res = await request(url, { method: 'HEAD', headers: buildHeaders() }, signal)
         void res.body?.cancel()
         if (res.status === 404) return false
-        if (!res.ok) throw formatHttpError('webdav', res.status, '检查文件')
+        if (!res.ok) throw formatHttpError('webdav', res.status, 'التحقق من الملفات')
         return true
       }, signal)
     },
@@ -337,7 +337,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
         const res = await request(url, { method: 'DELETE', headers: buildHeaders() }, signal)
         void res.body?.cancel()
         if (res.status === 404) return
-        if (!res.ok) throw formatHttpError('webdav', res.status, '删除文件')
+        if (!res.ok) throw formatHttpError('webdav', res.status, 'حذف الملفات')
       }, signal)
     },
 

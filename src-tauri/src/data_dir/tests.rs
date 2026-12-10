@@ -180,7 +180,7 @@ fn checks_target_rules() {
     );
     assert_eq!(
         check_target(&new.join("a.txt"), &data, base, &none()).unwrap_err(),
-        "请选择一个文件夹。"
+        "الرجاء تحديد مجلد."
     );
     assert!(check_target(Path::new("relative"), &data, base, &none()).is_err());
     assert_eq!(check_target(&data, &data, base, &none()).unwrap_err(), SAME);
@@ -453,7 +453,7 @@ fn startup_reports_interrupted_migration() {
     let (dir, notices) = startup(base, &none(), &mut never);
     let notice = notices.into_iter().last();
     assert_eq!(dir, data);
-    assert!(all_text(&notice.unwrap()).contains("可以删除"));
+    assert!(all_text(&notice.unwrap()).contains("يمكنك حذف"));
     assert!(!base.join(RUNNING).exists());
 
     // 指向文件已写好、新目录可用：迁移已完成
@@ -463,7 +463,7 @@ fn startup_reports_interrupted_migration() {
     let (dir, notices) = startup(base, &none(), &mut never);
     let notice = notices.into_iter().last();
     assert_eq!(dir, new);
-    assert!(all_text(&notice.unwrap()).contains("已切换到新目录"));
+    assert!(all_text(&notice.unwrap()).contains("انتقل التطبيق إلى المجلد الجديد"));
     assert!(data.join("data.db").exists());
     assert!(!base.join(RUNNING).exists() && !base.join(LOCK).exists());
 
@@ -481,7 +481,7 @@ fn startup_reports_interrupted_migration() {
         }
     };
     let (dir, notices) = startup(base, &none(), &mut use_default);
-    assert_eq!(notices[0].title, "已改用默认数据目录");
+    assert_eq!(notices[0].title, "تم التغيير إلى دليل البيانات الافتراضي");
     assert_eq!(notices[0].paths[0].1, new.display().to_string());
     let notice = notices.into_iter().last();
     assert_eq!(asked, 2);
@@ -489,7 +489,7 @@ fn startup_reports_interrupted_migration() {
     assert!(!base.join(POINTER).exists());
     let msg = all_text(&notice.unwrap());
     assert!(
-        msg.contains("无法访问") && !msg.contains("可以删除"),
+        msg.contains("غير قابل للوصول") && !msg.contains("يمكنك حذف"),
         "{msg}"
     );
 }
@@ -507,17 +507,17 @@ fn interrupted_compares_pointer_text() {
     let marker = "D:\\GIP 数据\nE:\\GIP 数据\n1\nE:\\GIP 数据";
     let msg = interrupted_text(base, r"D:\GIP 数据", Some(r"D:\GIP 数据"), marker);
     assert!(
-        msg.contains("数据仍在原目录") && !msg.contains("已切换到新目录"),
+        msg.contains("لا تزال البيانات في المجلد الأصلي") && !msg.contains("انتقل التطبيق إلى المجلد الجديد"),
         "{msg}"
     );
     let msg = interrupted_text(base, r"E:\GIP 数据", Some(r"E:\GIP 数据"), marker);
-    assert!(msg.contains("已切换到新目录"), "{msg}");
+    assert!(msg.contains("انتقل التطبيق إلى المجلد الجديد"), "{msg}");
 
     // 同名换盘，原目录与安装目录同盘、指向文件省略盘符，复制中途崩溃
     let base = Path::new(r"D:\Apps\GIP");
     let msg = interrupted_text(base, r"D:\GIP 数据", Some(r"\GIP 数据"), marker);
     assert!(
-        msg.contains("数据仍在原目录") && !msg.contains("已切换到新目录"),
+        msg.contains("لا تزال البيانات في المجلد الأصلي") && !msg.contains("انتقل التطبيق إلى المجلد الجديد"),
         "{msg}"
     );
 
@@ -525,11 +525,11 @@ fn interrupted_compares_pointer_text() {
     let marker = "E:\\old\nE:\\GIP 数据\n1\n\\GIP 数据";
     let base = Path::new(r"F:\Apps\GIP");
     let msg = interrupted_text(base, r"F:\GIP 数据", Some(r"\GIP 数据"), marker);
-    assert!(msg.contains("已切换到新目录"), "{msg}");
+    assert!(msg.contains("انتقل التطبيق إلى المجلد الجديد"), "{msg}");
     // 已写好但这次没用上新目录（例如选了改用默认目录）：不能提示删除原目录
     let msg = interrupted_text(base, r"F:\Apps\GIP\data", Some(r"\GIP 数据"), marker);
     assert!(
-        msg.contains("无法访问") && !msg.contains("可以删除"),
+        msg.contains("غير قابل للوصول") && !msg.contains("يمكنك حذف"),
         "{msg}"
     );
 
@@ -537,16 +537,16 @@ fn interrupted_compares_pointer_text() {
     let default = default_dir(base).display().to_string();
     let marker = "F:\\old\n".to_string() + &default + "\n1\n";
     let msg = interrupted_text(base, &default, None, &marker);
-    assert!(msg.contains("已切换到新目录"), "{msg}");
+    assert!(msg.contains("انتقل التطبيق إلى المجلد الجديد"), "{msg}");
     let msg = interrupted_text(base, r"F:\old", Some(r"\old"), &marker);
-    assert!(msg.contains("数据仍在原目录"), "{msg}");
+    assert!(msg.contains("لا تزال البيانات في المجلد الأصلي"), "{msg}");
 
     // 旧格式（没有第 4 行）和指向文件读取失败：无法确定
     let msg = interrupted_text(base, r"F:\old", Some(r"\old"), "F:\\old\nE:\\new\n1");
-    assert!(msg.contains("无法确定"), "{msg}");
+    assert!(msg.contains("غير قادر على تحديد"), "{msg}");
     let failed: io::Result<Option<String>> = Err(io::Error::other("x"));
     let notice = interrupted(base, Path::new(r"F:\old"), &failed, &marker).unwrap();
-    assert!(all_text(&notice).contains("无法确定"));
+    assert!(all_text(&notice).contains("غير قادر على تحديد"));
 }
 
 /// 指向文件读取失败时，提示中不显示空的原数据目录
@@ -558,7 +558,7 @@ fn startup_hides_empty_recorded_dir() {
     let (dir, notices) = startup(base, &none(), &mut |_: &Problem| Choice::Skip);
     assert_eq!(dir, data);
     assert_eq!(notices[0].paths.len(), 1);
-    assert_eq!(notices[0].paths[0].0, "默认目录");
+    assert_eq!(notices[0].paths[0].0, "الدليل الافتراضي");
 }
 
 /// 指向的目录无法使用时：Skip 本次用默认目录但保留指向文件
@@ -574,7 +574,7 @@ fn startup_skip_keeps_pointer() {
     let (dir, notices) = startup(base, &none(), &mut |_: &Problem| Choice::Skip);
     assert_eq!(dir, data);
     assert_eq!(notices.len(), 1);
-    assert_eq!(notices[0].title, "本次使用默认数据目录");
+    assert_eq!(notices[0].title, "استخدم دليل البيانات الافتراضي هذه المرة");
     assert!(base.join(POINTER).exists());
 }
 
@@ -595,7 +595,7 @@ fn run_pending_old_marker_with_trailing_newline() {
     // 中断判断：空的第 4 行而新目录不是默认目录，指向文件不存在时不能判为已写好
     let pointer: io::Result<Option<String>> = Ok(None);
     let notice = interrupted(base, &data, &pointer, &marker).unwrap();
-    assert!(all_text(&notice).contains("数据仍在原目录"));
+    assert!(all_text(&notice).contains("لا تزال البيانات في المجلد الأصلي"));
 }
 
 /// 启动时执行待迁移的更改：成功后切换；原目录与标记不符时取消；标记文件都会清理
@@ -614,7 +614,7 @@ fn run_pending_switches_or_keeps() {
     let (dir, notice) = run_pending(base, &data);
     assert_eq!(dir, data);
     let notice = notice.unwrap();
-    assert!(all_text(&notice).contains("数据仍在原目录"));
+    assert!(all_text(&notice).contains("لا تزال البيانات في المجلد الأصلي"));
     assert_eq!(notice.paths.len(), 2);
     assert!(!new.exists());
     assert!(!base.join(PENDING).exists() && !base.join(RUNNING).exists());

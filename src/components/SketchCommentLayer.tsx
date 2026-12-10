@@ -144,18 +144,18 @@ export default function SketchCommentLayer({
           }}
         >
           <TooltipButton
-            tooltip="删除评论"
+            tooltip="حذف التعليق"
             wrapperClassName="relative inline-flex flex-none"
             className="flex h-8 w-8 items-center justify-center rounded-xl text-fg-faint transition hover:bg-danger-hover hover:text-tone-red"
             onClick={() => onDelete(active.id)}
           >
             <TrashIcon className="h-4 w-4" />
           </TooltipButton>
-          <input
+          <input dir="auto"
             autoFocus
             value={active.text}
-            placeholder="添加评论…"
-            aria-label={`评论 ${activeIndex + 1}`}
+            placeholder="إضافة تعليق…"
+            aria-label={`مراجعة ${activeIndex + 1}`}
             onChange={(event) => onChangeText(active.id, event.target.value)}
             onBlur={onFinish}
             onKeyDown={(event) => {
@@ -164,7 +164,7 @@ export default function SketchCommentLayer({
             className="min-w-0 flex-1 bg-transparent px-1.5 text-sm text-fg outline-none placeholder:text-fg-faint"
           />
           <TooltipButton
-            tooltip="完成"
+            tooltip="كامل"
             wrapperClassName="relative inline-flex flex-none"
             className="flex h-8 w-8 items-center justify-center rounded-xl btn-primary shadow-sm transition"
             onClick={onFinish}

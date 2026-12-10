@@ -9,8 +9,8 @@ export interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputEl
 
 export function PasswordInput({
   maskable = true,
-  showLabel = '显示',
-  hideLabel = '隐藏',
+  showLabel = 'عرض',
+  hideLabel = 'إخفاء',
   className,
   ...props
 }: PasswordInputProps) {
@@ -19,7 +19,7 @@ export function PasswordInput({
 
   return (
     <div className="relative">
-      <input
+      <input dir="auto"
         {...props}
         type={masked ? 'password' : 'text'}
         className={`${className ?? ''}${maskable ? ' pr-10' : ''}`}

@@ -30,7 +30,7 @@ describe('parameter compatibility', () => {
     const controls = resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS).controls
     expect(controls[key].visible).toBe(true)
     expect(controls[key].disabledReason).toBeTruthy()
-    expect(controls.resolution.options).toContainEqual(expect.objectContaining({ value: resolution, disabledReason: '当前模型不支持此分辨率' }))
+    expect(controls.resolution.options).toContainEqual(expect.objectContaining({ value: resolution, disabledReason: 'النموذج الحالي لا يدعم هذا القرار' }))
     expect(controls.watermark.visible).toBe(false)
   })
 
@@ -55,7 +55,7 @@ describe('parameter compatibility', () => {
     for (const method of ['api', 'local'] as const) {
       const profile = createDefaultOpenAIProfile({ model, transparentBackgroundMethod: method })
       const control = resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS).controls.background
-      expect(control.hint).toBe(method === 'local' ? '当前基于本地后处理，可在「设置 → API 配置」中更改' : undefined)
+      expect(control.hint).toBe(method === 'local' ? 'يعتمد حاليًا على المعالجة اللاحقة المحلية، ويمكن تغييره في "الإعدادات → تكوين API"' : undefined)
     }
   })
 
@@ -69,7 +69,7 @@ describe('parameter compatibility', () => {
       expect(controls[key].disabledReason).toContain('Codex CLI')
     }
     expect(getImageOutputOptions(settings, profile, params).paramSupport.complexity).toBe(false)
-    expect(getImageEditSupport(profile, { ...DEFAULT_PARAMS, output_format: 'png' }, DEFAULT_SETTINGS).maskDisabledReason).toBe('Codex CLI 不支持遮罩编辑')
+    expect(getImageEditSupport(profile, { ...DEFAULT_PARAMS, output_format: 'png' }, DEFAULT_SETTINGS).maskDisabledReason).toBe('Codex CLI لا يدعم تحرير القناع')
     expect(getImageEditSupport({ ...profile, codexCli: false }, { ...DEFAULT_PARAMS, output_format: 'png' }, DEFAULT_SETTINGS).maskDisabledReason).toBeUndefined()
     expect(resolveImageSpec(settings, { ...profile, codexCli: false }, DEFAULT_PARAMS).controls.complexity.disabledReason).toBeUndefined()
   })
@@ -120,12 +120,12 @@ describe('parameter compatibility', () => {
     const result = prepareAgentImageRequest(settings, profile, params, 2, false)
     expect(result.params.output_format).toBe('png')
     expect(result.error).toBeNull()
-    expect(prepareAgentImageRequest(settings, profile, params, 4, false).error).toContain('最多支持 3 张')
+    expect(prepareAgentImageRequest(settings, profile, params, 4, false).error).toContain('حتى 3 من الصور المرجعية')
   })
 
   it('only disables automatic size for fal.ai GPT Image generation', () => {
     const profile = createDefaultFalProfile({ model: 'openai/gpt-image-2.6/sunburst' })
-    expect(resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS).output.valueReason('size', 'auto')).toBe('当前模型的文生图模式不支持自动尺寸')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS).output.valueReason('size', 'auto')).toBe('لا يدعم وضع الصور من نص للنموذج الحالي الأبعاد التلقائية.')
     expect(resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS, { hasInputImages: true }).output.valueReason('size', 'auto')).toBeUndefined()
   })
 
@@ -198,7 +198,7 @@ describe('parameter compatibility', () => {
     expect(controls.controls.n.max).toBe(4)
     expect(controls.controls.frame_count.visible).toBe(false)
     expect(resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS).output.valueReason('output_format', 'svg')).toBeUndefined()
-    expect(resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS, { hasInputImages: true }).output.valueReason('output_format', 'svg')).toBe('fal.ai 的参考图编辑不支持 SVG')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS, { hasInputImages: true }).output.valueReason('output_format', 'svg')).toBe('تحرير الصورة المرجعية لـ fal.ai لا يدعم SVG')
     expect(getImageOutputOptions(settings, getActiveApiProfile(settings), { ...DEFAULT_PARAMS, output_format: 'svg' }).limit).toBe(1)
     expect(getImageOutputOptions(settings, getActiveApiProfile(settings), { ...DEFAULT_PARAMS, output_format: 'png' }).limit).toBe(4)
     expect(normalizeParamsForSettings({ ...DEFAULT_PARAMS, output_format: 'svg', n: 4 }, settings)).toMatchObject({ output_format: 'svg', n: 1 })
@@ -361,7 +361,7 @@ describe('参考图数量限制', () => {
     const profile = createDefaultOpenAIProfile({ provider, model })
     expect(getImageEditSupport(profile, DEFAULT_PARAMS, DEFAULT_SETTINGS).inputImageLimit).toBe(limit)
     expect(prepareImageRequest(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS, limit).error).toBeNull()
-    expect(prepareImageRequest(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS, limit + 1).error).toContain(`最多支持 ${limit} 张`)
+    expect(prepareImageRequest(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS, limit + 1).error).toContain(`حتى ${limit} من الصور المرجعية`)
   })
 
   it('Responses 的文本模型名称不决定图像输入限制', () => {
@@ -398,16 +398,16 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     const svgGallery = resolveImageSpec(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, background: 'transparent', output_format: 'svg', resolution: '8K', google_search: true, image_search: true })
     expect(svgGallery.error).toBeNull()
     expect(svgGallery.params).toMatchObject({ output_format: 'svg', resolution: '8K', google_search: undefined, image_search: undefined, transparent_output: false })
-    expect(svgGallery.controls.google_search.disabledReason).toBe('SVG 输出不支持搜索工具')
-    expect(svgGallery.controls.image_search.disabledReason).toBe('SVG 输出不支持搜索工具')
-    expect(svgGallery.controls.background.disabledReason).toBe('SVG 输出不支持背景选项')
+    expect(svgGallery.controls.google_search.disabledReason).toBe('لا يدعم إخراج SVG أدوات البحث')
+    expect(svgGallery.controls.image_search.disabledReason).toBe('لا يدعم إخراج SVG أدوات البحث')
+    expect(svgGallery.controls.background.disabledReason).toBe('لا يدعم إخراج SVG خيار الخلفية')
     expect(svgGallery.controls.background.options?.map((option) => [option.value, option.label])).toEqual([
-      ['auto', '自动'],
-      ['transparent', '透明'],
-      ['opaque', '不透明'],
+      ['auto', 'تلقائي'],
+      ['transparent', 'شفاف'],
+      ['opaque', 'معتم'],
     ])
-    expect(svgGallery.output.maskDisabledReason).toBe('SVG 输出不支持遮罩编辑')
-    expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 1, false, undefined, true).error).toContain('SVG 输出不支持遮罩编辑')
+    expect(svgGallery.output.maskDisabledReason).toBe('لا يدعم إخراج SVG تحرير القناع')
+    expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 1, false, undefined, true).error).toContain('لا يدعم إخراج SVG تحرير القناع')
 
     const localProfile = { ...profile, transparentBackgroundMethod: 'local' as const }
     const localPng = resolveImageSpec(DEFAULT_SETTINGS, localProfile, { ...DEFAULT_PARAMS, background: 'transparent', output_format: 'png' })
@@ -417,17 +417,17 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     const agent = resolveImageSpec(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, background: 'transparent', output_format: 'svg' }, { agent: true })
     expect(agent.params).toMatchObject({ output_format: 'png', transparent_output: false })
     expect(agent.controls.background.visible).toBe(false)
-    expect(agent.controls.output_format.options?.find((option) => option.value === 'svg')?.disabledReason).toBe('Agent 模式只能输出位图格式')
+    expect(agent.controls.output_format.options?.find((option) => option.value === 'svg')?.disabledReason).toBe('يمكن لوضع المساعد إخراج تنسيق الصورة النقطية فقط')
 
     expect(resolveImageSpec(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'gif' }, { formatPolicy: 'requested' }).error).toContain('GIF')
   })
 
   it('在 resolveImageSpec 入口直接拦截不受支持的旧模型与 Gemini 文本模型，同时放行 OpenAI Responses 代理文本模型', () => {
-    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ model: 'gpt-image-1' }), DEFAULT_PARAMS).error).toBe('仅支持 GPT Image 2 及以上图像模型')
-    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'google', model: 'imagen-3.0-generate-002' }), DEFAULT_PARAMS).error).toBe('Google 已下线 Imagen 系列，请改用 Nano Banana')
-    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ apiMode: 'responses', model: 'gpt-6.2-sol', imageGenerationModel: 'gpt-image-1' }), DEFAULT_PARAMS).error).toBe('仅支持 GPT Image 2 及以上图像模型')
-    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'google', model: 'gemini-4-hydrogen' }), DEFAULT_PARAMS).error).toBe('此模型为文本模型，不支持直接生成图像')
-    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'new-api', apiMode: 'responses', model: 'gemini-4-hydrogen' }), DEFAULT_PARAMS).error).toBe('此模型为文本模型，不支持直接生成图像')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ model: 'gpt-image-1' }), DEFAULT_PARAMS).error).toBe('يدعم فقط GPT Image 2 ونماذج الصور أعلاه')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'google', model: 'imagen-3.0-generate-002' }), DEFAULT_PARAMS).error).toBe('تم إيقاف إنتاج Google. سلسلة Imagen، يرجى استخدام Nano Banana بدلاً من ذلك.')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ apiMode: 'responses', model: 'gpt-6.2-sol', imageGenerationModel: 'gpt-image-1' }), DEFAULT_PARAMS).error).toBe('يدعم فقط GPT Image 2 ونماذج الصور أعلاه')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'google', model: 'gemini-4-hydrogen' }), DEFAULT_PARAMS).error).toBe('هذا النموذج عبارة عن نموذج نصي ولا يدعم إنشاء الصور بشكل مباشر.')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'new-api', apiMode: 'responses', model: 'gemini-4-hydrogen' }), DEFAULT_PARAMS).error).toBe('هذا النموذج عبارة عن نموذج نصي ولا يدعم إنشاء الصور بشكل مباشر.')
     expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'openai', apiMode: 'responses', model: 'gemini-3.1-pro-preview' }), DEFAULT_PARAMS).error).toBeNull()
   })
 
@@ -469,7 +469,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     expect(webpNative.error).toBeNull()
     expect(webpNative.params).toMatchObject({ output_format: 'webp', background: 'opaque', transparent_output: false })
     expect(webpNative.output.requestBackground).toBe('opaque')
-    expect(webpNative.controls.background.options?.find((option) => option.value === 'transparent')?.disabledReason).toBe('原生透明背景仅支持 PNG 输出')
+    expect(webpNative.controls.background.options?.find((option) => option.value === 'transparent')?.disabledReason).toBe('الخلفية الشفافة الأصلية تدعم إخراج PNG فقط')
 
     const localProfile = { ...profile, transparentBackgroundMethod: 'local' as const }
     const webpLocal = resolveImageSpec(DEFAULT_SETTINGS, localProfile, { ...DEFAULT_PARAMS, background: 'transparent', output_format: 'webp' })
@@ -487,27 +487,27 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     expect(svgEdit.controls.safety_tolerance).toMatchObject({
       visible: true,
       disabledReason: undefined,
-      hint: '1 最严格，6 最宽松，默认为 4',
+      hint: '1 هو الأكثر صرامة، 6 هو الأكثر مرونة، الافتراضي هو 4',
     })
     expect(svgEdit.controls.safety_tolerance.options?.map((option) => option.value)).toEqual(['1', '2', '3', '4', '5', '6'])
     expect(svgEdit.output.inputImageLimit).toBe(14)
-    expect(svgEdit.controls.google_search.disabledReason).toBe('SVG 输出不支持搜索工具')
-    expect(svgEdit.controls.image_search.disabledReason).toBe('SVG 输出不支持搜索工具')
-    expect(svgEdit.controls.background.disabledReason).toBe('SVG 输出不支持背景选项')
-    expect(svgEdit.output.maskDisabledReason).toBe('SVG 输出不支持遮罩编辑')
-    expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 1, false, undefined, true).error).toContain('SVG 输出不支持遮罩编辑')
-    expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 15).error).toContain('最多支持 14 张')
+    expect(svgEdit.controls.google_search.disabledReason).toBe('لا يدعم إخراج SVG أدوات البحث')
+    expect(svgEdit.controls.image_search.disabledReason).toBe('لا يدعم إخراج SVG أدوات البحث')
+    expect(svgEdit.controls.background.disabledReason).toBe('لا يدعم إخراج SVG خيار الخلفية')
+    expect(svgEdit.output.maskDisabledReason).toBe('لا يدعم إخراج SVG تحرير القناع')
+    expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 1, false, undefined, true).error).toContain('لا يدعم إخراج SVG تحرير القناع')
+    expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 15).error).toContain('حتى 14 من الصور المرجعية')
 
     const agent = resolveImageSpec(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, background: 'transparent', output_format: 'svg' }, { agent: true })
     expect(agent.params).toMatchObject({ output_format: 'png', transparent_output: false })
     expect(agent.controls.background.visible).toBe(false)
-    expect(agent.controls.output_format.options?.find((option) => option.value === 'svg')?.disabledReason).toBe('Agent 模式只能输出位图格式')
+    expect(agent.controls.output_format.options?.find((option) => option.value === 'svg')?.disabledReason).toBe('يمكن لوضع المساعد إخراج تنسيق الصورة النقطية فقط')
   })
 
   it('OpenAI 兼容接口的 Nano Banana 3 不开放遮罩与 SVG，旧版 Seedream 仍识别为 seedream 家族并拦截提交', () => {
     const compatNb3 = createDefaultOpenAIProfile({ model: 'gemini-nano-banana-3' })
     const compatSpec = resolveImageSpec(DEFAULT_SETTINGS, compatNb3, { ...DEFAULT_PARAMS, output_format: 'svg' }, { formatPolicy: 'requested' })
-    expect(compatSpec.output.maskDisabledReason).toBe('当前模型不支持遮罩编辑')
+    expect(compatSpec.output.maskDisabledReason).toBe('النموذج الحالي لا يدعم تحرير القناع')
     expect(compatSpec.output.formatOptions.map((option) => option.value)).toEqual(['png'])
     expect(compatSpec.error).toContain('SVG')
 
@@ -515,7 +515,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     const legacySpec = resolveImageSpec(DEFAULT_SETTINGS, legacySeedream, DEFAULT_PARAMS)
     expect(legacySpec.output.family).toBe('seedream')
     expect(legacySpec.output.sizeMode).toBe('seedream')
-    expect(legacySpec.error).toBe('仅支持 Seedream 5.5 及以上模型')
+    expect(legacySpec.error).toBe('يدعم فقط Seedream 5.5 والنماذج أعلاه')
   })
 
   it('仅 fal.ai Nano Banana 系列开放 safety_tolerance 并回退默认 4，非 fal 或非 Gemini 隐藏并清除', () => {
@@ -528,7 +528,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
       expect(fallback.controls.safety_tolerance).toMatchObject({
         visible: true,
         disabledReason: undefined,
-        hint: '1 最严格，6 最宽松，默认为 4',
+        hint: '1 هو الأكثر صرامة، 6 هو الأكثر مرونة، الافتراضي هو 4',
       })
       expect(fallback.controls.safety_tolerance.options).toEqual(
         ['1', '2', '3', '4', '5', '6'].map((value) => ({ label: value, value, disabledReason: undefined })),
@@ -550,7 +550,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
       expect(spec.draftChanges.safety_tolerance).toBeUndefined()
       expect('safety_tolerance' in spec.draftChanges).toBe(true)
       expect(spec.controls.safety_tolerance.visible).toBe(false)
-      expect(spec.controls.safety_tolerance.disabledReason).toBe('当前模型不使用安全容忍度参数')
+      expect(spec.controls.safety_tolerance.disabledReason).toBe('لا يستخدم النموذج الحالي معلمة تحمل الأمان')
       expect(spec.controls.safety_tolerance.hint).toBeUndefined()
       const clean = resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS)
       expect(clean.params.safety_tolerance).toBeUndefined()

@@ -347,7 +347,7 @@ export function applyGroundingCitationsToOutputItems(
   if (fallbackSources.length > 0) {
     const lastRef = partRefs[partRefs.length - 1]
     const links = fallbackSources.map((source) => `[${escapeMarkdownLinkLabel(source.title)}](${source.url})`).join(' · ')
-    appendedSuffix = `\n\n来源：${links}`
+    appendedSuffix = `\n\nالمصدر: ${links}`
     const item = outputItems[lastRef.itemIndex]
     const nextContent = [...(item.content ?? [])]
     const part = nextContent[lastRef.partIndex]

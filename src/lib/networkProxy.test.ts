@@ -20,9 +20,9 @@ describe('networkProxy', () => {
   })
 
   it('读取失败后下次重新读取', async () => {
-    invoke.mockRejectedValueOnce('失败').mockResolvedValueOnce({ mode: 'none', url: '' })
+    invoke.mockRejectedValueOnce('فشل').mockResolvedValueOnce({ mode: 'none', url: '' })
     const proxy = await import('./networkProxy')
-    await expect(proxy.getProxySetting()).rejects.toBe('失败')
+    await expect(proxy.getProxySetting()).rejects.toBe('فشل')
     expect(proxy.getCachedProxySetting()).toBeNull()
     await expect(proxy.getProxySetting()).resolves.toEqual({ mode: 'none', url: '' })
     expect(invoke).toHaveBeenCalledTimes(2)

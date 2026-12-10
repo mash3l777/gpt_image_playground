@@ -47,15 +47,15 @@ describe('ViewportTooltip', () => {
     vi.useFakeTimers()
     const onClick = vi.fn()
     act(() => root.render(
-      <TooltipButton tooltip="删除任务" className="btn" onClick={onClick}>
-        删除
+      <TooltipButton tooltip="حذف المهمة" className="btn" onClick={onClick}>
+        حذف
       </TooltipButton>,
     ))
     const button = container.querySelector('button')!
 
     act(() => { button.dispatchEvent(new Event('touchstart', { bubbles: true, cancelable: true })) })
     act(() => { vi.advanceTimersByTime(500) })
-    expect(document.body.textContent).toContain('删除任务')
+    expect(document.body.textContent).toContain('حذف المهمة')
 
     act(() => {
       button.dispatchEvent(new Event('touchend', { bubbles: true, cancelable: false }))
@@ -64,7 +64,7 @@ describe('ViewportTooltip', () => {
       button.click()
     })
     expect(onClick).not.toHaveBeenCalled()
-    expect(document.body.textContent).toContain('删除任务')
+    expect(document.body.textContent).toContain('حذف المهمة')
 
     // 下一次真实点按恢复正常触发
     act(() => {

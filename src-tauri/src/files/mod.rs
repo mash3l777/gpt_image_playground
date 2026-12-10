@@ -32,7 +32,7 @@ pub struct SaveDir {
 fn body<'a>(request: &'a Request<'_>) -> Result<&'a [u8], String> {
     match request.body() {
         InvokeBody::Raw(bytes) => Ok(bytes),
-        _ => Err("请求体必须是二进制".into()),
+        _ => Err("يجب أن يكون نص الطلب ثنائيًا".into()),
     }
 }
 
@@ -55,12 +55,12 @@ fn is_plain_file_name(name: &str) -> bool {
 
 fn check_name(name: &str) -> Result<(), String> {
     if !is_plain_file_name(name) {
-        return Err(format!("文件名不合法：{name}"));
+        return Err(format!("اسم الملف غير قانوني: {name}"));
     }
     Ok(())
 }
 
-const IN_DATA_DIR: &str = "不能选择应用数据目录。";
+const IN_DATA_DIR: &str = "لا يمكن تحديد دليل بيانات التطبيق.";
 
 /// 保存位置不能落在数据目录内，否则可能覆盖 data.db 或混入孤儿清理的范围。
 /// 无法消解的“..”一律视为在数据目录内
@@ -127,7 +127,7 @@ impl Writes {
         let pending = guard.1.get_mut(&id).ok_or(WRITE_GONE)?;
         if let Err(err) = pending.tmp.write_all(bytes) {
             guard.1.remove(&id);
-            return Err(format!("写入失败：{err}"));
+            return Err(format!("فشلت الكتابة: {err}"));
         }
         Ok(())
     }
@@ -138,10 +138,10 @@ impl Writes {
         match pending.target {
             Target::Replace(path) => match pending.tmp.persist(&path) {
                 Ok(_) => Ok(path),
-                Err(err) => Err(format!("写入 {} 失败：{}", path.display(), err.error)),
+                Err(err) => Err(format!("فشلت الكتابة إلى {}: {}", path.display(), err.error)),
             },
             Target::Unique(dir, name) => persist_unique(pending.tmp, &dir, &name)
-                .map_err(|err| format!("写入 {name} 失败：{err}")),
+                .map_err(|err| format!("فشلت الكتابة إلى {name}: {err}")),
         }
     }
 
@@ -155,7 +155,7 @@ impl Writes {
     }
 }
 
-const WRITE_GONE: &str = "保存已中断，请重试";
+const WRITE_GONE: &str = "تمت مقاطعة الحفظ، يرجى المحاولة مرة أخرى";
 
 /// 目录中已有同名文件时依次改用“名称 (2).扩展名”“名称 (3).扩展名”……，不覆盖用户已有的文件。
 /// 改名本身拒绝覆盖，挑选名称与写入之间不会被其他程序抢先
@@ -167,7 +167,7 @@ fn persist_unique(mut tmp: NamedTempFile, dir: &Path, name: &str) -> io::Result<
             Err(err) => return Err(err.error),
         }
     }
-    Err(io::Error::new(ErrorKind::AlreadyExists, "同名文件过多"))
+    Err(io::Error::new(ErrorKind::AlreadyExists, "عدد كبير جدًا من الملفات بنفس الاسم"))
 }
 
 /// 弹出保存对话框，在所选位置开始一次分块写入，返回写入序号；用户取消时返回 None。对话框自带覆盖确认
@@ -190,13 +190,13 @@ pub async fn save_file(
             .set_parent(&window)
             .set_file_name(&name);
         match ext {
-            Some(ext) => dialog.add_filter(format!("{} 文件", ext.to_uppercase()), &[&ext]),
+            Some(ext) => dialog.add_filter(format!("ملف {}", ext.to_uppercase()), &[&ext]),
             None => dialog,
         }
         .blocking_save_file()
     })
     .await
-    .map_err(|err| format!("保存对话框异常结束：{err}"))?;
+    .map_err(|err| format!("انتهى مربع حوار الحفظ بشكل غير طبيعي: {err}"))?;
     let Some(path) = fs_util::into_path(picked)? else {
         return Ok(None);
     };
@@ -206,7 +206,7 @@ pub async fn save_file(
         check_outside(&dir, data_dir.as_deref())?;
         writes
             .begin(&dir, Target::Replace(path))
-            .map_err(|err| format!("无法在 {} 中创建临时文件：{err}", dir.display()))
+            .map_err(|err| format!("غير قادر على إنشاء ملف مؤقت في {}: {err}", dir.display()))
     })
     .map(Some)
 }
@@ -216,7 +216,7 @@ fn register_dir(dirs: &SaveDirs, path: PathBuf) -> Result<SaveDir, String> {
     let mut list = dirs
         .0
         .lock()
-        .map_err(|_| "保存目录列表不可用".to_string())?;
+        .map_err(|_| "حفظ قائمة الدليل غير متوفر".to_string())?;
     let token = match list.iter().position(|p| *p == path) {
         Some(idx) => idx,
         None => {
@@ -239,7 +239,7 @@ pub async fn save_dir_pick(
 ) -> Result<Option<SaveDir>, String> {
     let picked = tauri::async_runtime::spawn_blocking(move || fs_util::pick_folder(window, None))
         .await
-        .map_err(|err| format!("目录选择框异常结束：{err}"))??;
+        .map_err(|err| format!("انتهى مربع اختيار الدليل بشكل غير طبيعي: {err}"))??;
     let Some(path) = picked else {
         return Ok(None);
     };
@@ -263,11 +263,11 @@ pub async fn save_dir_begin(
         .lock()
         .ok()
         .and_then(|list| list.get(token).cloned())
-        .ok_or_else(|| "保存目录无效".to_string())?;
+        .ok_or_else(|| "دليل الحفظ غير صالح".to_string())?;
     tokio::task::block_in_place(|| {
         writes
             .begin(&dir, Target::Unique(dir.clone(), name.clone()))
-            .map_err(|err| format!("创建 {name} 失败：{err}"))
+            .map_err(|err| format!("فشل في إنشاء {name}: {err}"))
     })
 }
 

@@ -26,9 +26,9 @@ function IssueList({ title, items }: { title: string, items: MoveIssue[] }) {
   const copy = async () => {
     try {
       await copyTextToClipboard(items.map((item) => item.path).join('\n'))
-      useStore.getState().showToast('已复制全部路径', 'success')
+      useStore.getState().showToast('تم نسخ كافة المسارات', 'success')
     } catch (err) {
-      useStore.getState().showToast(getClipboardFailureMessage('复制失败', err), 'error')
+      useStore.getState().showToast(getClipboardFailureMessage('فشل النسخ', err), 'error')
     }
   }
   return (
@@ -44,7 +44,7 @@ function IssueList({ title, items }: { title: string, items: MoveIssue[] }) {
           ))}
         </ul>
         <TooltipButton
-          tooltip="复制全部路径"
+          tooltip="انسخ جميع المسارات"
           onClick={copy}
           wrapperClassName="absolute right-1.5 top-1.5 inline-flex"
           className="rounded-lg p-1.5 text-fg-faint transition hover:bg-fill-hover hover:text-fg-secondary"
@@ -59,20 +59,20 @@ function IssueList({ title, items }: { title: string, items: MoveIssue[] }) {
 function showResult(report: MoveReport) {
   const store = useStore.getState()
   if (!report.failed.length && !report.notRemoved.length) {
-    store.showToast(`已移动 ${report.moved} 项${report.renamed ? `，其中 ${report.renamed} 项因重名改了名` : ''}`, 'success')
+    store.showToast(`تم نقل العنصر ${report.moved} إلى ${report.renamed ? `ومن بينها تمت إعادة تسمية العناصر ${report.renamed} بسبب الأسماء المكررة.` : ''}`, 'success')
     return
   }
   const content: ReactNode = (
     <div className="space-y-3">
-      {report.failed.length > 0 && <IssueList title={`未移动（${report.failed.length} 项）`} items={report.failed} />}
-      {report.notRemoved.length > 0 && <IssueList title={`已复制，原文件未删除（${report.notRemoved.length} 项）`} items={report.notRemoved} />}
+      {report.failed.length > 0 && <IssueList title={`لم يتم النقل (عنصر ${report.failed.length})`} items={report.failed} />}
+      {report.notRemoved.length > 0 && <IssueList title={`تم النسخ ولم يتم حذف الملف الأصلي (العنصر ${report.notRemoved.length})`} items={report.notRemoved} />}
     </div>
   )
   store.setConfirmDialog({
-    title: '部分文件未移动',
-    message: `已移动 ${report.moved} 项。下面这些文件可能被其他程序占用，关闭后可手动处理。`,
+    title: 'لم يتم نقل بعض الملفات',
+    message: `تم نقل العنصر ${report.moved}. قد تكون الملفات التالية مشغولة ببرامج أخرى ويمكن معالجتها يدويًا بعد إغلاقها.`,
     content,
-    confirmText: '我知道了',
+    confirmText: 'حسنًا',
     showCancel: false,
     tone: 'warning',
   })
@@ -86,29 +86,29 @@ export async function changeSaveDirWithMigration() {
   const store = useStore.getState()
   if (prev.blocked) {
     store.setConfirmDialog({
-      title: '原文件未移动',
-      message: `默认保存地址已更改，原地址中的文件保持不动。\n${prev.blocked}`,
-      content: <PathBox rows={[['原地址', prev.path], ['新地址', change.path]]} />,
-      confirmText: '我知道了',
+      title: 'لم يتم نقل الملف الأصلي',
+      message: `تم تغيير عنوان الحفظ الافتراضي، وتبقى الملفات الموجودة في العنوان الأصلي دون تغيير.\n${prev.blocked}`,
+      content: <PathBox rows={[['العنوان الأصلي', prev.path], ['عنوان جديد', change.path]]} />,
+      confirmText: 'حسنًا',
       showCancel: false,
     })
     return change.path
   }
   store.setConfirmDialog({
-    title: '迁移原有文件',
-    message: `原地址中还有 **${prev.files}** 个文件（${formatBytes(prev.bytes)}），要一起移到新地址吗？`,
+    title: 'ترحيل الملفات الأصلية',
+    message: `هناك أيضا في العنوان الأصلي **${prev.files}** الملفات (${formatBytes(prev.bytes)})، هل تريد نقلها معًا إلى عنوان جديد؟`,
     content: (
       <div className="space-y-3">
-        <PathBox rows={[['原地址', prev.path], ['新地址', change.path]]} />
+        <PathBox rows={[['العنوان الأصلي', prev.path], ['عنوان جديد', change.path]]} />
         <p className="text-xs leading-relaxed text-fg-muted">
-          <span className="font-medium text-tone-amber">文件夹里的所有内容都会移走</span>
-          ，包括与本应用无关的文件。重名的自动加序号，{prev.keepSource ? '原文件夹会保留。' : '原文件夹移空后删除。'}
+          <span className="font-medium text-tone-amber">سيتم نقل كافة محتويات المجلد</span>
+          ، بما في ذلك الملفات التي لا علاقة لها بهذا التطبيق. إذا كان الاسم هو نفسه، سيتم إضافة الرقم التسلسلي تلقائيا.{prev.keepSource ? 'سيتم الاحتفاظ بالمجلد الأصلي.' : 'احذف المجلد الأصلي بعد أن يكون فارغًا.'}
         </p>
       </div>
     ),
-    confirmText: '迁移',
-    cancelText: '不迁移',
-    busyText: '迁移中…',
+    confirmText: 'يهاجر',
+    cancelText: 'لا تهاجر',
+    busyText: 'الهجرة…',
     awaitAction: true,
     action: async () => {
       try {
@@ -117,8 +117,8 @@ export async function changeSaveDirWithMigration() {
         // 已换成结果对话框时不再关闭
         return !report.failed.length && !report.notRemoved.length
       } catch (err) {
-        console.error('迁移原有文件失败：', err)
-        useStore.getState().showToast(typeof err === 'string' ? err : '迁移原有文件失败', 'error')
+        console.error('فشل ترحيل الملفات الأصلية:', err)
+        useStore.getState().showToast(typeof err === 'string' ? err : 'فشل ترحيل الملفات الأصلية', 'error')
         return true
       }
     },

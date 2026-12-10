@@ -197,7 +197,7 @@ describe('agent round deletion', () => {
   it('keeps separate replay prompts for imported conversations that share a legacy task', async () => {
     const conversation = setupReplies()
     const other = agentConversation({ id: 'other', rounds: [conversation.rounds[0], conversation.rounds[2]], activeRoundId: 'followup' })
-    const prompt = '参考 @第2轮图1'
+    const prompt = '参考 @جولة2-صورة1'
     useStore.setState({
       agentConversations: [conversation, other],
       tasks: useStore.getState().tasks.map((item) => ({ ...item, prompt })),
@@ -207,20 +207,20 @@ describe('agent round deletion', () => {
     expect(await deleteAgentRound(conversation.id, 'first')).toBe('deleted')
     const stored = await getAllAgentConversations()
     const affected = stored.find((item) => item.id === conversation.id)!.rounds.find((item) => item.id === 'followup')!
-    expect(affected.outputTaskPrompts).toEqual({ 'task-followup': '参考 @第1轮图1' })
+    expect(affected.outputTaskPrompts).toEqual({ 'task-followup': '参考 @جولة1-صورة1' })
     expect((await getAllTasks()).find((item) => item.id === 'task-followup')?.prompt).toBe(prompt)
     expect(useStore.getState().agentConversations.find((item) => item.id === other.id)).toEqual(other)
   })
 
   it('persists renumbered descendant prompts with the conversation when deleting its parent', async () => {
     const conversation = setupReplies()
-    const prompt = '参考 @第2轮图1'
+    const prompt = '参考 @جولة2-صورة1'
     const tasks = useStore.getState().tasks.map((item) => ({ ...item, prompt }))
     await Promise.all(tasks.map((item) => putDbTask(item)))
     useStore.setState({ tasks })
     expect(await deleteAgentRound(conversation.id, 'first')).toBe('deleted')
     const stored = await getAllTasks()
-    expect(stored.find((item) => item.id === 'task-followup')?.prompt).toBe('参考 @第1轮图1')
+    expect(stored.find((item) => item.id === 'task-followup')?.prompt).toBe('参考 @جولة1-صورة1')
     expect(stored.find((item) => item.id === 'task-other')?.prompt).toBe(prompt)
     expect((await getAllAgentConversations()).find((item) => item.id === conversation.id)?.rounds[0].index).toBe(1)
   })
@@ -286,11 +286,11 @@ describe('agent round deletion', () => {
       ],
       messages: [
         { id: 'user-1', role: 'user', content: '第一轮', roundId: 'round-1', createdAt: 1 },
-        { id: 'assistant-1', role: 'assistant', content: '完成', roundId: 'round-1', createdAt: 2 },
+        { id: 'assistant-1', role: 'assistant', content: 'كامل', roundId: 'round-1', createdAt: 2 },
         { id: 'user-2', role: 'user', content: '第二轮', roundId: 'round-2', createdAt: 3 },
-        { id: 'assistant-2', role: 'assistant', content: '完成', roundId: 'round-2', createdAt: 4 },
-        { id: 'user-3', role: 'user', content: '参考 @第1轮图1、@第2轮图1、@第3轮图1', roundId: 'round-3', createdAt: 5 },
-        { id: 'assistant-3', role: 'assistant', content: '完成', roundId: 'round-3', createdAt: 6 },
+        { id: 'assistant-2', role: 'assistant', content: 'كامل', roundId: 'round-2', createdAt: 4 },
+        { id: 'user-3', role: 'user', content: '参考 @جولة1-صورة1、@جولة2-صورة1、@جولة3-صورة1', roundId: 'round-3', createdAt: 5 },
+        { id: 'assistant-3', role: 'assistant', content: 'كامل', roundId: 'round-3', createdAt: 6 },
       ],
     })
 
@@ -301,7 +301,7 @@ describe('agent round deletion', () => {
       { id: 'round-3', index: 2, parentRoundId: 'round-1' },
     ])
     expect(deleted.messages.map((message) => message.id)).toEqual(['user-1', 'assistant-1', 'user-3', 'assistant-3'])
-    expect(deleted.messages.find((message) => message.id === 'user-3')?.content).toBe('参考 @第1轮图1、@已删除轮次图1、@第2轮图1')
+    expect(deleted.messages.find((message) => message.id === 'user-3')?.content).toBe('参考 @جولة1-صورة1、@جولة-محذوفة-صورة1、@جولة2-صورة1')
     expect(deleted.activeRoundId).toBe('round-3')
     expect(deleted.updatedAt).toBe(10)
   })
@@ -356,8 +356,8 @@ describe('agent round deletion', () => {
     const deleted = deleteAgentRoundFromConversation(conversation, 'round-2', 10)
     const newPath = getActiveAgentRounds(deleted)
 
-    expect(remapAgentRoundMentionsForPathChange('继续参考 @第1轮图1、@第2轮图1、@第3轮图1', oldPath, newPath))
-      .toBe('继续参考 @第1轮图1、@已删除轮次图1、@第2轮图1')
+    expect(remapAgentRoundMentionsForPathChange('继续参考 @جولة1-صورة1、@جولة2-صورة1、@جولة3-صورة1', oldPath, newPath))
+      .toBe('继续参考 @جولة1-صورة1、@جولة-محذوفة-صورة1、@جولة2-صورة1')
   })
 
   it('deletes a round and tasks added after the confirmation snapshot from the latest state', async () => {
@@ -407,7 +407,7 @@ describe('agent round deletion', () => {
       messages: [
         { id: 'user-1', role: 'user', content: '第一轮', roundId: 'round-1', createdAt: 1 },
         { id: 'user-2', role: 'user', content: '第二轮', roundId: 'round-2', createdAt: 3 },
-        { id: 'user-3', role: 'user', content: '保留 @第3轮图1', roundId: 'round-3', createdAt: 5 },
+        { id: 'user-3', role: 'user', content: '保留 @جولة3-صورة1', roundId: 'round-3', createdAt: 5 },
       ],
     })
     const unrelatedConversation = agentConversation({ id: 'conversation-b', title: '并发新增对话' })
@@ -415,7 +415,7 @@ describe('agent round deletion', () => {
       appMode: 'agent',
       agentConversations: [latestConversation, unrelatedConversation],
       activeAgentConversationId: latestConversation.id,
-      prompt: '继续参考 @第1轮图1、@第2轮图1、@第3轮图1',
+      prompt: '继续参考 @جولة1-صورة1、@جولة2-صورة1、@جولة3-صورة1',
       agentInputDrafts: {
         [latestConversation.id]: {
           prompt: '草稿参考 @第2轮图1 和 @第3轮图1',
@@ -448,10 +448,10 @@ describe('agent round deletion', () => {
     ])
     expect(updated.activeRoundId).toBe('round-3')
     expect(updated.messages.map((message) => message.id)).toEqual(['user-1', 'user-3'])
-    expect(updated.messages.find((message) => message.id === 'user-3')?.content).toBe('保留 @第2轮图1')
-    expect(state.prompt).toBe('继续参考 @第1轮图1、@已删除轮次图1、@第2轮图1')
+    expect(updated.messages.find((message) => message.id === 'user-3')?.content).toBe('保留 @جولة2-صورة1')
+    expect(state.prompt).toBe('继续参考 @جولة1-صورة1、@جولة-محذوفة-صورة1、@جولة2-صورة1')
     expect(state.agentInputDrafts[latestConversation.id]).toMatchObject({
-      prompt: '草稿参考 @已删除轮次图1 和 @第2轮图1',
+      prompt: '草稿参考 @جولة-محذوفة-صورة1 和 @جولة2-صورة1',
       inputImages: [imageA],
       updatedAt: 99,
     })
@@ -476,7 +476,7 @@ describe('agent round deletion', () => {
           prompt: '第一轮',
           inputImageIds: [],
           outputTaskIds: ['task-message', 'task-keep'],
-          outputTaskPrompts: { 'task-message': '删除', 'task-keep': '保留' },
+          outputTaskPrompts: { 'task-message': 'حذف', 'task-keep': 'احتياطي' },
           status: 'done',
           error: null,
           createdAt: 1,
@@ -491,7 +491,7 @@ describe('agent round deletion', () => {
           prompt: '第二轮',
           inputImageIds: [],
           outputTaskIds: ['task-round', 'task-missing'],
-          outputTaskPrompts: { 'task-missing': '删除' },
+          outputTaskPrompts: { 'task-missing': 'حذف' },
           deletedOutputTaskWidths: { 'task-missing': 2 },
           status: 'done',
           error: null,
@@ -503,7 +503,7 @@ describe('agent round deletion', () => {
         { id: 'user-1', role: 'user', content: '第一轮', roundId: 'round-1', createdAt: 1 },
         { id: 'user-2', role: 'user', content: '第二轮', roundId: 'round-2', createdAt: 3 },
         { id: 'assistant-a', role: 'assistant', content: '待删除', roundId: 'round-2', outputTaskIds: ['task-message', 'task-missing'], createdAt: 4 },
-        { id: 'assistant-keep', role: 'assistant', content: '保留', roundId: 'round-1', outputTaskIds: ['task-round', 'task-keep'], createdAt: 5 },
+        { id: 'assistant-keep', role: 'assistant', content: 'احتياطي', roundId: 'round-1', outputTaskIds: ['task-round', 'task-keep'], createdAt: 5 },
       ],
     })
     useStore.setState({
@@ -525,7 +525,7 @@ describe('agent round deletion', () => {
     expect(updated.rounds.every((item) => item.assistantMessageId === undefined)).toBe(true)
     expect(updated.rounds[0].outputTaskIds).toEqual(['task-keep'])
     expect(updated.rounds[1].outputTaskIds).toEqual([])
-    expect(updated.rounds[0].outputTaskPrompts).toEqual({ 'task-keep': '保留' })
+    expect(updated.rounds[0].outputTaskPrompts).toEqual({ 'task-keep': 'احتياطي' })
     expect(updated.rounds[1].outputTaskPrompts).toBeUndefined()
     expect(updated.rounds[1].deletedOutputTaskWidths).toBeUndefined()
     expect(updated.messages.map((message) => message.id)).toEqual(['user-1', 'user-2', 'assistant-keep'])
@@ -547,7 +547,7 @@ describe('agent round deletion', () => {
         index: 1,
         parentRoundId: null,
         userMessageId: 'user-running',
-        prompt: '生成中',
+        prompt: 'قيد التوليد',
         inputImageIds: [],
         outputTaskIds: ['task-running'],
         status: 'running',
@@ -555,7 +555,7 @@ describe('agent round deletion', () => {
         createdAt: 1,
         finishedAt: null,
       }],
-      messages: [{ id: 'user-running', role: 'user', content: '生成中', roundId: 'round-running', createdAt: 1 }],
+      messages: [{ id: 'user-running', role: 'user', content: 'قيد التوليد', roundId: 'round-running', createdAt: 1 }],
     })
     const runningTask = task({
       id: 'task-running',
@@ -584,7 +584,7 @@ describe('agent round deletion', () => {
         index: 1,
         parentRoundId: null,
         userMessageId: 'user-a',
-        prompt: '保留',
+        prompt: 'احتياطي',
         inputImageIds: [],
         outputTaskIds: ['task-a'],
         status: 'done',
@@ -592,7 +592,7 @@ describe('agent round deletion', () => {
         createdAt: 1,
         finishedAt: 2,
       }],
-      messages: [{ id: 'user-a', role: 'user', content: '保留', roundId: 'round-a', createdAt: 1 }],
+      messages: [{ id: 'user-a', role: 'user', content: 'احتياطي', roundId: 'round-a', createdAt: 1 }],
     })
     const remainingTask = task({ id: 'task-a', sourceMode: 'agent', agentConversationId: conversation.id, agentRoundId: 'round-a' })
     useStore.setState({ agentConversations: [conversation], tasks: [remainingTask] })
@@ -613,7 +613,7 @@ describe('agent round deletion', () => {
         index: 1,
         parentRoundId: null,
         userMessageId: 'user-a',
-        prompt: '删除',
+        prompt: 'حذف',
         inputImageIds: [],
         outputTaskIds: ['task-a'],
         status: 'done',
@@ -621,7 +621,7 @@ describe('agent round deletion', () => {
         createdAt: 1,
         finishedAt: 2,
       }],
-      messages: [{ id: 'user-a', role: 'user', content: '删除', roundId: 'round-a', createdAt: 1 }],
+      messages: [{ id: 'user-a', role: 'user', content: 'حذف', roundId: 'round-a', createdAt: 1 }],
     })
     useStore.setState({
       agentConversations: [conversation],
@@ -672,10 +672,10 @@ describe('agent round deletion', () => {
       activeRoundId: 'round-a',
       rounds: [{
         id: 'round-a', index: 1, parentRoundId: null, userMessageId: 'user-a',
-        prompt: '删除', inputImageIds: [], outputTaskIds: ['task-a'],
+        prompt: 'حذف', inputImageIds: [], outputTaskIds: ['task-a'],
         status: 'done', error: null, createdAt: 1, finishedAt: 2,
       }],
-      messages: [{ id: 'user-a', role: 'user', content: '删除', roundId: 'round-a', createdAt: 1 }],
+      messages: [{ id: 'user-a', role: 'user', content: 'حذف', roundId: 'round-a', createdAt: 1 }],
     })
     useStore.setState({
       agentConversations: [conversation],
@@ -701,7 +701,7 @@ describe('agent round deletion', () => {
         index: 1,
         parentRoundId: null,
         userMessageId: 'user-a',
-        prompt: '删除',
+        prompt: 'حذف',
         inputImageIds: [],
         outputTaskIds: ['task-a'],
         status: 'done',
@@ -709,7 +709,7 @@ describe('agent round deletion', () => {
         createdAt: 1,
         finishedAt: 2,
       }],
-      messages: [{ id: 'user-a', role: 'user', content: '删除', roundId: 'round-a', createdAt: 1 }],
+      messages: [{ id: 'user-a', role: 'user', content: 'حذف', roundId: 'round-a', createdAt: 1 }],
     })
     useStore.setState({
       agentConversations: [conversation],
@@ -724,7 +724,7 @@ describe('agent round deletion', () => {
     expect(result).toBe('deleted-with-warning')
     expect(useStore.getState().tasks).toEqual([])
     expect(useStore.getState().agentConversations[0].rounds).toEqual([])
-    expect(warn).toHaveBeenCalledWith('Agent 轮次已删除，但持久化或图片清理失败', expect.any(Error))
+    expect(warn).toHaveBeenCalledWith('تم حذف جولة Agent، لكن فشل الثبات أو تنظيف الصورة', expect.any(Error))
     warn.mockRestore()
     vi.mocked(commitTaskDeletion).mockImplementation(dbDefaults.commitTaskDeletion)
     vi.mocked(deleteDbTask).mockImplementation(dbDefaults.deleteTask)
@@ -738,7 +738,7 @@ describe('agent round deletion', () => {
         index: 1,
         parentRoundId: null,
         userMessageId: 'user-a',
-        prompt: '删除',
+        prompt: 'حذف',
         inputImageIds: [],
         outputTaskIds: ['task-a'],
         status: 'done',
@@ -746,7 +746,7 @@ describe('agent round deletion', () => {
         createdAt: 1,
         finishedAt: 2,
       }],
-      messages: [{ id: 'user-a', role: 'user', content: '删除', roundId: 'round-a', createdAt: 1 }],
+      messages: [{ id: 'user-a', role: 'user', content: 'حذف', roundId: 'round-a', createdAt: 1 }],
     })
     const imageId = 'image-cleanup-failure'
     await putImage({ id: imageId, dataUrl: 'data:image/png;base64,cleanup', source: 'generated' })
@@ -770,7 +770,7 @@ describe('agent round deletion', () => {
     expect(useStore.getState().tasks).toEqual([])
     expect(useStore.getState().agentConversations[0].rounds).toEqual([])
     expect(await getImage(imageId)).toBeDefined()
-    expect(warn).toHaveBeenCalledWith('Agent 轮次已删除，但持久化或图片清理失败', expect.any(Error))
+    expect(warn).toHaveBeenCalledWith('تم حذف جولة Agent، لكن فشل الثبات أو تنظيف الصورة', expect.any(Error))
     warn.mockRestore()
     vi.mocked(deleteDbImage).mockImplementation(dbDefaults.deleteImage)
     await clearImages()
@@ -797,8 +797,8 @@ describe('agent round deletion', () => {
     })
     const tasks = [
       task({ id: 'task-success', agentConversationId: 'conversation-a', agentRoundId: 'round-a', status: 'done', outputImages: ['image-a'] }),
-      task({ id: 'task-failed', agentConversationId: 'conversation-a', agentRoundId: 'round-a', status: 'error', error: '失败' }),
-      task({ id: 'task-unrelated', agentConversationId: 'other', agentRoundId: 'other-round', status: 'error', error: '失败' }),
+      task({ id: 'task-failed', agentConversationId: 'conversation-a', agentRoundId: 'round-a', status: 'error', error: 'فشل' }),
+      task({ id: 'task-unrelated', agentConversationId: 'other', agentRoundId: 'other-round', status: 'error', error: 'فشل' }),
     ]
 
     expect(getAgentRoundTaskIds(conversation.rounds[0], tasks)).toEqual(['task-success', 'task-failed'])
@@ -827,7 +827,7 @@ describe('task deletion', () => {
     expect(state.tasks.map((item) => item.id)).toEqual([remaining.id])
     expect(state.selectedTaskIds).toEqual([remaining.id])
     expect((await getAllTasks()).map((item) => item.id)).toEqual([remaining.id])
-    expect(state.showToast).toHaveBeenCalledWith('任务已删除', 'success')
+    expect(state.showToast).toHaveBeenCalledWith('تم حذف المهمة', 'success')
   })
 
   it('preserves historical image numbers after deleting failed, individual and whole task outputs', async () => {
@@ -920,7 +920,7 @@ describe('task deletion', () => {
     const source = task({
       params: { ...DEFAULT_PARAMS, n: 4 },
       outputImages: ['a', 'a', 'b'],
-      outputErrors: [{ requestIndex: 1, error: '没有返回图片' }],
+      outputErrors: [{ requestIndex: 1, error: 'لم يتم إرجاع أي صور' }],
       transparentOriginalImages: ['original-first', 'original-second', ''],
       actualParamsByImage: { a: { quality: 'high' } },
       revisedPromptByImage: { a: 'A' },
@@ -931,7 +931,7 @@ describe('task deletion', () => {
     await removeTaskOutput(source.id, getTaskOutputSlots(source)[2])
 
     const updated = useStore.getState().tasks[0]
-    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['a', '没有返回图片', 'b'])
+    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['a', 'لم يتم إرجاع أي صور', 'b'])
     expect(updated.transparentOriginalImages).toEqual(['original-first', ''])
     expect(updated.actualParamsByImage).toEqual(source.actualParamsByImage)
     expect(updated.revisedPromptByImage).toEqual(source.revisedPromptByImage)
@@ -943,7 +943,7 @@ describe('task deletion', () => {
     const source = task({
       params: { ...DEFAULT_PARAMS, n: 3 },
       outputImages: ['a'],
-      outputErrors: [{ requestIndex: 1, error: '失败' }, { requestIndex: 2, error: '失败' }],
+      outputErrors: [{ requestIndex: 1, error: 'فشل' }, { requestIndex: 2, error: 'فشل' }],
     })
     await putDbTask(source)
     useStore.setState({ tasks: [source] })
@@ -961,15 +961,15 @@ describe('task deletion', () => {
     const source = task({
       params: { ...DEFAULT_PARAMS, n: 4 },
       outputImages: ['a', 'b'],
-      outputErrors: [{ requestIndex: 1, error: '生成失败' }, { requestIndex: 3, error: '没有返回图片' }],
+      outputErrors: [{ requestIndex: 1, error: 'تعذّر توليد الصورة' }, { requestIndex: 3, error: 'لم يتم إرجاع أي صور' }],
     })
     useStore.setState({ tasks: [source] })
     await removeTaskOutput(source.id, getTaskOutputSlots(source)[0])
     let updated = useStore.getState().tasks[0]
-    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['生成失败', 'b', '没有返回图片'])
+    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['تعذّر توليد الصورة', 'b', 'لم يتم إرجاع أي صور'])
     await removeTaskOutput(source.id, getTaskOutputSlots(updated)[0])
     updated = useStore.getState().tasks[0]
-    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['b', '没有返回图片'])
+    expect(getTaskOutputSlots(updated).map((slot) => slot.imageId || slot.error)).toEqual(['b', 'لم يتم إرجاع أي صور'])
     await removeTaskOutput(source.id, getTaskOutputSlots(updated)[1])
     updated = useStore.getState().tasks[0]
     expect(updated.outputImages).toEqual(['b'])
@@ -1004,7 +1004,7 @@ describe('task deletion', () => {
       expect(useStore.getState().tasks[0]).toBe(source)
       expect(await getAllTasks()).toEqual([source])
       expect(await getImage('a')).toBeDefined()
-      expect(useStore.getState().showToast).toHaveBeenCalledWith('删除失败，请重试', 'error')
+      expect(useStore.getState().showToast).toHaveBeenCalledWith('فشل الحذف، يرجى المحاولة مرة أخرى', 'error')
     } finally {
       saving.mockRestore()
     }
@@ -1060,7 +1060,7 @@ describe('task deletion', () => {
     expect(useStore.getState().tasks[0].rawResponsePayload).not.toContain('deleted-call')
     expect((await getAllTasks())[0].rawResponsePayload).not.toContain('deleted-call')
     expect(JSON.stringify(await getAllAgentConversations())).not.toContain('deleted-call')
-    expect(warn).toHaveBeenCalledWith('原子清理任务关联数据失败，改用逐项持久化', expect.any(Error))
+    expect(warn).toHaveBeenCalledWith('فشلت البيانات المرتبطة بمهمة التنظيف الذري، وتم استخدام الثبات لكل عنصر على حدة بدلاً من ذلك.', expect.any(Error))
     warn.mockRestore()
   })
 
@@ -1437,7 +1437,7 @@ describe('task deletion', () => {
     expect(state.tasks.map((item) => item.id)).toEqual([remaining.id])
     expect(state.selectedTaskIds).toEqual([])
     expect((await getAllTasks()).map((item) => item.id)).toEqual([remaining.id])
-    expect(state.showToast).toHaveBeenCalledWith('已删除 1 个任务', 'success')
+    expect(state.showToast).toHaveBeenCalledWith('تم حذف مهام 1', 'success')
   })
 
   it('does not show a success toast when no task id exists', async () => {

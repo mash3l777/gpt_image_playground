@@ -133,75 +133,75 @@ export function getUnsupportedModelReason(
   }
 
   if (/(?:^|\/)dall-?e(?:$|[-_./\d])/.test(normalized)) {
-    return '不支持 DALL·E 系列模型'
+    return 'نماذج DALL·E غير مدعومة'
   }
 
   const gptImageVersion = parseGptImageVersion(normalized)
   if (gptImageVersion && gptImageVersion.major < 2) {
-    return '仅支持 GPT Image 2 及以上图像模型'
+    return 'يدعم فقط GPT Image 2 ونماذج الصور أعلاه'
   }
 
   if (/(?:^|\/)imagen(?:$|[-_./\d])/.test(normalized)) {
-    return 'Google 已下线 Imagen 系列，请改用 Nano Banana'
+    return 'تم إيقاف إنتاج Google. سلسلة Imagen، يرجى استخدام Nano Banana بدلاً من ذلك.'
   }
 
   if (NON_GENERATION_MODEL_PATTERNS.some((pattern) => pattern.test(normalized))) {
-    return '此模型不是支持的文本或图像生成模型'
+    return 'هذا النموذج ليس نموذجًا مدعومًا لإنشاء النصوص أو الصور'
   }
 
   if (isNanoBananaModel(normalized) && !isSupportedNanoBanana(normalized)) {
-    return '仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型'
+    return 'يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه'
   }
 
   const geminiVersionMatch = normalized.match(/(?:^|\/)gemini-(\d+)(?:\.(\d+))?(?:$|[-_./])/)
   if (geminiVersionMatch && Number(geminiVersionMatch[1]) < 3) {
     return isGeminiImageModel(normalized)
-      ? '仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型'
-      : '仅支持 Gemini 3 及以上文本模型'
+      ? 'يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه'
+      : 'يدعم فقط Gemini 3 والنماذج النصية أعلاه'
   }
 
   if (/(?:^|\/)gemini-pro(?:-vision)?(?:$|[-_/])/.test(normalized)) {
-    return '仅支持 Gemini 3 及以上文本模型'
+    return 'يدعم فقط Gemini 3 والنماذج النصية أعلاه'
   }
 
   if (isSeedreamModel(normalized)) {
     const version = parseSeedreamVersion(normalized)
     if (version && (version.major < 5 || (version.major === 5 && version.minor < 5))) {
-      return '仅支持 Seedream 5.5 及以上模型'
+      return 'يدعم فقط Seedream 5.5 والنماذج أعلاه'
     }
   }
 
   if (/(?:^|\/)grok-2-image(?:$|[-_./])/.test(normalized)
     || /(?:^|\/)grok-imagine(?:-image)?[-_/]v?1(?:[._-]\d+)?(?:$|[-_./])/.test(normalized)) {
-    return '仅支持 Grok Imagine Image 2.0 及以上图像模型'
+    return 'يدعم فقط Grok Imagine Image 2.0 ونماذج الصور أعلاه'
   }
 
   if (LEGACY_TEXT_MODEL_PATTERNS.some((pattern) => pattern.test(normalized))) {
-    return '不支持过旧的文本模型，请使用 GPT-5 及以上文本模型'
+    return 'نماذج النص القديمة غير مدعومة، يرجى استخدام GPT-5 والنماذج النصية أعلاه.'
   }
 
   if (provider === 'bytedance' && !isSeedream55Plus(normalized)) {
-    return '字节跳动供应商仅支持 Seedream 5.5 及以上模型'
+    return 'يدعم بائعو Bytedance الطرازات Seedream 5.5 والإصدارات الأحدث فقط'
   }
 
   if (provider === 'xai' && !isGrokImageModel(normalized)) {
-    return 'xAI 供应商仅支持 Grok Imagine Image 2.0 及以上图像模型'
+    return 'يدعم مورد xAI فقط نماذج الصور Grok Imagine Image 2.0 وما فوق'
   }
 
   if (/(?:^|\/)grok(?:$|[-_./])/.test(normalized) && /[-_/]video(?:$|[-_./])/.test(normalized)) {
-    return '此模型不是支持的文本或图像生成模型'
+    return 'هذا النموذج ليس نموذجًا مدعومًا لإنشاء النصوص أو الصور'
   }
 
   if (provider === 'google' && !isGoogleSupportedModel(normalized)) {
-    return 'Google 供应商仅支持 Gemini 3 及以上文本或图像模型'
+    return 'يدعم موفرو Google فقط نماذج Gemini 3 والنماذج النصية أو الصورية أعلاه'
   }
 
   const role = options?.role ?? 'any'
   if (role === 'text' && isKnownImageModel(normalized)) {
-    return '此模型为图像模型，不支持作为文本模型使用'
+    return 'هذا النموذج عبارة عن نموذج صورة وهو غير مدعوم للاستخدام كنموذج نصي.'
   }
   if (role === 'image' && isGeminiTextCandidate(normalized)) {
-    return '此模型为文本模型，不支持直接生成图像'
+    return 'هذا النموذج عبارة عن نموذج نصي ولا يدعم إنشاء الصور بشكل مباشر.'
   }
 
   return null

@@ -21,9 +21,9 @@ import {
 } from './state'
 import { putTask } from './persistence'
 
-const TIMEOUT_STREAMING_HINT = '也可尝试打开「流式传输」，并提高「请求中间步骤图像数」来维持连接。'
-const TIMEOUT_PARTIAL_IMAGES_ZERO_HINT = '官方流式接口不发送心跳，当前「请求中间步骤图像数」为 0，连接可能因无数据传输而断开。建议提高到 2 或 3。'
-const TIMEOUT_PARTIAL_IMAGES_LOW_HINT = '也可尝试提高「请求中间步骤图像数」来维持连接，避免长时间无数据传输导致断开。'
+const TIMEOUT_STREAMING_HINT = 'يمكنك أيضًا محاولة تشغيل "البث" وزيادة "عدد صور الخطوة المتوسطة المطلوبة" للحفاظ على الاتصال.'
+const TIMEOUT_PARTIAL_IMAGES_ZERO_HINT = 'واجهة البث الرسمية لا ترسل نبضات القلب. "عدد صور الخطوة المتوسطة المطلوبة" الحالي هو 0. قد يتم قطع الاتصال بسبب عدم إرسال البيانات. يوصى بالترقية إلى 2 أو 3.'
+const TIMEOUT_PARTIAL_IMAGES_LOW_HINT = 'يمكنك أيضًا محاولة زيادة "عدد صور الخطوة المتوسطة المطلوبة" للحفاظ على الاتصال وتجنب انقطاع الاتصال الناتج عن عدم نقل البيانات لفترة طويلة.'
 
 export type TimeoutStreamingHintProfile = Pick<ApiProfile, 'provider' | 'model' | 'apiMode' | 'streamImages' | 'streamPartialImages'>
 
@@ -36,7 +36,7 @@ function getTimeoutStreamingHint(profile?: TimeoutStreamingHintProfile | null) {
 }
 
 export function createOpenAITimeoutError(timeoutSeconds: number, profile?: TimeoutStreamingHintProfile | null) {
-  return `请求超时：超过 ${timeoutSeconds} 秒仍未完成，请稍后重试或提高超时时间。${getTimeoutStreamingHint(profile)}`
+  return `مهلة الطلب: لم يتم إكمالها لأكثر من ${timeoutSeconds} ثانية. يرجى المحاولة مرة أخرى لاحقًا أو زيادة المهلة. ${getTimeoutStreamingHint(profile)}`
 }
 
 // 失败通知用独立 tag，避免与成功通知互相覆盖
@@ -58,7 +58,7 @@ export function isConversationHiddenByPrivacyMode(conversationId: string) {
 export function showTaskFailureNotification(task: TaskRecord) {
   // Agent 任务由所在回合统一通知，批量任务在整批结束时汇总失败数量
   if (isAgentTask(task) || activeBatch?.taskIds.has(task.id) || isTaskHiddenByPrivacyMode(task)) return
-  showTaskCompletionNotification('图像生成失败', '请回到应用查看详情。', 'task-failure')
+  showTaskCompletionNotification('فشل إنشاء الصورة', 'يرجى العودة إلى التطبيق للحصول على التفاصيل.', 'task-failure')
 }
 
 export function skipSupportPromptForImportedData(tasks: TaskRecord[]) {
@@ -126,19 +126,19 @@ export function taskMatchesSearchQuery(task: TaskRecord, query: string) {
   return prompt.includes(q) || paramStr.includes(q) || errorStr.includes(q)
 }
 
-export function showCodexCliPrompt(force = false, reason = '接口返回的提示词已被改写') {
+export function showCodexCliPrompt(force = false, reason = 'أعادت الواجهة صياغة وصف الصورة') {
   const state = useStore.getState()
   const settings = state.settings
   const promptKey = getCodexCliPromptKey(settings)
   if (!force && (settings.codexCli || state.dismissedCodexCliPrompts.includes(promptKey))) return
   const promptRewriteGuardMessage = settings.allowPromptRewrite
-    ? '当前已允许模型改写优化提示词，因此不会额外加入不改写要求。'
-    : '同时，提示词文本开头会加入简短的不改写要求，避免模型重写提示词，偏离原意。'
+    ? 'يُسمح للنموذج حاليًا بإعادة كتابة كلمات مطالبة التحسين، لذلك لن تتم إضافة أي متطلبات إضافية غير إعادة الكتابة.'
+    : 'وفي الوقت نفسه، ستتم إضافة مطلب موجز بعدم إعادة الكتابة في بداية نص الكلمة المطالبة لمنع النموذج من إعادة كتابة الكلمة المطالبة والانحراف عن المعنى الأصلي.'
 
   state.setConfirmDialog({
-    title: '检测到 Codex CLI API',
-    message: `${reason}，当前 API 来源很可能是 Codex CLI。\n\n是否开启 Codex CLI 兼容模式？开启后会禁用在此处无效的质量参数，并在 Images API 多图生成时使用并发请求，解决该 API 数量参数无效的问题。${promptRewriteGuardMessage}`,
-    confirmText: '开启',
+    title: 'تم اكتشاف Codex CLI API',
+    message: `${reason}، من المرجح أن يكون المصدر الحالي لـ API هو Codex CLI.\n\nهل تريد تمكين وضع التوافق Codex CLI؟ عند التشغيل، سيتم تعطيل معلمات الجودة غير الصالحة هنا، وسيتم استخدام الطلبات المتزامنة عند إنشاء صور متعددة Images API لحل مشكلة كون معلمات الكمية API غير صالحة. ${promptRewriteGuardMessage}`,
+    confirmText: 'تشغيل',
     action: () => {
       const state = useStore.getState()
       state.dismissCodexCliPrompt(promptKey)
@@ -153,7 +153,7 @@ export function getTaskApiProfile(settings: AppSettings, task: TaskRecord): ApiP
 }
 
 export function getTaskApiProfileName(task: TaskRecord) {
-  return task.apiProfileName || task.apiModel || '未知配置'
+  return task.apiProfileName || task.apiModel || 'تكوين غير معروف'
 }
 
 export { isNetworkRecoverableError }
@@ -183,32 +183,32 @@ export function getApiRequestNetworkErrorHint(
 
   // 客户端的连接错误已由 Rust 侧给出具体原因，只有兜底的“无法连接到服务器”仍追加通用提示；
   // 超时、域名解析等发生在建立连接时，与网关超时无关，只有连接被重置或未响应就关闭才可能是等待较久后被网关断开
-  if (err instanceof FetchConnectError && !err.message.startsWith('无法连接到服务器')) {
-    if (elapsedSeconds <= 15 || !/^(连接被服务器重置|服务器未返回响应就关闭了连接)/.test(err.message)) return null
+  if (err instanceof FetchConnectError && !err.message.startsWith('غير قادر على الاتصال بالخادم')) {
+    if (elapsedSeconds <= 15 || !/^(أعاد الخادم تعيين الاتصال|أغلق الخادم الاتصال قبل إرسال الرد|连接被服务器重置|服务器未返回响应就关闭了连接)/.test(err.message)) return null
   }
 
   if (elapsedSeconds <= 15) {
     // 客户端忽略已保存的代理设置
     if (usesApiProxy && !isTauri) {
-      return '提示：请求立即失败，请检查 API 代理服务是否正常运行。'
+      return 'تلميح: فشل الطلب على الفور، يرجى التحقق مما إذا كانت خدمة الوكيل API تعمل بشكل طبيعي.'
     }
     const unsupportedApiHint = profile && supportsResponsesApi(profile.provider) && !getImageModelFamily(profile) && !usesNativeGeminiTextApi(profile)
-      ? `\n· API 不支持 ${getApiModeApiName(profile.apiMode)}`
+      ? `\n· API لا يدعم ${getApiModeApiName(profile.apiMode)}`
       : ''
     // 客户端不受跨域限制，不提示跨域原因
-    const corsHint = isTauri ? '' : '\n· 接口不支持浏览器跨域请求，可使用 Docker 部署版或本地运行版并配置 API 代理解决'
-    return `提示：请求立即失败，可能原因：\n· API 服务器不可达或地址有误，请检查 API URL 是否正确、服务是否正常运行${unsupportedApiHint}${corsHint}`
+    const corsHint = isTauri ? '' : '\n· الواجهة لا تدعم طلبات المتصفح عبر النطاق. يمكنك استخدام إصدار النشر Docker أو إصدار التشغيل المحلي وتكوين وكيل API لحل المشكلة.'
+    return `تلميح: فشل الطلب على الفور. الأسباب المحتملة:\n· خادم API غير قابل للوصول أو أن العنوان خاطئ. يرجى التحقق مما إذا كان API URL صحيحًا وما إذا كانت الخدمة تعمل بشكل طبيعي ${unsupportedApiHint} ${corsHint}`
   }
 
   if (elapsedSeconds >= 55 && elapsedSeconds <= 75) {
-    return `提示：请求等待约 60 秒后被断开，这通常是 Nginx 等反向代理的默认超时，而非接口本身报错。可调大代理的超时时间（如 proxy_read_timeout），或降低图片尺寸/质量后重试。${getTimeoutStreamingHint(profile)}`
+    return `تلميح: ينتظر الطلب حوالي 60 ثانية قبل أن يتم قطع الاتصال. عادةً ما تكون هذه هي المهلة الافتراضية للوكلاء العكسيين مثل Nginx، وليس الخطأ الذي أبلغت عنه الواجهة نفسها. مهلة قابلة للتعديل للوكلاء الكبار (مثل proxy_read_timeout)، أو تقليل حجم/جودة الصورة والمحاولة مرة أخرى. ${getTimeoutStreamingHint(profile)}`
   }
 
   if (elapsedSeconds >= 110 && elapsedSeconds <= 140) {
-    return `提示：请求等待约 120 秒后被断开，这通常是 Cloudflare 等 CDN/网关的超时限制，而非接口本身报错。如果使用 Cloudflare，可考虑升级套餐或使用不经过 CDN 的直连地址。${getTimeoutStreamingHint(profile)}`
+    return `تلميح: يتم قطع الاتصال بالطلب بعد الانتظار لمدة 120 تقريبًا. عادةً ما يكون هذا هو حد المهلة لبوابات Cloudflare وبوابات CDN/ الأخرى، وليس الخطأ الذي أبلغت عنه الواجهة نفسها. إذا كنت تستخدم Cloudflare، فقد تفكر في ترقية خطتك أو استخدام عنوان مباشر لا يمر عبر CDN. ${getTimeoutStreamingHint(profile)}`
   }
 
-  return `提示：请求等待较长时间后被断开，通常是反向代理或网关的超时限制，而非接口本身报错。可检查代理超时设置，或降低图片尺寸/质量后重试。${getTimeoutStreamingHint(profile)}`
+  return `تلميح: يتم قطع الطلب بعد الانتظار لفترة طويلة. يرجع هذا عادةً إلى حد المهلة للوكيل العكسي أو البوابة، بدلاً من قيام الواجهة نفسها بالإبلاغ عن خطأ. يمكنك التحقق من إعدادات مهلة الخادم الوكيل، أو تقليل حجم/جودة الصورة والمحاولة مرة أخرى. ${getTimeoutStreamingHint(profile)}`
 }
 
 export function getRawErrorPayload(err: unknown): Pick<Partial<TaskRecord>, 'rawImageUrls' | 'rawResponsePayload'> {
@@ -324,7 +324,7 @@ export async function storeGalleryResult(task: TaskRecord, profile: ApiProfile, 
             : await removeKeyedBackgroundFromDataUrl(dataUrl)
           transparentOriginalImageIds.push(original.id)
         } catch (err) {
-          console.warn('透明背景后处理失败，已回退为原始输出', err)
+          console.warn('فشلت المعالجة اللاحقة للخلفية الشفافة وعادت إلى الإخراج الأصلي', err)
           outputIds.push(original.id)
           transparentOriginalImageIds.push('')
           continue

@@ -121,7 +121,7 @@ fn create_target(src: &Path, dst: &Path, meta: &fs::Metadata) -> io::Result<()> 
     if meta.file_type().is_symlink() {
         return Err(io::Error::new(
             ErrorKind::Unsupported,
-            "不支持跨盘移动快捷链接",
+            "لا يتم دعم نقل روابط الاختصارات عبر الأقراص",
         ));
     }
     if meta.is_dir() {
@@ -147,7 +147,7 @@ fn create_target(src: &Path, dst: &Path, meta: &fs::Metadata) -> io::Result<()> 
 fn copy_into(src: &Path, dst: &Path, meta: &fs::Metadata) -> io::Result<()> {
     if !meta.is_dir() {
         if fs::metadata(dst)?.len() != meta.len() {
-            return Err(io::Error::other("复制后大小不一致"));
+            return Err(io::Error::other("الحجم غير متناسق بعد النسخ"));
         }
         return Ok(());
     }
@@ -181,7 +181,7 @@ fn copy_then_remove(src: &Path, dst: &Path) -> Result<(), MoveError> {
     }
     if let Err(err) = copy_into(src, dst, &meta) {
         if let Err(cleanup) = fs_util::remove_any(dst) {
-            log::warn!("删除不完整的副本 {} 失败：{cleanup}", dst.display());
+            log::warn!("فشل حذف النسخة غير الكاملة {}: {cleanup}", dst.display());
         }
         return Err(MoveError::Failed(err));
     }
@@ -241,7 +241,7 @@ pub fn move_contents(from: &Path, to: &Path, keep_source: bool) -> io::Result<Mo
             Err(err) => {
                 report.failed.push(MoveIssue {
                     path: shown.display().to_string(),
-                    error: format!("读取条目失败：{err}"),
+                    error: format!("فشل في قراءة الإدخال: {err}"),
                 });
                 continue;
             }
@@ -272,7 +272,7 @@ pub fn move_contents(from: &Path, to: &Path, keep_source: bool) -> io::Result<Mo
                     report.renamed += 1;
                 }
             }
-            Err(MoveError::Taken) => report.failed.push(issue("新地址中同名条目过多".into())),
+            Err(MoveError::Taken) => report.failed.push(issue("يوجد عدد كبير جدًا من الإدخالات بنفس الاسم في العنوان الجديد".into())),
             Err(MoveError::Failed(err)) => report.failed.push(issue(err.to_string())),
             Err(MoveError::NotRemoved(err)) => report.not_removed.push(issue(err.to_string())),
         }

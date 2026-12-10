@@ -61,7 +61,7 @@ async function writeInChunks(id: number, data: Blob | Uint8Array, opts?: SaveOpt
     throwIfAborted(opts?.signal)
     return await invoke<string>('save_commit', { id })
   } catch (err) {
-    await invoke('save_abort', { id }).catch((abortErr) => console.warn('丢弃临时文件失败', abortErr))
+    await invoke('save_abort', { id }).catch((abortErr) => console.warn('فشل في تجاهل الملفات المؤقتة', abortErr))
     throw err
   }
 }

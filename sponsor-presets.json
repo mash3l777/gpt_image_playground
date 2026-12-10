@@ -538,7 +538,7 @@
           "imageSize": {
             "mode": "aspect-ratio",
             "ratios": ["auto", "1:1", "2:3", "3:2", "16:9", "9:16"],
-            "resolutions": ["默认"]
+            "resolutions": ["افتراضي"]
           },
           "submit": {
             "path": "generateTask/{model}",
@@ -575,7 +575,7 @@
           "imageSize": {
             "mode": "aspect-ratio",
             "ratios": ["auto", "1:1", "2:3", "3:2", "16:9", "9:16"],
-            "resolutions": ["默认"]
+            "resolutions": ["افتراضي"]
           },
           "submit": {
             "path": "generateTask/{model}",
@@ -623,7 +623,7 @@
   "profiles": [
     {
       "id": "gpt_image_playground-default-openai",
-      "name": "默认",
+      "name": "افتراضي",
       "provider": "openai",
       "baseUrl": "https://api.openai.com/v1",
       "model": "gpt-image-2.6-sunburst",
@@ -633,7 +633,7 @@
     {
       "id": "apimart",
       "name": "APIMart",
-      "description": "[APIMart](https://go.apimart.ai/gh-gpt_image_playground) 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.006/张，1 美元可出图 160+ 张。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费，通过[此注册链接](https://go.apimart.ai/gh-gpt_image_playground)注册即可开用。",
+      "description": "[APIMart](https://go.apimart.ai/gh-gpt_image_playground) إنها منصة API منخفضة السعر تركز على إنشاء الصور/الفيديو AI. GPT-Image-2 منخفض مثل $0. يمكن لصور 006/ و1 USD إنتاج صور 160+. مجموعة API غير المتزامنة للصور ومقاطع الفيديو. أرسل مهمة للحصول على ID، ثم اتصل مرة أخرى للحصول على النتائج، وقم بتشغيل مجموعات من عشرات الآلاف من الصور دون انتهاء المهلة، وقم بتغيير النموذج دون تغيير الرمز. ادفع كما تذهب، لا توجد رسوم شهرية، تمر[هذا رابط التسجيل](https://go.apimart.ai/gh-gpt_image_playground)قم بالتسجيل للبدء.",
       "provider": "custom-apimart",
       "baseUrl": "https://api.apimart.ai/v1",
       "model": "gpt-image-2.6-sunburst, gpt-image-2.6-flare, gemini-nano-banana-2.1, seedream-5-5, grok-imagine-image-2.0",
@@ -641,8 +641,8 @@
     },
     {
       "id": "moyuu-ai",
-      "name": "摸鱼 AI",
-      "description": "[摸鱼 AI](https://moyuu.cc/register?aff=z95r)，让 AI API 接入更简单。明码标价，充值 1:1，支持 GPT、Claude、Gemini 等主流模型，重新定义「便宜 · 稳定 · 高速」",
+      "name": "Moyu AI",
+      "description": "[Moyu AI](https://moyuu.cc/register?aff=z95r)، مما يجعل الوصول إلى AI API أسهل. أسعار محددة بوضوح، إعادة شحن 1:1، دعم GPT، Claude، Gemini وغيرها من النماذج السائدة، إعادة تعريف \"رخيصة، مستقرة، عالية السرعة\"",
       "provider": "openai",
       "baseUrl": "https://long.moyuu.cc/v1",
       "model": "gpt-image-2",
@@ -651,7 +651,7 @@
     {
       "id": "jucodex",
       "name": "JuCodex",
-      "description": "[JuCodex](https://jucodex.com/register?aff=3JDW) 为企业级用户打造的高可用、低延迟、极致性价比的中转站，提供 Codex、Claude Code、Grok 等主流大模型中转服务，新用户注册送 3 元（QQ 邮箱），永久承诺 0 水 0 替、模型 100% 保真。[生图工作台](https://image.jucodex.com)",
+      "description": "[JuCodex](https://jucodex.com/register?aff=3JDW) محطة نقل عالية التوفر، وزمن وصول منخفض، وفعالة من حيث التكلفة للغاية مصممة للمستخدمين على مستوى المؤسسة، وتوفر خدمات نقل للنماذج الكبيرة السائدة مثل Codex، وClaude، وCode، وGrok. سيحصل المستخدمون الجدد على 3 يوان (عنوان البريد الإلكتروني QQ) للتسجيل، والتزام دائم باستبدال 0، واستبدال 0، وإخلاص الطراز 100٪.[رسم طاولة العمل](https://image.jucodex.com)",
       "provider": "new-api",
       "baseUrl": "https://alb.jucodex.com",
       "model": "gpt-image-2.6-sunburst",
@@ -660,7 +660,7 @@
     {
       "id": "marucode",
       "name": "MaruCode",
-      "description": "[MaruCode](https://api.muteki.site/register?aff=CookSleep&promo=CookSleep) 是一家偶尔做做慈善的小破站 API，自营号池，主要提供 OpenAI、Anthropic、GPT Image 等主流模型，支持 Websocket 协议，明码标价(OAI 0.3x, A÷ 1.7x)，透明汇率(1:1)，[新用户注册送 1 刀](https://api.muteki.site/register?aff=CookSleep&promo=CookSleep)。[生图工作台🖼️](https://images-2.muteki.site)",
+      "description": "[MaruCode](https://api.muteki.site/register?aff=CookSleep&promo=CookSleep) API هو موقع ويب صغير يقوم أحيانًا بأعمال خيرية. وهي تدير تجمع حسابات ذاتي التشغيل. وهي تقدم بشكل رئيسي نماذج رئيسية مثل OpenAI، Anthropic، GPT وImage. وهو يدعم بروتوكول Websocket، والأسعار المحددة بوضوح (OAI 0.3x، A ÷ 1.7x)، وأسعار الصرف الشفافة (1:1).[سجل كمستخدم جديد واحصل على سكين 1 مجانًا](https://api.muteki.site/register?aff=CookSleep&promo=CookSleep)。[منضدة الرسم🖼️](https://images-2.muteki.site)",
       "provider": "openai",
       "baseUrl": "https://api.muteki.site",
       "model": "gpt-image-2.5-sunburst",
@@ -670,7 +670,7 @@
     {
       "id": "sublyx",
       "name": "Sublyx",
-      "description": "[Sublyx](https://api.sublyx.org/register?aff=U62PAZERCHEA) 是一家稳定高效的 AI API 聚合网关，支持 OpenAI、Claude、Grok、Codex、gpt-image-2 等主流模型，兼容 OpenAI SDK、Claude Code、Codex、Cherry Studio 等常用工具。通过[链接注册](https://api.sublyx.org/register?aff=U62PAZERCHEA)并使用优惠码 `IMG2`，可额外领取 10 刀额度。[生图工作台](https://img2.icedit.ai)",
+      "description": "[Sublyx](https://api.sublyx.org/register?aff=U62PAZERCHEA) إنها بوابة تجميع AI API مستقرة وفعالة، تدعم النماذج السائدة مثل OpenAI، Claude، Grok، Codex، وgpt-image-2، ومتوافقة مع الأدوات الشائعة مثل OpenAI، SDK، Claude، Code، Codex، Cherry، وStudio. تمرير[تسجيل الارتباط](https://api.sublyx.org/register?aff=U62PAZERCHEA)واستخدم الرمز الترويجي `IMG2`، يمكنك الحصول على حصة سكين 10 إضافية.[رسم طاولة العمل](https://img2.icedit.ai)",
       "provider": "sb2api-async",
       "baseUrl": "https://api.sublyx.org/v1",
       "model": "gpt-image2.5-flare",
@@ -679,7 +679,7 @@
     {
       "id": "apixo-ai",
       "name": "APIXO AI",
-      "description": "[APIXO AI](https://apixo.ai/zh?utm_source=github&utm_medium=sponsorship&utm_campaign=gpt_image_playground&utm_content=brand_mention) 是一站式 AI 视频制作与多模态创作平台，支持 Seedream 5.5 生图与参考图编辑，提供在线创作、API 和 [MCP 接入](https://apixo.ai/zh/mcp?utm_source=github&utm_medium=sponsorship&utm_campaign=gpt_image_playground&utm_content=mcp_page)。[Seedream 5.5 生图 API](https://apixo.ai/zh/models/seedream-5-5?utm_source=github&utm_medium=sponsorship&utm_campaign=gpt_image_playground&utm_content=seedream_5_5) 限时七折，输出图像 $0.014/张起（按输出规格计费，输入图像另计）。",
+      "description": "[APIXO AI](https://apixo.ai/zh?utm_source=github&utm_medium=sponsorship&utm_campaign=gpt_image_playground&utm_content=brand_mention) إنها منصة متكاملة لإنتاج الفيديو AI وإنشاء الوسائط المتعددة، وتدعم الصور الأولية Seedream 5.5 وتحرير الصور المرجعية، وتوفر الإنشاء عبر الإنترنت وAPI و [الوصول إلى MCP](https://apixo.ai/zh/mcp?utm_source=github&utm_medium=sponsorship&utm_campaign=gpt_image_playground&utm_content=mcp_page)。[Seedream 5.5 الصورة الأولية API](https://apixo.ai/zh/models/seedream-5-5?utm_source=github&utm_medium=sponsorship&utm_campaign=gpt_image_playground&utm_content=seedream_5_5) لفترة محدودة خصم 30% على إخراج الصور يبدأ من $0. 014/ (يتم شحنه وفقًا لمواصفات الإخراج، ويتم شحن الصور المدخلة بشكل منفصل).",
       "provider": "custom-apixo",
       "baseUrl": "https://api.apixo.ai/api/v1",
       "model": "gpt-image-2.6-sunburst, gpt-image-2.6-flare, seedream-5-5",

@@ -166,8 +166,8 @@ async function parseFalResult(payload: FalApiResponse, params: TaskParams, custo
   if (!items.length) {
     const err = new Error(
       customBaseUrlLabel
-        ? `${customBaseUrlLabel} 没有返回可识别的图片数据，请查看原始响应内容确认实际返回的数据结构。如果当前接口与 fal.ai 格式不兼容，建议创建并使用「自定义服务商」配置。`
-        : 'fal.ai 未返回可用图片数据',
+        ? `لا يقوم ${customBaseUrlLabel} بإرجاع بيانات الصورة المحددة. يرجى التحقق من محتوى الاستجابة الأصلية للتأكد من بنية البيانات الفعلية التي تم إرجاعها. إذا كانت الواجهة الحالية غير متوافقة مع تنسيق fal.ai، فمن المستحسن إنشاء تكوين "موفر خدمة مخصص" واستخدامه.`
+        : 'لم يُرجع fal.ai بيانات الصورة المتوفرة',
     )
     if (customBaseUrlLabel) {
       Object.assign(err, { rawResponsePayload: JSON.stringify(payload, null, 2) })
@@ -240,8 +240,8 @@ export async function callFalAiImageApi(opts: CallApiOptions, profile: ApiProfil
     const useHardMask = isNanoBanana3Model && !isSvg && Boolean(opts.maskDataUrl) && isEdit
     const maskDataUrl = useHardMask ? await alphaMaskToBinaryPngDataUrl(opts.maskDataUrl!) : opts.maskDataUrl
     if (maskDataUrl) {
-      assertMaskEditFileSize('遮罩主图文件', getDataUrlDecodedByteSize(opts.inputImageDataUrls[0] ?? ''))
-      assertMaskEditFileSize('遮罩文件', getDataUrlDecodedByteSize(maskDataUrl))
+      assertMaskEditFileSize('قناع ملف الصورة الرئيسي', getDataUrlDecodedByteSize(opts.inputImageDataUrls[0] ?? ''))
+      assertMaskEditFileSize('ملف القناع', getDataUrlDecodedByteSize(maskDataUrl))
     }
     assertImageInputPayloadSize(
       opts.inputImageDataUrls.reduce((sum, dataUrl) => sum + getDataUrlEncodedByteSize(dataUrl), 0) +

@@ -29,12 +29,12 @@ export { formatExportFileTime } from './exportFileName'
 
 /** 客户端的下载成功提示附上保存位置，便于找到文件 */
 export function withSaveLocation(msg: string, location?: string) {
-  return location ? `${msg}，已保存到 ${location}` : msg
+  return location ? `${msg}، تم حفظه في ${location}` : msg
 }
 
 /** Rust 命令的错误是字符串（例如默认保存地址不可用），附上原因；其他错误只提示下载失败 */
 export function getDownloadErrorMessage(err: unknown) {
-  return typeof err === 'string' ? `下载失败，${err}` : '下载失败'
+  return typeof err === 'string' ? `فشل التنزيل، ${err}` : 'فشل التنزيل'
 }
 
 export function notifyDownloadResult(
@@ -48,12 +48,12 @@ export function notifyDownloadResult(
     return
   }
   if (result.failCount > 0) {
-    showToast(`部分下载失败：成功 ${result.successCount}，失败 ${result.failCount}`, 'error')
+    showToast(`فشل التنزيل الجزئي: نجح ${result.successCount}، فشل ${result.failCount}`, 'error')
     return
   }
   const msg = typeof successMessage === 'function'
     ? successMessage(result.successCount)
-    : successMessage ?? (result.successCount > 1 ? `下载成功：${result.successCount} 张图片` : '下载成功')
+    : successMessage ?? (result.successCount > 1 ? `تم التنزيل بنجاح: صور ${result.successCount}` : 'اكتمل التنزيل')
   showToast(withSaveLocation(msg, result.location), 'success')
 }
 
@@ -169,7 +169,7 @@ async function getImageBlob(imageIdOrUrl: string): Promise<Blob> {
   }
 
   const res = await apiFetch(src)
-  if (!res.ok && !src.startsWith('data:')) throw new Error(`读取图片失败：${imageIdOrUrl}`)
+  if (!res.ok && !src.startsWith('data:')) throw new Error(`فشل في قراءة الصورة: ${imageIdOrUrl}`)
   return await res.blob()
 }
 

@@ -57,9 +57,9 @@ describe('task lifecycle patches', () => {
       finishedAt: 4_000,
       elapsed: 3_000,
     })
-    expect(createTaskErrorPatch(source, '失败', 4_000)).toEqual({
+    expect(createTaskErrorPatch(source, 'فشل', 4_000)).toEqual({
       status: 'error',
-      error: '失败',
+      error: 'فشل',
       finishedAt: 4_000,
       elapsed: 3_000,
     })
@@ -68,7 +68,7 @@ describe('task lifecycle patches', () => {
   it('measures a retried attempt from its latest start without changing creation time', () => {
     const source = task({ createdAt: 1_000, startedAt: 7_000 })
     expect(createTaskDonePatch(source, 10_000).elapsed).toBe(3_000)
-    expect(createTaskErrorPatch(source, '失败', 10_000).elapsed).toBe(3_000)
+    expect(createTaskErrorPatch(source, 'فشل', 10_000).elapsed).toBe(3_000)
     expect(markInterruptedRunningTasks([{ ...source, status: 'running' }], 10_000).tasks[0].elapsed).toBe(3_000)
   })
 
@@ -88,19 +88,19 @@ describe('task lifecycle patches', () => {
     expect(result.interruptedTasks.map((item) => item.id)).toEqual(['legacy-running', 'openai-running', 'fal-running', 'example-fal-id-only', 'custom-sync-running'])
     expect(result.tasks.find((item) => item.id === 'legacy-running')).toMatchObject({
       status: 'error',
-      error: '请求中断',
+      error: 'طلب المقاطعة',
       finishedAt: now,
       elapsed: 9_000,
     })
     expect(result.tasks.find((item) => item.id === 'openai-running')).toMatchObject({
       status: 'error',
-      error: '请求中断',
+      error: 'طلب المقاطعة',
       finishedAt: now,
       elapsed: 8_000,
     })
     expect(result.tasks.find((item) => item.id === falWithReceipt.id)).toBe(falWithReceipt)
     expect(result.tasks.find((item) => item.id === 'custom-running')).toEqual(customAsyncRunning)
-    expect(result.tasks.find((item) => item.id === 'custom-sync-running')).toMatchObject({ status: 'error', error: '请求中断' })
+    expect(result.tasks.find((item) => item.id === 'custom-sync-running')).toMatchObject({ status: 'error', error: 'طلب المقاطعة' })
     expect(result.tasks.find((item) => item.id === 'done-task')).toEqual(doneTask)
   })
 
@@ -108,7 +108,7 @@ describe('task lifecycle patches', () => {
     const url = 'https://images.example.com/generated.png'
     const old = task({ status: 'error', rawImageUrls: [url], error: '图片已生成，但因服务商未允许跨域，图片链接下载失败。 可点链接按钮复制结果链接。' })
     expect(normalizeTaskImageMetadata(old)).toMatchObject({ status: 'done', error: null, remoteOutputs: [{ requestIndex: 0, url }] })
-    const unknown = { ...old, error: '图片链接下载失败（可能因跨域限制、链接过期或网络异常）。' }
+    const unknown = { ...old, error: 'فشل تنزيل رابط الصورة (قد يكون ذلك بسبب القيود عبر النطاقات، أو انتهاء صلاحية الرابط، أو خلل في الشبكة).' }
     expect(normalizeTaskImageMetadata(unknown)).toMatchObject({ status: 'done', remoteOutputs: [{ url, downloadError: unknown.error }] })
     const noLinks = { ...unknown, rawImageUrls: [] }
     expect(normalizeTaskImageMetadata(noLinks)).toBe(noLinks)
@@ -134,7 +134,7 @@ describe('task lifecycle patches', () => {
     const mixed = { ...legacy, asyncJob: current }
     expect(normalizeTaskImageMetadata(mixed).asyncJob).toEqual(current)
     expect(getTaskRecoveryKind(mixed)).toBeNull()
-    for (const patch of [createTaskDonePatch(migrated, 10), createTaskErrorPatch(migrated, '失败', 10)]) {
+    for (const patch of [createTaskDonePatch(migrated, 10), createTaskErrorPatch(migrated, 'فشل', 10)]) {
       const terminal = { ...migrated, ...patch }
       expect(terminal.asyncJob).toEqual({ ...job, recoverable: false })
       expect(getTaskRecoveryKind(terminal)).toBeNull()
@@ -159,7 +159,7 @@ describe('task lifecycle patches', () => {
   ])('缺少服务商时不恢复持久化任务 %o', (receipt) => {
     const running = task({ ...receipt, status: 'running' })
     expect(getRecoverableTaskJob(running)).toBeNull()
-    expect(markInterruptedRunningTasks([running], 10).tasks[0]).toMatchObject({ status: 'error', error: '请求中断' })
+    expect(markInterruptedRunningTasks([running], 10).tasks[0]).toMatchObject({ status: 'error', error: 'طلب المقاطعة' })
     expect(getTaskLifecycle({ ...running, status: 'error' })).toBe('error')
   })
 

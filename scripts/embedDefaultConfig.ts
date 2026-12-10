@@ -15,13 +15,13 @@ export async function embedDefaultConfig(value: string) {
   if (json === null) {
     if (url && /^https?:$/.test(url.protocol) && url.pathname.toLowerCase().endsWith('.json')) {
       const response = await fetch(url)
-      if (!response.ok) throw new Error(`预置配置请求失败：HTTP ${response.status}`)
+      if (!response.ok) throw new Error(`فشل طلب التكوين المحدد مسبقًا: HTTP ${response.status}`)
       json = await response.text()
     } else {
       const fileUrl = url?.protocol === 'file:'
       const path = fileUrl ? fileURLToPath(url) : resolve(source)
       if (!existsSync(path)) {
-        if (fileUrl || source.toLowerCase().endsWith('.json')) throw new Error(`预置配置文件不存在：${path}`)
+        if (fileUrl || source.toLowerCase().endsWith('.json')) throw new Error(`ملف التكوين المحدد مسبقًا غير موجود: ${path}`)
         parseDefaultApiUrl(source)
         return source
       }
@@ -34,7 +34,7 @@ export async function embedDefaultConfig(value: string) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   embedDefaultConfig(process.env.DEFAULT_API_URL ?? '').then((value) => process.stdout.write(value)).catch((err) => {
-    console.error('部署配置加载失败：', err.message)
+    console.error('فشل تحميل تكوين النشر:', err.message)
     process.exitCode = 1
   })
 }

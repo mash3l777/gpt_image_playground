@@ -100,7 +100,7 @@ export function getCustomRequestCapabilities(
     urlSlots,
     inputUrlError(urls: ReadonlyArray<string | null | undefined>, count = urls.length) {
       const missing = [...urlSlots].filter((idx) => idx < count && !urls[idx]).length
-      if (missing) return `当前服务商只接受链接参考图，有 ${missing} 张参考图不是通过链接添加的。请在输入框的「+ → 添加链接」中添加，或移除这些参考图后重试。`
+      if (missing) return `حاليًا، يقبل مزود الخدمة فقط الصور المرجعية المرتبطة، وهناك صور مرجعية ${missing} لم تتم إضافتها من خلال الروابط. الرجاء إضافتها في "+ → إضافة رابط" في مربع الإدخال، أو قم بإزالة هذه الصور المرجعية وحاول مرة أخرى.`
     },
     imageSize: model.imageSize,
   }

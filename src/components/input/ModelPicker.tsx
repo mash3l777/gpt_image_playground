@@ -118,7 +118,7 @@ export default function ModelPicker({ value, groups, activeProfileId, canSwitchP
             setOpen((current) => !current)
           }}
           aria-expanded={open}
-          aria-label={`模型 ${value}`}
+          aria-label={`النموذج ${value}`}
           className={`flex w-full items-center gap-1 min-w-0 ${CHIP_BASE_CLASS} ${CHIP_IDLE_CLASS} ${open ? '!bg-fill-hover' : ''}`}
         >
           <span className="min-w-0 truncate">{value}</span>
@@ -142,7 +142,7 @@ export default function ModelPicker({ value, groups, activeProfileId, canSwitchP
             <div className="flex-shrink-0 border-b border-line px-3 py-2">
               <div className="flex items-center gap-2">
                 <SearchIcon className="h-4 w-4 flex-shrink-0 text-fg-faint" />
-                <input
+                <input dir="auto"
                   ref={inputRef}
                   value={query}
                   onChange={(event) => {
@@ -150,14 +150,14 @@ export default function ModelPicker({ value, groups, activeProfileId, canSwitchP
                     longPress.cancel()
                     setQuery(event.target.value)
                   }}
-                  placeholder="搜索模型"
+                  placeholder="ابحث عن نموذج"
                   className="min-w-0 flex-1 bg-transparent text-xs text-fg-body outline-none placeholder:text-fg-faint"
                 />
               </div>
             </div>
             <div className={`${DROPDOWN_SCROLL_CLASS} flex-1 rounded-none`}>
               {visibleGroups.length === 0 && (
-                <div className="px-3 py-6 text-center text-xs text-fg-faint">没有匹配的模型</div>
+                <div className="px-3 py-6 text-center text-xs text-fg-faint">لا يوجد نموذج مطابق</div>
               )}
               {visibleGroups.map((group) => (
                 <div key={group.profileId}>
@@ -184,7 +184,7 @@ export default function ModelPicker({ value, groups, activeProfileId, canSwitchP
                         }}
                         onMouseEnter={() => setHoveredModel(key)}
                         onMouseLeave={() => setHoveredModel(null)}
-                        className={`relative flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors ${
+                        className={`relative flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-xs transition-colors ${
                           disabled
                             ? 'cursor-not-allowed opacity-50 text-fg-muted'
                             : unsupportedReason
@@ -216,10 +216,10 @@ export default function ModelPicker({ value, groups, activeProfileId, canSwitchP
                   setOpen(false)
                   onOpenSettings()
                 }}
-                className="flex w-full items-center gap-1.5 border-t border-line px-3 py-2 text-left text-[11px] text-fg-muted transition-colors hover:bg-fill"
+                className="flex w-full items-center gap-1.5 border-t border-line px-3 py-2 text-start text-[11px] text-fg-muted transition-colors hover:bg-fill"
               >
                 <SettingsIcon className="h-3.5 w-3.5 flex-shrink-0" />
-                在设置中把其他配置加入此列表
+                أضف تكوينات أخرى إلى هذه القائمة في الإعدادات
               </button>
             )}
           </div>

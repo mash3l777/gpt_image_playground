@@ -71,10 +71,10 @@ describe('图片结果参数', () => {
     vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { clipboard: { writeText } }))
     try {
       const { card } = await renderImages({ outputImages: [], remoteOutputs: [{ requestIndex: 0, url }] })
-      expect(card.textContent).toContain('已生成，图片未下载')
+      expect(card.textContent).toContain('تم إنشاؤها، لم يتم تنزيل الصورة')
       const detail = el.querySelector('[data-testid="detail"]')!
-      expect(detail.textContent).toContain('图片已生成，未能下载')
-      const copy = Array.from(detail.querySelectorAll('button')).find((button) => button.textContent === '复制图片链接')!
+      expect(detail.textContent).toContain('تم إنشاء الصورة ولكن فشل تنزيلها')
+      const copy = Array.from(detail.querySelectorAll('button')).find((button) => button.textContent === 'انسخ رابط الصورة')!
       await act(async () => copy.click())
       expect(writeText).toHaveBeenCalledWith(url)
     } finally {
@@ -83,36 +83,36 @@ describe('图片结果参数', () => {
   })
 
   it('已下载和未下载的图片混合时居中提示，真正的生成失败显示部分失败', async () => {
-    const remoteOutputs = [{ requestIndex: 1, url: 'https://images.example.com/result.png', downloadError: '图片 URL 下载失败：HTTP 404' }]
+    const remoteOutputs = [{ requestIndex: 1, url: 'https://images.example.com/result.png', downloadError: 'فشل تنزيل الصورة URL: HTTP 404' }]
     const { card } = await renderImages({ remoteOutputs })
-    expect(card.textContent).toContain('已生成，部分图片未下载')
+    expect(card.textContent).toContain('تم إنشاؤها، ولم يتم تنزيل بعض الصور')
     const next = el.querySelector<HTMLButtonElement>('[data-testid="detail"] button.absolute.right-2')!
     await act(async () => next.click())
     expect(el.querySelector('[data-testid="detail"]')?.textContent).toContain('HTTP 404')
-    const partial = await renderImages({ outputImages: [], remoteOutputs, outputErrors: [{ requestIndex: 0, error: '生成失败' }] })
-    expect(partial.card.textContent).toContain('部分失败')
+    const partial = await renderImages({ outputImages: [], remoteOutputs, outputErrors: [{ requestIndex: 0, error: 'تعذّر توليد الصورة' }] })
+    expect(partial.card.textContent).toContain('فشل جزئي')
   })
 
   it.each([undefined, '2k', '1024x1024'])('卡片和详情均使用实测尺寸，忽略接口 size=%s', async (size) => {
     const params = { size, aspect_ratio: '16:9', resolution: '1K' }
     const result = await renderImages({ actualParams: params, actualParamsByImage: { 'image-a': params } })
     expect(result.card.textContent).toContain('2496×1664')
-    expect(result.card.textContent).toContain('比例3:2')
-    expect(result.card.textContent).toContain('分辨率2K')
-    expect(result.detail.textContent).toContain('比例16:9|3:2')
-    expect(result.detail.textContent).toContain('分辨率1K|2K')
+    expect(result.card.textContent).toContain('النسبة3:2')
+    expect(result.card.textContent).toContain('الدقة2K')
+    expect(result.detail.textContent).toContain('النسبة16:9|3:2')
+    expect(result.detail.textContent).toContain('الدقة1K|2K')
     expect(result.task.params).toMatchObject({ aspect_ratio: '16:9', resolution: '1K' })
     const badge = Array.from(result.card.querySelectorAll('[role="button"]')).find((item) => item.textContent === '2K')!
     expect(badge.className).toContain('bg-tint-yellow-strong')
     await act(async () => badge.dispatchEvent(new MouseEvent('click', { bubbles: true })))
-    expect(result.card.querySelector('[role="tooltip"]')?.textContent).toBe('图片实际值')
+    expect(result.card.querySelector('[role="tooltip"]')?.textContent).toBe('الصورة القيمة الفعلية')
   })
 
   it('自动比例保留卡片省略和详情灰色对比', async () => {
     const result = await renderImages({ params: { ...DEFAULT_PARAMS, aspect_ratio: 'auto', resolution: '2K' } })
-    expect(result.card.textContent).not.toContain('比例')
-    expect(result.detail.textContent).toContain('比例auto|3:2')
-    expect(result.detail.textContent).toContain('分辨率2K')
+    expect(result.card.textContent).not.toContain('النسبة')
+    expect(result.detail.textContent).toContain('النسبةauto|3:2')
+    expect(result.detail.textContent).toContain('الدقة2K')
     expect(result.detail.textContent).not.toContain('2K|2K')
     const badge = Array.from(result.detail.querySelectorAll('[role="button"]')).find((item) => item.textContent === '3:2')!
     expect(badge.className).not.toContain('bg-tint-yellow-strong')
@@ -125,10 +125,10 @@ describe('图片结果参数', () => {
     { apiProvider: 'fal', apiModel: 'fal-ai/nano-banana-2' },
   ])('不同模型和接口都按图片像素推算：$apiProvider / $apiModel', async (source) => {
     const result = await renderImages({ ...source, actualParams: { size: '4k', aspect_ratio: '1:1', resolution: '4K' } })
-    expect(result.card.textContent).toContain('比例3:2')
-    expect(result.card.textContent).toContain('分辨率2K')
-    expect(result.detail.textContent).toContain('比例16:9|3:2')
-    expect(result.detail.textContent).toContain('分辨率1K|2K')
+    expect(result.card.textContent).toContain('النسبة3:2')
+    expect(result.card.textContent).toContain('الدقة2K')
+    expect(result.detail.textContent).toContain('النسبة16:9|3:2')
+    expect(result.detail.textContent).toContain('الدقة1K|2K')
   })
 
   it('OpenAI 的尺寸按实测像素对比，其他参数继续使用接口响应', async () => {
@@ -137,12 +137,12 @@ describe('图片结果参数', () => {
       params: { ...DEFAULT_PARAMS, size: '1024x1024', quality: 'low' },
       actualParams: { size: '1024x1024', quality: 'high' },
     })
-    expect(result.card.textContent).toContain('尺寸2496x1664')
-    expect(result.detail.textContent).toContain('尺寸1024x1024|2496x1664')
-    expect(result.detail.textContent).toContain('质量low|high')
+    expect(result.card.textContent).toContain('الأبعاد2496x1664')
+    expect(result.detail.textContent).toContain('الأبعاد1024x1024|2496x1664')
+    expect(result.detail.textContent).toContain('الجودةlow|high')
     const badge = Array.from(result.detail.querySelectorAll('[role="button"]')).find((item) => item.textContent === 'high')!
     await act(async () => badge.dispatchEvent(new MouseEvent('click', { bubbles: true })))
-    expect(result.detail.querySelector('[role="tooltip"]')?.textContent).toBe('API 实际响应值')
+    expect(result.detail.querySelector('[role="tooltip"]')?.textContent).toBe('API قيمة الاستجابة الفعلية')
   })
 
   it('切换结果图时详情按当前图片计算，卡片仍对应封面图', async () => {
@@ -153,10 +153,10 @@ describe('图片结果参数', () => {
     expect(img).toBeTruthy()
     Object.defineProperties(img, { naturalWidth: { value: 1024 }, naturalHeight: { value: 1024 } })
     await act(async () => img.dispatchEvent(new Event('load')))
-    expect(result.detail.textContent).toContain('比例16:9|1:1')
-    expect(result.detail.textContent).toContain('分辨率1K')
+    expect(result.detail.textContent).toContain('النسبة16:9|1:1')
+    expect(result.detail.textContent).toContain('الدقة1K')
     expect(result.detail.textContent).not.toContain('1K|2K')
-    expect(result.card.textContent).toContain('分辨率2K')
+    expect(result.card.textContent).toContain('الدقة2K')
   })
 
   it.each(['1K', '2K'])('Seedream 档位请求只比较分辨率，不将像素尺寸误标黄：%s', async (resolution) => {
@@ -165,11 +165,11 @@ describe('图片结果参数', () => {
     const params = normalizeParamsForSettings({ ...DEFAULT_PARAMS, aspect_ratio: 'auto', resolution }, settings)
     expect(params.size).toBe(resolution)
     const result = await renderImages({ params, apiModel: profile.model, actualParams: { size: resolution } })
-    expect(result.card.textContent).toContain('尺寸2496x1664')
-    expect(result.card.textContent).toContain('分辨率2K')
+    expect(result.card.textContent).toContain('الأبعاد2496x1664')
+    expect(result.card.textContent).toContain('الدقة2K')
     const highlighted = Array.from(result.card.querySelectorAll('.bg-tint-yellow-strong')).map((item) => item.textContent)
     expect(highlighted).toEqual(resolution === '1K' ? ['2K'] : [])
-    expect(result.detail.textContent).toContain(resolution === '1K' ? '分辨率1K|2K' : '分辨率2K')
+    expect(result.detail.textContent).toContain(resolution === '1K' ? 'الدقة1K|2K' : 'الدقة2K')
   })
 
   it('Seedream 自定义像素尺寸不一致时仍标黄', async () => {
@@ -178,7 +178,7 @@ describe('图片结果参数', () => {
     const params = normalizeParamsForSettings({ ...DEFAULT_PARAMS, aspect_ratio: 'custom', size: '1024x1024' }, settings)
     const result = await renderImages({ params, apiModel: profile.model })
     expect(result.card.querySelector('.bg-tint-yellow-strong')?.textContent).toBe('2496x1664')
-    expect(result.detail.textContent).toContain('尺寸1024x1024|2496x1664')
-    expect(result.detail.textContent).not.toContain('分辨率')
+    expect(result.detail.textContent).toContain('الأبعاد1024x1024|2496x1664')
+    expect(result.detail.textContent).not.toContain('الدقة')
   })
 })

@@ -67,12 +67,12 @@ fn bundled_skill(app: &AppHandle) -> Result<PathBuf, String> {
     if cfg!(debug_assertions) {
         let repo = Path::new(env!("CARGO_MANIFEST_DIR"))
             .parent()
-            .expect("src-tauri 在仓库根目录下");
+            .expect("src-tauri موجود في الدليل الجذر للمستودع");
         return Ok(repo.join("skills").join(NAME));
     }
     let res = app.path().resource_dir().map_err(|err| {
-        log::warn!("无法取得资源目录：{err}");
-        "找不到 Skill 所在的目录，请重新安装 GPT Image Playground".to_string()
+        log::warn!("غير قادر على الحصول على دليل الموارد: {err}");
+        "لا يمكن العثور على الدليل الذي يوجد به Skill، يرجى إعادة تثبيت GPT Image Playground".to_string()
     })?;
     Ok(res.join("skills").join(NAME))
 }
@@ -146,11 +146,11 @@ fn retry<T>(mut op: impl FnMut() -> io::Result<T>) -> io::Result<T> {
 fn swap_dirs(dst: &Path) -> io::Result<(PathBuf, PathBuf)> {
     let skills = fs::canonicalize(
         dst.parent()
-            .ok_or_else(|| io::Error::other("Skill 目录没有上级文件夹"))?,
+            .ok_or_else(|| io::Error::other("لا يحتوي دليل Skill على مجلد متميز"))?,
     )?;
     let base = skills
         .parent()
-        .ok_or_else(|| io::Error::other("skills 目录没有上级文件夹"))?;
+        .ok_or_else(|| io::Error::other("لا يحتوي دليل skills على مجلد متميز"))?;
     Ok((
         base.join(format!(".{NAME}-skill-new")),
         base.join(format!(".{NAME}-skill-old")),
@@ -188,7 +188,7 @@ fn replace_dir(src: &Path, dst: &Path) -> io::Result<()> {
     }
     if old.exists() {
         if let Err(err) = retry(|| fs::remove_dir_all(&old)) {
-            log::warn!("无法删除旧版 Skill {}：{err}", old.display());
+            log::warn!("غير قادر على حذف الإصدار القديم Skill {}: {err}", old.display());
         }
     }
     Ok(())
@@ -226,7 +226,7 @@ fn dir_state(src: &Path, dst: &Path) -> State {
         Ok(true) => State::Added,
         Ok(false) => State::Outdated,
         Err(err) => {
-            log::warn!("无法比较 Skill {}：{err}", dst.display());
+            log::warn!("لا يمكن مقارنة Skill {}: {err}", dst.display());
             State::Outdated
         }
     }
@@ -234,14 +234,14 @@ fn dir_state(src: &Path, dst: &Path) -> State {
 
 fn edit_skill(target: SkillTarget, src: &Path, install: bool) -> Result<(), String> {
     let _guard = EDIT_LOCK.lock().unwrap_or_else(|err| err.into_inner());
-    let dst = skill_path(target).ok_or("找不到用户文件夹，请手动复制 Skill")?;
+    let dst = skill_path(target).ok_or("لم يتم العثور على مجلد المستخدم، يرجى نسخ Skill يدويًا")?;
     if dst.exists() && !is_ours(&dst) {
         return Err(format!(
-            "这个位置已有另一个名为 {NAME} 的 Skill，请先手动处理"
+            "يوجد بالفعل Skill آخر يسمى {NAME} في هذا الموقع. يرجى التعامل معها يدويًا أولاً."
         ));
     }
     let result = if install {
-        fs::create_dir_all(dst.parent().expect("skill_path 带有上级目录"))
+        fs::create_dir_all(dst.parent().expect("skill_path يأتي مع الدليل المتميز"))
             .and_then(|_| replace_dir(src, &dst))
     } else {
         // 替换中断留下的备份也一并删除，否则状态仍会显示需要更新；skills 文件夹不存在时没有备份
@@ -255,14 +255,14 @@ fn edit_skill(target: SkillTarget, src: &Path, install: bool) -> Result<(), Stri
     };
     result.map_err(|err| {
         log::warn!(
-            "无法{} Skill {}：{err}",
-            if install { "安装" } else { "移除" },
+            "غير قادر على {} Skill {}: {err}",
+            if install { "التثبيت" } else { "إزالة" },
             dst.display()
         );
         if install {
-            "无法安装 Skill，请稍后重试，或打开 Skill 文件夹手动复制".to_string()
+            "غير قادر على تثبيت Skill، يرجى المحاولة مرة أخرى لاحقًا، أو افتح المجلد Skill وانسخه يدويًا".to_string()
         } else {
-            "无法移除 Skill，请稍后重试".to_string()
+            "غير قادر على إزالة Skill، يرجى المحاولة مرة أخرى لاحقًا".to_string()
         }
     })
 }
@@ -284,7 +284,7 @@ async fn run(
         })
     })
     .await
-    .map_err(|err| format!("读取 Skill 的安装状态时出错：{err}"))?
+    .map_err(|err| format!("خطأ في قراءة حالة تثبيت Skill: {err}"))?
 }
 
 #[tauri::command]
@@ -307,10 +307,10 @@ pub async fn skill_open_dir(app: AppHandle) -> Result<(), String> {
     let dir = bundled_skill(&app)?;
     tauri::async_runtime::spawn_blocking(move || tauri_plugin_opener::open_path(&dir, None::<&str>))
         .await
-        .map_err(|err| format!("打开 Skill 文件夹时出错：{err}"))?
+        .map_err(|err| format!("خطأ في فتح المجلد Skill: {err}"))?
         .map_err(|err| {
-            log::warn!("无法打开 Skill 文件夹：{err}");
-            "无法打开 Skill 所在的文件夹，请重新安装 GPT Image Playground".to_string()
+            log::warn!("غير قادر على فتح مجلد Skill: {err}");
+            "غير قادر على فتح المجلد الذي يوجد به Skill، يرجى إعادة تثبيت GPT Image Playground".to_string()
         })
 }
 

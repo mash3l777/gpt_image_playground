@@ -442,7 +442,7 @@ describe('agent conversation persistence', () => {
       await release.promise
       return apply(...args)
     })
-    useStore.getState().renameAgentConversation(active.id, '最新标题')
+    useStore.getState().renameAgentConversation(active.id, 'الأحدثالعنوان')
     await started.promise
     const clearing = clearData({ clearTasks: true, clearConfig: false })
     try {
@@ -565,7 +565,7 @@ describe('agent conversation persistence', () => {
     await initStore()
 
     const state = useStore.getState()
-    const expectedPrompt = `保留 ${getSelectedImageMentionLabel(0)}，缺失 @已移除图片`
+    const expectedPrompt = `保留 ${getSelectedImageMentionLabel(0)}，缺失 @صورة-محذوفة`
     expect(state.agentInputDrafts[conversation.id]).toMatchObject({
       prompt: expectedPrompt,
       inputImages: [imageB],
@@ -614,7 +614,7 @@ describe('agent conversation persistence', () => {
     await initStore()
 
     const state = useStore.getState()
-    const expectedPrompt = `保留 ${getSelectedImageMentionLabel(0)}，缺失 @已移除图片`
+    const expectedPrompt = `保留 ${getSelectedImageMentionLabel(0)}，缺失 @صورة-محذوفة`
     expect(state.galleryInputDraft).toMatchObject({
       prompt: expectedPrompt,
       inputImages: [imageB],
@@ -641,8 +641,8 @@ describe('data import', () => {
   it('restores favorite collections and default collection when importing task data', async () => {
     await clearTasks()
     const importedCollections = [
-      { id: 'imported-collection-a', name: '导入收藏夹 A', createdAt: 1, updatedAt: 1 },
-      { id: 'imported-collection-b', name: '导入收藏夹 B', createdAt: 2, updatedAt: 2 },
+      { id: 'imported-collection-a', name: 'يستوردمجموعات المفضلة A', createdAt: 1, updatedAt: 1 },
+      { id: 'imported-collection-b', name: 'يستوردمجموعات المفضلة B', createdAt: 2, updatedAt: 2 },
     ]
     const importedTask = task({
       id: 'imported-favorite-task',
@@ -685,7 +685,7 @@ describe('data import', () => {
 
     expect(await importing).toBe(false)
     expect(await getAllTasks()).toEqual([])
-    expect(useStore.getState().showToast).toHaveBeenCalledWith('已取消导入', 'info')
+    expect(useStore.getState().showToast).toHaveBeenCalledWith('تم إلغاء الاستيراد', 'info')
     expect(useDataProgress.getState().progress).toBeNull()
   })
 
@@ -811,7 +811,7 @@ describe('data import', () => {
     useStore.getState().setActiveAgentRoundId(before.id, 'b')
     expect(useStore.getState().prompt).toBe('B 的追问')
     await editAgentRoundMessage(before.id, rounds[1], 'b')
-    useStore.getState().setPrompt('编辑 B')
+    useStore.getState().setPrompt('تحرير B')
     expect(await load([rounds[0]])).toBe(true)
     expect(useStore.getState()).toMatchObject({ agentEditingRoundId: null, prompt: 'A 的追问' })
     expect(useStore.getState().agentInputDrafts[agentDraftKey(before.id, 'edit', 'b')]).toBeUndefined()
@@ -1122,8 +1122,8 @@ describe('data import', () => {
     expect(await importData(file, { importTasks: true, importConfig })).toBe(!importConfig)
     if (importConfig) {
       expect(useStore.getState().setConfirmDialog).toHaveBeenCalledExactlyOnceWith({
-        title: '备份导入失败', icon: 'error', confirmText: '我知道了', showCancel: false,
-        message: '自定义服务商的 id「google」与内置服务商冲突，请修改自定义服务商 ID 及其引用，或直接使用对应的内置服务商。\n\n取消勾选「导入配置」后，仍可单独导入任务和图片。',
+        title: 'فشل استيراد النسخة الاحتياطية', icon: 'error', confirmText: 'حسنًا', showCancel: false,
+        message: 'معرّف المزوّد «google» يتعارض مع مزوّد مدمج. عدّل معرّف المزوّد المخصّص والمراجع إليه أو استخدم المزوّد المدمج مباشرة.\n\nبعد إلغاء تحديد "استيراد التكوين"، لا يزال من الممكن استيراد المهام والصور بشكل منفصل.',
       })
       expect(useStore.getState().showToast).not.toHaveBeenCalled()
     } else {
@@ -1155,8 +1155,8 @@ describe('data import', () => {
 
       expect(await importData(file)).toBe(false)
       expect(useStore.getState().confirmDialog).toMatchObject({
-        title: '备份导入失败',
-        message: '备份中的配置「备份配置」与当前预置配置目标不一致。\n\n取消勾选「导入配置」后，仍可单独导入任务和图片。',
+        title: 'فشل استيراد النسخة الاحتياطية',
+        message: 'التكوين في النسخ الاحتياطي "备份配置" غير متوافق مع هدف التكوين الحالي المحدد مسبقًا.\n\nبعد إلغاء تحديد "استيراد التكوين"، لا يزال من الممكن استيراد المهام والصور بشكل منفصل.',
       })
       expect(await getAllTasks()).toEqual([])
       expect(await getImage('backup-image')).toBeUndefined()
@@ -1218,7 +1218,7 @@ describe('data import', () => {
     const imported = await importData([part1], { importConfig: false, importTasks: true })
 
     expect(imported).toBe(false)
-    expect(useStore.getState().showToast).toHaveBeenCalledExactlyOnceWith('分卷不全，请一次选择全部 2 个 ZIP', 'error')
+    expect(useStore.getState().showToast).toHaveBeenCalledExactlyOnceWith('المجلدات غير المكتملة، يرجى تحديد جميع 2 وZIP في وقت واحد', 'error')
     expect(useStore.getState().setConfirmDialog).not.toHaveBeenCalled()
     expect((await getAllTasks()).some((item) => item.id === 'incomplete-task')).toBe(false)
   })
@@ -1242,7 +1242,7 @@ describe('data import', () => {
     const imported = await importData([part1, part2], { importConfig: false, importTasks: true })
 
     expect(imported).toBe(false)
-    expect(useStore.getState().setConfirmDialog).toHaveBeenCalledWith(expect.objectContaining({ message: 'ZIP 中缺少 images/missing.png。' }))
+    expect(useStore.getState().setConfirmDialog).toHaveBeenCalledWith(expect.objectContaining({ message: 'images/missing.png مفقود من ZIP.' }))
     expect(await getImage('preflight-image-a')).toBeUndefined()
   })
 

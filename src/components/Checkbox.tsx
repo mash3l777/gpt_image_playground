@@ -16,7 +16,7 @@ export function Checkbox({ checked, onChange, label, tone = 'primary', className
   return (
     <label className={`flex items-center gap-2.5 ${cursorClass} group ${className || ''}`}>
       <div className="relative flex items-center justify-center">
-        <input
+        <input dir="auto"
           type="checkbox"
           checked={checked}
           onChange={(e) => onChange(e.target.checked)}

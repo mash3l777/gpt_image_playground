@@ -20,7 +20,7 @@ export default function ModelIdInput(props: Props) {
   return (
     <div className="relative">
       {expanded ? (
-        <textarea
+        <textarea dir="auto"
           {...inputProps}
           rows={5}
           className={`${className} min-h-[80px] max-h-[60vh] resize-y custom-scrollbar ios-rounded-scroll-fix`}
@@ -31,7 +31,7 @@ export default function ModelIdInput(props: Props) {
           }}
         />
       ) : (
-        <input
+        <input dir="auto"
           {...inputProps}
           type="text"
           className={className}
@@ -40,7 +40,7 @@ export default function ModelIdInput(props: Props) {
         />
       )}
       <TooltipButton
-        tooltip={expanded ? '恢复输入框' : '展开输入框'}
+        tooltip={expanded ? 'استعادة مربع الإدخال' : 'قم بتوسيع مربع الإدخال'}
         wrapperClassName="absolute right-2 top-2"
         className="flex items-center justify-center rounded-md p-1 text-fg-faint transition-colors hover:bg-fill hover:text-fg-secondary focus:outline-none"
         onClick={() => setExpanded((value) => !value)}

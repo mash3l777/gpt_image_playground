@@ -191,7 +191,7 @@ describe('exportZip', () => {
       outputImages: [],
       rawResponsePayload: 'x'.repeat(600_000),
       status: 'error',
-      error: '失败',
+      error: 'فشل',
       createdAt: 1700000000000 + index,
       finishedAt: 1700000000001 + index,
       elapsed: 1,

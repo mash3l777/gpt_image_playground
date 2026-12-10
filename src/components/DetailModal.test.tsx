@@ -45,42 +45,42 @@ describe('任务详情参数', () => {
     renderTask({ status: 'error', error: 'example failure', ...receipt })
     const card = renderToStaticMarkup(<TaskCard task={useStore.getState().tasks[0]} onReuse={vi.fn()} onEditOutputs={vi.fn()} onDelete={vi.fn()} onClick={vi.fn()} />)
     for (const html of [card, renderToStaticMarkup(<DetailModal />)]) {
-      expect(html).toContain('重连中')
+      expect(html).toContain('إعادة الاتصال')
       expect(html).not.toContain('example failure')
-      expect(html).not.toContain('aria-label="重试任务"')
+      expect(html).not.toContain('aria-label="أعد محاولة المهمة"')
     }
   })
 
   it.each([
     { outputImages: ['a', 'b'], visible: true },
-    { outputImages: ['a'], outputErrors: [{ requestIndex: 0, error: '没有返回图片' }], visible: true },
-    { outputImages: [], outputErrors: [{ requestIndex: 0, error: '失败' }, { requestIndex: 1, error: '失败' }], visible: true },
+    { outputImages: ['a'], outputErrors: [{ requestIndex: 0, error: 'لم يتم إرجاع أي صور' }], visible: true },
+    { outputImages: [], outputErrors: [{ requestIndex: 0, error: 'فشل' }, { requestIndex: 1, error: 'فشل' }], visible: true },
     { outputImages: ['a'], visible: false },
-    { outputImages: [], outputErrors: [{ requestIndex: 0, error: '失败' }], visible: false },
+    { outputImages: [], outputErrors: [{ requestIndex: 0, error: 'فشل' }], visible: false },
     { outputImages: ['a', 'b'], status: 'running' as const, visible: false },
   ])('按剩余结果显示删除按钮：%j', ({ visible, ...overrides }) => {
     renderTask(overrides)
     const html = renderToStaticMarkup(<DetailModal />)
-    expect(html.includes('aria-label="删除结果"')).toBe(visible)
+    expect(html.includes('aria-label="حذف النتائج"')).toBe(visible)
     if (visible && overrides.outputImages.length > 1) {
-      expect(html.indexOf('aria-label="删除结果"')).toBeLessThan(html.indexOf('aria-label="下载图片"'))
+      expect(html.indexOf('aria-label="حذف النتائج"')).toBeLessThan(html.indexOf('aria-label="تحميل الصور"'))
     }
   })
 
   it('显示任务保存的附加提示词，关闭当前开关不影响旧任务', () => {
     useStore.setState({ settings: { ...useStore.getState().settings, imagePromptHints: false } })
-    renderTask({ promptHints: { prefix: '生成图像：', suffix: '请使用 google:search 搜索相关信息。' } })
+    renderTask({ promptHints: { prefix: 'إنشاء الصورة:', suffix: 'الرجاء استخدام google:search للبحث عن المعلومات ذات الصلة.' } })
     const html = renderToStaticMarkup(<DetailModal />)
     expect(html).not.toContain('附加提示词')
-    expect(html).toContain('生成图像：\nexample\n请使用 google:search 搜索相关信息。')
+    expect(html).toContain('إنشاء الصورة:\nexample\nالرجاء استخدام google:search للبحث عن المعلومات ذات الصلة.')
     renderTask({})
-    expect(renderToStaticMarkup(<DetailModal />)).not.toContain('生成图像：')
+    expect(renderToStaticMarkup(<DetailModal />)).not.toContain('إنشاء الصورة:')
   })
 
-  it.each(['example', '生成图像：\nexample\n请使用 google:search 搜索相关信息。'])('附加提示词不导致原文被标记为 API 改写：%s', (revisedPrompt) => {
+  it.each(['example', 'إنشاء الصورة:\nexample\nالرجاء استخدام google:search للبحث عن المعلومات ذات الصلة.'])('附加提示词不导致原文被标记为 API 改写：%s', (revisedPrompt) => {
     renderTask({
       sourceMode: 'agent', apiProvider: 'google', apiModel: 'gemini-nano-banana-2.1',
-      promptHints: { prefix: '生成图像：', suffix: '请使用 google:search 搜索相关信息。' },
+      promptHints: { prefix: 'إنشاء الصورة:', suffix: 'الرجاء استخدام google:search للبحث عن المعلومات ذات الصلة.' },
       outputImages: ['example-image'], revisedPromptByImage: { 'example-image': revisedPrompt },
     })
     const html = renderToStaticMarkup(<DetailModal />)
@@ -92,17 +92,17 @@ describe('任务详情参数', () => {
       apiProvider, apiModel: 'gemini-3.1-flash-image',
       params: { ...DEFAULT_PARAMS, aspect_ratio: '16:9', resolution: '2K', thinking_level: 'high', google_search: true, image_search: true, quality: 'high', complexity: 'high', output_format: 'webp' },
     })
-    for (const label of ['比例', '16:9', '分辨率', '2K', '思考等级', 'Google Search', 'Image Search', '数量', '透明背景false']) expect(text).toContain(label)
-    for (const label of ['尺寸', '质量', '复杂度', '格式', '压缩率', '审核']) expect(text).not.toContain(label)
+    for (const label of ['النسبة', '16:9', 'الدقة', '2K', 'مستوى التفكير', 'Google Search', 'Image Search', 'العدد', 'خلفية شفافةfalse']) expect(text).toContain(label)
+    for (const label of ['الأبعاد', 'الجودة', 'درجة التعقيد', 'الصيغة', 'معدل الضغط', 'مراجعة المحتوى']) expect(text).not.toContain(label)
   })
 
   it.each(['xai', 'openai', 'custom-example'])('Grok 只在模型支持时显示质量：%s', (apiProvider) => {
     const params = { ...DEFAULT_PARAMS, aspect_ratio: '3:2', resolution: '2K', google_search: true, thinking_level: 'high' as const }
     for (const apiModel of ['grok-imagine-image', 'grok-imagine-image-2.0']) {
       const text = renderTask({ apiProvider, apiModel, params })
-      expect(text.includes('质量')).toBe(apiModel === 'grok-imagine-image-2.0')
-      for (const label of ['比例', '分辨率', '数量', '透明背景false']) expect(text).toContain(label)
-      for (const label of ['搜索', '思考等级', '格式', '审核']) expect(text).not.toContain(label)
+      expect(text.includes('الجودة')).toBe(apiModel === 'grok-imagine-image-2.0')
+      for (const label of ['النسبة', 'الدقة', 'العدد', 'خلفية شفافةfalse']) expect(text).toContain(label)
+      for (const label of ['بحث', 'مستوى التفكير', 'الصيغة', 'مراجعة المحتوى']) expect(text).not.toContain(label)
     }
   })
 
@@ -124,11 +124,11 @@ describe('任务详情参数', () => {
     await callImageApi({ settings, prompt: 'example', prepared, params, inputImageDataUrls: ['data:image/png;base64,YQ=='] })
     const body = JSON.parse(String(fetch.mock.calls[0][1]?.body))
     const text = renderTask({ apiProvider: profile.provider, apiModel: profile.model, params: prepared.params, paramSupport: prepared.output.paramSupport })
-    expect(text.includes('帧数')).toBe(frames)
-    expect(text.includes('每帧时长')).toBe(duration)
+    expect(text.includes('عدد الإطارات')).toBe(frames)
+    expect(text.includes('مدة كل إطار')).toBe(duration)
     expect(body.frames).toBe(frames ? 12 : undefined)
     expect(body.duration).toBe(duration ? 300 : undefined)
-    for (const label of ['质量', '审核', '尺寸']) expect(text).not.toContain(label)
+    for (const label of ['الجودة', 'مراجعة المحتوى', 'الأبعاد']) expect(text).not.toContain(label)
   })
 
   it('未映射的压缩率不显示，Codex 接口返回的实际质量单独展示', () => {
@@ -137,17 +137,17 @@ describe('任务详情参数', () => {
       { id: profile.provider, name: 'Example', submit: { path: 'image', body: { format: '$params.output_format' } } },
     ] })
     const webp = prepareImageRequest(config, profile, { ...DEFAULT_PARAMS, output_format: 'webp' }, 0)
-    expect(renderTask({ apiProvider: profile.provider, params: webp.params, paramSupport: webp.output.paramSupport })).not.toContain('压缩率')
+    expect(renderTask({ apiProvider: profile.provider, params: webp.params, paramSupport: webp.output.paramSupport })).not.toContain('معدل الضغط')
     const codex = prepareImageRequest(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ codexCli: true }), DEFAULT_PARAMS, 0)
     const result = renderTask({ apiProvider: 'openai', params: codex.params, paramSupport: codex.output.paramSupport, actualParams: { quality: 'high' } })
-    expect(result).toContain('质量high')
-    expect(result).not.toContain('审核')
+    expect(result).toContain('الجودةhigh')
+    expect(result).not.toContain('مراجعة المحتوى')
   })
 
   it.each(['gemini-3.1-flash-image', 'grok-imagine-image-2.0'])('即使接口返回格式也不显示格式参数，保留透明背景处理状态：%s', (apiModel) => {
     const text = renderTask({ apiProvider: 'openai', apiModel, actualParams: { output_format: 'jpeg' }, transparentOutput: true })
-    expect(text).not.toContain('格式')
-    expect(text).toContain('透明背景true')
+    expect(text).not.toContain('الصيغة')
+    expect(text).toContain('خلفية شفافةtrue')
   })
 
   it('显示 Gemini 默认参数，未启用搜索时隐藏搜索项', () => {
@@ -156,8 +156,8 @@ describe('任务详情参数', () => {
       params: { ...DEFAULT_PARAMS, aspect_ratio: 'auto', resolution: '1K' },
       paramSupport: { thinking: true, complexity: false },
     })
-    for (const value of ['比例auto', '分辨率1K', '思考等级auto', '透明背景false']) expect(text).toContain(value)
-    expect(text).not.toContain('搜索')
+    for (const value of ['النسبةauto', 'الدقة1K', 'مستوى التفكيرauto', 'خلفية شفافةfalse']) expect(text).toContain(value)
+    expect(text).not.toContain('بحث')
   })
 
   it('只显示请求配置支持的搜索和思考参数', () => {
@@ -168,7 +168,7 @@ describe('任务详情参数', () => {
     })
     expect(text).toContain('Google Search')
     expect(text).not.toContain('Image Search')
-    expect(text).not.toContain('思考等级')
+    expect(text).not.toContain('مستوى التفكير')
   })
 
   it.each([true, false])('GPT 根据请求能力展示默认复杂度：%s', (complexity) => {
@@ -176,20 +176,20 @@ describe('任务详情参数', () => {
       apiProvider: 'openai', apiMode: 'responses', apiModel: 'example-text-model',
       paramSupport: { thinking: false, complexity },
     })
-    expect(text.includes('复杂度auto')).toBe(complexity)
+    expect(text.includes('درجة التعقيدauto')).toBe(complexity)
   })
 
   it.each([false, true])('显示旧任务的背景开关：%s', (transparent_output) => {
     const text = renderTask({ apiProvider: 'openai', params: { ...DEFAULT_PARAMS, background: undefined, transparent_output } })
-    expect(text).toContain(transparent_output ? '背景透明' : '背景自动')
+    expect(text).toContain(transparent_output ? 'الخلفيةشفاف' : 'الخلفيةتلقائي')
   })
 
   it.each(['png', 'jpeg', 'webp', 'svg', 'gif'] as const)('按格式展示压缩率、透明背景和动画参数：%s', (output_format) => {
     const text = renderTask({ apiProvider: 'openai', params: { ...DEFAULT_PARAMS, output_format } })
-    expect(text.includes('压缩率未设置')).toBe(output_format === 'jpeg' || output_format === 'webp')
-    expect(text).toContain('背景自动')
-    expect(text.includes('帧数')).toBe(output_format === 'gif')
-    expect(text.includes('每帧时长')).toBe(output_format === 'gif')
+    expect(text.includes('معدل الضغطلم يتم ضبطه')).toBe(output_format === 'jpeg' || output_format === 'webp')
+    expect(text).toContain('الخلفيةتلقائي')
+    expect(text.includes('عدد الإطارات')).toBe(output_format === 'gif')
+    expect(text.includes('مدة كل إطار')).toBe(output_format === 'gif')
   })
 
   it('逐图质量取当前结果快照，数量始终取整项任务的实际值', () => {
@@ -198,22 +198,22 @@ describe('任务详情参数', () => {
       actualParams: { n: 2, quality: 'high' as const },
     }
     const local = renderTask({ ...task, outputImages: ['a'], actualParamsByImage: { a: { quality: 'medium', n: 1 } } })
-    expect(local).toContain('质量low|medium')
-    expect(local).toContain('数量3|2')
+    expect(local).toContain('الجودةlow|medium')
+    expect(local).toContain('العدد3|2')
 
     const link = { requestIndex: 0, url: 'https://example.com/image.png' }
     const remote = renderTask({ ...task, remoteOutputs: [{ ...link, actualParams: { quality: 'medium', n: 1 } }] })
-    expect(remote).toContain('质量low|medium')
-    expect(remote).toContain('数量3|2')
+    expect(remote).toContain('الجودةlow|medium')
+    expect(remote).toContain('العدد3|2')
     const noSnapshot = renderTask({ ...task, remoteOutputs: [link] })
-    expect(noSnapshot).toContain('质量low')
-    expect(noSnapshot).not.toContain('质量low|high')
+    expect(noSnapshot).toContain('الجودةlow')
+    expect(noSnapshot).not.toContain('الجودةlow|high')
   })
 
   it('接口返回压缩率时，只对用户明确填写的压缩率显示差异', () => {
     const task = { params: { ...DEFAULT_PARAMS, output_format: 'webp' as const }, actualParams: { output_compression: 80 } }
-    expect(renderTask(task)).toContain('压缩率80')
-    expect(renderTask({ ...task, params: { ...task.params, output_compression: 0 } })).toContain('压缩率0|80')
+    expect(renderTask(task)).toContain('معدل الضغط80')
+    expect(renderTask({ ...task, params: { ...task.params, output_compression: 0 } })).toContain('معدل الضغط0|80')
   })
 
   it.each([
@@ -228,14 +228,14 @@ describe('任务详情参数', () => {
     const params = normalizeParamsForSettings({ ...DEFAULT_PARAMS, resolution: '8K' }, settings)
     expect(params.resolution).toBe(showsResolution ? '8K' : undefined)
     const text = renderTask({ apiProvider: provider, apiModel: profile.model, params })
-    expect(text.includes('分辨率')).toBe(showsResolution)
+    expect(text.includes('الدقة')).toBe(showsResolution)
   })
 
   it('fal.ai 不展示未发送的压缩率和审核参数', () => {
     const text = renderTask({ apiProvider: 'fal', params: { ...DEFAULT_PARAMS, output_format: 'webp' } })
-    expect(text).not.toContain('压缩率')
-    expect(text).not.toContain('审核')
-    expect(text).not.toContain('安全容忍度')
+    expect(text).not.toContain('معدل الضغط')
+    expect(text).not.toContain('مراجعة المحتوى')
+    expect(text).not.toContain('مستوى التساهل في فلترة المحتوى')
   })
 
   it('仅 fal.ai Nano Banana 新任务在详情中展示安全容忍度，历史缺字段任务不误显示', () => {
@@ -244,22 +244,22 @@ describe('任务详情参数', () => {
       apiModel: 'google/nano-banana-3',
       params: { ...DEFAULT_PARAMS, output_format: 'svg', safety_tolerance: '6', resolution: '8K', aspect_ratio: '16:9' },
     })
-    expect(explicit).toContain('安全容忍度6')
-    expect(explicit.indexOf('安全容忍度6')).toBeLessThan(explicit.indexOf('数量'))
+    expect(explicit).toContain('مستوى التساهل في فلترة المحتوى6')
+    expect(explicit.indexOf('مستوى التساهل في فلترة المحتوى6')).toBeLessThan(explicit.indexOf('العدد'))
 
     const defaultVal = renderTask({
       apiProvider: 'fal',
       apiModel: 'fal-ai/nano-banana-2',
       params: { ...DEFAULT_PARAMS, safety_tolerance: '4', aspect_ratio: '1:1', resolution: '2K' },
     })
-    expect(defaultVal).toContain('安全容忍度4')
+    expect(defaultVal).toContain('مستوى التساهل في فلترة المحتوى4')
 
     const legacy = renderTask({
       apiProvider: 'fal',
       apiModel: 'fal-ai/nano-banana-2',
       params: { ...DEFAULT_PARAMS, safety_tolerance: undefined, aspect_ratio: '1:1', resolution: '2K' },
     })
-    expect(legacy).not.toContain('安全容忍度')
+    expect(legacy).not.toContain('مستوى التساهل في فلترة المحتوى')
 
     for (const source of [
       { apiProvider: 'google', apiModel: 'gemini-nano-banana-3' },
@@ -269,7 +269,7 @@ describe('任务详情参数', () => {
       { apiProvider: 'fal', apiModel: 'xai/grok-imagine-image/v2.0' },
     ]) {
       const text = renderTask({ ...source, params: { ...DEFAULT_PARAMS, safety_tolerance: '6' } })
-      expect(text).not.toContain('安全容忍度')
+      expect(text).not.toContain('مستوى التساهل في فلترة المحتوى')
     }
   })
 
@@ -279,13 +279,13 @@ describe('任务详情参数', () => {
       apiModel: 'gemini-nano-banana-3',
       params: { ...DEFAULT_PARAMS, output_format: 'svg', background: 'transparent', resolution: '8K', aspect_ratio: '16:9' },
     })
-    expect(text).toContain('格式svg')
-    expect(text).toContain('背景透明')
+    expect(text).toContain('الصيغةsvg')
+    expect(text).toContain('الخلفيةشفاف')
   })
 
   it.each([{}, { apiProvider: 'openai', apiMode: 'responses', apiModel: 'gemini-example-image' }] as Partial<TaskRecord>[])('旧任务和 Responses 图像工具保留通用参数：%j', (source) => {
     const text = renderTask({ ...source, params: { ...DEFAULT_PARAMS, output_format: 'jpeg', output_compression: 80, complexity: 'high' } })
-    for (const label of ['尺寸', '质量', '复杂度', '格式jpeg', '压缩率80', '审核', '数量']) expect(text).toContain(label)
+    for (const label of ['الأبعاد', 'الجودة', 'درجة التعقيد', 'الصيغةjpeg', 'معدل الضغط80', 'مراجعة المحتوى', 'العدد']) expect(text).toContain(label)
   })
 })
 
@@ -305,7 +305,7 @@ describe('任务原始数据弹窗', () => {
     })
 
     await act(async () => root.render(<DetailModal />))
-    await act(async () => el.querySelector<HTMLButtonElement>('[aria-label="查看原始响应"]')!.click())
+    await act(async () => el.querySelector<HTMLButtonElement>('[aria-label="عرض الرد الأصلي"]')!.click())
     expect(el.querySelector('pre')?.textContent).toBe('{"data": "<base64_data>"}')
     const response = el.querySelector('pre')!.closest('.max-w-3xl')!
     const [copy, close] = response.querySelectorAll('button')
@@ -314,12 +314,12 @@ describe('任务原始数据弹窗', () => {
     await act(async () => close.click())
     expect(el.querySelector('pre')).toBeNull()
 
-    await act(async () => el.querySelector<HTMLButtonElement>('[aria-label="复制图片链接"]')!.click())
+    await act(async () => el.querySelector<HTMLButtonElement>('[aria-label="انسخ رابط الصورة"]')!.click())
     const links = el.querySelector('.max-w-2xl')!
-    expect(links.querySelector('h3')?.textContent).toBe('原始图片链接 (2)')
+    expect(links.querySelector('h3')?.textContent).toBe('رابط الصورة الأصلية (2)')
     await act(async () => links.querySelector('button')!.click())
     expect(writeText).toHaveBeenLastCalledWith(urls.join('\n'))
-    await act(async () => links.querySelector<HTMLButtonElement>('button[aria-label="复制第 2 张图片链接"]')!.click())
+    await act(async () => links.querySelector<HTMLButtonElement>('button[aria-label="انسخ الرابط إلى صورة 2"]')!.click())
     expect(writeText).toHaveBeenLastCalledWith(urls[1])
   })
 })

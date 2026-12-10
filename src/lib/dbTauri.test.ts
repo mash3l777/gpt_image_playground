@@ -158,10 +158,10 @@ describe('dbTauri', () => {
   })
 
   it('Rust 返回的错误转换为带 code 的 Error', async () => {
-    invoke.mockRejectedValue({ code: 'unavailable', message: '数据目录不可写' })
+    invoke.mockRejectedValue({ code: 'unavailable', message: '数据目录غير قابل للكتابة' })
     const err = await getAllTasks().catch((e: unknown) => e)
     expect(err).toBeInstanceOf(Error)
-    expect((err as Error).message).toBe('数据目录不可写')
+    expect((err as Error).message).toBe('数据目录غير قابل للكتابة')
     expect((err as Error & { code: string }).code).toBe('unavailable')
 
     invoke.mockRejectedValue('plain failure')

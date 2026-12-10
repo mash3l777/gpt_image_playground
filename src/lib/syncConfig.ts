@@ -88,41 +88,41 @@ export function normalizeSyncConfig(input: unknown): SyncConfig {
 
 export function validateHttpEndpointUrl(raw: string, label: string): string | null {
   const value = raw.trim()
-  if (!value) return `请填写${label}`
+  if (!value) return `يرجى ملء ${label}`
   let parsed: URL
   try {
     parsed = new URL(value)
   } catch {
-    return `${label}格式不正确`
+    return `تنسيق ${label} غير صحيح`
   }
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-    return `${label}仅支持 http 或 https 协议`
+    return `يدعم ${label} بروتوكول http أو https فقط`
   }
   if (parsed.username || parsed.password) {
-    return `${label}不要在地址中包含用户名或密码`
+    return `${label} لا تقم بتضمين اسم المستخدم أو كلمة المرور في العنوان`
   }
   if (parsed.search || parsed.hash) {
-    return `${label}不要包含查询参数或片段`
+    return `${label} لا تقم بتضمين معلمات أو أجزاء الاستعلام`
   }
   return null
 }
 
 export function validateSyncConnectionConfig(config: SyncConfig): string | null {
   if (config.protocol === 'webdav') {
-    const urlErr = validateHttpEndpointUrl(config.webdav.url, 'WebDAV 地址')
+    const urlErr = validateHttpEndpointUrl(config.webdav.url, 'عنوان WebDAV')
     if (urlErr) return urlErr
     return null
   }
-  const endpointErr = validateHttpEndpointUrl(config.s3.endpoint, 'S3 服务端点')
+  const endpointErr = validateHttpEndpointUrl(config.s3.endpoint, 'نقطة نهاية خدمة S3')
   if (endpointErr) return endpointErr
-  if (!config.s3.bucket.trim()) return '请填写存储桶名称'
-  if (/[/\\]/.test(config.s3.bucket.trim())) return '存储桶名称不能包含斜杠'
-  if (!config.s3.region.trim()) return '请填写区域（如 auto、us-east-1）'
-  if (!config.s3.accessKeyId.trim()) return '请填写 Access Key ID'
-  if (!config.s3.secretAccessKey) return '请填写 Secret Access Key'
+  if (!config.s3.bucket.trim()) return 'يرجى ملء اسم الدلو'
+  if (/[/\\]/.test(config.s3.bucket.trim())) return 'لا يمكن أن يحتوي اسم المجموعة على خطوط مائلة'
+  if (!config.s3.region.trim()) return 'يرجى ملء المنطقة (مثل auto، us-east-1)'
+  if (!config.s3.accessKeyId.trim()) return 'يرجى ملء Access Key ID'
+  if (!config.s3.secretAccessKey) return 'يرجى ملء Secret Access Key'
   const rawPrefix = config.s3.prefix.trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '')
   if (rawPrefix && !normalizeSyncPrefix(rawPrefix)) {
-    return '同步目录前缀不能包含 . 或 ..'
+    return 'لا يمكن أن تحتوي بادئة دليل المزامنة على . أو ..'
   }
   return null
 }

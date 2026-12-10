@@ -29,7 +29,7 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
     const showToast = useStore.getState().showToast
     const lines = text.split('\n').map((line) => line.trim())
     if (!lines.some(Boolean)) {
-      showToast('请输入图片链接', 'error')
+      showToast('الرجاء إدخال رابط الصورة', 'error')
       return
     }
 
@@ -44,7 +44,7 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
     })
     if (invalidLines.length) {
       setErrorLines(new Set(invalidLines))
-      showToast(`${invalidLines.length < lines.filter(Boolean).length ? '部分' : ''}链接不是有效的 http / https 链接`, 'error')
+      showToast(`رابط ${invalidLines.length < lines.filter(Boolean).length ? 'جزء' : ''} ليس رابط http / https صالحًا`, 'error')
       return
     }
 
@@ -66,7 +66,7 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
           url,
           // fetch 本身失败时只有 TypeError，没有具体原因
           reason: err instanceof TypeError
-            ? isTauri ? '可能是链接失效或网络异常' : '可能是链接不允许跨域访问、链接失效或网络异常'
+            ? isTauri ? 'من الممكن أن يكون الارتباط معطلاً أو أن الشبكة غير طبيعية.' : 'من المحتمل أن الرابط لا يسمح بالوصول عبر النطاقات، أو أن الرابط غير صالح، أو أن الشبكة غير طبيعية.'
             : err instanceof Error ? err.message : String(err),
         })
       }
@@ -77,7 +77,7 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
     setProgress(null)
     const added = useStore.getState().inputImages.length - countBefore
     const duplicated = urls.length - failures.length - added
-    const summary = [added > 0 && `已添加 ${added} 张参考图`, duplicated > 0 && `跳过 ${duplicated} 张重复图片`].filter(Boolean).join('，')
+    const summary = [added > 0 && `تمت إضافة الصور المرجعية لـ ${added}`, duplicated > 0 && `تخطي الصور المكررة ${duplicated}`].filter(Boolean).join('，')
     if (!failures.length) {
       showToast(summary, 'success')
       onClose()
@@ -88,15 +88,15 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
     setText(failures.map((item) => item.url).join('\n'))
     setErrorLines(new Set(failures.map((_, idx) => idx)))
     if (failures.length === 1) {
-      const failureText = `链接添加失败，${failures[0].reason}`
+      const failureText = `فشلت إضافة الرابط، ${failures[0].reason}`
       showToast(summary ? `${summary}；${failureText}` : failureText, 'error')
       return
     }
 
     // 多个链接失败时原因可能各不相同，逐条列出
     useStore.getState().setConfirmDialog({
-      title: '部分链接添加失败',
-      message: `${summary ? `${summary}。` : ''}以下链接添加失败，已保留在输入框中：`,
+      title: 'فشل في إضافة بعض الروابط',
+      message: `${summary ? `${summary}。` : ''} فشلت إضافة الرابط التالي وتم الاحتفاظ به في مربع الإدخال:`,
       content: (
         <div className="space-y-2">
           {failures.map((item) => (
@@ -107,7 +107,7 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
           ))}
         </div>
       ),
-      confirmText: '知道了',
+      confirmText: 'حسنًا',
       showCancel: false,
     })
   }
@@ -125,12 +125,12 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
       >
         <h3 className="mb-2 flex shrink-0 items-center gap-2 text-base font-bold text-fg">
           <LinkIcon className="h-5 w-5 shrink-0 text-blue-500" />
-          添加链接
+          إضافة رابط
         </h3>
         {/* 窗口较矮时只滚动说明和输入框，标题和按钮始终可见 */}
         <div className="custom-scrollbar -mx-2 min-h-0 overflow-y-auto overscroll-contain px-2">
           <p className="mb-3 text-sm leading-relaxed text-fg-muted text-pretty">
-            每行 1 个图片链接，按顺序添加为参考图，当前模型每次最多使用 {inputImageLimit} 张，超限图片会保留并置灰。原链接会随参考图保留，供只接受链接参考图的自定义服务商使用。
+            روابط صور 1 لكل سطر، تمت إضافتها بالترتيب كصور مرجعية، يمكن للنموذج الحالي استخدامها على الأكثر في كل مرة {inputImageLimit} سيتم الاحتفاظ بالصور التي تتجاوز الحد الأقصى وستظل باللون الرمادي. سيتم الاحتفاظ بالرابط الأصلي مع الصورة المرجعية ليستخدمها مقدمو الخدمة المخصصون الذين يقبلون فقط الصور المرجعية المرتبطة.
           </p>
           {/* 文本框文字透明，文字由下方同样排版的一层绘制，以便把出错行标红；不换行。
               这一层没有滚动条，可滚动范围与文本框不同，因此按文本框的滚动位置整体平移 */}
@@ -147,7 +147,7 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
                 ))}
               </div>
             </div>
-            <textarea
+            <textarea dir="ltr"
               ref={textareaRef}
               value={text}
               onChange={(e) => {
@@ -179,14 +179,14 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
             disabled={Boolean(progress)}
             className="btn-secondary flex-1 py-2 rounded-xl text-sm disabled:cursor-not-allowed disabled:opacity-60"
           >
-            取消
+            إلغاء
           </button>
           <button
             onClick={() => void handleSubmit()}
             disabled={Boolean(progress)}
             className="flex-1 py-2 rounded-xl btn-primary text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {progress ? `添加中 ${progress.done}/${progress.total}` : '添加'}
+            {progress ? `إضافة ${progress.done} / ${progress.total}` : 'إضافة'}
           </button>
         </div>
       </div>

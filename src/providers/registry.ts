@@ -58,7 +58,7 @@ function customAdapter(provider: CustomProviderDefinition): ProviderAdapter {
     ...customModelCatalog(provider.modelList),
     generate(opts, profile, { output }) {
       const request = output.request
-      if (!request) throw new Error('缺少自定义服务商请求映射')
+      if (!request) throw new Error('تعيين طلب الموفر المخصص مفقود')
       const callSingle = (options: CallApiOptions) => callCustomHttpImageApi(options, profile, request, output)
       return output.concurrent ? callConcurrentImageRequests(opts, callSingle) : callSingle(opts)
     },
@@ -68,7 +68,7 @@ function customAdapter(provider: CustomProviderDefinition): ProviderAdapter {
 
 const sub2api = customAdapter(SUB2API_PROVIDER)
 const openai: ProviderAdapter = {
-  id: 'openai', label: 'OpenAI 兼容接口', kind: 'builtin',
+  id: 'openai', label: 'واجهة متوافقة مع OpenAI', kind: 'builtin',
   defaults: { ...COMPATIBLE_DEFAULTS, defaultStreamImages: (mode) => getDefaultStreamImages('openai', mode) },
   features: {
     ...IMAGE_FEATURES, ...BUILT_IN_PROFILE_OPTIONS.openai, apiProxy: true,
@@ -127,7 +127,7 @@ const builtins = {
     fetchModels: (profile, opts) => fetchFalModels(profile, opts.signal, opts.mapping),
     generate: callFalAiImageApi,
     async pollAsyncJob(profile, job, params, signal) {
-      if (!job.endpoint) throw new Error('fal.ai 异步任务缺少端点')
+      if (!job.endpoint) throw new Error('مهمة fal.ai غير المتزامنة تفتقر إلى نقطة النهاية')
       return getFalQueuedImageResult(profile, job.endpoint, job.jobId, params, signal)
     },
   },
@@ -144,7 +144,7 @@ export function findProviderAdapter(settings: Pick<AppSettings, 'customProviders
 
 export function getProviderAdapter(settings: Pick<AppSettings, 'customProviders'>, providerId: ApiProvider): ProviderAdapter {
   const adapter = findProviderAdapter(settings, providerId)
-  if (!adapter) throw new Error(`找不到服务商：${providerId}`)
+  if (!adapter) throw new Error(`لم يتم العثور على مزود الخدمة: ${providerId}`)
   return adapter
 }
 
@@ -159,12 +159,12 @@ export async function callImageApi(opts: CallApiOptions): Promise<CallApiResult>
 
 export async function fetchProviderModels(profile: ApiProfile, useProxy: boolean, signal: AbortSignal, mapping?: CustomProviderDefinition['modelList']): Promise<string[]> {
   const adapter = builtinAdapters.get(profile.provider) ?? customModelCatalog(mapping)
-  if (!adapter.fetchModels) throw new Error('自定义服务商尚未配置模型列表映射')
+  if (!adapter.fetchModels) throw new Error('لم يقم موفر الخدمة المخصصة بتكوين تعيين قائمة النماذج')
   return adapter.fetchModels(profile, { useProxy, signal, mapping })
 }
 
 export async function pollProviderAsyncJob(settings: Pick<AppSettings, 'customProviders'>, profile: ApiProfile, job: { jobId: string; endpoint?: string }, params: TaskParams, signal?: AbortSignal): Promise<CallApiResult> {
   const adapter = getProviderAdapter(settings, profile.provider)
-  if (!adapter.pollAsyncJob) throw new Error(`${adapter.label} 不支持异步任务恢复`)
+  if (!adapter.pollAsyncJob) throw new Error(`لا يدعم ${adapter.label} استرداد المهام غير المتزامنة`)
   return adapter.pollAsyncJob(profile, job, params, signal)
 }

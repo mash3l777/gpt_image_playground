@@ -672,7 +672,7 @@ describe('mergePresetImportedSettings', () => {
     const current = initial.settings
     current.profiles[0] = {
       ...current.profiles[0],
-      name: '本地名称',
+      name: 'اسم محلي',
       baseUrl: 'https://local.example.com/v1',
       apiKey: 'user-key',
       timeout: 900,
@@ -693,7 +693,7 @@ describe('mergePresetImportedSettings', () => {
     }).settings
 
     expect(merged.profiles[0]).toMatchObject({
-      name: '本地名称',
+      name: 'اسم محلي',
       baseUrl: 'https://new.example.com/v1',
       apiKey: 'user-key',
       model: 'model-v2',
@@ -1073,7 +1073,7 @@ describe('mergePresetImportedSettings', () => {
         { id: 'profile-a', provider: 'provider-a', isDefault: false },
         { id: 'profile-b', provider: 'provider-b', isDefault: false },
       ],
-    })).toThrow('部署文件包含多个 API 配置时，必须且只能有一项设置 isDefault: true')
+    })).toThrow('عندما يحتوي ملف النشر على تكوينات API متعددة، يجب أن يكون هناك إعداد واحد فقط isDefault: true')
 
     expect(() => mergeDefaultImportedSettings(DEFAULT_SETTINGS, {
       customProviders: providers,
@@ -1081,7 +1081,7 @@ describe('mergePresetImportedSettings', () => {
         { id: 'profile-a', provider: 'provider-a', isDefault: true },
         { id: 'profile-b', provider: 'provider-b', isDefault: true },
       ],
-    })).toThrow('部署文件包含多个 API 配置时，必须且只能有一项设置 isDefault: true')
+    })).toThrow('عندما يحتوي ملف النشر على تكوينات API متعددة، يجب أن يكون هناك إعداد واحد فقط isDefault: true')
   })
 
   it('uses isDefault instead of array position for multiple deployed profiles', () => {

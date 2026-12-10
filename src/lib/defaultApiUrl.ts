@@ -117,7 +117,7 @@ export function parseDefaultApiUrl(rawUrl: string): Partial<ApiProfile> & { base
   const query = url.split('#', 1)[0]
   const params = new URLSearchParams(query.includes('?') ? query.slice(query.indexOf('?') + 1) : '')
   const id = params.get('provider')
-  if (id !== null && !isBuiltInProvider(id)) throw new Error(`部署地址中的 provider「${id}」无效，请填写内置服务商 ID`)
+  if (id !== null && !isBuiltInProvider(id)) throw new Error(`provider "${id}" في عنوان النشر غير صالح، يرجى ملء مزود الخدمة المدمج ID`)
   const provider = id ?? 'openai'
   const patch = parseProfileQuery(params, provider)
   delete patch.apiProxy

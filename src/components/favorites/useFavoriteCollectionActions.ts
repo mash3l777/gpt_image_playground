@@ -53,11 +53,11 @@ export function useFavoriteCollectionActions() {
     )
     const imageCount = new Set(targetTasks.flatMap((task) => task.outputImages || [])).size
     setConfirmDialog({
-      title: '删除收藏夹',
-      message: `确定要删除收藏夹「${collection.name}」吗？`,
+      title: 'حذف المفضلة',
+      message: `هل أنت متأكد أنك تريد حذف "${collection.name}" المفضلة؟`,
       checkbox: imageCount > 0
         ? {
-            label: `同时删除收藏夹中的图片（${imageCount} 张）`,
+            label: `حذف الصور من المفضلة في نفس الوقت (صور ${imageCount})`,
             tone: 'danger',
           }
         : undefined,
@@ -78,8 +78,8 @@ export function useFavoriteCollectionActions() {
       return
     }
     setConfirmDialog({
-      title: '修改默认收藏夹',
-      message: `确定要将默认收藏夹从「${current.name}」改为「${collection.name}」吗？`,
+      title: 'تعديل المفضلة الافتراضية',
+      message: `هل أنت متأكد أنك تريد تغيير المفضلة الافتراضية من "${current.name}" إلى "${collection.name}"؟`,
       action: () => setDefaultFavoriteCollectionId(collection.id),
     })
   }

@@ -150,7 +150,7 @@ describe('agent conversation state', () => {
         null,
         { id: 'bad-role', role: 'system', content: '丢弃', roundId: 'round-a', createdAt: 1 },
         { id: 'orphan', role: 'assistant', content: '丢弃', roundId: 'missing', createdAt: 2 },
-        { id: 'user-round-a', role: 'user', content: '保留', roundId: 'round-a', createdAt: 3 },
+        { id: 'user-round-a', role: 'user', content: 'احتياطي', roundId: 'round-a', createdAt: 3 },
       ],
       createdAt: 1,
       updatedAt: 2,
@@ -158,9 +158,9 @@ describe('agent conversation state', () => {
 
     expect(normalized).toHaveLength(1)
     expect(normalized[0]).toMatchObject({
-      title: '新对话',
+      title: 'محادثة جديدة',
       activeRoundId: 'round-a',
-      rounds: [{ id: 'round-a', parentRoundId: null, status: 'error', error: '上次请求已中断' }],
+      rounds: [{ id: 'round-a', parentRoundId: null, status: 'error', error: 'تمت مقاطعة الطلب الأخير' }],
     })
     expect(normalized[0].messages.map((message) => message.id)).toEqual(['user-round-a'])
   })
@@ -238,7 +238,7 @@ describe('agent conversation state', () => {
       messages: [
         { id: original.userMessageId, roundId: original.id, role: 'user', content: '继续' },
         { id: resent.userMessageId, roundId: resent.id, role: 'user', content: '继续' },
-        { id: 'original-reply', roundId: original.id, role: 'assistant', content: '完成' },
+        { id: 'original-reply', roundId: original.id, role: 'assistant', content: 'كامل' },
         { id: 'resent-reply', roundId: resent.id, role: 'assistant', content: '请求失败：超时' },
       ],
     }])
@@ -271,8 +271,8 @@ describe('agent conversation state', () => {
     const deleted = round('b', first.id, 2)
     const tag = '<ref id="round-3-reference-1" />'
     const gone = '<ref id="round-2-image-1" />'
-    const prompt = `参考 ${tag}、${gone}、@第3轮图1`
-    const wanted = '参考 <ref id="round-2-reference-1" />、<removed_ref id="round-2-image-1" />、@第2轮图1'
+    const prompt = `参考 ${tag}、${gone}、@جولة3-صورة1`
+    const wanted = '参考 <ref id="round-2-reference-1" />、<removed_ref id="round-2-image-1" />、@جولة2-صورة1'
     const output = [
       { type: 'function_call', name: 'generate_image_batch', arguments: JSON.stringify({ images: [{ prompt }] }), call_id: 'call' },
       { type: 'function_call_output', call_id: 'call', output: [{ type: 'input_text', text: prompt }] },

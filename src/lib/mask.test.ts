@@ -35,7 +35,7 @@ describe('orderInputImagesForMask', () => {
   })
 
   it('throws when the target image is not present', () => {
-    expect(() => orderInputImagesForMask([img('a')], 'missing')).toThrow('遮罩主图已不存在')
+    expect(() => orderInputImagesForMask([img('a')], 'missing')).toThrow('صورة القناع الرئيسية لم تعد موجودة')
   })
 })
 
@@ -45,7 +45,7 @@ describe('validateMaskTarget', () => {
   })
 
   it('throws for an empty target id', () => {
-    expect(() => validateMaskTarget([img('a')], '')).toThrow('遮罩主图已不存在')
+    expect(() => validateMaskTarget([img('a')], '')).toThrow('صورة القناع الرئيسية لم تعد موجودة')
   })
 })
 
@@ -65,7 +65,7 @@ describe('classifyMaskAlpha', () => {
 
 describe('assertUsableMaskCoverage', () => {
   it('rejects masks with no edit area', () => {
-    expect(() => assertUsableMaskCoverage('empty')).toThrow('请先涂抹需要编辑的区域')
+    expect(() => assertUsableMaskCoverage('empty')).toThrow('يرجى طلاء المنطقة المراد تحريرها أولاً')
   })
 
   it('allows partial masks', () => {

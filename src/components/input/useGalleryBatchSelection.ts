@@ -47,7 +47,7 @@ export function useGalleryBatchSelection() {
     return [
       {
         id: ALL_FAVORITES_COLLECTION_ID,
-        name: '全部',
+        name: 'الكل',
         tasks: getCollectionTasks(ALL_FAVORITES_COLLECTION_ID, tasks, defaultFavoriteCollectionId),
       },
       ...favoriteCollections.map((collection) => ({
@@ -103,8 +103,8 @@ export function useGalleryBatchSelection() {
 
   const handleDeleteSelected = useCallback(() => {
     setConfirmDialog({
-      title: '批量删除',
-      message: `确定要删除选中的 ${selectedTaskIds.length} 个任务吗？`,
+      title: 'حذف دفعة',
+      message: `هل أنت متأكد أنك تريد حذف مهام ${selectedTaskIds.length} المحددة؟`,
       action: () => {
         removeMultipleTasks(selectedTaskIds)
       },
@@ -115,7 +115,7 @@ export function useGalleryBatchSelection() {
     const selectedTasks = tasks.filter((t) => selectedTaskIds.includes(t.id))
     const imageIds = selectedTasks.flatMap((t) => t.outputImages || [])
     if (imageIds.length === 0) {
-      showToast('选中的任务没有图片', 'info')
+      showToast('المهمة المحددة لا تحتوي على صورة', 'info')
       return
     }
 
@@ -170,14 +170,14 @@ export function useGalleryBatchSelection() {
       }
 
       if (successCount === 0 && failCount === 0) {
-        showToast('选中的收藏夹没有图片', 'info')
+        showToast('المفضلة المحددة لا تحتوي على صور', 'info')
       } else {
         notifyDownloadResult(
           { successCount, failCount, location, error },
           showToast,
           useZipDownload && downloadedCollectionCount > 1
-            ? `下载成功：${downloadedCollectionCount} 个压缩包，${successCount} 张图片`
-            : `下载成功：${successCount} 张图片`,
+            ? `تم التنزيل بنجاح: حزم ${downloadedCollectionCount} المضغوطة، صور ${successCount}`
+            : `تم التنزيل بنجاح: صور ${successCount}`,
         )
       }
     } catch (err) {
@@ -191,11 +191,11 @@ export function useGalleryBatchSelection() {
     const selectedIdSet = new Set(selectedFavoriteCollectionIds)
     const selectedCollections = favoriteCollections.filter((collection) => selectedIdSet.has(collection.id))
     if (selectedCollections.length === 0) {
-      showToast('没有可删除的收藏夹', 'info')
+      showToast('لا توجد مفضلات لحذفها', 'info')
       return
     }
     if (favoriteCollections.length - selectedCollections.length < 1) {
-      showToast('至少保留一个收藏夹', 'error')
+      showToast('احتفظ بمفضلة واحدة على الأقل', 'error')
       return
     }
 
@@ -206,11 +206,11 @@ export function useGalleryBatchSelection() {
         .flatMap((task) => task.outputImages || []),
     ).size
     setConfirmDialog({
-      title: '批量删除收藏夹',
-      message: `确定要删除选中的 ${selectedCollections.length} 个收藏夹吗？`,
+      title: 'حذف المفضلة على دفعات',
+      message: `هل أنت متأكد أنك تريد حذف المفضلة ${selectedCollections.length} المحددة؟`,
       checkbox: imageCount > 0
         ? {
-            label: `同时删除收藏夹中的图片（${imageCount} 张）`,
+            label: `حذف الصور من المفضلة في نفس الوقت (صور ${imageCount})`,
             tone: 'danger',
           }
         : undefined,

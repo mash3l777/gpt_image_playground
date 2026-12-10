@@ -36,14 +36,14 @@ describe('providerImport', () => {
         { id: 'profile-a', provider: 'provider-a', model: 'model-a' },
         { id: 'profile-a', provider: 'provider-a', model: 'model-b' },
       ],
-    }))).toThrow('API 配置的 id「profile-a」重复')
+    }))).toThrow('معرّف الإعداد «profile-a» مكرّر')
   })
 
   it('rejects profiles that reference an unknown provider', () => {
     expect(() => importCustomProviderSettingsFromJson(JSON.stringify({
       customProviders: [{ id: 'provider-a', name: 'Provider A', submit: { path: 'a' } }],
       profiles: [{ id: 'profile-a', provider: 'provider-missing', model: 'model-a' }],
-    }))).toThrow('API 配置「profile-a」引用了不存在的自定义服务商')
+    }))).toThrow('إلى مزوّد مخصّص غير موجود')
   })
 
   it('rejects duplicate provider IDs before normalization', () => {
@@ -53,17 +53,17 @@ describe('providerImport', () => {
         { id: 'provider-a', name: 'Provider B', submit: { path: 'b' } },
       ],
       profiles: [],
-    }), [], { deploymentConfig: true })).toThrow('自定义服务商的 id「provider-a」重复')
+    }), [], { deploymentConfig: true })).toThrow('معرّف المزوّد المخصّص «provider-a» مكرّر')
   })
 
   it('rejects imported profiles containing unsupported models', () => {
     expect(() => importCustomProviderSettingsFromJson(JSON.stringify({
       profiles: [{ name: '旧模型', provider: 'openai', model: 'dall-e-3' }],
-    }))).toThrow('API 配置「旧模型」包含不支持的模型：dall-e-3')
+    }))).toThrow('تكوين API يحتوي 「旧模型」 على نموذج غير مدعوم: dall-e-3')
 
     expect(() => importCustomProviderSettingsFromJson(JSON.stringify({
       profiles: [{ name: 'Google Imagen', provider: 'google', model: 'imagen-3.0-generate-002' }],
-    }))).toThrow('API 配置「Google Imagen」包含不支持的模型：imagen-3.0-generate-002')
+    }))).toThrow('تكوين API يحتوي 「Google Imagen」 على نموذج غير مدعوم: imagen-3.0-generate-002')
   })
 
   it('validates preset agent textProfileId with unified Agent text model rules', () => {
@@ -127,7 +127,7 @@ describe('custom providers', () => {
     })
     expect(provider).toMatchObject({
       id: 'sb2api-async',
-      name: 'sub2api（异步）',
+      name: 'sub2api (غير متزامن)',
       submit: {
         path: 'images/generations/async',
         body: { background: '$params.background' },
@@ -148,7 +148,7 @@ describe('custom providers', () => {
         result: { imageUrlPaths: ['result.data.*.url'] },
       },
     })
-    expect(getApiProviderLabel(settings, 'sb2api-async')).toBe('sub2api（异步）')
+    expect(getApiProviderLabel(settings, 'sb2api-async')).toBe('sub2api (غير متزامن)')
   })
 
   it('includes native transparent backgrounds in the default custom provider templates', () => {
@@ -351,7 +351,7 @@ describe('custom providers', () => {
         model: 'example-image',
         apiMode: 'images](https://api.example.com/v1%22,%22model%22:%22example-image%22,%22apiMode%22:%22images)',
       }],
-    }))).toThrow('JSON 包含 Markdown 链接')
+    }))).toThrow('يحتوي JSON على رابط Markdown')
   })
 
   it('does not inherit fal URL and model when switching to a custom provider', () => {
@@ -375,7 +375,7 @@ describe('custom providers', () => {
         path: 'images/generations',
         taskIdPath: 'task_id',
       },
-    }))).toThrow('配置了 taskIdPath，但缺少 poll')
+    }))).toThrow('باستخدام taskIdPath، ولكنه يفتقر إلى poll')
   })
 
   it('restores custom provider draft settings', () => {
@@ -498,7 +498,7 @@ describe('custom providers', () => {
     const capabilityRules = [{ params: { n: { max: 'one' } } }]
     for (const fields of [{ capabilityRules }, { modelOverrides: [{ models: ['example'], submit, capabilityRules }] }]) {
       const config = { name: 'Example', submit, ...fields }
-      expect(() => importCustomProviderSettingsFromJson(JSON.stringify(config))).toThrow(/规则/)
+      expect(() => importCustomProviderSettingsFromJson(JSON.stringify(config))).toThrow(/قاعدة/)
     }
   })
 })

@@ -123,7 +123,7 @@ describe('syncStorage & transports', () => {
 
     const dav = createWebDavStorage({
       url: 'https://dav.example.com/dav/sync/',
-      username: '用户',
+      username: 'المستخدم',
       password: '密码',
     })
 
@@ -142,7 +142,7 @@ describe('syncStorage & transports', () => {
   it('rejects non-WebDAV HTML 200 responses, falls back when MOVE returns 405, and retries PUT 404 after MKCOL', async () => {
     globalThis.fetch = vi.fn(async () => new Response('<html>login</html>', { status: 200 })) as typeof fetch
     const dav = createWebDavStorage({ url: 'https://dav.example.com/dav/sync', username: '', password: '' })
-    await expect(dav.testConnection()).rejects.toThrow('有效的 WebDAV 响应')
+    await expect(dav.testConnection()).rejects.toThrow('استجابة WebDAV صالحة')
 
     let directPutAttempts = 0
     const methods: string[] = []
@@ -182,13 +182,13 @@ describe('syncStorage & transports', () => {
     })
     expect(edited.s3.region).toBe('')
     expect(edited.s3.prefix).toBe('backups/nested/')
-    expect(validateSyncConnectionConfig(edited)).toBe('请填写区域（如 auto、us-east-1）')
+    expect(validateSyncConnectionConfig(edited)).toBe('يرجى ملء المنطقة (مثل auto، us-east-1)')
 
     const badPrefix = normalizeSyncConfig({
       ...edited,
       s3: { ...edited.s3, region: 'us-east-1', prefix: 'backups/../evil' },
     })
-    expect(validateSyncConnectionConfig(badPrefix)).toBe('同步目录前缀不能包含 . 或 ..')
+    expect(validateSyncConnectionConfig(badPrefix)).toBe('لا يمكن أن تحتوي بادئة دليل المزامنة على . أو ..')
 
     expect(normalizeSyncConfig({ concurrency: 0 }).concurrency).toBe(1)
     expect(normalizeSyncConfig({ concurrency: 99 }).concurrency).toBe(16)

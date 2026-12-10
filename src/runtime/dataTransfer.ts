@@ -83,11 +83,11 @@ export async function initStore(applyPresetSettings?: () => Promise<void>) {
     getAllTasks(),
     getAllAgentConversations(),
     getAllImageIds({ includeThumbnails: true }).catch((err) => {
-      console.warn('读取图片清理列表失败', err)
+      console.warn('فشل في قراءة قائمة تنظيف الصورة', err)
       return [] as string[]
     }),
     refreshSyncStatusFromStorage().catch((err) => {
-      console.warn('加载同步状态失败', err)
+      console.warn('فشل تحميل حالة المزامنة', err)
     }),
   ])
   const storedAgentConversations = normalizeAgentConversations(conversations)
@@ -167,7 +167,7 @@ export async function initStore(applyPresetSettings?: () => Promise<void>) {
     })
   }
   for (const result of results) {
-    if (result.status === 'rejected') console.warn('启动时保存迁移数据失败', result.reason)
+    if (result.status === 'rejected') console.warn('فشل في حفظ بيانات الترحيل عند بدء التشغيل', result.reason)
   }
   showSupportPromptForExistingLocalData(tasks)
   const state = useStore.getState()
@@ -191,7 +191,7 @@ export async function initStore(applyPresetSettings?: () => Promise<void>) {
           if (dataUrl) cacheImage(img.id, dataUrl)
           images.set(img.id, dataUrl)
         } catch (err) {
-          console.warn('读取草稿图片失败', err)
+          console.warn('فشل في قراءة مسودة الصورة', err)
           draftImageReadFailed = true
         }
       }
@@ -211,11 +211,11 @@ export async function initStore(applyPresetSettings?: () => Promise<void>) {
     })
   }
 
-  if (draftImageReadFailed) useStore.getState().showToast('部分草稿参考图读取失败，请刷新重试', 'error')
+  if (draftImageReadFailed) useStore.getState().showToast('فشلت قراءة بعض مسودة الصور المرجعية، يرجى التحديث والمحاولة مرة أخرى.', 'error')
 
   // 启动时只枚举 ID，逐张清理未被引用的孤立图片。
   await deleteUnreferencedImageIds(imageIds, {
-    onError: (imgId, err) => console.warn('清理孤立图片失败', imgId, err),
+    onError: (imgId, err) => console.warn('فشل تنظيف الصور المعزولة', imgId, err),
   })
   const currentIds = getReferencedImageIds(useStore.getState())
   const imageSourceUrls = useStore.getState().imageSourceUrls
@@ -290,10 +290,10 @@ export async function clearData(
       await resetLocalSyncBaseline({ clearTasks: options.clearTasks, clearConfig: options.clearConfig })
     }
 
-    showToast('所选数据已清空', 'success')
+    showToast('تم مسح البيانات المحددة', 'success')
     return true
   }, () => {
-    useStore.getState().showToast('正在进行数据操作，请稍后再试', 'error')
+    useStore.getState().showToast('عملية البيانات قيد التقدم، يرجى المحاولة مرة أخرى في وقت لاحق', 'error')
     return false
   })
 }
@@ -310,7 +310,7 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
     let savedParts = 0
     try {
       const state = useStore.getState()
-      if (options.exportTasks && hasActiveDataOperations(state.tasks, state.agentConversations, state.batchProgress)) throw new Error('有任务正在进行，完成或停止后再导出。')
+      if (options.exportTasks && hasActiveDataOperations(state.tasks, state.agentConversations, state.batchProgress)) throw new Error('هناك مهمة قيد التنفيذ، وسيتم تصديرها بعد اكتمالها أو إيقافها.')
       const tasks = options.exportTasks ? await getAllTasks() : []
       const imageIds = options.exportTasks ? await getAllImageIds() : []
       const { settings, agentConversations, favoriteCollections, defaultFavoriteCollectionId } = state
@@ -329,13 +329,13 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
       // 进度回调中检查取消，逐张读取时也能及时中断
       const imageSizes = await getExportImageSizes(imageIds, (done) => {
         throwIfAborted(signal)
-        updateDataProgress('统计图片', done, imageIds.length, 'image')
+        updateDataProgress('الصورة الإحصائية', done, imageIds.length, 'image')
       })
       throwIfAborted(signal)
       const plan = getExportZipPlan(params, imageSizes)
       const backupId = `${exportedAt}`
       // 客户端分卷备份时先选择目录，一次写入全部分卷，替代浏览器的多文件下载
-      if (isTauri && plan.length > 1) updateDataProgress('选择保存位置')
+      if (isTauri && plan.length > 1) updateDataProgress('حدد حفظ الموقع')
       const dir = isTauri && plan.length > 1 ? await pickSaveDir() : null
       if (isTauri && plan.length > 1 && !dir) return
       let savedPath = ''
@@ -344,15 +344,15 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
 
       for (let index = 0; index < plan.length; index++) {
         const partNumber = index + 1
-        const partLabel = plan.length > 1 ? `（第 ${partNumber} / ${plan.length} 卷）` : ''
+        const partLabel = plan.length > 1 ? `(المجلد ${partNumber} / ${plan.length})` : ''
         throwIfAborted(signal)
         const { images, thumbnailsByImageId } = await readExportImages(plan[index].imageIds, (done) => {
           throwIfAborted(signal)
-          updateDataProgress(`读取图片${partLabel}`, imagesRead + done, imageTotal, 'image')
+          updateDataProgress(`قراءة الصور ${partLabel}`, imagesRead + done, imageTotal, 'image')
         })
         imagesRead += plan[index].imageIds.length
         throwIfAborted(signal)
-        updateDataProgress(`打包${partLabel}`)
+        updateDataProgress(`التعبئة والتغليف ${partLabel}`)
 
         const result = await buildExportZip({
           ...params,
@@ -366,8 +366,8 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
         const suffix = plan.length > 1 ? `_${String(plan.length).padStart(2, '0')}parts_part${String(partNumber).padStart(2, '0')}` : ''
         const fileName = `gpt-image-playground-backup_${formatExportFileTime(new Date(exportedAt))}${suffix}.zip`
         throwIfAborted(signal)
-        updateDataProgress(`保存文件${partLabel}`)
-        const saveOpts: SaveOptions = { signal, onProgress: (written, total) => updateDataProgress(`保存文件${partLabel}`, written, total, 'byte') }
+        updateDataProgress(`احفظ الملف ${partLabel}`)
+        const saveOpts: SaveOptions = { signal, onProgress: (written, total) => updateDataProgress(`احفظ الملف ${partLabel}`, written, total, 'byte') }
         if (dir) {
           await saveFileToDir(dir, result.bytes, fileName, saveOpts)
           savedParts++
@@ -381,22 +381,22 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
         if (partNumber < plan.length) await new Promise((resolve) => setTimeout(resolve, 150))
       }
       const msg = dir
-        ? `已导出 ${plan.length} 个 ZIP 到 ${dir.path}`
-        : plan.length > 1 ? `正在下载 ${plan.length} 个 ZIP，如被浏览器拦截，请允许多文件下载` : isTauri ? `已导出到 ${savedPath}` : '数据已导出'
+        ? `تم تصدير ${plan.length} ZIP إلى ${dir.path}`
+        : plan.length > 1 ? `يتم الآن تنزيل ${plan.length} ZIP. إذا تم حظره بواسطة المتصفح، فيرجى السماح بتنزيلات ملفات متعددة.` : isTauri ? `تم التصدير إلى ${savedPath}` : 'تم تصدير البيانات'
       useStore.getState().showToast(msg, 'success')
     } catch (e) {
       if (signal.aborted) {
-        useStore.getState().showToast(savedParts ? `已取消导出，已${isTauri ? '保存' : '下载'}的 ${savedParts} 个分卷不完整，可以删除` : '已取消导出', 'info')
+        useStore.getState().showToast(savedParts ? `تم إلغاء التصدير. مجلدات ${savedParts} من ${isTauri ? 'حفظ' : 'تنزيل'} غير مكتملة ويمكن حذفها.` : 'تم إلغاء التصدير', 'info')
         return
       }
       console.error('exportData failed', e)
       const detail = e instanceof Error ? e.message.trim() : String(e).trim()
-      useStore.getState().showToast(detail ? `导出失败，${detail}` : '导出失败', 'error')
+      useStore.getState().showToast(detail ? `فشل التصدير، ${detail}` : 'فشل التصدير', 'error')
     } finally {
       endDataProgress()
     }
   }, () => {
-    useStore.getState().showToast('正在进行数据操作，请稍后再试', 'error')
+    useStore.getState().showToast('عملية البيانات قيد التقدم، يرجى المحاولة مرة أخرى في وقت لاحق', 'error')
   })
 }
 
@@ -477,8 +477,8 @@ export async function setPresetImportedSettings(
         return { pendingProfileReferences: pending.length ? Object.fromEntries(pending) : undefined }
       })
     } catch (err) {
-      console.warn('保存配置迁移后的历史记录失败', err)
-      useStore.getState().showToast('历史配置引用将在下次启动时重新保存', 'warning')
+      console.warn('فشل حفظ السجل بعد ترحيل التكوين', err)
+      useStore.getState().showToast('سيتم إعادة حفظ مراجع التكوين التاريخية عند بدء التشغيل التالي', 'warning')
     }
   }
 }
@@ -526,43 +526,43 @@ export async function importData(
     const signal = startDataProgress('import', true)
     try {
       const state = useStore.getState()
-      if (options.importTasks && hasActiveDataOperations(state.tasks, state.agentConversations, state.batchProgress)) throw new ToastError('有任务正在进行，完成或停止后再导入')
+      if (options.importTasks && hasActiveDataOperations(state.tasks, state.agentConversations, state.batchProgress)) throw new ToastError('هناك مهمة قيد التقدم. قم باستيراده بعد اكتماله أو إيقافه.')
       const files = Array.isArray(input) ? input : [input]
-      if (!files.length) throw new ToastError('没有选择备份文件')
+      if (!files.length) throw new ToastError('لم يتم تحديد ملف النسخ الاحتياطي')
       if (files.some((file) => file.size >= MAX_EXPORT_ZIP_BYTES)) {
-        throw new ToastError('单个 ZIP 不能超过 2 GB，请使用分卷备份')
+        throw new ToastError('لا يمكن أن يتجاوز ZIP واحد 2 GB. الرجاء استخدام النسخ الاحتياطي لحجم الصوت.')
       }
 
       const selected = [] as Array<{ file: File; manifest: Awaited<ReturnType<typeof readExportZipManifest>> }>
       for (const [idx, file] of files.entries()) {
-        updateDataProgress('解析备份', idx, files.length > 1 ? files.length : 0, files.length > 1 ? 'file' : undefined)
+        updateDataProgress('تحليل النسخ الاحتياطي', idx, files.length > 1 ? files.length : 0, files.length > 1 ? 'file' : undefined)
         const manifest = await readExportZipManifest(new Uint8Array(await file.arrayBuffer()), options.importTasks)
         selected.push({ file, manifest })
         throwIfAborted(signal)
       }
       const multipart = selected.some((part) => part.manifest.backupPart != null)
       if (multipart) {
-        if (selected.some((part) => !part.manifest.backupPart)) throw new ToastError('不能同时选择分卷备份和普通备份')
+        if (selected.some((part) => !part.manifest.backupPart)) throw new ToastError('لا يمكن تحديد النسخ الاحتياطي لوحدة التخزين والنسخ الاحتياطي العادي في نفس الوقت')
         const first = selected[0].manifest.backupPart!
         const indexes = new Set(selected.map((part) => part.manifest.backupPart!.index))
         const validSet = selected.every((part) => {
           const backupPart = part.manifest.backupPart!
           return backupPart.id === first.id && backupPart.total === first.total && backupPart.index >= 1 && backupPart.index <= first.total
         })
-        if (!validSet || indexes.size !== selected.length) throw new ToastError('所选分卷不属于同一份备份，或有重复')
+        if (!validSet || indexes.size !== selected.length) throw new ToastError('وحدات التخزين المحددة لا تنتمي إلى نفس النسخة الاحتياطية، أو أن هناك نسخًا مكررة')
         if (options.importTasks && (selected.length !== first.total || indexes.size !== first.total)) {
-          throw new ToastError(`分卷不全，请一次选择全部 ${first.total} 个 ZIP`)
+          throw new ToastError(`المجلدات غير المكتملة، يرجى تحديد جميع ${first.total} وZIP في وقت واحد`)
         }
         selected.sort((a, b) => a.manifest.backupPart!.index - b.manifest.backupPart!.index)
       }
 
       const settingsManifests = options.importConfig ? selected.filter((part) => part.manifest.settings) : []
-      if (options.importConfig && !options.importTasks && !settingsManifests.length) throw new ToastError('这份备份里没有配置')
+      if (options.importConfig && !options.importTasks && !settingsManifests.length) throw new ToastError('لا يوجد أي تكوين في هذه النسخة الاحتياطية')
       for (const { manifest } of settingsManifests) {
         validateIncomingSettingsSafety(
           () => normalizeSettings(manifest.settings).profiles,
           manifest.settings?.customProviders,
-          { sourceLabel: '备份中的配置', checkPresetOnly: true },
+          { sourceLabel: 'التكوين في النسخ الاحتياطي', checkPresetOnly: true },
         )
       }
       const importedTasks = selected.flatMap((part) => part.manifest.tasks ?? [])
@@ -579,11 +579,11 @@ export async function importData(
         const fileTotal = selected.reduce((sum, part) => sum + Object.keys(part.manifest.imageFiles ?? {}).length + Object.keys(part.manifest.thumbnailFiles ?? {}).length, 0)
         let filesDone = 0
         for (const [idx, part] of selected.entries()) {
-          updateDataProgress(selected.length > 1 ? `读取备份（第 ${idx + 1} / ${selected.length} 个）` : '读取备份', filesDone, fileTotal, 'file')
+          updateDataProgress(selected.length > 1 ? `قراءة النسخة الاحتياطية (${idx + 1} / ${selected.length})` : 'قراءة النسخ الاحتياطي', filesDone, fileTotal, 'file')
           const { manifest, files: zipFiles } = await readExportZip(new Uint8Array(await part.file.arrayBuffer()))
           for (const [id, info] of Object.entries(manifest.imageFiles ?? {})) {
             // 先计入当前文件，写到最后一个时进度到 100%
-            updateDataProgress('写入图片和缩略图', ++filesDone, fileTotal, 'file')
+            updateDataProgress('كتابة الصور والصور المصغرة', ++filesDone, fileTotal, 'file')
             const dataUrl = readExportZipFileAsDataUrl(zipFiles, info.path)
             if (!dataUrl) continue
             await putImage({
@@ -604,7 +604,7 @@ export async function importData(
           }
 
           for (const [id, info] of Object.entries(manifest.thumbnailFiles ?? {})) {
-            updateDataProgress('写入图片和缩略图', ++filesDone, fileTotal, 'file')
+            updateDataProgress('كتابة الصور والصور المصغرة', ++filesDone, fileTotal, 'file')
             const thumbnailDataUrl = readExportZipFileAsDataUrl(zipFiles, info.path)
             if (!thumbnailDataUrl) continue
             await putImageThumbnail({
@@ -623,7 +623,7 @@ export async function importData(
           }
         }
 
-        updateDataProgress('写入任务和会话')
+        updateDataProgress('كتابة المهام والجلسات')
         for (const task of importedTasks) {
           await putTask(sanitizeIncomingTask(task))
         }
@@ -672,18 +672,18 @@ export async function importData(
         current.setSettings(settings)
       }
 
-      let msg = '导入完成'
+      let msg = 'اكتمل الاستيراد'
       if (options.importTasks && hasTaskData) {
-        msg = `已导入 ${importedTasks.length} 个任务`
+        msg = `تم استيراد مهام ${importedTasks.length}`
       } else if (settingsManifests.length) {
-        msg = '配置已导入'
+        msg = 'تم استيراد التكوين'
       }
 
       useStore.getState().showToast(msg, 'success')
       return true
     } catch (e) {
       if (signal.aborted) {
-        useStore.getState().showToast('已取消导入', 'info')
+        useStore.getState().showToast('تم إلغاء الاستيراد', 'info')
         return false
       }
       if (e instanceof ToastError) {
@@ -691,9 +691,9 @@ export async function importData(
         return false
       }
       console.error('importData failed', e)
-      const dialog = createErrorDialog('备份导入失败', e)
+      const dialog = createErrorDialog('فشل استيراد النسخة الاحتياطية', e)
       if (options.importConfig && e instanceof SettingsConflictError) {
-        dialog.message += '\n\n取消勾选「导入配置」后，仍可单独导入任务和图片。'
+        dialog.message += '\n\nبعد إلغاء تحديد "استيراد التكوين"، لا يزال من الممكن استيراد المهام والصور بشكل منفصل.'
       }
       useStore.getState().setConfirmDialog(dialog)
       return false
@@ -701,7 +701,7 @@ export async function importData(
       endDataProgress()
     }
   }, () => {
-    useStore.getState().showToast('正在进行数据操作，请稍后再试', 'error')
+    useStore.getState().showToast('عملية البيانات قيد التقدم، يرجى المحاولة مرة أخرى في وقت لاحق', 'error')
     return false
   })
 }
@@ -728,7 +728,7 @@ export async function addImageFromUrl(src: string): Promise<void> {
   const res = await apiFetch(src)
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   const blob = await res.blob()
-  if (!blob.type.startsWith('image/')) throw new Error('不是有效的图片')
+  if (!blob.type.startsWith('image/')) throw new Error('ليست صورة صالحة')
   // 图像接口不接受 SVG 和 GIF，加入时就转成 PNG
   const dataUrl = await toApiInputImageDataUrl(await blobToDataUrl(blob))
   const id = await storeImage(dataUrl, 'upload')

@@ -194,7 +194,7 @@ pub async fn open() -> io::Result<NamedPipeClient> {
     if unsafe { EqualSid(sid_of(&server), sid_of(&me)) } == 0 {
         return Err(io::Error::new(
             ErrorKind::PermissionDenied,
-            "管道的服务端不属于当前用户",
+            "لا ينتمي جانب الخادم من الأنبوب إلى المستخدم الحالي",
         ));
     }
     Ok(pipe)

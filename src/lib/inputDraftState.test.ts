@@ -62,7 +62,7 @@ describe('input draft normalization', () => {
 
   it('filters drafts by known conversations while retaining keyed legacy drafts when conversations are external', () => {
     const value = {
-      known: { prompt: '保留', inputImages: [], updatedAt: 1 },
+      known: { prompt: 'احتياطي', inputImages: [], updatedAt: 1 },
       missing: { prompt: '仅旧数据路径保留', inputImages: [], updatedAt: 2 },
       empty: { prompt: '', inputImages: [], maskDraft: null, maskEditorImageId: null, updatedAt: 3 },
     }
@@ -145,10 +145,10 @@ describe('input draft mode and conversation transforms', () => {
       maskEditorImageId: null,
     }
 
-    const gallery = syncActiveInputDraft({ ...base, appMode: 'gallery' }, { prompt: '画廊' })
+    const gallery = syncActiveInputDraft({ ...base, appMode: 'gallery' }, { prompt: 'المعرض' })
     const agent = syncActiveInputDraft({ ...base, appMode: 'agent' }, { prompt: 'Agent' })
 
-    expect(gallery.galleryInputDraft).toMatchObject({ prompt: '画廊', updatedAt: 100 })
+    expect(gallery.galleryInputDraft).toMatchObject({ prompt: 'المعرض', updatedAt: 100 })
     expect(gallery).not.toHaveProperty('agentInputDrafts')
     expect(agent.agentInputDrafts?.['conversation-a']).toMatchObject({ prompt: 'Agent', updatedAt: 100 })
     expect(agent).not.toHaveProperty('galleryInputDraft')
@@ -158,7 +158,7 @@ describe('input draft mode and conversation transforms', () => {
 describe('input draft image and mention transforms', () => {
   it('renumbers retained image mentions and clears a mask whose target was removed', () => {
     const draft: AgentInputDraft = {
-      prompt: `保留 ${getSelectedImageMentionLabel(1)}，删除 ${getSelectedImageMentionLabel(0)}`,
+      prompt: `احتياطي ${getSelectedImageMentionLabel(1)}，حذف ${getSelectedImageMentionLabel(0)}`,
       inputImages: [imageA, imageB],
       maskDraft: {
         targetImageId: imageA.id,
@@ -170,7 +170,7 @@ describe('input draft image and mention transforms', () => {
     }
 
     expect({ ...draft, ...updateInputDraftImages(draft, [imageB]) }).toEqual({
-      prompt: `保留 ${getSelectedImageMentionLabel(0)}，删除 @已移除图片`,
+      prompt: `احتياطي ${getSelectedImageMentionLabel(0)}，حذف @صورة-محذوفة`,
       inputImages: [imageB],
       maskDraft: null,
       maskEditorImageId: null,
@@ -196,7 +196,7 @@ describe('input draft image and mention transforms', () => {
     const roundA = { id: 'round-a', index: 1 } as AgentRound
     const roundB = { id: 'round-b', index: 2 } as AgentRound
     const draft: AgentInputDraft = {
-      prompt: '参考 @第1轮图1 和 @第2轮图1',
+      prompt: '参考 @جولة1-صورة1 和 @جولة2-صورة1',
       inputImages: [imageA],
       maskDraft: null,
       maskEditorImageId: null,
@@ -212,7 +212,7 @@ describe('input draft image and mention transforms', () => {
 
     expect(drafts['conversation-a']).toEqual({
       ...draft,
-      prompt: '参考 @已删除轮次图1 和 @第1轮图1',
+      prompt: '参考 @جولة-محذوفة-صورة1 和 @جولة1-صورة1',
     })
   })
 })

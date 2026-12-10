@@ -103,7 +103,7 @@ export default function PromptMentionEditor({
     return getAgentInputHistory(activeAgentConversation, agentEditingRoundId).flatMap((round) =>
       collectAgentRoundOutputImageSlots(round, tasks).flatMap((imageId, imageIndex) => {
         if (!imageId) return []
-        const label = `@第${round.index}轮图${imageIndex + 1}`
+        const label = `@جولة${round.index}-صورة${imageIndex + 1}`
         return {
           type: 'agent-output' as const,
           key: `agent-output:${round.id}:${imageIndex}:${imageId}`,
@@ -302,7 +302,7 @@ export default function PromptMentionEditor({
     const promptStart = getPromptIndexFromVisibleIndex(prompt, selection.start)
     const promptEnd = getPromptIndexFromVisibleIndex(prompt, selection.end)
     const text = stripImageMentionMarkers(prompt.slice(promptStart, promptEnd))
-    const copyText = /^\s*@图\d+\s*$/.test(text) ? text.trim() : text
+    const copyText = /^\s*@(?:صورة|图)\d+\s*$/.test(text) ? text.trim() : text
 
     e.preventDefault()
     e.clipboardData.setData('text/plain', copyText)
@@ -442,7 +442,7 @@ export default function PromptMentionEditor({
     <div className={`relative grid sm:[contain:inline-size]${promptExpanded ? ' min-h-0 flex-1' : ''}`}>
       {showAtImageMenu && (
         <div style={{ left: `${menuLeft}px` }} className="popover-panel absolute bottom-full z-50 mb-2 w-64 overflow-hidden rounded-2xl p-1.5">
-          <div className="px-2 pb-1 pt-0.5 text-[11px] text-fg-faint">选择图片引用</div>
+          <div className="px-2 pb-1 pt-0.5 text-[11px] text-fg-faint">حدد اقتباس الصورة</div>
           <div className="max-h-56 overflow-y-auto custom-scrollbar">
             {atImageOptions.map((option, optionIndex) => (
               <button
@@ -453,7 +453,7 @@ export default function PromptMentionEditor({
                   selectAtImageOption(option)
                 }}
                 onMouseEnter={() => setAtImageMenuIndex(optionIndex)}
-                className={`flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-xs transition-colors ${
+                className={`flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-start text-xs transition-colors ${
                   optionIndex === atImageMenuIndex
                     ? 'bg-tint-blue text-tone-blue'
                     : 'text-fg-body hover:bg-fill'
@@ -461,7 +461,7 @@ export default function PromptMentionEditor({
               >
                 <AtImageOptionThumb option={option} />
                 <span className="min-w-0 flex-1 truncate font-medium">{option.label}</span>
-                {option.type === 'agent-output' && <span className="shrink-0 rounded bg-fill px-1.5 py-0.5 text-[10px] text-fg-muted">历史</span>}
+                {option.type === 'agent-output' && <span className="shrink-0 rounded bg-fill px-1.5 py-0.5 text-[10px] text-fg-muted">السجل</span>}
               </button>
             ))}
           </div>
@@ -469,6 +469,7 @@ export default function PromptMentionEditor({
       )}
       <div
         ref={textareaRef}
+        dir="auto"
         contentEditable
         suppressContentEditableWarning
         onInput={(e) => {
@@ -535,7 +536,7 @@ export default function PromptMentionEditor({
           onMouseEnter={() => setClearPromptHover(true)}
           onMouseLeave={() => setClearPromptHover(false)}
         >
-          <ButtonTooltip visible={clearPromptHover} text="清空文本" />
+          <ButtonTooltip visible={clearPromptHover} text="مسح النص" />
           <button
             type="button"
             onClick={() => {
@@ -543,7 +544,7 @@ export default function PromptMentionEditor({
               handleClearPrompt()
             }}
             className="modal-close flex items-center justify-center transition-all duration-200 focus:outline-none"
-            aria-label="清空文本"
+            aria-label="مسح النص"
           >
             <CloseIcon className="w-3.5 h-3.5" />
           </button>
@@ -555,7 +556,7 @@ export default function PromptMentionEditor({
           onMouseEnter={() => setExpandPromptHover(true)}
           onMouseLeave={() => setExpandPromptHover(false)}
         >
-          <ButtonTooltip visible={expandPromptHover} text={promptExpanded ? '恢复输入框' : '展开输入框'} />
+          <ButtonTooltip visible={expandPromptHover} text={promptExpanded ? 'استعادة مربع الإدخال' : 'قم بتوسيع مربع الإدخال'} />
           <button
             type="button"
             onClick={() => {
@@ -563,7 +564,7 @@ export default function PromptMentionEditor({
               onToggleExpanded()
             }}
             className="flex items-center justify-center rounded-md p-1 text-fg-faint transition-colors hover:bg-fill hover:text-fg-secondary focus:outline-none"
-            aria-label={promptExpanded ? '恢复输入框' : '展开输入框'}
+            aria-label={promptExpanded ? 'استعادة مربع الإدخال' : 'قم بتوسيع مربع الإدخال'}
             aria-pressed={promptExpanded}
           >
             {promptExpanded ? <CollapseIcon className="h-4 w-4" /> : <ExpandIcon className="h-4 w-4" />}

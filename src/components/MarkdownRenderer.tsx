@@ -30,7 +30,7 @@ const allowedUrlProtocols = new Set(['http:', 'https:', 'mailto:', 'tel:'])
 function MarkdownImage({ node: _node, src, onError, ...props }: ComponentProps<'img'> & ExtraProps) {
   const [failedSrc, setFailedSrc] = useState<typeof src>()
   if (!src) return null
-  if (failedSrc === src) return <span className="text-muted-foreground text-xs italic">图片不可用</span>
+  if (failedSrc === src) return <span className="text-muted-foreground text-xs italic">الصورة غير متوفرة</span>
   return (
     <img
       {...props}
@@ -87,26 +87,26 @@ const legacyMarkdownComponents: ReactMarkdownComponents = {
 }
 
 const translations: Partial<StreamdownTranslations> = {
-  copied: '已复制',
-  copyCode: '复制代码',
-  copyLink: '复制链接',
-  copyTable: '复制表格',
-  copyTableAsCsv: '复制为 CSV',
-  copyTableAsMarkdown: '复制为 Markdown',
-  copyTableAsTsv: '复制为 TSV',
-  downloadFile: '下载文件',
-  downloadImage: '下载图片',
-  downloadTable: '下载表格',
-  downloadTableAsCsv: '下载为 CSV',
-  downloadTableAsMarkdown: '下载为 Markdown',
-  externalLinkWarning: '即将打开外部链接',
-  imageNotAvailable: '图片不可用',
-  openExternalLink: '打开外部链接',
-  openLink: '打开链接',
+  copied: 'تم النسخ',
+  copyCode: 'نسخ الشفرة',
+  copyLink: 'انسخ الرابط',
+  copyTable: 'نسخ الجدول',
+  copyTableAsCsv: 'انسخ كـ CSV',
+  copyTableAsMarkdown: 'انسخ كـ Markdown',
+  copyTableAsTsv: 'انسخ كـ TSV',
+  downloadFile: 'تنزيل الملف',
+  downloadImage: 'تحميل الصور',
+  downloadTable: 'تحميل النموذج',
+  downloadTableAsCsv: 'تحميل باسم CSV',
+  downloadTableAsMarkdown: 'تحميل باسم Markdown',
+  externalLinkWarning: 'سيتم فتح الرابط الخارجي قريبا',
+  imageNotAvailable: 'الصورة غير متوفرة',
+  openExternalLink: 'فتح الرابط الخارجي',
+  openLink: 'رابط مفتوح',
   tableFormatCsv: 'CSV',
   tableFormatMarkdown: 'Markdown',
   tableFormatTsv: 'TSV',
-  viewFullscreen: '全屏查看',
+  viewFullscreen: 'عرض ملء الشاشة',
 }
 
 const canLoadStreamdown = (() => {

@@ -62,7 +62,7 @@ async function saveImageDimensions(id: string, size: { width: number; height: nu
   try {
     return await updateImageDimensions(id, size.width, size.height) ? size : undefined
   } catch (err) {
-    console.warn('保存图片尺寸失败', id, err)
+    console.warn('فشل حفظ حجم الصورة', id, err)
     return size
   }
 }
@@ -86,7 +86,7 @@ export async function getImageDimensions(id: string): Promise<{ width: number; h
     if (!hasImageDimensions(size)) return undefined
     return saveImageDimensions(id, size)
   })().catch((err) => {
-    console.warn('读取图片尺寸失败', id, err)
+    console.warn('فشل في قراءة حجم الصورة', id, err)
     return undefined
   }).finally(() => {
     imageDimensionsPending.delete(id)
@@ -119,7 +119,7 @@ export async function getImageThumbnail(id: string): Promise<StoredImageThumbnai
     try {
       await putImageThumbnail(thumbnail)
     } catch (err) {
-      console.warn('保存缩略图失败', id, err)
+      console.warn('فشل حفظ الصورة المصغرة', id, err)
     }
     return thumbnail
   }
@@ -136,7 +136,7 @@ export async function getImageThumbnail(id: string): Promise<StoredImageThumbnai
   try {
     await putImageThumbnail(thumbnail)
   } catch (err) {
-    console.warn('保存缩略图失败', id, err)
+    console.warn('فشل حفظ الصورة المصغرة', id, err)
   }
   if (metadata.width && metadata.height && (image.width !== metadata.width || image.height !== metadata.height)) {
     if (!await saveImageDimensions(id, { width: metadata.width, height: metadata.height })) return undefined
@@ -237,7 +237,7 @@ function loadImage(dataUrl: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image()
     image.onload = () => resolve(image)
-    image.onerror = () => reject(new Error('图片加载失败'))
+    image.onerror = () => reject(new Error('فشل تحميل الصورة'))
     image.src = dataUrl
   })
 }
@@ -246,14 +246,14 @@ async function createImageThumbnail(dataUrl: string): Promise<Omit<StoredImageTh
   const image = await loadImage(dataUrl)
   const width = image.naturalWidth
   const height = image.naturalHeight
-  if (width <= 0 || height <= 0) throw new Error('图片尺寸无效')
+  if (width <= 0 || height <= 0) throw new Error('حجم الصورة غير صالح')
 
   const scale = Math.min(1, THUMBNAIL_MAX_SIZE / Math.max(width, height))
   const canvas = document.createElement('canvas')
   canvas.width = Math.max(1, Math.round(width * scale))
   canvas.height = Math.max(1, Math.round(height * scale))
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('当前浏览器不支持 Canvas')
+  if (!ctx) throw new Error('المتصفح الحالي لا يدعم Canvas')
   ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
 
   return {

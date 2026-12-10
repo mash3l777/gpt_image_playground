@@ -4,7 +4,7 @@
       "id": "example-openai",
       "isDefault": true,
       "showInModelList": false,
-      "name": "OpenAI 兼容",
+      "name": "متوافق مع OpenAI",
       "provider": "openai",
       "baseUrl": "https://api.openai.com/v1",
       "model": "gpt-image-2.6-sunburst"

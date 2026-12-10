@@ -74,10 +74,10 @@ const STANDARD = ['1K', '2K', '4K']
 const NB3 = ['1K', '2K', '4K', '8K']
 const FLASH = ['minimal', 'high']
 const FLASH_21 = ['minimal', 'medium', 'high']
-const MODEL_GOOGLE = '当前模型不支持 Google Search'
-const MODEL_IMAGE = '当前模型不支持 Image Search'
-const FAL_IMAGE = '当前接口不支持 Image Search'
-const NO_LEVELS = '当前模型不支持调整思考等级'
+const MODEL_GOOGLE = 'النموذج الحالي لا يدعم Google Search'
+const MODEL_IMAGE = 'النموذج الحالي لا يدعم Image Search'
+const FAL_IMAGE = 'الواجهة الحالية لا تدعم Image Search'
+const NO_LEVELS = 'النموذج الحالي لا يدعم تعديل مستوى التفكير'
 
 describe.each([
   {
@@ -129,11 +129,11 @@ describe.each([
       expect(spec.searchSupport).toEqual({ googleSearch: native.search[0], imageSearch: native.search[1] })
       expect(spec.thinkingSupport).toEqual(native.levels.length ? { levels: native.levels } : { levels: [], reason: NO_LEVELS })
     } else if (maps) {
-      expect(spec.searchSupport).toEqual({ googleSearch: '当前服务商未映射 Google Search 参数', imageSearch: undefined })
+      expect(spec.searchSupport).toEqual({ googleSearch: 'لا يقوم موفر الخدمة الحالي بتعيين معلمات Google Search', imageSearch: undefined })
       expect(spec.thinkingSupport).toEqual({ levels: google.levels.length ? google.levels : ['minimal', 'low', 'medium', 'high'] })
     } else {
-      expect(spec.searchSupport).toEqual({ googleSearch: '当前接口不支持搜索参数', imageSearch: '当前接口不支持搜索参数' })
-      expect(spec.thinkingSupport).toEqual({ levels: [], reason: '当前接口不支持思考等级参数' })
+      expect(spec.searchSupport).toEqual({ googleSearch: 'الواجهة الحالية لا تدعم معلمات البحث', imageSearch: 'الواجهة الحالية لا تدعم معلمات البحث' })
+      expect(spec.thinkingSupport).toEqual({ levels: [], reason: 'الواجهة الحالية لا تدعم معلمات مستوى التفكير' })
     }
   })
 })
@@ -141,11 +141,11 @@ describe.each([
 it('自定义请求只开放已映射且模型提供的参数', () => {
   const maps = (param: string) => param === '$params.google_search'
   const spec = resolveModelSpec(profile('example', 'nano-banana-2'), { maps })
-  expect(spec.searchSupport).toEqual({ googleSearch: undefined, imageSearch: '当前服务商未映射 Image Search 参数' })
-  expect(spec.thinkingSupport).toEqual({ levels: [], reason: '当前服务商未映射思考等级参数' })
+  expect(spec.searchSupport).toEqual({ googleSearch: undefined, imageSearch: 'لا يقوم موفر الخدمة الحالي بتعيين معلمات Image Search' })
+  expect(spec.thinkingSupport).toEqual({ levels: [], reason: 'لا يقوم مزود الخدمة الحالي بتعيين معلمات مستوى التفكير' })
   const other = resolveModelSpec(profile('example', 'unknown'), { maps })
   expect(other.searchSupport).toEqual({ googleSearch: MODEL_GOOGLE, imageSearch: MODEL_IMAGE })
-  expect(other.thinkingSupport).toEqual({ levels: [], reason: '当前模型不提供思考等级选项' })
+  expect(other.thinkingSupport).toEqual({ levels: [], reason: 'النموذج الحالي لا يوفر خيار مستوى التفكير' })
 })
 
 describe.each([

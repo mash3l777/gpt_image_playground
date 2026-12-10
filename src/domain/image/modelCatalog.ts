@@ -293,14 +293,14 @@ export function getImageSearchSupport(profile: ApiProfile, maps?: (param: string
   const variant = getGeminiImageVariant(profile.model)
   const nanoBanana = isNanoBananaAlias(profile.model)
   function reason(key: 'google_search' | 'image_search', label: string) {
-    const unsupported = `当前模型不支持 ${label}`
+    const unsupported = `النموذج الحالي لا يدعم ${label}`
     if (!fields[key]) return unsupported
-    if (maps) return maps(`$params.${key}`) ? undefined : `当前服务商未映射 ${label} 参数`
+    if (maps) return maps(`$params.${key}`) ? undefined : `لا يقوم موفر الخدمة الحالي بتعيين معلمات ${label}`
     if (profile.provider === 'fal') {
-      if (key === 'image_search') return nanoBanana && (variant === 'nb2' || variant === 'nb3') ? undefined : '当前接口不支持 Image Search'
+      if (key === 'image_search') return nanoBanana && (variant === 'nb2' || variant === 'nb3') ? undefined : 'الواجهة الحالية لا تدعم Image Search'
       return nanoBanana && (variant === 'pro' || variant === 'nb2' || variant === 'nb21' || variant === 'nb3') ? undefined : unsupported
     }
-    if (!usesNativeGeminiApi(profile)) return '当前接口不支持搜索参数'
+    if (!usesNativeGeminiApi(profile)) return 'الواجهة الحالية لا تدعم معلمات البحث'
     if (variant === 'nb2' || variant === 'nb21' || variant === 'nb3') return undefined
     return key === 'google_search' && variant === 'pro' ? undefined : unsupported
   }
@@ -308,14 +308,14 @@ export function getImageSearchSupport(profile: ApiProfile, maps?: (param: string
 }
 
 export function getImageThinkingSupport(profile: ApiProfile, maps?: (param: string) => boolean): { levels: string[]; reason?: string } {
-  if (!getImageModelFields(getImageModelFamily(profile)).thinking_level) return { levels: [], reason: '当前模型不提供思考等级选项' }
+  if (!getImageModelFields(getImageModelFamily(profile)).thinking_level) return { levels: [], reason: 'النموذج الحالي لا يوفر خيار مستوى التفكير' }
   const variant = getGeminiImageVariant(profile.model)
   if (profile.provider === 'fal') {
     const nanoBanana = isNanoBananaAlias(profile.model)
     const levels = !nanoBanana ? []
       : variant === 'nb3' || variant === 'nb21' ? ['minimal', 'medium', 'high']
       : variant === 'nb2' ? ['minimal', 'high'] : []
-    return { levels, ...(levels.length ? {} : { reason: '当前模型不支持调整思考等级' }) }
+    return { levels, ...(levels.length ? {} : { reason: 'النموذج الحالي لا يدعم تعديل مستوى التفكير' }) }
   }
   const levels = variant === 'nb3' || variant === 'nb21' ? ['minimal', 'medium', 'high']
     : variant === 'nb2' || variant === 'flash-lite' ? ['minimal', 'high'] : []
@@ -323,10 +323,10 @@ export function getImageThinkingSupport(profile: ApiProfile, maps?: (param: stri
     if (maps('$params.thinking_level')) {
       return { levels: levels.length ? levels : IMAGE_THINKING_LEVELS.filter((level) => level !== 'auto') }
     }
-    return { levels: [], reason: '当前服务商未映射思考等级参数' }
+    return { levels: [], reason: 'لا يقوم مزود الخدمة الحالي بتعيين معلمات مستوى التفكير' }
   }
-  if (!usesNativeGeminiApi(profile)) return { levels: [], reason: '当前接口不支持思考等级参数' }
-  if (!levels.length) return { levels, reason: '当前模型不支持调整思考等级' }
+  if (!usesNativeGeminiApi(profile)) return { levels: [], reason: 'الواجهة الحالية لا تدعم معلمات مستوى التفكير' }
+  if (!levels.length) return { levels, reason: 'النموذج الحالي لا يدعم تعديل مستوى التفكير' }
   return { levels }
 }
 

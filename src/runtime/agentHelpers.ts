@@ -71,7 +71,7 @@ export function getDeletedActiveAgentTasks(conversationId: string, roundId: stri
 }
 
 export function createAgentAbortError() {
-  return new DOMException('Agent 请求已停止', 'AbortError')
+  return new DOMException('توقف طلب Agent', 'AbortError')
 }
 
 export function createAgentRecoveryPauseError() {
@@ -291,7 +291,7 @@ export async function resolveAgentReferenceImages(
     const id = ids?.[Number(slot) - 1]
     const dataUrl = id && await loadImage(id)
     if (!id || !dataUrl) {
-      if (forRequest) throw new Error(`参考图片 ${refId} 已不存在`)
+      if (forRequest) throw new Error(`الصورة المرجعية ${refId} لم تعد موجودة`)
       continue
     }
     imageIds.push(id)
@@ -351,7 +351,7 @@ export function scrubAgentOutputPayloadsForDeletedTasks(deletedTasks: TaskRecord
         return {
           ...round,
           responseOutput,
-          ...(lostRecovery ? { status: 'error' as const, error: '待恢复的图片任务已删除', finishedAt: Date.now() } : {}),
+          ...(lostRecovery ? { status: 'error' as const, error: 'تم حذف مهمة الصورة المراد استعادتها', finishedAt: Date.now() } : {}),
         }
       })
       if (!changed) return conversation
@@ -387,7 +387,7 @@ export async function persistTaskDeletionCleanup(deletedTaskIds: string[], clean
   try {
     await commitTaskDeletion(deletedTaskIds, tasks, conversations)
   } catch (err) {
-    console.warn('原子清理任务关联数据失败，改用逐项持久化', err)
+    console.warn('فشلت البيانات المرتبطة بمهمة التنظيف الذري، وتم استخدام الثبات لكل عنصر على حدة بدلاً من ذلك.', err)
     // 等待事务期间状态可能已更新或删除，回退只保存仍存在的最新记录。
     const state = useStore.getState()
     const taskIds = new Set(tasks.map((task) => task.id))

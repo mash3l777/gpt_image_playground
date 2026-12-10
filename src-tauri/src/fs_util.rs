@@ -86,7 +86,7 @@ pub(crate) fn into_path(picked: Option<FilePath>) -> Result<Option<PathBuf>, Str
     picked
         .map(|p| {
             p.into_path()
-                .map_err(|err| format!("无法识别所选路径：{err}"))
+                .map_err(|err| format!("لا يمكن التعرف على المسار المحدد: {err}"))
         })
         .transpose()
 }

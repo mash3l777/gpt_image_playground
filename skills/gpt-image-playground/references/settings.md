@@ -1,112 +1,112 @@
-# 设置项说明
+# تحديد وصف العنصر
 
-`settings --json` 输出的各部分及其修改方式。修改时只需给出要改的项。
+أجزاء مختلفة من إخراج `settings --json` وكيفية تعديلها. عند التعديل، ما عليك سوى تحديد العناصر المراد تغييرها.
 
-## 生图参数（params）
+## معلمات توليد الصور (params)
 
-首页输入框下方的参数，`generate` 给出的参数也会存到这里。修改：`settings set params.<键> <值>`。
+سيتم أيضًا تخزين المعلمات الموجودة أسفل مربع الإدخال بالصفحة الرئيسية والمعلمات المقدمة بواسطة `generate` هنا. التعديل: `settings set params.<مفتاح> <قيمة>`.
 
-先用 `parameters --json` 查询当前配置的可选值、范围和禁用原因；要比较其他配置，用 `parameters --all --json`。`settings --json` 中的 `params` 是保存的值。
+استخدم `parameters --json` أولاً للاستعلام عن القيم والنطاقات والأسباب الاختيارية لتعطيل التكوين الحالي؛ لمقارنة التكوينات الأخرى، استخدم `parameters --all --json`. `params` في `settings --json` هي القيمة المحفوظة.
 
-| 键 | 含义与应用取值 |
+| مفتاح | المعنى والقيمة التطبيقية |
 |---|---|
-| `size` | 具体宽高，如 `1536x1024`；自动尺寸和档位取值见 `parameters.size.options`。适用方式见下方尺寸模式表，宽高会按应用规则规整 |
-| `aspect_ratio` | 图片比例，可选值见 `parameters.aspect_ratio.options`，如 `auto`、`16:9` |
-| `resolution` | 分辨率档位，可选值见 `parameters.resolution.options`，输入时大小写均可 |
-| `google_search`、`image_search` | Google Search、Image Search 开关（布尔值），用于支持搜索的 Google 图像模型或已映射搜索参数的自定义服务商 |
-| `thinking_level` | Gemini 思考等级：`auto` 使用模型默认值，其他可选值随模型和接口能力变化 |
-| `quality` | 质量档位，可选值见查询结果的 `parameters.quality.options` |
-| `complexity` | 渲染前的规划程度，是否可用和可选值见 `parameters.complexity` |
-| `output_format` | 输出格式，可选值见 `parameters.output_format.options` |
-| `frame_count`、`frame_duration_ms` | GIF 的帧数（2–16，默认 9）和每帧毫秒数（20–2000，默认 200） |
-| `output_compression` | 0–100，jpeg、webp 的压缩质量；`null` 为不指定 |
+| `size` | عرض وارتفاع محدد، مثل `1536x1024`؛ راجع `parameters.size.options` لمعرفة الحجم التلقائي وقيم الترس. للتعرف على الطرق المعمول بها، يرجى الاطلاع على جدول أنماط المقاسات أدناه. سيتم تعديل العرض والارتفاع وفقًا لقواعد التطبيق. |
+| `aspect_ratio` | نسبة الصورة، راجع `parameters.aspect_ratio.options` لمعرفة القيم الاختيارية، مثل `auto`، `16:9` |
+| `resolution` | معدات القرار. راجع `parameters.resolution.options` لمعرفة القيم الاختيارية. يمكن استخدام الأحرف الكبيرة والصغيرة عند الإدخال. |
+| `google_search`、`image_search` | مفتاح Google Search وImage Search (منطقي) لنموذج الصورة Google الذي يدعم البحث أو مزود الخدمة المخصص مع معلمات البحث المعينة |
+| `thinking_level` | مستوى التفكير Gemini: يستخدم `auto` القيم الافتراضية للنموذج، وتختلف القيم الاختيارية الأخرى باختلاف إمكانيات النموذج والواجهة |
+| `quality` | مستوى الجودة. للحصول على القيم الاختيارية، راجع `parameters.quality.options` في نتائج الاستعلام. |
+| `complexity` | درجة التخطيط قبل العرض وما إذا كانت متوفرة والقيم الاختيارية راجع `parameters.complexity` |
+| `output_format` | تنسيق الإخراج، القيم الاختيارية انظر `parameters.output_format.options` |
+| `frame_count`、`frame_duration_ms` | عدد الإطارات لـ GIF (2 – 16، 9 الافتراضي) والميلي ثانية لكل إطار (20 – 2000، الافتراضي 200) |
+| `output_compression` | جودة ضغط 0 – 100، jpeg، webp؛ لم يتم تحديد `null` |
 | `moderation` | `auto`、`low` |
-| `safety_tolerance` | fal.ai Nano Banana 系列的安全容忍度，`1`–`6`（`1` 最严格，`6` 最宽松，默认 `4`） |
-| `n` | 每个任务生成的张数，上限取决于当前配置 |
-| `background` | GPT Image、Seedream 5.5 和 Nano Banana 3 的背景选项，可选值见 `parameters.background.options` |
-| `watermark` | Seedream 的水印开关，布尔值，默认 `false` |
-| `transparent_output` | 透明背景，不支持 jpeg；自定义供应商未映射 `$params.background` 时 svg、gif 也不支持 |
+| `safety_tolerance` | التسامح الأمني لسلسلة fal.ai Nano Banana، `1` - `6` (`1` هو الأكثر صرامة، `6` هو الأكثر مرونة، والافتراضي هو `4`) |
+| `n` | عدد الصور التي تم إنشاؤها بواسطة كل مهمة، الحد الأعلى يعتمد على التكوين الحالي |
+| `background` | خيارات الخلفية لـ GPT Image وSeedream 5.5 وNano Banana 3، راجع `parameters.background.options` للتعرف على القيم الاختيارية |
+| `watermark` | مفتاح العلامة المائية Seedream، القيمة المنطقية، `false` الافتراضي |
+| `transparent_output` | خلفية شفافة، jpeg غير مدعومة؛ لا يتم دعم svg وgif عندما لا يقوم المورد المخصص بتعيين `$params.background`. |
 
-尺寸设置方式由 `parameters` 返回的 `size_mode` 决定：
+يتم تحديد طريقة إعداد الحجم بواسطة `size_mode` التي يتم إرجاعها بواسطة `parameters`:
 
-| `size_mode` | 设置方式 |
+| `size_mode` | طريقة الإعداد |
 |---|---|
-| `pixels` | 设置 `size`，如 `1536x1024`；支持自动尺寸时可填 `auto` |
-| `aspect-ratio` | 分别设置 `aspect_ratio` 和 `resolution`，从查询返回的选项中取值 |
-| `seedream` | 固定比例时设置 `aspect_ratio` 和 `resolution`，应用据此计算宽高；让模型决定比例时将 `aspect_ratio` 设为 `auto`；自定义宽高时直接设置 `size` |
+| `pixels` | تعيين `size`، مثل `1536x1024`؛ عندما يتم دعم الحجم التلقائي، يمكن ملء `auto` |
+| `aspect-ratio` | قم بتعيين `aspect_ratio` و`resolution` على التوالي، وأخذ القيم من الخيارات التي أرجعها الاستعلام |
+| `seedream` | قم بتعيين `aspect_ratio` و`resolution` عندما تكون النسبة ثابتة، ويقوم التطبيق بحساب العرض والارتفاع وفقًا لذلك؛ عند السماح للنموذج بتحديد النسبة، اضبط `aspect_ratio` على `auto`؛ عند تخصيص العرض والارتفاع، قم بتعيين `size` مباشرة |
 
-**尺寸设置示例**：某配置返回 `size_mode: "seedream"`，可选比例包含 `16:9`，档位包含 `2K`。此时设置 `aspect_ratio: "16:9"`、`resolution: "2K"` 会计算出固定宽高；设置 `size: "2K"` 则使用自动比例，由模型决定图片形状。自定义宽高后单独设置 `resolution`，也会切回自动比例。同一次命令中，`size` 不能与 `aspect_ratio` 或 `resolution` 一起传入。
+**مثال على تحديد الحجم**: تكوين معين يُرجع `size_mode: "seedream"`، وتتضمن النسبة الاختيارية `16:9`، ويتضمن نطاق التروس `2K`. في هذا الوقت، سيؤدي ضبط `aspect_ratio: "16:9"` و`resolution: "2K"` إلى حساب عرض وارتفاع ثابتين؛ سيستخدم إعداد `size: "2K"` التناسب التلقائي ويسمح للنموذج بتحديد شكل الصورة. بعد تخصيص العرض والارتفاع، فإن ضبط `resolution` بشكل منفصل سيعود أيضًا إلى النسب التلقائية. في نفس الأمر، لا يمكن تمرير `size` مع `aspect_ratio` أو `resolution`.
 
-## 偏好设置（settings）
+## التفضيلات (settings)
 
-修改：`settings set <键> <值>`。
+التعديل: `settings set <مفتاح> <قيمة>`.
 
-| 键 | 含义 |
+| مفتاح | معنى |
 |---|---|
-| `showBatchPrompt` | 在首页提供多提示词批量提交 |
-| `batchPromptEnabled` | 开启批量提交：输入框中以空两行分隔的提示词拆成多个任务 |
-| `batchPromptMode` | `queue` 逐条提交、`concurrent` 同时提交 |
-| `batchPromptConcurrencyLimited`、`batchPromptConcurrency` | 同时提交时是否限制并发数、并发数 |
-| `clearInputAfterSubmit` | 提交任务后清空输入框 |
-| `persistInputOnRestart` | 重启后加载上次的输入框 |
-| `enterSubmit` | 为真时按 Enter 提交，否则 Ctrl+Enter |
-| `reuseTaskApiProfileTemporarily` | 复用某个任务的配置时，临时使用该任务的 API 配置 |
-| `saveTasksToActiveFavoriteCollection` | 在收藏夹页新建或重试出的任务自动加入当前收藏夹，重试出的任务同时沿用原任务的收藏夹（总览和“全部收藏”中新建的任务加入默认收藏夹） |
-| `alwaysShowRetryButton` | 成功的任务也显示重试按钮 |
-| `retryMode` | 重试时 `new` 新建任务、`overwriteFailed` 覆盖失败的任务、`overwriteAll` 覆盖任何任务（需开启 `alwaysShowRetryButton`） |
-| `allowPromptRewrite` | 允许模型改写优化提示词 |
-| `imagePromptHints` | 附加图像生成提示词：为 Gemini 原生图像请求添加“生成图像：”前缀，启用 Google Search 或 Image Search 时附加搜索提示词；关闭后仍保留搜索工具 |
-| `referenceImageEditAction` | 参考图预览中“编辑图片”的默认行为：`ask` 每次询问、`sketch` 画板、`mask` 遮罩 |
-| `taskCompletionNotification` | 任务完成或失败时发送系统通知 |
-| `autoCheckUpdate` | 启动时检查新版本 |
-| `writeLogFile` | 把警告和错误写入日志文件 |
-| `saveLocationMode` | 下载时 `ask` 每次询问保存位置、`default` 直接保存到默认保存地址 |
-| `zipDownloadRoutes` | 用压缩包批量下载的途径：`task-selection`（任务多选）、`favorite-collection-selection`（收藏夹多选）、`image-context-menu-all`（图片右键“下载全部”）、`task-detail-all`（任务详情“下载全部”）、`task-detail-partial`（任务详情中间步骤图）、`agent-round-all`（Agent 对话一轮的全部图片） |
-| `privacyModeShortcut` | 切换隐私模式的快捷键，如 `Ctrl+Shift+H`；空字符串为禁用 |
+| `showBatchPrompt` | توفير تقديم دفعة من الأوصاف النصية المتعددة على الصفحة الرئيسية |
+| `batchPromptEnabled` | تشغيل إرسال الدفعة: يتم تقسيم الأوصاف النصية المفصولة بسطرين فارغين في مربع الإدخال إلى مهام متعددة |
+| `batchPromptMode` | يتم إرسال `queue` واحدًا تلو الآخر، ويتم إرسال `concurrent` في نفس الوقت |
+| `batchPromptConcurrencyLimited`、`batchPromptConcurrency` | ما إذا كان سيتم تحديد عدد عمليات الإرسال المتزامنة وعدد عمليات الإرسال المتزامنة |
+| `clearInputAfterSubmit` | امسح مربع الإدخال بعد إرسال المهمة |
+| `persistInputOnRestart` | قم بتحميل مربع الإدخال الأخير بعد إعادة التشغيل |
+| `enterSubmit` | أرسل بواسطة Enter عندما يكون صحيحًا، وإلا Ctrl+Enter |
+| `reuseTaskApiProfileTemporarily` | عند إعادة استخدام تكوين مهمة، يتم استخدام تكوين API للمهمة مؤقتًا. |
+| `saveTasksToActiveFavoriteCollection` | تتم إضافة المهام التي تم إنشاؤها أو إعادة محاولتها على صفحة المفضلة تلقائيًا إلى المفضلة الحالية، وترث المهام التي تمت إعادة محاولتها أيضًا مفضلات المهمة الأصلية (تتم إضافة المهام الجديدة في النظرة العامة و"كافة المفضلة" إلى المفضلة الافتراضية) |
+| `alwaysShowRetryButton` | تُظهر المهام الناجحة أيضًا زر إعادة المحاولة |
+| `retryMode` | عند إعادة المحاولة، يقوم `new` بإنشاء مهمة جديدة، ويغطي `overwriteFailed` المهمة الفاشلة، ويغطي `overwriteAll` أي مهمة (يجب تشغيل `alwaysShowRetryButton`) |
+| `allowPromptRewrite` | السماح للنموذج بإعادة كتابة كلمات المطالبة بالتحسين |
+| `imagePromptHints` | كلمات مطالبة إنشاء الصور المرفقة: أضف بادئة "إنشاء صورة:" لطلب الصورة الأصلية Gemini، وألحق كلمات مطالبة البحث عند تمكين Google Search أو Image Search؛ يتم الاحتفاظ بأداة البحث بعد الإغلاق |
+| `referenceImageEditAction` | السلوك الافتراضي لـ "تحرير الصورة" في معاينة الصورة المرجعية: `ask` اسأل في كل مرة، `sketch` Artboard، `mask` Mask |
+| `taskCompletionNotification` | إرسال إشعارات النظام عند اكتمال المهام أو فشلها |
+| `autoCheckUpdate` | التحقق من وجود إصدار جديد عند بدء التشغيل |
+| `writeLogFile` | كتابة التحذيرات والأخطاء لملف السجل |
+| `saveLocationMode` | عند التنزيل، سيطلب `ask` موقع الحفظ في كل مرة، وسيقوم `default` بالحفظ مباشرة في عنوان الحفظ الافتراضي. |
+| `zipDownloadRoutes` | طرق تنزيل الحزم المضغوطة على دفعات: `task-selection` (مهام متعددة التحديد)، `favorite-collection-selection` (مفضلات متعددة التحديد)، `image-context-menu-all` (انقر بزر الماوس الأيمن على الصورة و"تنزيل الكل")، `task-detail-all` (تفاصيل المهمة "تنزيل الكل")، `task-detail-partial` (صور الخطوة المتوسطة لتفاصيل المهمة)، `agent-round-all` (جميع صور جولة محادثة Agent) |
+| `privacyModeShortcut` | مفتاح الاختصار لتبديل وضع الخصوصية، مثل `Ctrl+Shift+H`؛ سلسلة فارغة تعني معطلة |
 | `colorMode` | `system`、`light`、`dark` |
-| `uiFont`、`monoFont` | 界面、代码字体：`default`、`builtin`、`system`、`custom`；`custom` 时字体名写在 `uiFontName`、`monoFontName` |
-| `providerOrder` | 服务商下拉列表的顺序（服务商 id 数组） |
-| `agentApiConfigMode` | 应用内 Agent 对话使用的 API 配置：`off` 用当前配置、`native` 用独立的 Responses API 配置、`hybrid` 文本模型与图像模型分开（文本模型支持 Responses API、Google 或 New API 文本模型配置） |
-| `agentTextProfileId`、`agentImageProfileId` | Agent 对话的文本模型、图像模型所用的 API 配置 id |
-| `agentWebSearch` | Agent 对话允许网络搜索（需模型和接口支持） |
-| `agentMaxToolRounds` | Agent 对话每轮最多调用工具的次数 |
-| `agentMathFormattingPrompt` | Agent 对话附带公式输出提示 |
-| `agentScrollToBottomAfterSubmit` | Agent 对话发送后滚动到底部 |
+| `uiFont`、`monoFont` | واجهة وخطوط التعليمات البرمجية: `default`، `builtin`، `system`، `custom`؛ بالنسبة لـ `custom`، يتم كتابة اسم الخط باللغة `uiFontName`، `monoFontName` |
+| `providerOrder` | ترتيب القائمة المنسدلة لمقدمي الخدمة (مصفوفة مزود الخدمة id) |
+| `agentApiConfigMode` | تكوين API المستخدم من خلال حوار Agent داخل التطبيق: يستخدم `off` التكوين الحالي، ويستخدم `native` تكوين Responses API المستقل، ويتم فصل نموذج النص `hybrid` عن نموذج الصورة (يدعم النموذج النصي تكوين نموذج النص Responses API أو Google أو New API) |
+| `agentTextProfileId`、`agentImageProfileId` | تكوين API يستخدم id لنموذج النص ونموذج الصورة لمربع حوار Agent |
+| `agentWebSearch` | يتيح مربع حوار Agent البحث في الشبكة (يتطلب دعم الطراز والواجهة) |
+| `agentMaxToolRounds` | Agent الحد الأقصى لعدد استدعاءات الأداة لكل جولة حوار |
+| `agentMathFormattingPrompt` | يأتي حوار Agent مع مطالبات إخراج الصيغة |
+| `agentScrollToBottomAfterSubmit` | Agent قم بالتمرير إلى الأسفل بعد إرسال المحادثة |
 
-## API 配置（profiles）
+## تكوين API (profiles)
 
-修改：`profile save <JSON> --id <配置 ID>`，只写要改的字段。
+التعديل: `profile save <JSON> --id <التكوين ID>`، اكتب فقط الحقول المراد تغييرها.
 
-| 字段 | 含义 |
+| الميدان | معنى |
 |---|---|
-| `name` | 配置名称 |
-| `provider` | `openai`（OpenAI 兼容接口）、`google`（Google）、`xai`（xAI）、`bytedance`（字节跳动）、`new-api`（New API，New API 渠道优先使用）、`sb2api-async`（sub2api 异步）、`fal`（fal.ai），或自定义服务商的 id。改服务商时，应用会恢复该配置在这个服务商下保存过的地址和模型 |
-| `baseUrl` | API 地址，如 `https://api.openai.com/v1`。末尾带 `/` 时直接在该地址后拼接口路径，不补 `/v1`。New API 填站点地址（末尾 `/v1`、`/v1beta` 等后缀会自动去除） |
-| `apiProxy` | 使用部署端的 API 代理（网页版功能，客户端不使用） |
-| `apiKey` | API Key，只能写入 |
-| `apiMode` | `images`（Images API）或 `responses`（Responses API，需要支持 `image_generation` 工具的文本模型） |
-| `model` | 模型 ID 列表，多个以 `, ` 分隔 |
-| `selectedModel` | 该配置当前选中的模型，启用配置后用于生成，值须在 `model` 列表中 |
-| `showInModelList` | 在首页输入框的模型列表中展示此配置及其模型，默认 `false`；当前启用的配置始终可见 |
-| `reasoningEffort` | 文本模型推理强度：`none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max` |
-| `imageGenerationModel` | Responses API 下 `image_generation` 工具使用的图像模型；留空时使用接口默认值 |
-| `svgModel` | SVG 编写模型；Images API 留空使用 `gpt-6.2-sol`，Responses API 留空由接口使用外层 Responses 模型或默认编写模型；原生支持 SVG 的模型无需填写 |
-| `svgReasoningEffort` | SVG 编写模型的独立推理强度：`none`、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`；省略时使用编写模型自身默认值 |
-| `streamImages`、`streamPartialImages` | 流式传输（适用于 OpenAI 兼容、New API 与 Google；Google 及 Responses 模式默认开启），及请求的中间步骤图数（0–3，仅 OpenAI 兼容和 New API 的 GPT Image 请求）；Responses API 的 GIF 可流式返回任务状态和最终结果，不请求中间图 |
-| `transparentBackgroundMethod` | 透明背景：`api` 接口原生、`local` 本地后处理 |
-| `responseFormatB64Json` | 要求接口返回 Base64 图片数据；未设置时，客户端默认关闭，网页版仅对 `x.ai`、`volces.com`、`bytepluses.com` 及其子域名默认开启；明确设置后不随地址变化 |
-| `codexCli` | Codex CLI 兼容模式 |
-| `timeout` | 请求超时（秒） |
+| `name` | اسم التكوين |
+| `provider` | `openai` (واجهة متوافقة مع OpenAI)، `google` (Google)، `xai` (xAI)، `bytedance` (ByteDance)، `new-api` (New API، أولوية قناة New API)، `sb2api-async` (sub2api غير متزامن)، `fal` (fal.ai)، أو id من مزود خدمة مخصص. عند تغيير مزود الخدمة، سيقوم التطبيق باستعادة العنوان والنموذج اللذين حفظهما التكوين ضمن مزود الخدمة هذا. |
+| `baseUrl` | عنوان API، مثل `https://api.openai.com/v1`. عندما يكون هناك `/` في النهاية، قم بتهجئة مسار الواجهة مباشرةً بعد العنوان، دون إضافة `/v1`. New API قم بملء عنوان الموقع (ستتم إزالة اللواحق مثل `/v1` و`/v1beta` في النهاية تلقائيًا) |
+| `apiProxy` | استخدم وكيل API من جانب النشر (وظيفة إصدار الويب، لا يستخدمها العميل) |
+| `apiKey` | API Key، يمكن الكتابة فقط |
+| `apiMode` | `images` (Images API) أو `responses` (Responses API، يتطلب نموذجًا نصيًا يدعم أداة `image_generation`) |
+| `model` | قائمة الموديل ID، متعددة مفصولة بـ `, ` |
+| `selectedModel` | يتم استخدام النموذج المحدد حاليًا بواسطة هذا التكوين للإنشاء بعد تمكين التكوين. يجب أن تكون القيمة في القائمة `model`. |
+| `showInModelList` | اعرض هذا التكوين ونموذجه في قائمة النماذج في مربع إدخال الصفحة الرئيسية، الافتراضي هو `false`؛ التكوين الممكّن حاليًا يكون مرئيًا دائمًا |
+| `reasoningEffort` | قوة استنتاج نموذج النص: `none`، `minimal`، `low`، `medium`، `high`، `xhigh`، `max` |
+| `imageGenerationModel` | نموذج الصورة المستخدم بواسطة أداة `image_generation` ضمن Responses API؛ استخدم القيمة الافتراضية للواجهة عند تركها فارغة |
+| `svgModel` | يستخدم SVG لكتابة النموذج. يتم ترك Images API فارغًا لاستخدام `gpt-6.2-sol`، ويتم ترك Responses API فارغًا وتستخدم الواجهة نموذج Responses الخارجي أو النموذج المكتوب الافتراضي؛ لا يلزم ملء النماذج التي تدعم SVG أصلاً |
+| `svgReasoningEffort` | قوة التفكير المستقلة لنموذج الكتابة SVG: `none`، `minimal`، `low`، `medium`، `high`، `xhigh`، `max`؛ عند حذفه، يتم استخدام القيمة الافتراضية لنموذج الكتابة نفسه |
+| `streamImages`、`streamPartialImages` | البث (ينطبق على OpenAI المتوافق، New API وGoogle؛ يتم تمكين أوضاع Google وResponses افتراضيًا)، وعدد صور الخطوة المتوسطة المطلوبة (0 - 3، فقط طلب GPT Image متوافق مع OpenAI وNew API)؛ يمكن لـ GIF من Responses API بث حالة المهمة والنتيجة النهائية، ولا تطلب صورًا وسيطة. |
+| `transparentBackgroundMethod` | خلفية شفافة: واجهة `api` أصلية، `local` معالجة لاحقة محلية |
+| `responseFormatB64Json` | يتطلب واجهة لإرجاع بيانات صورة Base64؛ عند عدم التعيين، يتم إغلاق العميل افتراضيًا، ويتم تمكين إصدار الويب افتراضيًا فقط لـ `x.ai` و`volces.com` و`bytepluses.com` وأسماء النطاقات الفرعية الخاصة بها؛ ولن يتغير مع العنوان بعد تعيينه بشكل صريح. |
+| `codexCli` | وضع التوافق Codex CLI |
+| `timeout` | مهلة الطلب (بالثواني) |
 
-输出中每个配置另有只读的 `id`、`apiKeySet`（是否已填 API Key）、`models`（模型列表）、`active`（是否启用）、`preset`（是否预置）、`locked`（预置且锁定）。
+يحتوي كل تكوين في الإخراج أيضًا على `id`، و`apiKeySet` للقراءة فقط (سواء تم ملء API Key)، و`models` (قائمة الطرازات)، و`active` (سواء تم تمكينه)، و`preset` (سواء تم ضبطه مسبقًا)، و`locked` (مضبوط مسبقًا ومقفل).
 
-## 网络代理（proxy）
+## وكيل الشبكة (proxy)
 
-- `mode`：`system` 跟随系统、`none` 不使用、`custom` 自定义。
-- `url`：自定义时的代理地址，如 `http://127.0.0.1:7890`。
+- `mode`: `system` يتبع النظام، `none` لا يستخدمه، `custom` يقوم بتخصيصه.
+- `url`: عنوان الوكيل عند التخصيص، مثل `http://127.0.0.1:7890`.
 
-改为自定义时先 `settings set proxy.url <地址>`，再 `settings set proxy.mode custom`。
+عند التغيير إلى التخصيص، استخدم `settings set proxy.url <عنوان>` أولاً، ثم `settings set proxy.mode custom`.
 
-## 自定义服务商（custom_providers）
+## مزود الخدمة المخصصة (custom_providers)
 
-用 `provider save`、`provider delete` 修改，格式见 [custom-provider.md](custom-provider.md)。
+قم بالتعديل باستخدام `provider save` و`provider delete`، راجع [custom-provider.md](custom-provider.md) لمعرفة التنسيق.

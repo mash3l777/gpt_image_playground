@@ -40,8 +40,8 @@ async function click(label: string) {
 }
 
 it.each([
-  ['创建并使用', null, '无法创建自定义服务商'],
-  ['保存修改', provider, '无法保存自定义服务商'],
+  ['إنشاء واستخدام', null, 'غير قادر على إنشاء موفر مخصص'],
+  ['حفظ التغييرات', provider, 'غير قادر على حفظ الموفر المخصص'],
 ] as const)('手动编辑无效 Manifest 后点击「%s」显示错误原因', async (button, editing, title) => {
   render(editing)
   const field = layer.querySelector('textarea')!
@@ -51,33 +51,33 @@ it.each([
   })
   await click(button)
   expect(useStore.getState().confirmDialog).toMatchObject({
-    title, message: '自定义服务商配置无效。', icon: 'error', confirmText: '我知道了', showCancel: false,
+    title, message: 'تكوين موفر الخدمة المخصصة غير صالح.', icon: 'error', confirmText: 'حسنًا', showCancel: false,
   })
   expect(useStore.getState().showToast).not.toHaveBeenCalled()
 })
 
 it.each([
-  ['{', 'JSON 格式无效。'],
-  ['{}', '无法识别该 JSON。请粘贴自定义服务商配置。'],
-  [JSON.stringify({ ...provider, id: 'new-api' }), '自定义服务商的 id「new-api」与内置服务商冲突，请修改自定义服务商 ID 及其引用，或直接使用对应的内置服务商。'],
+  ['{', 'تنسيق JSON غير صالح.'],
+  ['{}', 'لم يتم التعرف على JSON. الرجاء لصق تكوين موفر الخدمة المخصص.'],
+  [JSON.stringify({ ...provider, id: 'new-api' }), 'معرّف المزوّد «new-api» يتعارض مع مزوّد مدمج. عدّل معرّف المزوّد المخصّص والمراجع إليه أو استخدم المزوّد المدمج مباشرة.'],
 ])('剪贴板导入 %s 时在弹窗中显示完整原因', async (json, message) => {
   render()
   readText.mockResolvedValueOnce(json)
-  await click('从剪贴板粘贴并导入')
+  await click('لصق من الحافظة والاستيراد')
   expect(useStore.getState().confirmDialog).toMatchObject({
-    title: '无法导入自定义服务商', message, icon: 'error', confirmText: '我知道了', showCancel: false,
+    title: 'غير قادر على استيراد مزود الخدمة المخصص', message, icon: 'error', confirmText: 'حسنًا', showCancel: false,
   })
   expect(useStore.getState().showToast).not.toHaveBeenCalled()
 })
 
 it.each([
-  ['', '剪贴板为空'],
-  [new DOMException('Permission denied', 'NotAllowedError'), '无法读取剪贴板，请允许浏览器访问剪贴板，或直接粘贴到输入框中'],
+  ['', 'الحافظة فارغة'],
+  [new DOMException('Permission denied', 'NotAllowedError'), 'غير قادر على قراءة الحافظة، يرجى السماح للمتصفح بالوصول إلى الحافظة، أو اللصق مباشرة في مربع الإدخال'],
 ] as const)('剪贴板为空或无权限时只显示短提示 %s', async (result, message) => {
   render()
   if (typeof result === 'string') readText.mockResolvedValueOnce(result)
   else readText.mockRejectedValueOnce(result)
-  await click('从剪贴板粘贴并导入')
+  await click('لصق من الحافظة والاستيراد')
   expect(useStore.getState().showToast).toHaveBeenCalledExactlyOnceWith(message, 'error')
   expect(useStore.getState().confirmDialog).toBeNull()
 })

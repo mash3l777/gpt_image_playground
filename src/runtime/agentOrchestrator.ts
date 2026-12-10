@@ -63,13 +63,13 @@ export function stopAgentResponse(conversationId = useStore.getState().activeAge
   if (controller) {
     controller.abort()
     if (markAgentRoundStopped(conversationId, runningRound.id)) {
-      useStore.getState().showToast('已停止生成', 'info')
+      useStore.getState().showToast('لقد توقف الجيل', 'info')
     }
     return
   }
 
   markAgentRoundStopped(conversationId, runningRound.id)
-  useStore.getState().showToast('已停止生成', 'info')
+  useStore.getState().showToast('لقد توقف الجيل', 'info')
 }
 
 export async function continueRecoveredAgentRound(taskId: string) {
@@ -97,14 +97,14 @@ export async function continueRecoveredAgentRound(taskId: string) {
             : currentRound,
         ),
       }))
-      if (!isConversationHiddenByPrivacyMode(conversation.id)) showTaskCompletionNotification('Agent 回复失败', '请回到应用查看详情。', 'task-failure')
+      if (!isConversationHiddenByPrivacyMode(conversation.id)) showTaskCompletionNotification('فشل الرد على Agent', 'يرجى العودة إلى التطبيق للحصول على التفاصيل.', 'task-failure')
     }
 
     const roundTasks = latestState.tasks.filter((item) => item.agentRoundId === round.id && item.agentConversationId === conversation.id)
     const recovered = createReadyAgentRecoveredToolState(round, roundTasks)
     if (!recovered) {
       if (round.status === 'running' && !roundTasks.some(getTaskRecoveryKind)) {
-        failRound('无法恢复此轮的工具调用记录')
+        failRound('غير قادر على استعادة سجل استدعاء الأداة لهذه الجولة')
       }
       return
     }
@@ -130,20 +130,20 @@ export async function continueRecoveredAgentRound(taskId: string) {
     const activeProfile = round.textProfile ? getProfileById(settings, round.textProfile.id, round.textProfile.model) : getAgentTextApiProfile(settings)
     const imageProfile = getTaskApiProfile(settings, task)
     if (!activeProfile || round.textProfile && activeProfile.model !== round.textProfile.model) {
-      failRound('无法继续恢复任务：此轮使用的文本配置或模型已不存在。')
+      failRound('غير قادر على متابعة مهمة الاسترداد: لم يعد تكوين النص أو النموذج المستخدم لهذه الجولة موجودًا.')
       return
     }
     const recordedModels = splitModelList(task.apiModel ?? '')
     if (!imageProfile || imageProfile.provider !== task.apiProvider || (task.apiMode && imageProfile.apiMode !== task.apiMode)
       || (recordedModels.length && !recordedModels.includes(imageProfile.model))) {
-      failRound('无法继续恢复任务：此轮使用的图像配置或模型已不存在。')
+      failRound('غير قادر على متابعة مهمة الاسترداد: لم يعد تكوين الصورة أو النموذج المستخدم لهذه الجولة موجودًا.')
       return
     }
     // 异步图像任务由混合 Agent 创建，继续同一回合时沿用原工具和模型，从当前配置读取凭据。
     const normalizedSettings: AppSettings = { ...settings, agentApiConfigMode: 'hybrid', agentTextProfileId: activeProfile.id, agentImageProfileId: imageProfile.id }
     const agentValidationError = getAgentProfileValidationError(normalizedSettings, activeProfile, imageProfile)
     if (agentValidationError) {
-      failRound(`无法继续恢复任务：${agentValidationError.message}`)
+      failRound(`غير قادر على متابعة مهمة الاسترداد: ${agentValidationError.message}`)
       return
     }
     const resumeParams = round.requestedParams ?? {
@@ -196,12 +196,12 @@ export async function editAgentRoundMessage(conversationId: string, round: Agent
     }
     const images = await Promise.all(round.inputImageIds.map(async (id, index) => {
       const dataUrl = await ensureImageCached(id)
-      if (!dataUrl) throw new Error(`第 ${index + 1} 张参考图已不存在，无法编辑此消息`)
+      if (!dataUrl) throw new Error(`الصورة المرجعية ${index + 1} لم تعد موجودة. لا يمكن تحرير هذه الرسالة.`)
       return { id, dataUrl }
     }))
     const target = round.maskTargetImageId ?? round.inputImageIds[0]
     const mask = round.maskImageId ? await ensureImageCached(round.maskImageId) : null
-    if (round.maskImageId && (!mask || !target || !round.inputImageIds.includes(target))) throw new Error('遮罩或底图已不存在，无法编辑此消息')
+    if (round.maskImageId && (!mask || !target || !round.inputImageIds.includes(target))) throw new Error('لم يعد القناع أو خريطة الأساس موجودين. لا يمكن تحرير هذه الرسالة.')
     const latest = useStore.getState()
     if (pendingAgentEdit !== request || !isAgentEditComposerCurrent(initial, latest)) return
     const current = latest.agentConversations.find((item) => item.id === conversationId)
@@ -213,10 +213,10 @@ export async function editAgentRoundMessage(conversationId: string, round: Agent
       maskDraft: mask && target ? { targetImageId: target, maskDataUrl: mask, updatedAt: Date.now() } : null,
     }))
   } catch (err) {
-    console.warn('读取待编辑消息的附件失败', err)
+    console.warn('فشل في قراءة مرفقات الرسالة المراد تحريرها', err)
     const latest = useStore.getState()
     if (pendingAgentEdit === request && isAgentEditComposerCurrent(initial, latest)) {
-      latest.showToast(err instanceof Error ? err.message : '读取消息图片失败，请重新编辑', 'error')
+      latest.showToast(err instanceof Error ? err.message : 'فشلت قراءة صورة الرسالة، يرجى التعديل مرة أخرى', 'error')
     }
   } finally {
     if (pendingAgentEdit === request) pendingAgentEdit = null
@@ -225,13 +225,13 @@ export async function editAgentRoundMessage(conversationId: string, round: Agent
 
 function getAgentRequestProfiles(state: ReturnType<typeof useStore.getState>) {
   if (state.batchProgress) {
-    state.showToast('画廊批量任务进行中，请等待完成或回到画廊停止后再提交', 'error')
+    state.showToast('المهمة المجمعة للمعرض قيد التقدم، يرجى الانتظار حتى اكتمالها أو العودة إلى المعرض للتوقف قبل الإرسال.', 'error')
     return
   }
   const normalizedSettings = normalizeSettings(state.settings)
   const error = getAgentProfileValidationError(normalizedSettings)
   if (error) {
-    state.showToast(`请先完善 Agent API 配置：${error.message}`, 'error')
+    state.showToast(`الرجاء إكمال إعدادات المساعد API أولاً: ${error.message}`, 'error')
     state.setShowSettings(true, normalizedSettings.agentApiConfigMode === 'off' ? 'api' : 'agent')
     return
   }
@@ -246,7 +246,7 @@ export async function submitAgentMessage() {
   const state = useStore.getState()
   const { prompt, inputImages, maskDraft, params, showToast } = state
   if (pendingAgentEdit && isAgentEditComposerCurrent(pendingAgentEdit.initial, state)) {
-    showToast('正在读取待编辑消息的图片，请稍候', 'info')
+    showToast('جارٍ تحميل صور الرسائل المراد تحريرها، برجاء الانتظار.', 'info')
     return
   }
   const profiles = getAgentRequestProfiles(state)
@@ -260,13 +260,13 @@ export async function submitAgentMessage() {
 
   const trimmedPrompt = prompt.trim()
   if (!trimmedPrompt) {
-    showToast('请输入消息', 'error')
+    showToast('الرجاء إدخال الرسالة', 'error')
     return
   }
 
   const conversation = getActiveAgentConversation()
   if (isConversationPreparing(conversation.id) || conversation.rounds.some((round) => round.status === 'running')) {
-    showToast('请等待生成完成，或先停止生成', 'info')
+    showToast('يرجى الانتظار حتى يكتمل الإنشاء، أو قم بإيقاف الإنشاء أولاً', 'info')
     return
   }
 
@@ -380,12 +380,12 @@ export async function retryAgentMessage(conversationId: string, roundId: string,
     ? conversation?.messages.find((message) => message.id === sourceRound.userMessageId) ?? null
     : null
   if (!conversation || !sourceRound || !sourceUserMessage) {
-    showToast('找不到要重新生成的 Agent 消息', 'error')
+    showToast('لم يتم العثور على رسالة Agent ليتم إعادة إنشائها', 'error')
     return
   }
 
   if (isConversationPreparing(conversation.id) || conversation.rounds.some((round) => round.status === 'running')) {
-    showToast('请等待生成完成，或先停止生成', 'info')
+    showToast('يرجى الانتظار حتى يكتمل الإنشاء، أو قم بإيقاف الإنشاء أولاً', 'info')
     return
   }
 
@@ -433,10 +433,10 @@ async function prepareAgentRound(req: RoundRequest, resume?: ResumeState) {
   const userMessage = round ? conversation.messages.find((message) => message.id === round.userMessageId) : null
   if (!round || !userMessage) return
   const maskDataUrl = round.maskImageId ? await ensureImageCached(round.maskImageId) : undefined
-  if (round.maskImageId && !maskDataUrl) throw new Error('遮罩图片已不存在')
+  if (round.maskImageId && !maskDataUrl) throw new Error('صورة القناع لم تعد موجودة')
 
   const maskTarget = maskDataUrl ? round.maskTargetImageId ?? round.inputImageIds[0] : undefined
-  if (maskDataUrl && (!maskTarget || !round.inputImageIds.includes(maskTarget))) throw new Error('遮罩底图已不存在')
+  if (maskDataUrl && (!maskTarget || !round.inputImageIds.includes(maskTarget))) throw new Error('لم تعد صورة القناع الأصلية متاحة')
   const apiInput = await buildAgentApiInput({
     conversation,
     currentRound: round,
@@ -676,7 +676,7 @@ async function requestHybridImage(ctx: RoundContext, call: PreparedToolCall) {
     const image = getHybridAgentImage(result)
     return {
       image,
-      error: result.failedRequests?.[0]?.error ?? (image ? null : '接口未返回图片数据'),
+      error: result.failedRequests?.[0]?.error ?? (image ? null : 'لم تقم الواجهة بإرجاع بيانات الصورة'),
       rawResponsePayload: JSON.stringify({
         imageCount: result.images.length + (result.remoteOutputs?.length ?? 0),
         actualParams: result.actualParams,
@@ -1011,7 +1011,7 @@ function finishAgentRound(ctx: RoundContext, tasks: TaskManager) {
   markAgentRoundTasksFailed(
     conversationId,
     roundId,
-    requestSettings.agentApiConfigMode === 'hybrid' ? '自定义图像生成工具未返回图片' : '内置 image_generation 工具未返回图片',
+    requestSettings.agentApiConfigMode === 'hybrid' ? 'لم تقم أداة إنشاء الصور المخصصة بإرجاع الصور' : 'لم تقم أداة image_generation المدمجة بإرجاع الصور',
     undefined,
     (task) => Boolean(task.agentToolCallId && !task.agentBatchCallId),
   )
@@ -1024,12 +1024,12 @@ function finishAgentRound(ctx: RoundContext, tasks: TaskManager) {
   const missingDownloads = roundTasks.some((task) => task.remoteOutputs?.length)
   const hasGenerationError = roundTasks.some((task) => task.status === 'error' || task.outputErrors?.length)
   const responseOutput = scrubDeletedOutputs(ctx, tasks, ctx.accumulatedOutputItems)
-  const limitNotice = reachedToolLimit ? `已达到最大工具调用次数（${maxToolCalls}），已停止自动续跑。` : ''
+  const limitNotice = reachedToolLimit ? `تم الوصول إلى الحد الأقصى لعدد استدعاءات الأداة (${maxToolCalls}) وتم إيقاف المتابعة التلقائية.` : ''
   const joinedText = textSegments.join('\n\n').trim()
   const finalContent = [joinedText, limitNotice]
     .filter(Boolean)
     .join(joinedText ? '\n\n' : '')
-    || (generated > 0 ? '图像已生成。' : '')
+    || (generated > 0 ? 'تم إنشاء الصورة.' : '')
 
   const assistantMessage: AgentMessage = {
     id: assistantMessageId,
@@ -1064,10 +1064,10 @@ function finishAgentRound(ctx: RoundContext, tasks: TaskManager) {
 
   if (!isConversationHiddenByPrivacyMode(conversationId)) {
     const failed = !generated && hasGenerationError
-    const title = failed ? 'Agent 图像生成失败' : generated ? 'Agent 已生成图片' : 'Agent 已回复'
-    const message = generated && hasGenerationError ? '部分失败' : missingDownloads ? '图片未全部下载' : ''
+    const title = failed ? 'فشل إنشاء الصورة Agent' : generated ? 'لقد قام Agent بإنشاء صور' : 'تم الرد بواسطة Agent'
+    const message = generated && hasGenerationError ? 'فشل جزئي' : missingDownloads ? 'لم يتم تنزيل جميع الصور' : ''
     useStore.getState().showToast(message ? `${title}，${message}` : title, failed ? 'error' : message ? 'warning' : 'success')
-    showTaskCompletionNotification(title, generated ? `共生成 ${generated} 张图片${message ? `，${message}` : ''}。` : 'Agent 回复已结束。')
+    showTaskCompletionNotification(title, generated ? `يتم إنشاء إجمالي صور ${generated} ${message ? `，${message}` : ''}.` : 'انتهى الرد على Agent.')
   }
 }
 
@@ -1075,7 +1075,7 @@ function handleRoundError(req: RoundRequest, err: unknown) {
   const { conversationId, roundId, controller, activeProfile, requestSettings, startedAt } = req
   if (controller.signal.aborted) {
     if (markAgentRoundStopped(conversationId, roundId)) {
-      useStore.getState().showToast('已停止生成', 'info')
+      useStore.getState().showToast('لقد توقف الجيل', 'info')
     }
     return
   }
@@ -1096,11 +1096,11 @@ function handleRoundError(req: RoundRequest, err: unknown) {
     if (!failedRound) return current
     const existingAssistantMessage = getAgentAssistantMessage(current, failedRound)
     const assistantMessageId = existingAssistantMessage?.id ?? genId()
-    const errorContent = `请求失败：${message}`
+    const errorContent = `فشل الطلب: ${message}`
 
     return {
       ...current,
-      title: current.rounds.length === 1 && current.rounds[0].id === roundId ? '新对话' : current.title,
+      title: current.rounds.length === 1 && current.rounds[0].id === roundId ? 'محادثة جديدة' : current.title,
       updatedAt: Date.now(),
       rounds: current.rounds.map((round) =>
         round.id === roundId
@@ -1128,8 +1128,8 @@ function handleRoundError(req: RoundRequest, err: unknown) {
     }
   })
   if (!isConversationHiddenByPrivacyMode(conversationId)) {
-    useStore.getState().showToast(`Agent 请求失败：${message}`, 'error')
-    showTaskCompletionNotification('Agent 回复失败', '请回到应用查看详情。', 'task-failure')
+    useStore.getState().showToast(`فشل طلب Agent: ${message}`, 'error')
+    showTaskCompletionNotification('فشل الرد على Agent', 'يرجى العودة إلى التطبيق للحصول على التفاصيل.', 'task-failure')
   }
 }
 
@@ -1150,7 +1150,7 @@ async function releaseAgentRound(req: RoundRequest, controllerKey: string) {
       await persistTaskDeletionCleanup([], cleanup)
     }
   } catch (err) {
-    console.warn('清理已删除 Agent 任务的响应失败', err)
+    console.warn('فشلت استجابة التنظيف لمهمة Agent المحذوفة', err)
   } finally {
     for (const task of deletedTasks) {
       if (agentRuntime.deletedActiveAgentTasks.get(task.id)?.controller === controller) agentRuntime.deletedActiveAgentTasks.delete(task.id)

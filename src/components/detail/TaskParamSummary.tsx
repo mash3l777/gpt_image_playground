@@ -46,9 +46,9 @@ export default function TaskParamSummary({ task, slot, imageSize, isAgentTask }:
   )
   const textValue = (value: ReactNode) => <span className="font-medium text-fg-body">{value}</span>
   const cards: ParamCard[] = [
-    { label: schema.aspect_ratio.label, visible: hasRatio, value: responseValue('aspect_ratio', '图片实际值') },
-    { label: schema.resolution.label, visible: Boolean(params.resolution), value: responseValue('resolution', '图片实际值') },
-    { label: schema.size.label, visible: !hasRatio && (supportsTaskParam(task, 'size') || Boolean(actual.size)), value: responseValue('size', '图片实际值') },
+    { label: schema.aspect_ratio.label, visible: hasRatio, value: responseValue('aspect_ratio', 'الصورة القيمة الفعلية') },
+    { label: schema.resolution.label, visible: Boolean(params.resolution), value: responseValue('resolution', 'الصورة القيمة الفعلية') },
+    { label: schema.size.label, visible: !hasRatio && (supportsTaskParam(task, 'size') || Boolean(actual.size)), value: responseValue('size', 'الصورة القيمة الفعلية') },
     {
       label: schema.quality.label,
       visible: fields.quality && fields.supportsQuality?.(task.apiModel ?? '') !== false && (supportsTaskParam(task, 'quality') || actual.quality !== undefined),
@@ -59,13 +59,13 @@ export default function TaskParamSummary({ task, slot, imageSize, isAgentTask }:
       visible: fields.thinking_level && (task.paramSupport?.thinking ?? Boolean(params.thinking_level)),
       value: textValue(params.thinking_level ?? 'auto'),
     },
-    { label: '搜索', visible: Boolean(search), value: search, layout: 'wrap' },
+    { label: 'بحث', visible: Boolean(search), value: search, layout: 'wrap' },
     {
       label: schema.complexity.label,
       visible: fields.complexity && (task.paramSupport?.complexity ?? params.complexity !== 'auto'),
       value: textValue(params.complexity),
     },
-    { label: '格式', visible: fields.output_format, value: responseValue('output_format') },
+    { label: 'الصيغة', visible: fields.output_format, value: responseValue('output_format') },
     {
       label: schema.watermark.label, visible: fields.watermark && supportsTaskParam(task, 'watermark'),
       value: textValue(String(params.watermark ?? false)), layout: 'inline',
@@ -91,7 +91,7 @@ export default function TaskParamSummary({ task, slot, imageSize, isAgentTask }:
       value: responseValue('output_compression'),
     },
     {
-      label: '审核', visible: fields.moderation && task.apiProvider !== 'fal' && (supportsTaskParam(task, 'moderation') || actual.moderation !== undefined),
+      label: 'مراجعة المحتوى', visible: fields.moderation && task.apiProvider !== 'fal' && (supportsTaskParam(task, 'moderation') || actual.moderation !== undefined),
       value: responseValue('moderation'),
     },
     {
@@ -108,15 +108,15 @@ export default function TaskParamSummary({ task, slot, imageSize, isAgentTask }:
   return (
     <>
       <h3 className="text-xs font-medium text-fg-faint uppercase tracking-wider mb-2">
-        参数配置
+        تكوين المعلمة
       </h3>
       {showSourceInfo && (
         <div className="mb-2 min-w-0 overflow-hidden rounded-lg bg-fill-subtle px-3 py-2 text-xs">
-          <span className="text-fg-faint">来源</span>
+          <span className="text-fg-faint">المصدر</span>
           <br />
           <div className="mt-0.5 overflow-x-auto hide-scrollbar whitespace-nowrap mask-edge-r pr-2">
-            <span className="font-medium text-fg-body">{task.apiProvider ? getApiProviderLabel(settings, task.apiProvider) : '未知'}</span>
-            <span className="text-fg-faint"> · {task.apiProfileName || '未知'} · {task.apiModel || '未知'}</span>
+            <span className="font-medium text-fg-body">{task.apiProvider ? getApiProviderLabel(settings, task.apiProvider) : 'غير معروف'}</span>
+            <span className="text-fg-faint"> · {task.apiProfileName || 'غير معروف'} · {task.apiModel || 'غير معروف'}</span>
           </div>
         </div>
       )}

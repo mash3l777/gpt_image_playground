@@ -54,7 +54,7 @@ const SUB2API_BODY = {
 
 export const SUB2API_PROVIDER: CustomProviderDefinition = {
   id: 'sb2api-async',
-  name: 'sub2api（异步）',
+  name: 'sub2api (غير متزامن)',
   template: 'http-image',
   submit: {
     path: 'images/generations/async',
@@ -298,19 +298,19 @@ function normalizeCustomProviderMapping(record: Record<string, unknown>): Custom
 
 function assertCustomProviderId(id: string) {
   if (BUILT_IN_PROVIDER_IDS.has(id)) {
-    throw new Error(`自定义服务商的 id「${id}」与内置服务商冲突，请修改自定义服务商 ID 及其引用，或直接使用对应的内置服务商`)
+    throw new Error(`معرّف المزوّد «${id}» يتعارض مع مزوّد مدمج. عدّل معرّف المزوّد المخصّص والمراجع إليه أو استخدم المزوّد المدمج مباشرة`)
   }
 }
 
 export function validateCustomProviderIds(input: unknown) {
   if (input === undefined) return
-  if (!Array.isArray(input)) throw new Error('customProviders 必须是数组')
+  if (!Array.isArray(input)) throw new Error('يجب أن يكون customProviders مصفوفة')
   const ids = new Set<string>()
   for (const item of input) {
     const id = typeof item?.id === 'string' ? item.id.trim() : ''
     if (!id) continue
     assertCustomProviderId(id)
-    if (ids.has(id)) throw new Error(`自定义服务商的 id「${id}」重复`)
+    if (ids.has(id)) throw new Error(`معرّف المزوّد المخصّص «${id}» مكرّر`)
     ids.add(id)
   }
 }
@@ -324,7 +324,7 @@ export function normalizeCustomProviderDefinition(input: unknown, usedIds = new 
   const template = record.template == null ? 'http-image' : isCustomProviderTemplate(record.template) ? record.template : null
   if (!template || !isRecord(record.submit)) return null
 
-  const rawName = typeof record.name === 'string' && record.name.trim() ? record.name.trim() : '自定义服务商'
+  const rawName = typeof record.name === 'string' && record.name.trim() ? record.name.trim() : 'مزوّد مخصّص'
   const id = explicitId && !usedIds.has(explicitId)
     ? explicitId
     : createCustomProviderId(rawName, reservedIds)
@@ -393,7 +393,7 @@ export function normalizeCustomProviderDefinitions(input: unknown, skipInvalid =
       return provider ? [provider] : []
     } catch (err) {
       if (!skipInvalid) throw err
-      console.warn('忽略无法读取的本地服务商配置', err)
+      console.warn('تجاهل تكوين الموفر المحلي غير القابل للقراءة', err)
       return []
     }
   })
@@ -411,7 +411,7 @@ export function validateCustomProviderTaskMappings(providers: CustomProviderDefi
     ((provider.submit.taskIdPath || provider.editSubmit?.taskIdPath) && !provider.poll)
     || provider.modelOverrides?.some((item) => (item.submit.taskIdPath || item.editSubmit?.taskIdPath) && !item.poll && !provider.poll),
   )
-  if (invalid) throw new Error(`自定义服务商「${invalid.name}」配置了 taskIdPath，但缺少 poll`)
+  if (invalid) throw new Error(`تم تكوين موفر الخدمة المخصص "${invalid.name}" باستخدام taskIdPath، ولكنه يفتقر إلى poll`)
 }
 
 export function getCustomProviderDedupKey({ id, ...config }: CustomProviderDefinition): string {
@@ -447,7 +447,7 @@ export function usesCompatibleImageTaskProtocol(provider: string) {
 /** Images 兼容接口的任务 ID 与 /tasks/{task_id} 查询协议 */
 export const OPENAI_IMAGE_TASK_PROVIDER: CustomProviderDefinition = {
   id: 'openai',
-  name: 'OpenAI Images 异步任务',
+  name: 'OpenAI Images مهمة غير متزامنة',
   submit: { path: 'images/generations', taskIdPath: 'data.0.task_id' },
   poll: {
     path: 'tasks/{task_id}',

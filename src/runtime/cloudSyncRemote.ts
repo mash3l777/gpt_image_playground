@@ -66,12 +66,12 @@ export function assertNotLockedByOther(meta: SyncMetaFile | null, deviceId: stri
   const lock = getActiveOtherDeviceLock(meta, deviceId)
   if (!lock) return
   if (lock.action === 'clear') {
-    throw new Error('云端数据正在被另一台设备清空，请等待完成后再试（异常中断的锁将在 5 分钟后自动失效）。')
+    throw new Error('يتم مسح البيانات السحابية بواسطة جهاز آخر، يرجى الانتظار حتى اكتمالها والمحاولة مرة أخرى (ستنتهي صلاحية القفل الذي تمت مقاطعته بشكل غير طبيعي تلقائيًا خلال دقائق 5).')
   }
   if (lock.action === 'gc') {
-    throw new Error('另一台设备正在清理云端图片，请等待完成后再试（异常中断的锁将在 5 分钟后自动失效）。')
+    throw new Error('يقوم جهاز آخر بمسح الصور السحابية، يرجى الانتظار حتى اكتماله والمحاولة مرة أخرى (ستنتهي صلاحية القفل الذي تمت مقاطعته بشكل غير طبيعي تلقائيًا خلال دقائق 5).')
   }
-  throw new Error('另一台设备正在同步，请等待完成后再试（异常中断的锁将在 5 分钟后自动失效）。')
+  throw new Error('تتم مزامنة جهاز آخر، يرجى الانتظار حتى الانتهاء والمحاولة مرة أخرى (ستنتهي صلاحية القفل الذي تمت مقاطعته بشكل غير طبيعي تلقائيًا بعد دقائق 5).')
 }
 
 export async function readRemoteMeta(storage: SyncStorage, signal?: AbortSignal): Promise<SyncMetaFile | null> {
@@ -82,11 +82,11 @@ export async function readRemoteMeta(storage: SyncStorage, signal?: AbortSignal)
   try {
     parsedMeta = JSON.parse(new TextDecoder().decode(metaBytes))
   } catch {
-    throw new Error('云端 meta.json 已损坏，无法解析。')
+    throw new Error('Cloud meta.json تالف ولا يمكن تحليله.')
   }
-  if (!isValidMetaFile(parsedMeta)) throw new Error('云端 meta.json 格式无效。')
+  if (!isValidMetaFile(parsedMeta)) throw new Error('تنسيق السحابة meta.json غير صالح.')
   if (parsedMeta.formatVersion > SYNC_FORMAT_VERSION) {
-    throw new Error('云端同步数据版本高于当前应用，请升级应用后再同步。')
+    throw new Error('إصدار البيانات السحابية المتزامنة أعلى من التطبيق الحالي. يرجى ترقية التطبيق قبل المزامنة مرة أخرى.')
   }
   return parsedMeta
 }
@@ -231,9 +231,9 @@ export async function pullRemoteDomain(
     const bytes = await storage.get(candidate, signal)
     if (!bytes) continue
     const snapshot = gunzipJson<unknown>(bytes)
-    if (!isValidSnapshotFile(snapshot)) throw new Error(`云端快照文件格式无效：${candidate}`)
+    if (!isValidSnapshotFile(snapshot)) throw new Error(`تنسيق ملف لقطة السحابة غير صالح: ${candidate}`)
     if (snapshot.formatVersion > SYNC_FORMAT_VERSION) {
-      throw new Error('云端同步数据版本高于当前应用，请升级应用后再同步。')
+      throw new Error('إصدار البيانات السحابية المتزامنة أعلى من التطبيق الحالي. يرجى ترقية التطبيق قبل المزامنة مرة أخرى.')
     }
     if (activeVaultId && snapshot.vaultId && snapshot.vaultId !== activeVaultId) {
       obsoletePaths.push(candidate)
@@ -263,9 +263,9 @@ export async function pullRemoteDomain(
     const bytes = await storage.get(deltaPath, signal)
     if (!bytes) continue
     const delta = gunzipJson<unknown>(bytes)
-    if (!isValidDeltaFile(delta)) throw new Error(`云端增量文件格式无效：${deltaPath}`)
+    if (!isValidDeltaFile(delta)) throw new Error(`تنسيق الملف التزايدي السحابي غير صالح: ${deltaPath}`)
     if (delta.formatVersion > SYNC_FORMAT_VERSION) {
-      throw new Error('云端同步数据版本高于当前应用，请升级应用后再同步。')
+      throw new Error('إصدار البيانات السحابية المتزامنة أعلى من التطبيق الحالي. يرجى ترقية التطبيق قبل المزامنة مرة أخرى.')
     }
     if (activeVaultId && delta.vaultId && delta.vaultId !== activeVaultId) {
       obsoletePaths.push(deltaPath)

@@ -47,7 +47,7 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
 
   const handleExport = async () => {
     if (options.exportTasks && hasRunningOperations) {
-      showToast('有任务正在进行，完成或停止后再导出', 'error')
+      showToast('هناك مهمة قيد التقدم، يرجى إكمالها أو إيقافها قبل التصدير.', 'error')
       return
     }
     await exportData({ exportConfig: options.exportConfig, exportTasks: options.exportTasks })
@@ -57,7 +57,7 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
     const files = Array.from(e.target.files ?? [])
     if (files.length) {
       if (options.importTasks && hasRunningOperations) {
-        showToast('有任务正在进行，完成或停止后再导入', 'error')
+        showToast('هناك مهمة قيد التقدم. قم باستيراده بعد اكتماله أو إيقافه.', 'error')
         e.target.value = ''
         return
       }
@@ -81,11 +81,11 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
         <div className="text-sm leading-relaxed text-fg-muted">
           {isTauri
             ? syncEnabled
-              ? '所有的配置、任务和生成的图片默认保存在本机的数据目录中；执行云同步时，所选数据也会同步到您配置的存储服务。'
-              : '所有的配置、任务和生成的图片均仅保存在本机的数据目录中（除非您使用的服务商存储了它们）。如果您需要更换安装位置或使用其他设备，请先导出备份。'
+              ? 'يتم حفظ كافة التكوينات والمهام والصور التي تم إنشاؤها في دليل البيانات المحلي بشكل افتراضي؛ عند إجراء المزامنة السحابية، ستتم مزامنة البيانات المحددة أيضًا مع خدمة التخزين التي قمت بتكوينها.'
+              : 'يتم حفظ جميع التكوينات والمهام والصور التي تم إنشاؤها فقط في دليل البيانات المحلي (ما لم يقم مزود الخدمة الذي تستخدمه بتخزينها). إذا كنت بحاجة إلى تغيير موقع التثبيت أو استخدام جهاز آخر، فيرجى تصدير النسخة الاحتياطية أولاً.'
             : syncEnabled
-              ? '所有的配置、任务和生成的图片默认保存在您的浏览器本地；执行云同步时，所选数据也会同步到您配置的存储服务。'
-              : '所有的配置、任务和生成的图片均仅保存在您的浏览器本地（除非您使用的服务商存储了它们）。如果您需要清理浏览器站点数据、重置浏览器或使用其他设备，请先导出备份。'}
+              ? 'يتم حفظ جميع التكوينات والمهام والصور التي تم إنشاؤها محليًا في متصفحك افتراضيًا؛ عند إجراء المزامنة السحابية، ستتم مزامنة البيانات المحددة أيضًا مع خدمة التخزين التي قمت بتكوينها.'
+              : 'يتم حفظ جميع التكوينات والمهام والصور التي تم إنشاؤها محليًا فقط في متصفحك (ما لم يقم الخادم الذي تستخدمه بتخزينها). إذا كنت بحاجة إلى تنظيف بيانات موقع المتصفح الخاص بك، أو إعادة ضبط المتصفح، أو استخدام جهاز آخر، فقم بتصدير النسخة الاحتياطية أولاً.'}
         </div>
       </div>
 
@@ -94,19 +94,19 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
       <div className={`${SETTING_CARD_CLASS} space-y-4`}>
         <div className="flex items-center gap-2 mb-1">
           <ExportIcon className="w-4 h-4 text-fg-body" />
-          <h4 className="text-sm font-bold text-fg">导出数据</h4>
+          <h4 className="text-sm font-bold text-fg">تصدير البيانات</h4>
         </div>
-        <p className="text-xs leading-relaxed text-fg-muted">{isTauri ? `受文件大小限制，过大的备份将自动分卷，${draft.saveLocationMode === 'default' ? '全部分卷保存到默认保存地址' : '导出时选择一个文件夹保存全部分卷'}` : '受浏览器文件大小限制，过大的备份将自动分卷导出，请允许浏览器下载多个文件'}</p>
+        <p className="text-xs leading-relaxed text-fg-muted">{isTauri ? `نظرًا للقيود المفروضة على حجم الملف، سيتم تقسيم النسخ الاحتياطية الكبيرة جدًا إلى مجلدات تلقائيًا. ${draft.saveLocationMode === 'default' ? 'احفظ كافة وحدات التخزين في عنوان الحفظ الافتراضي' : 'حدد مجلدًا لحفظ كافة وحدات التخزين عند التصدير'}` : 'نظرًا للقيود المفروضة على حجم ملف المتصفح، سيتم تصدير النسخ الاحتياطية الكبيرة جدًا بكميات كبيرة تلقائيًا. يرجى السماح للمتصفح بتنزيل ملفات متعددة.'}</p>
         <div className="flex flex-wrap gap-x-6 gap-y-3">
           <Checkbox
             checked={options.exportConfig}
             onChange={(checked) => onOptionsChange({ ...options, exportConfig: checked })}
-            label="包含配置"
+            label="يحتوي على التكوين"
           />
           <Checkbox
             checked={options.exportTasks}
             onChange={(checked) => onOptionsChange({ ...options, exportTasks: checked })}
-            label="包含任务和图片"
+            label="يحتوي على المهام والصور"
           />
         </div>
         <button
@@ -117,10 +117,10 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
           {isExportingData ? (
             <>
               <SpinnerIcon className="w-4 h-4 animate-spin" />
-              导出中...
+              جارٍ التصدير...
             </>
           ) : (
-            '导出所选数据'
+            'تصدير البيانات المحددة'
           )}
         </button>
       </div>
@@ -128,19 +128,19 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
       <div className={`${SETTING_CARD_CLASS} space-y-4`}>
         <div className="flex items-center gap-2 mb-1">
           <ImportIcon className="w-4 h-4 text-fg-body" />
-          <h4 className="text-sm font-bold text-fg">导入数据</h4>
+          <h4 className="text-sm font-bold text-fg">استيراد البيانات</h4>
         </div>
-        <p className="text-xs leading-relaxed text-fg-muted">支持一次导入多个普通备份；分卷备份请一次性选中同一批次的全部分卷</p>
+        <p className="text-xs leading-relaxed text-fg-muted">يدعم استيراد نسخ احتياطية عادية متعددة في وقت واحد؛ للنسخ الاحتياطي للحجم، يرجى تحديد كافة المجلدات من نفس الدفعة في وقت واحد</p>
         <div className="flex flex-wrap gap-x-6 gap-y-3">
           {!presetConfigOnly && <Checkbox
             checked={options.importConfig}
             onChange={(checked) => onOptionsChange({ ...options, importConfig: checked })}
-            label="包含配置"
+            label="يحتوي على التكوين"
           />}
           <Checkbox
             checked={options.importTasks}
             onChange={(checked) => onOptionsChange({ ...options, importTasks: checked })}
-            label="包含任务和图片"
+            label="يحتوي على المهام والصور"
           />
         </div>
         <button
@@ -151,13 +151,13 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
           {isImportingData ? (
             <>
               <SpinnerIcon className="w-4 h-4 animate-spin" />
-              导入中...
+              جارٍ الاستيراد...
             </>
           ) : (
-            '从 ZIP 导入所选数据'
+            'استيراد البيانات المحددة من ZIP'
           )}
         </button>
-        <input
+        <input dir="auto"
           ref={importInputRef}
           type="file"
           accept=".zip"
@@ -170,36 +170,36 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
       <div className={`${SETTING_DANGER_CARD_CLASS} space-y-4`}>
         <div className="flex items-center gap-2 mb-1">
           <TrashIcon className="w-4 h-4 text-tone-red" />
-          <h4 className="text-sm font-bold text-tone-red">清除数据</h4>
+          <h4 className="text-sm font-bold text-tone-red">مسح البيانات</h4>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-3">
           <Checkbox
             checked={options.clearConfig}
             onChange={(checked) => onOptionsChange({ ...options, clearConfig: checked })}
-            label="包含配置"
+            label="يحتوي على التكوين"
             tone="danger"
           />
           <Checkbox
             checked={options.clearTasks}
             onChange={(checked) => onOptionsChange({ ...options, clearTasks: checked })}
-            label="包含任务和图片"
+            label="يحتوي على المهام والصور"
             tone="danger"
           />
         </div>
         <button
           onClick={() =>
             setConfirmDialog({
-              title: '清空所选数据',
+              title: 'مسح البيانات المحددة',
               message: syncEnabled
-                ? '确定要清空本机所选的数据吗？此操作不可恢复，不会影响已同步到云端的数据。'
-                : '确定要清空所选的数据吗？此操作不可恢复。',
+                ? 'هل أنت متأكد أنك تريد مسح البيانات المحددة على هذا الجهاز؟ هذه العملية لا رجعة فيها ولن تؤثر على البيانات التي تمت مزامنتها مع السحابة.'
+                : 'هل أنت متأكد أنك تريد مسح البيانات المحددة؟ هذه العملية لا رجعة فيها.',
               action: () => handleClearAllData(),
             })
           }
           disabled={(!options.clearConfig && !options.clearTasks) || isDataBusy}
           className={SETTING_BLOCK_DANGER_BUTTON_CLASS}
         >
-          清空所选数据
+          مسح البيانات المحددة
         </button>
       </div>
     </div>

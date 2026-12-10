@@ -1,6 +1,6 @@
 [[permission]]
 identifier = "app-update"
-description = "允许主窗口检查本地已下载的更新包，下载或安装客户端更新包"
+description = "اسمح للنافذة الرئيسية بالتحقق من حزم التحديث التي تم تنزيلها محليًا، أو تنزيل حزم تحديثات العميل أو تثبيتها"
 commands.allow = [
   "update_ready",
   "update_download",

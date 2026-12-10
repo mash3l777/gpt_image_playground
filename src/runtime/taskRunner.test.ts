@@ -47,7 +47,7 @@ describe('task retry', () => {
   })
 
   it('persists prompt hints and clears them when retrying without hints', async () => {
-    const hints = { prefix: '生成图像：', suffix: '请使用 google:search 搜索相关信息。' }
+    const hints = { prefix: 'إنشاء الصورة:', suffix: 'الرجاء استخدام google:search للبحث عن المعلومات ذات الصلة.' }
     useStore.setState({ appMode: 'gallery', prompt: 'example', inputImages: [], params: { ...DEFAULT_PARAMS } })
     vi.mocked(callImageApi).mockImplementationOnce(async (opts) => {
       opts.onPromptHintsPrepared?.(hints)
@@ -68,7 +68,7 @@ describe('task retry', () => {
   })
 
   it('adds a new task created on a favorites page to the active collection', async () => {
-    const collection = { id: 'collection-a', name: '收藏夹 A', createdAt: 1, updatedAt: 1 }
+    const collection = { id: 'collection-a', name: 'مجموعات المفضلة A', createdAt: 1, updatedAt: 1 }
     const failed = task({ status: 'error', error: '上次失败' })
     useStore.setState({
       appMode: 'gallery',
@@ -96,8 +96,8 @@ describe('task retry', () => {
   })
 
   it('keeps the source collections when retrying on the all favorites page', async () => {
-    const collectionA = { id: 'collection-a', name: '收藏夹 A', createdAt: 1, updatedAt: 1 }
-    const collectionB = { id: 'collection-b', name: '收藏夹 B', createdAt: 1, updatedAt: 1 }
+    const collectionA = { id: 'collection-a', name: 'مجموعات المفضلة A', createdAt: 1, updatedAt: 1 }
+    const collectionB = { id: 'collection-b', name: 'مجموعات المفضلة B', createdAt: 1, updatedAt: 1 }
     const failed = task({ status: 'error', error: '上次失败', favoriteCollectionIds: [collectionB.id], isFavorite: true })
     useStore.setState({
       appMode: 'gallery',
@@ -116,8 +116,8 @@ describe('task retry', () => {
   })
 
   it('uses the default collection when the active one is deleted before a queued task starts', async () => {
-    const collectionA = { id: 'collection-a', name: '收藏夹 A', createdAt: 1, updatedAt: 1 }
-    const collectionB = { id: 'collection-b', name: '收藏夹 B', createdAt: 1, updatedAt: 1 }
+    const collectionA = { id: 'collection-a', name: 'مجموعات المفضلة A', createdAt: 1, updatedAt: 1 }
+    const collectionB = { id: 'collection-b', name: 'مجموعات المفضلة B', createdAt: 1, updatedAt: 1 }
     const firstRequest = deferred<Awaited<ReturnType<typeof callImageApi>>>()
     vi.mocked(callImageApi)
       .mockImplementationOnce(() => firstRequest.promise)
@@ -237,7 +237,7 @@ describe('task retry', () => {
     await submitTask()
     await vi.waitFor(() => expect(callImageApi).toHaveBeenCalledOnce())
     const original = useStore.getState().tasks[0]
-    useStore.setState({ tasks: useStore.getState().tasks.map((item) => item.id === original.id ? { ...item, status: 'error', error: '超时' } : item) })
+    useStore.setState({ tasks: useStore.getState().tasks.map((item) => item.id === original.id ? { ...item, status: 'error', error: 'مهلة الطلب' } : item) })
     await retryTask(original)
     await vi.waitFor(() => expect(callImageApi).toHaveBeenCalledTimes(2))
     oldRequest.resolve({ images: [], actualParams: {}, actualParamsList: [], revisedPrompts: [] })
@@ -261,7 +261,7 @@ describe('task retry', () => {
     await submitTask()
     await vi.waitFor(() => expect(callImageApi).toHaveBeenCalledOnce())
     const original = useStore.getState().tasks[0]
-    useStore.setState({ tasks: useStore.getState().tasks.map((item) => item.id === original.id ? { ...item, status: 'error', error: '超时' } : item) })
+    useStore.setState({ tasks: useStore.getState().tasks.map((item) => item.id === original.id ? { ...item, status: 'error', error: 'مهلة الطلب' } : item) })
     await retryTask(original)
     await vi.waitFor(() => expect(callImageApi).toHaveBeenCalledTimes(2))
 
@@ -302,7 +302,7 @@ describe('task retry', () => {
     // 旧请求已通过成功前检查，正在做透明背景后处理时被判定失败并重试
     await vi.waitFor(() => expect(removeKeyedBackgroundFromDataUrl).toHaveBeenCalledOnce())
     const original = useStore.getState().tasks[0]
-    useStore.setState({ tasks: useStore.getState().tasks.map((item) => item.id === original.id ? { ...item, status: 'error', error: '超时' } : item) })
+    useStore.setState({ tasks: useStore.getState().tasks.map((item) => item.id === original.id ? { ...item, status: 'error', error: 'مهلة الطلب' } : item) })
     await retryTask(original)
     await vi.waitFor(() => expect(callImageApi).toHaveBeenCalledTimes(2))
 
@@ -337,7 +337,7 @@ describe('task retry', () => {
 
     await retryTask(failed)
     await vi.waitFor(() => expect(useStore.getState().tasks.find((item) => item.id === failed.id)?.status).toBe('done'))
-    expect(showToast).toHaveBeenCalledWith('生成完成，共 1 张图片', 'success')
+    expect(showToast).toHaveBeenCalledWith('اكتمل التوليد. عدد الصور: 1', 'success')
 
     secondRequest.resolve({ images: [], actualParams: {}, actualParamsList: [], revisedPrompts: [] })
     await vi.waitFor(() => expect(useStore.getState().batchProgress).toBeNull())
@@ -410,7 +410,7 @@ describe('mask draft lifecycle in store actions', () => {
 
     const state = useStore.getState()
     expect(state.tasks).toHaveLength(1)
-    expect(state.showToast).toHaveBeenCalledWith('任务已提交', 'success')
+    expect(state.showToast).toHaveBeenCalledWith('أُرسلت المهمة', 'success')
   })
 
   it('does not apply the outer watchdog to concurrent Codex CLI custom requests', async () => {
@@ -965,7 +965,7 @@ describe('reused task API profile', () => {
     expect(state.settings.activeProfileId).toBe(openaiProfile.id)
     expect(state.reusedTaskApiProfileId).toBe(falProfile.id)
     expect(state.params).toMatchObject({ n: 4, size: '1360x1024', quality: 'high' })
-    expect(state.showToast).toHaveBeenCalledWith('已临时复用该任务的 API 配置「fal 配置」', 'success')
+    expect(state.showToast).toHaveBeenCalledWith('تمت إعادة استخدام تكوين API "fal 配置" لهذه المهمة مؤقتًا', 'success')
   })
 
   it('复用编辑任务时同时恢复模型、参考图和自动尺寸', async () => {
@@ -1046,10 +1046,10 @@ describe('reused task API profile', () => {
     const state = useStore.getState()
     expect(state.tasks).toEqual([])
     expect(state.setConfirmDialog).toHaveBeenCalledWith(expect.objectContaining({
-      title: '找不到 API 配置',
-      message: '找不到复用任务所使用的 API 配置「未知配置」，要使用当前的 API 配置「默认」提交任务吗？',
-      confirmText: '使用当前配置提交',
-      cancelText: '放弃提交',
+      title: 'لم يتم العثور على تكوين API',
+      message: 'لا يمكن العثور على تكوين API "تكوين غير معروف" الذي تستخدمه مهمة إعادة الاستخدام. هل تريد استخدام تكوين API الحالي "افتراضي" لإرسال المهمة؟',
+      confirmText: 'إرسال باستخدام التكوين الحالي',
+      cancelText: 'التخلي عن التقديم',
     }))
     expect(state.showSettings).toBe(false)
   })
@@ -1084,7 +1084,7 @@ describe('task failure notification', () => {
     vi.mocked(callImageApi).mockResolvedValueOnce({ images: [], remoteOutputs, rawImageUrls: [url] })
     await submitTask()
     await vi.waitFor(() => expect(useStore.getState().tasks[0]).toMatchObject({ status: 'done', error: null, remoteOutputs }))
-    expect(useStore.getState().showToast).toHaveBeenCalledWith(expect.stringContaining('1 张未下载'), 'warning')
+    expect(useStore.getState().showToast).toHaveBeenCalledWith(expect.stringContaining('لم يتم تنزيل 1'), 'warning')
     expect(useStore.getState().detailTaskId).toBeNull()
     await clearFailedTasks()
     expect(getTaskOutputSlots(useStore.getState().tasks[0])).toMatchObject([{ remoteOutput: { url } }])
@@ -1097,7 +1097,7 @@ describe('task failure notification', () => {
     await vi.waitFor(() => expect(useStore.getState().tasks[0]?.status).toBe('error'))
 
     expect(showBrowserNotification).toHaveBeenCalledOnce()
-    expect(showBrowserNotification).toHaveBeenCalledWith('图像生成失败', { body: '请回到应用查看详情。', tag: 'task-failure' })
+    expect(showBrowserNotification).toHaveBeenCalledWith('فشل إنشاء الصورة', { body: 'يرجى العودة إلى التطبيق للحصول على التفاصيل.', tag: 'task-failure' })
   })
 
   it('does not notify a failure when the setting is off', async () => {
@@ -1123,7 +1123,7 @@ describe('task failure notification', () => {
     await vi.waitFor(() => expect(useStore.getState().batchProgress).toBeNull())
 
     expect(showBrowserNotification).toHaveBeenCalledOnce()
-    expect(showBrowserNotification).toHaveBeenCalledWith('批量生成完成', { body: '批量生成完成：成功 1 条，失败 1 条。', tag: 'task-completion' })
+    expect(showBrowserNotification).toHaveBeenCalledWith('اكتمل إنشاء الدفعة', { body: 'اكتمل إنشاء الدفعة: نجح 1، فشل 1.', tag: 'task-completion' })
   })
 
   it('releases a batch slot while a disconnected task waits for its result', async () => {
@@ -1139,7 +1139,7 @@ describe('task failure notification', () => {
 
     await submitTask()
     expect(useStore.getState().batchProgress).toBeNull()
-    expect(showBrowserNotification).toHaveBeenCalledWith('批量提交结束', { body: '批量提交结束：成功 1 条，待恢复 1 条。', tag: 'task-completion' })
+    expect(showBrowserNotification).toHaveBeenCalledWith('نهاية تقديم الدفعة', { body: 'نهاية تقديم الدفعة: نجح 1، بانتظار الاستئناف 1.', tag: 'task-completion' })
     const pending = useStore.getState().tasks.find((t) => t.asyncJob?.recoverable)!
     expect(pending).toMatchObject({ finishedAt: null, elapsed: null })
     expect(taskMatchesFilterStatus(pending, 'running')).toBe(true)
@@ -1164,7 +1164,7 @@ describe('task failure notification', () => {
     await vi.waitFor(() => expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({ status: 'error' }))
 
     expect(showBrowserNotification).toHaveBeenCalledOnce()
-    expect(showBrowserNotification).toHaveBeenCalledWith('Agent 回复失败', { body: '请回到应用查看详情。', tag: 'task-failure' })
+    expect(showBrowserNotification).toHaveBeenCalledWith('فشل الرد على Agent', { body: 'يرجى العودة إلى التطبيق للحصول على التفاصيل.', tag: 'task-failure' })
   })
 
   it('notifies when a recovered fal task finally fails', async () => {
@@ -1175,7 +1175,7 @@ describe('task failure notification', () => {
       apiProvider: 'fal',
       apiProfileId: 'fal-profile',
       status: 'error',
-      error: '与 fal.ai 的连接已断开，之后会继续查询任务结果。',
+      error: 'تم قطع الاتصال بـ  fal.ai ، وسيستمر الاستعلام عن نتائج المهمة.',
       falRequestId: 'fal-request-id',
       falEndpoint: 'fal-endpoint',
       falRecoverable: true,
@@ -1188,7 +1188,7 @@ describe('task failure notification', () => {
     await vi.waitFor(() => expect(useStore.getState().tasks[0]).toMatchObject({ status: 'error', error: 'quota exceeded', asyncJob: { kind: 'fal', recoverable: false } }))
 
     expect(showBrowserNotification).toHaveBeenCalledOnce()
-    expect(showBrowserNotification).toHaveBeenCalledWith('图像生成失败', { body: '请回到应用查看详情。', tag: 'task-failure' })
+    expect(showBrowserNotification).toHaveBeenCalledWith('فشل إنشاء الصورة', { body: 'يرجى العودة إلى التطبيق للحصول على التفاصيل.', tag: 'task-failure' })
   })
 
   it('notifies a watchdog timeout once and ignores the late request failure', async () => {
@@ -1203,12 +1203,12 @@ describe('task failure notification', () => {
       await vi.waitFor(() => expect(callImageApi).toHaveBeenCalledOnce())
       await vi.advanceTimersByTimeAsync(1000)
       expect(useStore.getState().tasks[0]).toMatchObject({ status: 'error' })
-      expect(useStore.getState().showToast).toHaveBeenCalledWith('任务请求超时', 'error')
+      expect(useStore.getState().showToast).toHaveBeenCalledWith('انتهت مهلة طلب المهمة', 'error')
       request.reject(new Error('late failure'))
       await vi.advanceTimersByTimeAsync(0)
 
       expect(showBrowserNotification).toHaveBeenCalledOnce()
-      expect(showBrowserNotification).toHaveBeenCalledWith('图像生成失败', expect.objectContaining({ tag: 'task-failure' }))
+      expect(showBrowserNotification).toHaveBeenCalledWith('فشل إنشاء الصورة', expect.objectContaining({ tag: 'task-failure' }))
     } finally {
       vi.useRealTimers()
     }
@@ -1233,7 +1233,7 @@ describe('task failure notification', () => {
       apiProvider: 'fal',
       apiProfileId: imageProfile.id,
       status: 'error',
-      error: '与 fal.ai 的连接已断开，之后会继续查询任务结果。',
+      error: 'تم قطع الاتصال بـ  fal.ai ، وسيستمر الاستعلام عن نتائج المهمة.',
       falRequestId: 'fal-request-id',
       falEndpoint: 'fal-endpoint',
       falRecoverable: true,
@@ -1272,20 +1272,20 @@ describe('task failure notification', () => {
     await vi.waitFor(() => expect(useStore.getState().agentConversations[0]?.rounds[0]).toMatchObject({ status: 'error', error: 'quota exceeded' }))
 
     expect(showBrowserNotification).toHaveBeenCalledOnce()
-    expect(showBrowserNotification).toHaveBeenCalledWith('Agent 回复失败', expect.objectContaining({ tag: 'task-failure' }))
-    expect(showBrowserNotification).not.toHaveBeenCalledWith('图像生成失败', expect.anything())
+    expect(showBrowserNotification).toHaveBeenCalledWith('فشل الرد على Agent', expect.objectContaining({ tag: 'task-failure' }))
+    expect(showBrowserNotification).not.toHaveBeenCalledWith('فشل إنشاء الصورة', expect.anything())
   })
 
   it('does not notify when the user stops an Agent reply', async () => {
     useStore.setState({ appMode: 'agent' })
     vi.mocked(callAgentResponsesApi).mockImplementationOnce((opts) => new Promise((_, reject) => {
-      opts.signal?.addEventListener('abort', () => reject(new DOMException('Agent 请求已停止', 'AbortError')), { once: true })
+      opts.signal?.addEventListener('abort', () => reject(new DOMException('توقف طلب Agent', 'AbortError')), { once: true })
     }))
 
     await submitAgentMessage()
     await vi.waitFor(() => expect(callAgentResponsesApi).toHaveBeenCalledOnce())
     stopAgentResponse('conversation-a')
-    await vi.waitFor(() => expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({ status: 'error', error: '已停止生成。' }))
+    await vi.waitFor(() => expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({ status: 'error', error: 'لقد توقف الجيل.' }))
     await new Promise((resolve) => setTimeout(resolve, 0))
 
     expect(showBrowserNotification).not.toHaveBeenCalled()
@@ -1312,13 +1312,13 @@ describe('client connection errors', () => {
   })
 
   it('keeps the immediate failure hint for the fallback reason', async () => {
-    vi.mocked(callImageApi).mockRejectedValueOnce(new FetchConnectError('无法连接到服务器。（unexpected eof）'))
+    vi.mocked(callImageApi).mockRejectedValueOnce(new FetchConnectError('غير قادر على الاتصال بالخادم. (unexpected eof)'))
 
     await submitTask()
     await vi.waitFor(() => expect(useStore.getState().tasks[0]?.status).toBe('error'))
 
     const error = useStore.getState().tasks[0].error!
-    expect(error.startsWith('无法连接到服务器。（unexpected eof）\n提示：请求立即失败，可能原因：')).toBe(true)
+    expect(error.startsWith('غير قادر على الاتصال بالخادم. (unexpected eof)\nتلميح: فشل الطلب على الفور. الأسباب المحتملة:')).toBe(true)
     expect(error).not.toContain('Failed to fetch')
   })
 
@@ -1334,7 +1334,7 @@ describe('client connection errors', () => {
     await submitTask()
     await vi.waitFor(() => expect(useStore.getState().tasks[0]?.status).toBe('error'))
 
-    expect(useStore.getState().tasks[0]).toMatchObject({ asyncJob: { kind: 'fal', recoverable: true }, error: '与 fal.ai 的连接已断开，之后会继续查询任务结果。' })
+    expect(useStore.getState().tasks[0]).toMatchObject({ asyncJob: { kind: 'fal', recoverable: true }, error: 'تم قطع الاتصال بـ  fal.ai ، وسيستمر الاستعلام عن نتائج المهمة.' })
     await removeTask(useStore.getState().tasks[0])
   })
 
@@ -1357,7 +1357,7 @@ describe('client connection errors', () => {
     }
 
     const error = useStore.getState().tasks[0].error!
-    if (hinted) expect(error.startsWith(`${reason}\n提示：请求等待约 60 秒后被断开`)).toBe(true)
+    if (hinted) expect(error.startsWith(`${reason}\nتلميح: ينتظر الطلب حوالي 60 ثانية قبل أن يتم قطع الاتصال`)).toBe(true)
     else expect(error).toBe(reason)
   })
 })
@@ -1386,7 +1386,7 @@ describe('参考图数量限制入口', () => {
     useStore.getState().setSettings({ profiles: [{ ...profile, model: 'xai/grok-imagine-image' }] })
     expect(useStore.getState().inputImages).toEqual(images)
     expect(await submitTask()).toEqual([])
-    expect(useStore.getState().showToast).toHaveBeenCalledWith(expect.stringContaining('最多支持 3 张'), 'error')
+    expect(useStore.getState().showToast).toHaveBeenCalledWith(expect.stringContaining('حتى 3 من الصور المرجعية'), 'error')
     expect(callImageApi).not.toHaveBeenCalled()
     expect(useStore.getState().tasks).toEqual([])
     expect(useStore.getState().inputImages).toEqual(images)
@@ -1465,7 +1465,7 @@ describe('参考图数量限制入口', () => {
     expect(await submitTask()).toEqual([])
     await retryTask(source)
     const state = useStore.getState()
-    expect(vi.mocked(state.showToast).mock.calls).toEqual(Array(2).fill([`当前接口不支持 ${original.toUpperCase()} 输出`, 'error']))
+    expect(vi.mocked(state.showToast).mock.calls).toEqual(Array(2).fill([`الواجهة الحالية لا تدعم إخراج ${original.toUpperCase()}`, 'error']))
     expect(state.tasks).toEqual([source])
     expect(callImageApi).not.toHaveBeenCalled()
   })
@@ -1516,7 +1516,7 @@ describe('参考图数量限制入口', () => {
     await retryTask(source)
     expect(useStore.getState().tasks).toEqual([source])
     expect(callImageApi).not.toHaveBeenCalled()
-    expect(useStore.getState().showToast).toHaveBeenCalledWith(expect.stringContaining('最多支持 5 张'), 'error')
+    expect(useStore.getState().showToast).toHaveBeenCalledWith(expect.stringContaining('حتى 5 من الصور المرجعية'), 'error')
   })
 
   it('混合 Agent 发送和重新生成均按 PNG 的参考图上限校验', async () => {
@@ -1539,7 +1539,7 @@ describe('参考图数量限制入口', () => {
     })
     await submitAgentMessage()
     await retryAgentMessage(conversation.id, 'round', 'assistant')
-    expect(vi.mocked(useStore.getState().showToast).mock.calls).toEqual(Array(2).fill([expect.stringContaining('最多支持 1 张'), 'error']))
+    expect(vi.mocked(useStore.getState().showToast).mock.calls).toEqual(Array(2).fill([expect.stringContaining('حتى 1 من الصور المرجعية'), 'error']))
     expect(useStore.getState().agentConversations).toEqual([conversation])
   })
 
@@ -1550,7 +1550,7 @@ describe('参考图数量限制入口', () => {
       appMode: 'agent', inputImages: images,
     })
     await submitAgentMessage()
-    expect(useStore.getState().showToast).toHaveBeenCalledWith(expect.stringContaining('最多支持 5 张'), 'error')
+    expect(useStore.getState().showToast).toHaveBeenCalledWith(expect.stringContaining('حتى 5 من الصور المرجعية'), 'error')
     expect(useStore.getState().inputImages).toEqual(images)
     expect(callImageApi).not.toHaveBeenCalled()
   })
@@ -1600,9 +1600,9 @@ describe('参考图数量限制入口', () => {
       tasks: [task({ id: 'svg-failed', status: 'error', error: '上次失败', params: { ...DEFAULT_PARAMS, output_format: 'svg' } })],
     })
     expect(await submitTask()).toEqual([])
-    expect(useStore.getState().showToast).toHaveBeenLastCalledWith(expect.stringContaining('不支持作为文本模型使用'), 'error')
+    expect(useStore.getState().showToast).toHaveBeenLastCalledWith(expect.stringContaining('غير مدعوم للاستخدام كنموذج نصي'), 'error')
     await retryTask(useStore.getState().tasks[0])
-    expect(useStore.getState().showToast).toHaveBeenLastCalledWith(expect.stringContaining('不支持作为文本模型使用'), 'error')
+    expect(useStore.getState().showToast).toHaveBeenLastCalledWith(expect.stringContaining('غير مدعوم للاستخدام كنموذج نصي'), 'error')
     expect(callImageApi).not.toHaveBeenCalled()
   })
 })

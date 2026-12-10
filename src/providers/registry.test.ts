@@ -75,14 +75,14 @@ describe('内置服务商', () => {
   it('fal.ai 恢复已保存的端点，缺少端点时报告错误', async () => {
     const poll = vi.spyOn(fal, 'getFalQueuedImageResult').mockResolvedValue({ images: [image] })
     const config = { ...profile, provider: 'fal' }
-    await expect(pollProviderAsyncJob(settings, config, job, DEFAULT_PARAMS)).rejects.toThrow('端点')
+    await expect(pollProviderAsyncJob(settings, config, job, DEFAULT_PARAMS)).rejects.toThrow('نقطة النهاية')
     const endpoint = 'example/image/edit'
     await expect(pollProviderAsyncJob(settings, config, { ...job, endpoint }, DEFAULT_PARAMS, signal)).resolves.toEqual({ images: [image] })
     expect(poll).toHaveBeenCalledExactlyOnceWith(config, endpoint, job.jobId, DEFAULT_PARAMS, signal)
   })
 
   it('Google 不提供异步任务恢复', async () => {
-    await expect(pollProviderAsyncJob(settings, { ...profile, provider: 'google' }, job, DEFAULT_PARAMS)).rejects.toThrow('不支持异步任务恢复')
+    await expect(pollProviderAsyncJob(settings, { ...profile, provider: 'google' }, job, DEFAULT_PARAMS)).rejects.toThrow('استرداد المهام غير المتزامنة')
   })
 })
 
@@ -112,7 +112,7 @@ describe('自定义服务商', () => {
 
   it('内置名称优先于导入的同名定义，未知名称明确报错', () => {
     expect(getProviderAdapter({ customProviders: [{ ...definition, id: SUB2API_PROVIDER.id }] }, SUB2API_PROVIDER.id).customProvider).toBe(SUB2API_PROVIDER)
-    expect(() => getProviderAdapter(settings, 'constructor')).toThrow('找不到服务商')
+    expect(() => getProviderAdapter(settings, 'constructor')).toThrow('لم يتم العثور على مزود الخدمة')
   })
 
   it('自定义服务商按模板映射和模型家族判定原生透明背景', () => {

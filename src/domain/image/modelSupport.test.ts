@@ -7,61 +7,61 @@ import {
 
 describe('getUnsupportedModelReason', () => {
   it.each([
-    ['openai', 'gpt-image-1', '仅支持 GPT Image 2 及以上图像模型'],
-    ['openai', 'gpt-image-1.5', '仅支持 GPT Image 2 及以上图像模型'],
-    ['openai', 'gpt-image-1-mini', '仅支持 GPT Image 2 及以上图像模型'],
-    ['fal', 'openai/gpt-image-1/edit', '仅支持 GPT Image 2 及以上图像模型'],
-    ['custom-example', 'gpt-image-1', '仅支持 GPT Image 2 及以上图像模型'],
-    ['openai', 'dall-e-2', '不支持 DALL·E 系列模型'],
-    ['openai', 'dall-e-3', '不支持 DALL·E 系列模型'],
-    ['custom-example', 'openai/dall-e-3', '不支持 DALL·E 系列模型'],
+    ['openai', 'gpt-image-1', 'يدعم فقط GPT Image 2 ونماذج الصور أعلاه'],
+    ['openai', 'gpt-image-1.5', 'يدعم فقط GPT Image 2 ونماذج الصور أعلاه'],
+    ['openai', 'gpt-image-1-mini', 'يدعم فقط GPT Image 2 ونماذج الصور أعلاه'],
+    ['fal', 'openai/gpt-image-1/edit', 'يدعم فقط GPT Image 2 ونماذج الصور أعلاه'],
+    ['custom-example', 'gpt-image-1', 'يدعم فقط GPT Image 2 ونماذج الصور أعلاه'],
+    ['openai', 'dall-e-2', 'نماذج DALL·E غير مدعومة'],
+    ['openai', 'dall-e-3', 'نماذج DALL·E غير مدعومة'],
+    ['custom-example', 'openai/dall-e-3', 'نماذج DALL·E غير مدعومة'],
   ])('拒绝过旧 GPT Image 与 DALL·E 模型：%s / %s', (provider, model, expected) => {
     expect(getUnsupportedModelReason(provider, model)).toBe(expected)
   })
 
   it.each([
-    ['google', 'imagen-3.0-generate-002', 'Google 已下线 Imagen 系列，请改用 Nano Banana'],
-    ['fal', 'fal-ai/imagen4/preview', 'Google 已下线 Imagen 系列，请改用 Nano Banana'],
-    ['custom-example', 'google/imagen-3', 'Google 已下线 Imagen 系列，请改用 Nano Banana'],
-    ['google', 'gemini-2.5-flash-image', '仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型'],
-    ['google', 'gemini-2.0-flash-exp-image-generation', '仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型'],
-    ['google', 'nano-banana', '仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型'],
-    ['google', 'nano-banana-preview', '仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型'],
-    ['fal', 'google/nano-banana', '仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型'],
-    ['fal', 'fal-ai/nano-banana', '仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型'],
-    ['fal', 'fal-ai/nano-banana/edit', '仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型'],
-    ['google', 'gemini-1.5-pro', '仅支持 Gemini 3 及以上文本模型'],
-    ['google', 'gemini-2.0-flash', '仅支持 Gemini 3 及以上文本模型'],
-    ['google', 'gemini-2.5-pro', '仅支持 Gemini 3 及以上文本模型'],
-    ['new-api', 'models/gemini-2.5-flash', '仅支持 Gemini 3 及以上文本模型'],
+    ['google', 'imagen-3.0-generate-002', 'تم إيقاف إنتاج Google. سلسلة Imagen، يرجى استخدام Nano Banana بدلاً من ذلك.'],
+    ['fal', 'fal-ai/imagen4/preview', 'تم إيقاف إنتاج Google. سلسلة Imagen، يرجى استخدام Nano Banana بدلاً من ذلك.'],
+    ['custom-example', 'google/imagen-3', 'تم إيقاف إنتاج Google. سلسلة Imagen، يرجى استخدام Nano Banana بدلاً من ذلك.'],
+    ['google', 'gemini-2.5-flash-image', 'يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه'],
+    ['google', 'gemini-2.0-flash-exp-image-generation', 'يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه'],
+    ['google', 'nano-banana', 'يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه'],
+    ['google', 'nano-banana-preview', 'يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه'],
+    ['fal', 'google/nano-banana', 'يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه'],
+    ['fal', 'fal-ai/nano-banana', 'يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه'],
+    ['fal', 'fal-ai/nano-banana/edit', 'يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه'],
+    ['google', 'gemini-1.5-pro', 'يدعم فقط Gemini 3 والنماذج النصية أعلاه'],
+    ['google', 'gemini-2.0-flash', 'يدعم فقط Gemini 3 والنماذج النصية أعلاه'],
+    ['google', 'gemini-2.5-pro', 'يدعم فقط Gemini 3 والنماذج النصية أعلاه'],
+    ['new-api', 'models/gemini-2.5-flash', 'يدعم فقط Gemini 3 والنماذج النصية أعلاه'],
   ])('拒绝过旧或下线的 Gemini / Imagen 模型：%s / %s', (provider, model, expected) => {
     expect(getUnsupportedModelReason(provider, model)).toBe(expected)
   })
 
   it.each([
-    ['bytedance', 'doubao-seedream-3-0-t2i-250415', '仅支持 Seedream 5.5 及以上模型'],
-    ['bytedance', 'doubao-seedream-4-0', '仅支持 Seedream 5.5 及以上模型'],
-    ['bytedance', 'doubao-seedream-4-5-251128', '仅支持 Seedream 5.5 及以上模型'],
-    ['bytedance', 'doubao-seedream-5-0-260128', '仅支持 Seedream 5.5 及以上模型'],
-    ['fal', 'bytedance/seedream/v4.5/text-to-image', '仅支持 Seedream 5.5 及以上模型'],
-    ['custom-example', 'seedream-5.0', '仅支持 Seedream 5.5 及以上模型'],
-    ['bytedance', 'doubao-1.5-pro', '字节跳动供应商仅支持 Seedream 5.5 及以上模型'],
-    ['bytedance', 'gpt-image-2.6-sunburst', '字节跳动供应商仅支持 Seedream 5.5 及以上模型'],
-    ['bytedance', 'custom-model', '字节跳动供应商仅支持 Seedream 5.5 及以上模型'],
+    ['bytedance', 'doubao-seedream-3-0-t2i-250415', 'يدعم فقط Seedream 5.5 والنماذج أعلاه'],
+    ['bytedance', 'doubao-seedream-4-0', 'يدعم فقط Seedream 5.5 والنماذج أعلاه'],
+    ['bytedance', 'doubao-seedream-4-5-251128', 'يدعم فقط Seedream 5.5 والنماذج أعلاه'],
+    ['bytedance', 'doubao-seedream-5-0-260128', 'يدعم فقط Seedream 5.5 والنماذج أعلاه'],
+    ['fal', 'bytedance/seedream/v4.5/text-to-image', 'يدعم فقط Seedream 5.5 والنماذج أعلاه'],
+    ['custom-example', 'seedream-5.0', 'يدعم فقط Seedream 5.5 والنماذج أعلاه'],
+    ['bytedance', 'doubao-1.5-pro', 'يدعم بائعو Bytedance الطرازات Seedream 5.5 والإصدارات الأحدث فقط'],
+    ['bytedance', 'gpt-image-2.6-sunburst', 'يدعم بائعو Bytedance الطرازات Seedream 5.5 والإصدارات الأحدث فقط'],
+    ['bytedance', 'custom-model', 'يدعم بائعو Bytedance الطرازات Seedream 5.5 والإصدارات الأحدث فقط'],
   ])('拒绝过旧 Seedream 与字节跳动非 Seedream 模型：%s / %s', (provider, model, expected) => {
     expect(getUnsupportedModelReason(provider, model)).toBe(expected)
   })
 
   it.each([
-    ['xai', 'grok-2-image', '仅支持 Grok Imagine Image 2.0 及以上图像模型'],
-    ['xai', 'grok-2-image-1212', '仅支持 Grok Imagine Image 2.0 及以上图像模型'],
-    ['openai', 'xai/grok-2-image', '仅支持 Grok Imagine Image 2.0 及以上图像模型'],
-    ['xai', 'grok-imagine-image-1', '仅支持 Grok Imagine Image 2.0 及以上图像模型'],
-    ['xai', 'grok-imagine-image-1.0', '仅支持 Grok Imagine Image 2.0 及以上图像模型'],
-    ['fal', 'xai/grok-imagine-image/v1.0/text-to-image', '仅支持 Grok Imagine Image 2.0 及以上图像模型'],
-    ['xai', 'grok-4', 'xAI 供应商仅支持 Grok Imagine Image 2.0 及以上图像模型'],
-    ['xai', 'grok-imagine-video', 'xAI 供应商仅支持 Grok Imagine Image 2.0 及以上图像模型'],
-    ['xai', 'custom-model', 'xAI 供应商仅支持 Grok Imagine Image 2.0 及以上图像模型'],
+    ['xai', 'grok-2-image', 'يدعم فقط Grok Imagine Image 2.0 ونماذج الصور أعلاه'],
+    ['xai', 'grok-2-image-1212', 'يدعم فقط Grok Imagine Image 2.0 ونماذج الصور أعلاه'],
+    ['openai', 'xai/grok-2-image', 'يدعم فقط Grok Imagine Image 2.0 ونماذج الصور أعلاه'],
+    ['xai', 'grok-imagine-image-1', 'يدعم فقط Grok Imagine Image 2.0 ونماذج الصور أعلاه'],
+    ['xai', 'grok-imagine-image-1.0', 'يدعم فقط Grok Imagine Image 2.0 ونماذج الصور أعلاه'],
+    ['fal', 'xai/grok-imagine-image/v1.0/text-to-image', 'يدعم فقط Grok Imagine Image 2.0 ونماذج الصور أعلاه'],
+    ['xai', 'grok-4', 'يدعم مورد xAI فقط نماذج الصور Grok Imagine Image 2.0 وما فوق'],
+    ['xai', 'grok-imagine-video', 'يدعم مورد xAI فقط نماذج الصور Grok Imagine Image 2.0 وما فوق'],
+    ['xai', 'custom-model', 'يدعم مورد xAI فقط نماذج الصور Grok Imagine Image 2.0 وما فوق'],
   ])('拒绝过旧 Grok 图像与 xAI 非图像模型：%s / %s', (provider, model, expected) => {
     expect(getUnsupportedModelReason(provider, model)).toBe(expected)
   })
@@ -83,8 +83,8 @@ describe('getUnsupportedModelReason', () => {
     'o4-mini',
     'openai/gpt-4o',
   ])('拒绝过旧文本模型：%s', (model) => {
-    expect(getUnsupportedModelReason('openai', model)).toBe('不支持过旧的文本模型，请使用 GPT-5 及以上文本模型')
-    expect(getUnsupportedModelReason('custom-example', model)).toBe('不支持过旧的文本模型，请使用 GPT-5 及以上文本模型')
+    expect(getUnsupportedModelReason('openai', model)).toBe('نماذج النص القديمة غير مدعومة، يرجى استخدام GPT-5 والنماذج النصية أعلاه.')
+    expect(getUnsupportedModelReason('custom-example', model)).toBe('نماذج النص القديمة غير مدعومة، يرجى استخدام GPT-5 والنماذج النصية أعلاه.')
   })
 
   it.each([
@@ -109,8 +109,8 @@ describe('getUnsupportedModelReason', () => {
     'learnlm-2.0-flash',
     'gemma-3-27b-it',
   ])('拒绝非文本/非图像专用模型：%s', (model) => {
-    expect(getUnsupportedModelReason('openai', model)).toBe('此模型不是支持的文本或图像生成模型')
-    expect(getUnsupportedModelReason('google', model)).toBe('此模型不是支持的文本或图像生成模型')
+    expect(getUnsupportedModelReason('openai', model)).toBe('هذا النموذج ليس نموذجًا مدعومًا لإنشاء النصوص أو الصور')
+    expect(getUnsupportedModelReason('google', model)).toBe('هذا النموذج ليس نموذجًا مدعومًا لإنشاء النصوص أو الصور')
   })
 
   it.each([
@@ -121,7 +121,7 @@ describe('getUnsupportedModelReason', () => {
     'claude-sonnet-4',
     'custom-model',
   ])('Google 供应商拒绝非 Gemini 3+ 模型：%s', (model) => {
-    expect(getUnsupportedModelReason('google', model)).toBe('Google 供应商仅支持 Gemini 3 及以上文本或图像模型')
+    expect(getUnsupportedModelReason('google', model)).toBe('يدعم موفرو Google فقط نماذج Gemini 3 والنماذج النصية أو الصورية أعلاه')
   })
 
   it.each([
@@ -173,25 +173,25 @@ describe('getUnsupportedModelReason', () => {
 
   it('按 role 区分文本与图像角色校验', () => {
     expect(getUnsupportedModelReason('google', 'gemini-4-hydrogen', { role: 'text' })).toBeNull()
-    expect(getUnsupportedModelReason('google', 'gemini-4-hydrogen', { role: 'image' })).toBe('此模型为文本模型，不支持直接生成图像')
-    expect(getUnsupportedModelReason('google', 'gemini-example', { role: 'image' })).toBe('此模型为文本模型，不支持直接生成图像')
+    expect(getUnsupportedModelReason('google', 'gemini-4-hydrogen', { role: 'image' })).toBe('هذا النموذج عبارة عن نموذج نصي ولا يدعم إنشاء الصور بشكل مباشر.')
+    expect(getUnsupportedModelReason('google', 'gemini-example', { role: 'image' })).toBe('هذا النموذج عبارة عن نموذج نصي ولا يدعم إنشاء الصور بشكل مباشر.')
     expect(getUnsupportedModelReason('google', 'gemini-nano-banana-3', { role: 'image' })).toBeNull()
-    expect(getUnsupportedModelReason('google', 'gemini-nano-banana-3', { role: 'text' })).toBe('此模型为图像模型，不支持作为文本模型使用')
-    expect(getUnsupportedModelReason(createDefaultOpenAIProfile({ model: 'gpt-image-1' }))).toBe('仅支持 GPT Image 2 及以上图像模型')
+    expect(getUnsupportedModelReason('google', 'gemini-nano-banana-3', { role: 'text' })).toBe('هذا النموذج عبارة عن نموذج صورة وهو غير مدعوم للاستخدام كنموذج نصي.')
+    expect(getUnsupportedModelReason(createDefaultOpenAIProfile({ model: 'gpt-image-1' }))).toBe('يدعم فقط GPT Image 2 ونماذج الصور أعلاه')
   })
 
   it('拦截常见中转别名、Grok 视频与 1.x、且自定义服务商顶层 imageSize 不跳过文本角色校验', () => {
-    expect(getUnsupportedModelReason('openai', 'dalle-3')).toBe('不支持 DALL·E 系列模型')
-    expect(getUnsupportedModelReason('openai', 'dalle3')).toBe('不支持 DALL·E 系列模型')
-    expect(getUnsupportedModelReason('xai', 'grok-imagine-1')).toBe('仅支持 Grok Imagine Image 2.0 及以上图像模型')
-    expect(getUnsupportedModelReason('xai', 'grok-imagine-1.5')).toBe('仅支持 Grok Imagine Image 2.0 及以上图像模型')
-    expect(getUnsupportedModelReason('xai', 'grok-imagine-image-1.0.1')).toBe('仅支持 Grok Imagine Image 2.0 及以上图像模型')
-    expect(getUnsupportedModelReason('xai', 'grok-imagine-2-video')).toBe('xAI 供应商仅支持 Grok Imagine Image 2.0 及以上图像模型')
-    expect(getUnsupportedModelReason('fal', 'xai/grok-imagine-video/text-to-video')).toBe('此模型不是支持的文本或图像生成模型')
-    expect(getUnsupportedModelReason('fal', 'xai/grok-imagine/v2.0/text-to-video')).toBe('此模型不是支持的文本或图像生成模型')
-    expect(getUnsupportedModelReason('openai', 'grok-video')).toBe('此模型不是支持的文本或图像生成模型')
-    expect(getUnsupportedModelReason('openai', 'grok-imagine-2-video', { role: 'text' })).toBe('此模型不是支持的文本或图像生成模型')
-    expect(getUnsupportedModelReason('fal', 'xai/grok-imagine-image/v1.0.1/text-to-image')).toBe('仅支持 Grok Imagine Image 2.0 及以上图像模型')
+    expect(getUnsupportedModelReason('openai', 'dalle-3')).toBe('نماذج DALL·E غير مدعومة')
+    expect(getUnsupportedModelReason('openai', 'dalle3')).toBe('نماذج DALL·E غير مدعومة')
+    expect(getUnsupportedModelReason('xai', 'grok-imagine-1')).toBe('يدعم فقط Grok Imagine Image 2.0 ونماذج الصور أعلاه')
+    expect(getUnsupportedModelReason('xai', 'grok-imagine-1.5')).toBe('يدعم فقط Grok Imagine Image 2.0 ونماذج الصور أعلاه')
+    expect(getUnsupportedModelReason('xai', 'grok-imagine-image-1.0.1')).toBe('يدعم فقط Grok Imagine Image 2.0 ونماذج الصور أعلاه')
+    expect(getUnsupportedModelReason('xai', 'grok-imagine-2-video')).toBe('يدعم مورد xAI فقط نماذج الصور Grok Imagine Image 2.0 وما فوق')
+    expect(getUnsupportedModelReason('fal', 'xai/grok-imagine-video/text-to-video')).toBe('هذا النموذج ليس نموذجًا مدعومًا لإنشاء النصوص أو الصور')
+    expect(getUnsupportedModelReason('fal', 'xai/grok-imagine/v2.0/text-to-video')).toBe('هذا النموذج ليس نموذجًا مدعومًا لإنشاء النصوص أو الصور')
+    expect(getUnsupportedModelReason('openai', 'grok-video')).toBe('هذا النموذج ليس نموذجًا مدعومًا لإنشاء النصوص أو الصور')
+    expect(getUnsupportedModelReason('openai', 'grok-imagine-2-video', { role: 'text' })).toBe('هذا النموذج ليس نموذجًا مدعومًا لإنشاء النصوص أو الصور')
+    expect(getUnsupportedModelReason('fal', 'xai/grok-imagine-image/v1.0.1/text-to-image')).toBe('يدعم فقط Grok Imagine Image 2.0 ونماذج الصور أعلاه')
 
     const customWithSize = {
       id: 'custom-sized',
@@ -199,17 +199,17 @@ describe('getUnsupportedModelReason', () => {
       imageSize: { mode: 'pixels' as const },
       submit: { path: 'generate' },
     }
-    expect(getUnsupportedModelReason('custom-sized', 'gpt-4o', { role: 'text', customProvider: customWithSize })).toBe('不支持过旧的文本模型，请使用 GPT-5 及以上文本模型')
-    expect(getUnsupportedModelReason('custom-sized', 'gpt-image-2', { role: 'text', customProvider: customWithSize })).toBe('此模型为图像模型，不支持作为文本模型使用')
+    expect(getUnsupportedModelReason('custom-sized', 'gpt-4o', { role: 'text', customProvider: customWithSize })).toBe('نماذج النص القديمة غير مدعومة، يرجى استخدام GPT-5 والنماذج النصية أعلاه.')
+    expect(getUnsupportedModelReason('custom-sized', 'gpt-image-2', { role: 'text', customProvider: customWithSize })).toBe('هذا النموذج عبارة عن نموذج صورة وهو غير مدعوم للاستخدام كنموذج نصي.')
 
-    expect(getUnsupportedModelReason('openai', 'nano-banana1')).toBe('仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型')
-    expect(getUnsupportedModelReason('google', 'nano-banana3', { role: 'text' })).toBe('此模型为图像模型，不支持作为文本模型使用')
+    expect(getUnsupportedModelReason('openai', 'nano-banana1')).toBe('يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه')
+    expect(getUnsupportedModelReason('google', 'nano-banana3', { role: 'text' })).toBe('هذا النموذج عبارة عن نموذج صورة وهو غير مدعوم للاستخدام كنموذج نصي.')
   })
 
   it('三段版本号 Seedream 与覆盖 imageSize 的自定义服务商判定准确', () => {
     expect(getUnsupportedModelReason('bytedance', 'doubao-seedream-5.5.1')).toBeNull()
-    expect(getUnsupportedModelReason('bytedance', 'doubao-seedream-4.5.1')).toBe('仅支持 Seedream 5.5 及以上模型')
-    expect(getUnsupportedModelReason('openai', 'seedream-4.5.1')).toBe('仅支持 Seedream 5.5 及以上模型')
+    expect(getUnsupportedModelReason('bytedance', 'doubao-seedream-4.5.1')).toBe('يدعم فقط Seedream 5.5 والنماذج أعلاه')
+    expect(getUnsupportedModelReason('openai', 'seedream-4.5.1')).toBe('يدعم فقط Seedream 5.5 والنماذج أعلاه')
 
     const customWithSize = {
       id: 'custom-sized',
@@ -230,7 +230,7 @@ describe('getUnsupportedModelReason', () => {
     }
     expect(getUnsupportedModelReason('custom-sized', 'gpt-image-1', { customProvider: customWithSize })).toBeNull()
     expect(getUnsupportedModelReason('custom-override', '  gpt-image-1.5  ', { customProvider: customWithOverrideSize })).toBeNull()
-    expect(getUnsupportedModelReason('custom-builtin', 'gpt-image-1', { customProvider: customWithoutSize })).toBe('仅支持 GPT Image 2 及以上图像模型')
+    expect(getUnsupportedModelReason('custom-builtin', 'gpt-image-1', { customProvider: customWithoutSize })).toBe('يدعم فقط GPT Image 2 ونماذج الصور أعلاه')
   })
 })
 
@@ -284,9 +284,9 @@ describe('partitionSupportedModels', () => {
     ])
     expect(result.supported).toEqual(['gemini-nano-banana-3', 'gemini-4-hydrogen'])
     expect(result.unsupported).toEqual([
-      { model: 'imagen-3.0-generate-002', reason: 'Google 已下线 Imagen 系列，请改用 Nano Banana' },
-      { model: 'gemini-2.5-flash-image', reason: '仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型' },
-      { model: 'veo-3.0', reason: '此模型不是支持的文本或图像生成模型' },
+      { model: 'imagen-3.0-generate-002', reason: 'تم إيقاف إنتاج Google. سلسلة Imagen، يرجى استخدام Nano Banana بدلاً من ذلك.' },
+      { model: 'gemini-2.5-flash-image', reason: 'يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه' },
+      { model: 'veo-3.0', reason: 'هذا النموذج ليس نموذجًا مدعومًا لإنشاء النصوص أو الصور' },
     ])
   })
 })

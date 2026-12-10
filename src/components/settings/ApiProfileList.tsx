@@ -90,7 +90,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
       ...activeProfile,
       id: newId(activeProfile.provider === 'openai' ? 'openai' : 'profile'),
       isDefault: undefined,
-      name: `${activeProfile.name}（复制）`,
+      name: `${activeProfile.name} (نسخة)`,
     })
   }
 
@@ -114,10 +114,10 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
   return (
     <>
       <div className="mb-1.5 flex items-center gap-1.5">
-        <span className="block text-sm text-fg-secondary">当前配置</span>
+        <span className="block text-sm text-fg-secondary">التكوين الحالي</span>
         <TooltipButton
-          tooltip="复制导入 URL"
-          ariaLabel={`复制导入配置「${activeProfile.name}」的 URL`}
+          tooltip="نسخ واستيراد URL"
+          ariaLabel={`انسخ واستورد URL للتكوين "${activeProfile.name}"`}
           onClick={() => confirmCopyProfileImportUrl(activeProfile)}
           className="flex h-5 w-5 items-center justify-center rounded-md text-fg-faint transition hover:bg-fill hover:text-fg-secondary"
         >
@@ -125,8 +125,8 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
         </TooltipButton>
         {!presetConfigOnly && (
           <TooltipButton
-            tooltip="复制当前配置"
-            ariaLabel={`复制一份配置「${activeProfile.name}」`}
+            tooltip="انسخ التكوين الحالي"
+            ariaLabel={`انسخ نسخة من التكوين "${activeProfile.name}"`}
             onClick={duplicateActiveProfile}
             className="flex h-5 w-5 items-center justify-center rounded-md text-fg-faint transition hover:bg-fill hover:text-fg-secondary"
           >
@@ -163,11 +163,11 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
                   type="button"
                   onClick={(e) => {
                     e.preventDefault()
-                    addProfile(createDefaultOpenAIProfile({ id: newId('openai'), name: '新配置' }))
+                    addProfile(createDefaultOpenAIProfile({ id: newId('openai'), name: 'التكوين الجديد' }))
                   }}
-                  className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-xs font-medium text-tone-blue transition-colors hover:bg-tint-blue"
+                  className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-start text-xs font-medium text-tone-blue transition-colors hover:bg-tint-blue"
                 >
-                  <span className="truncate font-semibold">创建新配置</span>
+                  <span className="truncate font-semibold">إنشاء تكوين جديد</span>
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center">
                     <PlusIcon className="h-4 w-4" />
                   </span>
@@ -189,7 +189,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
                         e.preventDefault()
                         switchProfile(profile.id)
                       }}
-                      className={`relative group flex w-full cursor-pointer items-center justify-between px-3 py-2 text-left text-xs transition-colors ${isDragged ? 'opacity-40 bg-fill' : profile.id === activeProfile.id ? 'bg-fill-hover font-medium text-tone-blue' : 'text-fg-body hover:bg-fill'}`}
+                      className={`relative group flex w-full cursor-pointer items-center justify-between px-3 py-2 text-start text-xs transition-colors ${isDragged ? 'opacity-40 bg-fill' : profile.id === activeProfile.id ? 'bg-fill-hover font-medium text-tone-blue' : 'text-fg-body hover:bg-fill'}`}
                     >
                       {isOver && reorder.dropPosition === 'before' && (
                         <div className="absolute -top-[1px] left-0 right-0 h-[2px] bg-blue-500 rounded-full z-40 shadow-sm pointer-events-none" />
@@ -201,7 +201,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
                         {!presetConfigOnly && (
                           <div
                             {...reorder.getHandleProps(profile.id)}
-                            aria-label="拖拽排序"
+                            aria-label="السحب والإفلات الفرز"
                             className="flex cursor-grab active:cursor-grabbing items-center justify-center text-fg-faint opacity-60 transition-opacity hover:opacity-100 touch-none select-none"
                           >
                             <DragHandleIcon className="h-3.5 w-3.5" />
@@ -215,8 +215,8 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
 
                       <div className="flex shrink-0 items-center gap-1">
                         <TooltipButton
-                          tooltip="复制导入 URL"
-                          ariaLabel={`复制导入配置「${profile.name}」的 URL`}
+                          tooltip="نسخ واستيراد URL"
+                          ariaLabel={`انسخ واستورد URL للتكوين "${profile.name}"`}
                           stopPropagation
                           onClick={(e) => {
                             e.preventDefault()
@@ -229,15 +229,15 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
                         </TooltipButton>
                         {!presetConfigOnly && (isDefaultProfile || draft.profiles.length > 1) && (
                           <TooltipButton
-                            tooltip={isPresetProfile && presetDeletionPrevented ? '预置配置不可删除' : '删除配置'}
+                            tooltip={isPresetProfile && presetDeletionPrevented ? 'لا يمكن حذف التكوين المسبق' : 'حذف التكوين'}
                             disabled={isPresetProfile && presetDeletionPrevented}
                             showOnClick={isPresetProfile && presetDeletionPrevented}
                             stopPropagation
                             onClick={(e) => {
                               e.preventDefault()
                               setConfirmDialog({
-                                title: '删除配置',
-                                message: `确定要删除配置「${profile.name}」吗？`,
+                                title: 'حذف التكوين',
+                                message: `هل أنت متأكد أنك تريد حذف التكوين "${profile.name}"؟`,
                                 action: () => deleteProfile(profile.id),
                               })
                             }}

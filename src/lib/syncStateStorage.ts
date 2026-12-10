@@ -83,14 +83,14 @@ async function readRaw(strict = false): Promise<{ raw: string | null; failed: bo
         await putSyncStateRecord(legacy)
         removeLegacyLocalStorage()
       } catch (err) {
-        console.warn('迁移同步状态失败', err)
+        console.warn('فشلت حالة مزامنة الترحيل', err)
       }
       return { raw: legacy, failed: false }
     }
     return { raw: null, failed: false }
   } catch (err) {
     if (strict) throw err
-    console.warn('读取同步状态失败', err)
+    console.warn('فشل في قراءة حالة المزامنة', err)
     return { raw: readLegacyLocalStorage(), failed: true }
   }
 }
@@ -231,7 +231,7 @@ export function loadLocalSyncState(options: { strict?: boolean; createIfMissing?
           await writeRaw(JSON.stringify(initial))
         } catch (err) {
           if (options.strict) throw err
-          console.warn('初始化同步状态失败', err)
+          console.warn('فشل في تهيئة حالة المزامنة', err)
         }
       }
       return initial
@@ -295,7 +295,7 @@ export function recordSyncDeletion(entityType: SyncDeleteEntityType, ids: Iterab
       }
       await writeRaw(JSON.stringify(nextState))
     } catch (err) {
-      console.warn('保存删除标记失败', err)
+      console.warn('فشل حفظ علامة الحذف', err)
     }
   })
 }
@@ -370,7 +370,7 @@ export function resetLocalSyncBaseline(options: { clearTasks?: boolean; clearCon
     try {
       await writeRaw(JSON.stringify(next))
     } catch (err) {
-      console.warn('重置同步基线失败', err)
+      console.warn('فشلت إعادة تعيين خط الأساس للمزامنة', err)
     }
     publishSyncStatus(next)
   })

@@ -144,12 +144,12 @@ export function getDataUrlDecodedByteSize(dataUrl: string): number {
 
 function assertMaxBytes(label: string, bytes: number, maxBytes: number) {
   if (bytes > maxBytes) {
-    throw new Error(`${label}过大：${formatMiB(bytes)}，上限为 ${formatMiB(maxBytes)}`)
+    throw new Error(`${label} كبير جدًا: ${formatMiB(bytes)}، الحد الأعلى هو ${formatMiB(maxBytes)}`)
   }
 }
 
 export function assertImageInputPayloadSize(bytes: number) {
-  assertMaxBytes('图像输入有效负载总大小', bytes, MAX_IMAGE_INPUT_PAYLOAD_BYTES)
+  assertMaxBytes('الحجم الإجمالي لحمولة إدخال الصورة', bytes, MAX_IMAGE_INPUT_PAYLOAD_BYTES)
 }
 
 export function assertMaskEditFileSize(label: string, bytes: number) {
@@ -157,11 +157,11 @@ export function assertMaskEditFileSize(label: string, bytes: number) {
 }
 
 const IMAGE_TOOL_DROPPED_ERROR = /Tool choice 'required' must be specified with 'tools' parameter\./i
-export const IMAGE_TOOL_DROPPED_HINT = '提示：当前使用的 API 可能未正确转发图像生成工具，请尝试更换支持该工具的接口或模型。'
-export const IMAGE_FETCH_CORS_HINT = ' 可点链接按钮复制结果链接，或尝试开启「返回 Base64 图片数据」避免此问题。'
-export const STREAMING_UNSUPPORTED_HINT = '提示：当前使用的 API 可能不支持流式传输，请尝试关闭「流式传输」功能。'
-export const STREAMING_FORMAT_HINT = '提示：API 返回了无法解析的流式数据格式，请尝试关闭「流式传输」功能。'
-export const TRANSPARENT_BACKGROUND_UNSUPPORTED_HINT = '提示：当前使用的 API 不支持为该模型使用原生透明背景，请将「透明背景实现方式」切换为「本地后处理」。'
+export const IMAGE_TOOL_DROPPED_HINT = 'تلميح: قد لا يقوم API المستخدم حاليًا بإعادة توجيه أداة إنشاء الصور بشكل صحيح، يرجى محاولة تغيير الواجهة أو النموذج الذي يدعم هذه الأداة.'
+export const IMAGE_FETCH_CORS_HINT = ' يمكنك النقر فوق زر الارتباط لنسخ رابط النتيجة، أو محاولة تشغيل "الرجوع إلى بيانات صورة Base64" لتجنب هذه المشكلة.'
+export const STREAMING_UNSUPPORTED_HINT = 'تلميح: قد لا يدعم API الذي تستخدمه حاليًا البث، يرجى محاولة إيقاف تشغيل وظيفة "البث".'
+export const STREAMING_FORMAT_HINT = 'تلميح: قام API بإرجاع تنسيق بيانات دفق غير قابل للتحليل، يرجى محاولة إيقاف تشغيل وظيفة "البث".'
+export const TRANSPARENT_BACKGROUND_UNSUPPORTED_HINT = 'تلميح: لا يدعم API الحالي استخدام الخلفية الشفافة الأصلية لهذا الطراز. الرجاء تبديل "أسلوب تنفيذ الخلفية الشفافة" إلى "المعالجة اللاحقة المحلية".'
 
 export function appendStreamingUnsupportedHint(message: string): string {
   return message ? `${message}\n${STREAMING_UNSUPPORTED_HINT}` : STREAMING_UNSUPPORTED_HINT
@@ -184,7 +184,7 @@ export function maybeAppendImageToolDroppedHint(message: string): string {
 
 /** 请求超时中止时使用的原因，替代浏览器默认的英文“signal is aborted without reason”；仍为 AbortError，不改变错误分类 */
 export function createRequestTimeoutError(timeoutSeconds: number) {
-  return new DOMException(`请求超时：超过 ${timeoutSeconds} 秒仍未完成，请稍后重试或提高超时时间。`, 'AbortError')
+  return new DOMException(`مهلة الطلب: لم يتم إكمالها لأكثر من ${timeoutSeconds} ثانية. يرجى المحاولة مرة أخرى لاحقًا أو زيادة المهلة.`, 'AbortError')
 }
 
 export function createTimedImageRequest(timeoutSeconds: number, signal?: AbortSignal) {
@@ -236,12 +236,12 @@ export async function collectGeneratedImages<T extends { value: string; url?: st
         const response = await apiFetch(item.value, { cache: 'no-store', signal: request.controller.signal })
         if (!response.ok) {
           void response.body?.cancel().catch(() => undefined)
-          throw new Error(`图片 URL 下载失败：HTTP ${response.status}`)
+          throw new Error(`فشل تنزيل الصورة URL: HTTP ${response.status}`)
         }
         const blob = await response.blob()
-        if (!blob.size) throw new Error('图片链接返回了空内容。')
+        if (!blob.size) throw new Error('أعاد رابط الصورة محتوى فارغًا.')
         if (blob.type.startsWith('text/html') || /^\s*(?:<!doctype\s+html|<html\b)/i.test(await blob.slice(0, 256).text())) {
-          throw new Error('图片链接返回了 HTML 页面。')
+          throw new Error('يعود رابط الصورة إلى صفحة HTML.')
         }
         images.push(await blobToDataUrl(blob, mime))
       } catch (err) {
@@ -249,9 +249,9 @@ export async function collectGeneratedImages<T extends { value: string; url?: st
         const cause = request.controller.signal.aborted ? request.controller.signal.reason : err
         let reason = cause instanceof Error ? cause.message : String(cause)
         if (cause instanceof TypeError) {
-          if (typeof navigator !== 'undefined' && navigator.onLine === false) reason = '图片链接下载失败（网络不可用）。'
-          else if (isTauri) reason = '图片链接下载失败（可能因链接过期或网络异常）。'
-          else reason = '图片链接下载失败（可能因跨域限制、链接过期或网络异常）。'
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) reason = 'فشل تنزيل رابط الصورة (الشبكة غير متوفرة).'
+          else if (isTauri) reason = 'فشل تنزيل رابط الصورة (قد يكون ذلك بسبب انتهاء صلاحية الرابط أو وجود خلل في الشبكة).'
+          else reason = 'فشل تنزيل رابط الصورة (قد يكون ذلك بسبب القيود عبر النطاقات، أو انتهاء صلاحية الرابط، أو خلل في الشبكة).'
         }
         remoteOutputs.push({
           requestIndex, url: item.value, downloadError: reason + IMAGE_FETCH_CORS_HINT,
@@ -280,8 +280,8 @@ export async function collectGeneratedImages<T extends { value: string; url?: st
 }
 
 const MODERATION_STAGE_LABELS: Record<string, string> = {
-  input: '提示词或参考图',
-  output: '生成结果',
+  input: 'وصف نصي أو الصورة المرجعية',
+  output: 'توليد النتائج',
 }
 
 /** moderation_blocked 错误可能附带拦截阶段和粗粒度类别 */
@@ -292,8 +292,8 @@ export function appendModerationDetails(message: string, details: unknown): stri
     ? details.categories.filter((item): item is string => typeof item === 'string' && Boolean(item))
     : []
   const parts = [
-    stage ? `拦截来源：${stage}` : '',
-    categories.length ? `类别：${categories.join('、')}` : '',
+    stage ? `مصدر الاعتراض: ${stage}` : '',
+    categories.length ? `الفئة: ${categories.join('、')}` : '',
   ].filter(Boolean)
   return parts.length ? `${message}\n${parts.join('；')}` : message
 }
@@ -393,10 +393,10 @@ export async function prepareImagePipelineRequest(
     if (inputImageUrls) inputImageUrls[0] = null
     markupDataUrl = undefined
   }
-  const prefix = settings.imagePromptHints && usesNativeGeminiApi(profile) ? '生成图像：' : ''
+  const prefix = settings.imagePromptHints && usesNativeGeminiApi(profile) ? 'إنشاء الصورة:' : ''
   const suffix = settings.imagePromptHints ? [
-    prepared.params.google_search ? '请使用 google:search 搜索相关信息。' : '',
-    prepared.params.image_search ? '请使用 google:image_search 搜索图片，作为生成图像的参考。' : '',
+    prepared.params.google_search ? 'الرجاء استخدام google:search للبحث عن المعلومات ذات الصلة.' : '',
+    prepared.params.image_search ? 'الرجاء استخدام google:image_search للبحث عن الصور كمرجع لتوليد الصور.' : '',
   ].filter(Boolean).join('\n') : ''
   opts.onPromptHintsPrepared?.(prefix || suffix ? { prefix, suffix } : undefined)
   const hintedPrompt = `${prefix ? `${prefix}\n` : ''}${opts.prompt}${suffix ? `\n${suffix}` : ''}`

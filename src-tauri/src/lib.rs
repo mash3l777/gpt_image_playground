@@ -150,7 +150,7 @@ pub fn run() {
             if std::env::var_os("GPT_IMAGE_PLAYGROUND_REGISTER_DEEP_LINK").is_some() {
                 use tauri_plugin_deep_link::DeepLinkExt;
                 if let Err(err) = app.deep_link().register_all() {
-                    log::error!("注册 deep link 协议失败：{err}");
+                    log::error!("فشل بروتوكول تسجيل deep link: {err}");
                 }
             }
             // 存储需在主窗口创建前就绪，前端加载后立即会读取任务和图片
@@ -164,7 +164,7 @@ pub fn run() {
                 .filter(|dir| match std::fs::create_dir_all(dir) {
                     Ok(()) => true,
                     Err(err) => {
-                        log::warn!("无法创建 WebView 数据目录，改用默认位置：{err}");
+                        log::warn!("غير قادر على إنشاء دليل بيانات WebView، استخدم الموقع الافتراضي بدلاً من ذلك: {err}");
                         false
                     }
                 });
@@ -206,7 +206,7 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("启动应用失败")
+        .expect("فشل بدء التطبيق")
         // 退出时不会析构托管状态，保存中途关闭窗口需在此删除临时文件
         .run(|app, event| {
             if let tauri::RunEvent::Exit = event {

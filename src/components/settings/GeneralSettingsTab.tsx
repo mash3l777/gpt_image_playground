@@ -34,18 +34,18 @@ export default function GeneralSettingsTab({
     .length
 
   const zipDownloadRouteSummary = enabledZipDownloadRouteCount
-    ? `已开启 ${enabledZipDownloadRouteCount} 项使用压缩包进行批量下载的途径`
-    : '未开启任何使用压缩包进行批量下载的途径'
+    ? `تم فتح عناصر ${enabledZipDownloadRouteCount} للتنزيل المجمع باستخدام الحزم المضغوطة.`
+    : 'لم يتم فتح أي طريقة للتنزيل المجمع باستخدام الحزم المضغوطة.'
 
   const showNotificationPermissionMessage = (result: Exclude<BrowserNotificationPermissionResult, { ok: true }>) => {
     if (result.reason === 'unsupported') {
-      showToast(isTauri ? '当前环境不支持系统通知' : '当前浏览器不支持系统通知', 'error')
+      showToast(isTauri ? 'البيئة الحالية لا تدعم إعلامات النظام' : 'المتصفح الحالي لا يدعم إشعارات النظام', 'error')
     } else if (result.reason === 'insecure') {
-      showToast('系统通知需要 HTTPS 或 localhost 安全上下文', 'error')
+      showToast('يتطلب إعلام النظام سياق أمان HTTPS أو localhost', 'error')
     } else if (result.reason === 'denied') {
-      showToast(isTauri ? '通知权限已被拒绝，请在 Windows 设置的「通知」中允许本应用发送通知' : '通知权限已被浏览器拒绝，请在地址栏左侧的网站设置中手动开启', 'error')
+      showToast(isTauri ? 'تم رفض إذن الإخطار. يرجى السماح لهذا التطبيق بإرسال الإشعارات في "الإشعارات" في إعدادات Windows.' : 'تم رفض إذن الإعلام من قبل المتصفح. يرجى تشغيله يدويًا في إعدادات موقع الويب على الجانب الأيسر من شريط العناوين.', 'error')
     } else {
-      showToast('没有开启系统通知', 'info')
+      showToast('لم يتم تمكين إشعارات النظام', 'info')
     }
   }
 
@@ -58,7 +58,7 @@ export default function GeneralSettingsTab({
     const result = await requestBrowserNotificationPermission()
     if (result.ok) {
       commitSettings({ ...draft, taskCompletionNotification: true })
-      showToast('任务通知已开启', 'success')
+      showToast('تم تشغيل إشعار المهمة', 'success')
     } else {
       showNotificationPermissionMessage(result)
     }
@@ -67,8 +67,8 @@ export default function GeneralSettingsTab({
   useEffect(() => {
     if (!isTauri) return
     getDefaultSaveDir().then(setDefaultSaveDir).catch((err) => {
-      console.error('读取默认保存地址失败：', err)
-      setDefaultSaveDir(typeof err === 'string' ? err : '读取失败')
+      console.error('فشل في قراءة عنوان الحفظ الافتراضي:', err)
+      setDefaultSaveDir(typeof err === 'string' ? err : 'فشلت القراءة')
     })
   }, [])
 
@@ -77,8 +77,8 @@ export default function GeneralSettingsTab({
       const dir = await changeSaveDirWithMigration()
       if (dir) setDefaultSaveDir(dir)
     } catch (err) {
-      console.error('更改默认保存地址失败：', err)
-      showToast(typeof err === 'string' ? err : '更改默认保存地址失败', 'error')
+      console.error('فشل في تغيير عنوان الحفظ الافتراضي:', err)
+      showToast(typeof err === 'string' ? err : 'فشل في تغيير عنوان الحفظ الافتراضي', 'error')
     }
   }
 
@@ -86,8 +86,8 @@ export default function GeneralSettingsTab({
     try {
       await openDefaultSaveDir()
     } catch (err) {
-      console.error('打开默认保存地址失败：', err)
-      showToast(typeof err === 'string' ? err : '打开默认保存地址失败', 'error')
+      console.error('فشل في فتح عنوان الحفظ الافتراضي:', err)
+      showToast(typeof err === 'string' ? err : 'فشل في فتح عنوان الحفظ الافتراضي', 'error')
     }
   }
 
@@ -95,8 +95,8 @@ export default function GeneralSettingsTab({
     try {
       await openTauriLogDir()
     } catch (err) {
-      console.error('打开日志目录失败：', err)
-      showToast(typeof err === 'string' ? err : '打开日志目录失败', 'error')
+      console.error('فشل في فتح دليل السجل:', err)
+      showToast(typeof err === 'string' ? err : 'فشل في فتح دليل السجل', 'error')
     }
   }
 
@@ -105,10 +105,10 @@ export default function GeneralSettingsTab({
   return (
     <div className="space-y-8">
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">输入</h4>
+        <h4 className="text-sm font-bold text-fg">إدخال</h4>
         <SettingRow
           className="hidden sm:block"
-          label="任务提交方式"
+          label="طريقة تقديم المهمة"
           control={(
             <div className="w-28 shrink-0">
               <Select
@@ -122,158 +122,158 @@ export default function GeneralSettingsTab({
               />
             </div>
           )}
-          description={`选择 ${submitKeyLabel} 时，Enter 换行；选择 Enter 时，Shift + Enter 换行。`}
+          description={`عند تحديد ${submitKeyLabel}، سيتم التفاف Enter؛ عند تحديد Enter، سيتم التفاف Shift + Enter.`}
         />
         <SettingRow
           className="sm:hidden"
-          label="任务提交方式"
+          label="طريقة تقديم المهمة"
           control={(
             <div className="w-28 shrink-0">
               <Select
                 value={draft.enterSubmit ? 'enter' : 'button'}
                 onChange={(val) => commitSettings({ ...draft, enterSubmit: val === 'enter' })}
                 options={[
-                  { label: '发送按钮', value: 'button' },
-                  { label: '回车/发送按钮', value: 'enter' },
+                  { label: 'زر الإرسال', value: 'button' },
+                  { label: 'زر الإدخال/الإرسال', value: 'enter' },
                 ]}
                 className={SETTING_SELECT_SM_CLASS}
               />
             </div>
           )}
-          description="选择回车/发送按钮时，回车可提交；否则仅使用发送按钮提交。"
+          description="عند تحديد زر الإدخال/الإرسال، يمكن إرسال الإدخال؛ وبخلاف ذلك، يتم استخدام زر الإرسال فقط للإرسال."
         />
         <SettingRow
-          label="多提示词批量提交"
+          label="إرسال كلمات سريعة متعددة على دفعات"
           control={(
             <Switch
               checked={draft.showBatchPrompt}
               onChange={(checked) => commitSettings({ ...draft, showBatchPrompt: checked })}
-              label="多提示词批量提交"
+              label="إرسال كلمات سريعة متعددة على دفعات"
             />
           )}
-          description="开启后，首页参数栏会显示“批量”选项，可将空两行分隔的多条提示词一次提交，支持排队或并发执行。"
+          description="بعد تشغيله، سيتم عرض خيار &quot;الدفعة&quot; في شريط المعلمات على الصفحة الرئيسية، والذي يمكنه إرسال كلمات مطالبة متعددة مفصولة بسطرين فارغين في وقت واحد، ويدعم قائمة الانتظار أو التنفيذ المتزامن."
         />
         <SettingRow
-          label="提交任务后清空输入框"
+          label="امسح مربع الإدخال بعد إرسال المهمة"
           control={(
             <Switch
               checked={draft.clearInputAfterSubmit}
               onChange={(checked) => commitSettings({ ...draft, clearInputAfterSubmit: checked })}
-              label="提交任务后清空输入框"
+              label="امسح مربع الإدخال بعد إرسال المهمة"
             />
           )}
-          description="开启后，提交成功创建任务时会清空提示词和参考图。"
+          description="بعد تشغيله، سيتم مسح الأوصاف النصية والصور المرجعية عند إرسال مهمة تم إنشاؤها بنجاح."
         />
         <SettingRow
-          label="重启后加载上次的输入框"
+          label="قم بتحميل مربع الإدخال الأخير بعد إعادة التشغيل"
           control={(
             <Switch
               checked={draft.persistInputOnRestart}
               onChange={(checked) => commitSettings({ ...draft, persistInputOnRestart: checked })}
-              label="重启后加载上次的输入框"
+              label="قم بتحميل مربع الإدخال الأخير بعد إعادة التشغيل"
             />
           )}
-          description="关闭后，不再持久化提示词和参考图，下次启动会使用空输入框。"
+          description="بعد الإغلاق، لن تستمر الأوصاف النصية والصور المرجعية، وسيتم استخدام مربع الإدخال الفارغ في المرة التالية التي يتم فيها تشغيله."
         />
         <SettingRow
-          label="参考图编辑方式"
+          label="طريقة تحرير الرسم المرجعي"
           control={(
             <div className="w-28 shrink-0">
               <Select
                 value={draft.referenceImageEditAction}
                 onChange={(val) => commitSettings({ ...draft, referenceImageEditAction: val as AppSettings['referenceImageEditAction'] })}
                 options={[
-                  { label: '每次询问', value: 'ask' },
-                  { label: '画板', value: 'sketch' },
-                  { label: '遮罩', value: 'mask' },
+                  { label: 'اسأل في كل مرة', value: 'ask' },
+                  { label: 'لوحة الرسم', value: 'sketch' },
+                  { label: 'القناع', value: 'mask' },
                 ]}
                 className={SETTING_SELECT_SM_CLASS}
               />
             </div>
           )}
-          description="控制在参考图预览中点击“编辑图片”时，是每次询问，还是直接用画板标注或添加遮罩。"
+          description="يتحكم في ما إذا كان سيتم السؤال في كل مرة عند النقر فوق &quot;تحرير الصورة&quot; في معاينة الصورة المرجعية، أو استخدام لوحة الرسم مباشرةً لوضع علامة على قناع أو إضافته."
         />
       </section>
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">任务与下载</h4>
+        <h4 className="text-sm font-bold text-fg">المهام والتنزيلات</h4>
         <SettingRow
-          label="复用配置时临时复用该任务的 API 配置"
+          label="قم بإعادة استخدام تكوين API للمهمة مؤقتًا عند إعادة استخدام التكوين."
           control={(
             <Switch
               checked={draft.reuseTaskApiProfileTemporarily}
               onChange={(checked) => commitSettings({ ...draft, reuseTaskApiProfileTemporarily: checked })}
-              label="复用配置时临时复用该任务的 API 配置"
+              label="قم بإعادة استخدام تكوين API للمهمة مؤقتًا عند إعادة استخدام التكوين."
             />
           )}
-          description="开启后，复用历史任务时会临时使用该任务的 API 配置，找不到该配置时提交会提示；关闭后，会继续使用当前的 API 配置。"
+          description="عند تشغيله، سيتم استخدام تكوين API للمهمة مؤقتًا عند إعادة استخدام المهام التاريخية. إذا تعذر العثور على التكوين، فسوف تظهر مطالبة الإرسال؛ وبعد إيقاف التشغيل، سيستمر استخدام تكوين API الحالي."
         />
         <SettingRow
-          label="收藏夹页的新任务加入当前收藏夹"
+          label="تتم إضافة المهام الجديدة من صفحة المفضلة إلى المفضلة الحالية"
           control={(
             <Switch
               checked={draft.saveTasksToActiveFavoriteCollection}
               onChange={(checked) => commitSettings({ ...draft, saveTasksToActiveFavoriteCollection: checked })}
-              label="收藏夹页的新任务加入当前收藏夹"
+              label="تتم إضافة المهام الجديدة من صفحة المفضلة إلى المفضلة الحالية"
             />
           )}
-          description="开启后，在收藏夹页提交或重试出的新任务会自动加入当前收藏夹，重试出的任务同时沿用原任务的收藏夹；在收藏夹总览或“全部收藏”中提交的任务加入默认收藏夹。"
+          description="بعد تشغيله، ستتم إضافة المهام الجديدة التي تم إرسالها أو إعادة محاولتها على صفحة المفضلة تلقائيًا إلى المفضلة الحالية، وسترث المهام التي تمت إعادة محاولتها أيضًا مفضلات المهمة الأصلية؛ ستتم إضافة المهام المقدمة في نظرة عامة على المفضلة أو &quot;جميع المفضلة&quot; إلى المفضلة الافتراضية."
         />
         <SettingRow
-          label="成功任务仍然展示重试按钮"
+          label="لا تزال المهام الناجحة تعرض زر إعادة المحاولة"
           control={(
             <Switch
               checked={draft.alwaysShowRetryButton}
               onChange={(checked) => commitSettings({ ...draft, alwaysShowRetryButton: checked })}
-              label="成功任务仍然展示重试按钮"
+              label="لا تزال المهام الناجحة تعرض زر إعادة المحاولة"
             />
           )}
-          description="开启后，即使任务成功生成，也会在任务卡片上显示重试按钮。"
+          description="عند التمكين، سيتم عرض زر إعادة المحاولة على بطاقة المهمة حتى إذا تم إنشاء المهمة بنجاح."
         />
         <SettingRow
-          label="重试方式"
+          label="وضع إعادة المحاولة"
           control={(
             <div className="w-32 shrink-0">
               <Select
                 value={draft.retryMode}
                 onChange={(val) => commitSettings({ ...draft, retryMode: val as AppSettings['retryMode'] })}
                 options={[
-                  { label: '新建任务', value: 'new' },
-                  { label: '覆盖失败任务', value: 'overwriteFailed' },
-                  ...(draft.alwaysShowRetryButton ? [{ label: '覆盖任何任务', value: 'overwriteAll' }] : []),
+                  { label: 'إنشاء مهمة جديدة', value: 'new' },
+                  { label: 'الكتابة فوق المهام الفاشلة', value: 'overwriteFailed' },
+                  ...(draft.alwaysShowRetryButton ? [{ label: 'تغطية أي مهمة', value: 'overwriteAll' }] : []),
                 ]}
                 className={SETTING_SELECT_SM_CLASS}
               />
             </div>
           )}
-          description="覆盖时保留原任务的创建时间和收藏，清空旧的结果和耗时后重新生成；重试 Agent 对话中的图片卡片时，始终新建任务。"
+          description="عند الكتابة فوق، سيتم الاحتفاظ بوقت الإنشاء وجمع المهمة الأصلية، وسيتم مسح النتائج القديمة والمهام المستهلكة للوقت وإعادة إنشائها؛ عند إعادة محاولة استخدام بطاقة الصورة في محادثة Agent، سيتم دائمًا إنشاء مهمة جديدة."
         />
         <SettingRow
-          label="附加图像生成提示词"
+          label="إرفاق الصور لتوليد كلمات سريعة"
           control={(
             <Switch
               checked={draft.imagePromptHints}
               onChange={(checked) => commitSettings({ ...draft, imagePromptHints: checked })}
-              label="附加图像生成提示词"
+              label="إرفاق الصور لتوليد كلمات سريعة"
             />
           )}
-          description="为 Gemini 原生图像请求添加“生成图像：”前缀，并在启用 Google Search 或 Image Search 时附加搜索提示词。关闭后仍保留搜索工具。"
+          description="قم بإضافة البادئة &quot;إنشاء صورة:&quot; لطلبات الصور الأصلية لـ Gemini وألحق كلمة تلميح البحث عند تمكين Google Search أو Image Search. تبقى أدوات البحث بعد الإغلاق."
         />
         <SettingRow
-          label="允许模型改写优化提示词"
+          label="السماح للنموذج بإعادة كتابة كلمات المطالبة بالتحسين"
           control={(
             <Switch
               checked={draft.allowPromptRewrite}
               onChange={(checked) => commitSettings({ ...draft, allowPromptRewrite: checked })}
-              label="允许模型改写优化提示词"
+              label="السماح للنموذج بإعادة كتابة كلمات المطالبة بالتحسين"
             />
           )}
-          description="开启后，Codex CLI 兼容模式下的 Image API 请求和所有 Responses API 请求都不再附加防改写提示词，允许模型按服务商策略优化提示词。"
+          description="بعد تشغيله، لن تحتوي طلبات Image API وجميع طلبات Responses API في وضع التوافق Codex CLI على كلمات مطالبة مضادة للكتابة مرفقة بعد الآن، مما يسمح للنموذج بتحسين كلمات المطالبة وفقًا لاستراتيجية مزود الخدمة."
         />
         <SettingRow
-          label="使用压缩包进行的批量下载途径"
+          label="طريقة التنزيل الدفعي باستخدام الحزم المضغوطة"
           control={(
             <button type="button" onClick={onOpenZipDownloadRouteManager} className={SETTING_ACTION_BUTTON_CLASS}>
-              管理
+              الإدارة
             </button>
           )}
           description={zipDownloadRouteSummary}
@@ -281,7 +281,7 @@ export default function GeneralSettingsTab({
         {isTauri && (
           <>
             <SettingRow
-              label="文件保存位置"
+              label="مكان حفظ الملف"
               control={(
                 <div className="w-28 shrink-0">
                   <Select
@@ -291,52 +291,52 @@ export default function GeneralSettingsTab({
                       commitSettings({ ...draft, saveLocationMode: val as AppSettings['saveLocationMode'] })
                     }}
                     options={[
-                      { label: '每次询问', value: 'ask' },
-                      { label: '默认地址', value: 'default' },
+                      { label: 'اسأل في كل مرة', value: 'ask' },
+                      { label: 'العنوان الافتراضي', value: 'default' },
                     ]}
                     className={SETTING_SELECT_SM_CLASS}
                   />
                 </div>
               )}
-              description="下载图片、压缩包和导出备份时，每次选择保存位置，或直接保存到默认保存地址；直接保存时遇到同名文件会自动加序号，不会覆盖。"
+              description="عند تنزيل الصور والحزم المضغوطة وتصدير النسخ الاحتياطية، حدد موقع الحفظ في كل مرة، أو احفظ مباشرة في عنوان الحفظ الافتراضي؛ عند الحفظ مباشرة، سيتم إضافة الملف الذي يحمل نفس الاسم تلقائيًا برقم تسلسلي ولن تتم الكتابة فوقه."
             />
             <SettingRow
-              label="默认保存地址"
+              label="عنوان الحفظ الافتراضي"
               control={(
                 <div className="flex shrink-0 gap-2">
                   <button type="button" onClick={handleChangeDefaultSaveDir} className={SETTING_ACTION_BUTTON_CLASS}>
-                    更改
+                    التغيير
                   </button>
                   <button type="button" onClick={handleOpenDefaultSaveDir} className={SETTING_ACTION_BUTTON_CLASS}>
-                    打开
+                    مفتوح
                   </button>
                 </div>
               )}
-              description={<span className="break-all">{defaultSaveDir || '读取中…'}</span>}
+              description={<span className="break-all">{defaultSaveDir || 'القراءة…'}</span>}
             />
           </>
         )}
       </section>
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">通知</h4>
+        <h4 className="text-sm font-bold text-fg">إشعار</h4>
         <SettingRow
-          label="任务完成或失败时发送系统通知"
+          label="إرسال إشعارات النظام عند اكتمال المهام أو فشلها"
           control={(
             <Switch
               checked={draft.taskCompletionNotification}
               onChange={() => { void toggleTaskCompletionNotification() }}
-              label="任务完成或失败时发送系统通知"
+              label="إرسال إشعارات النظام عند اكتمال المهام أو فشلها"
             />
           )}
           description={isTauri
-            ? '开启后，画廊模式图像生成和 Agent 模式回复结束时（无论成功或失败）都会发送系统通知。如果没有收到通知，请检查 Windows 设置中本应用的通知开关。'
-            : '开启后，画廊模式图像生成和 Agent 模式回复结束时（无论成功或失败）都会发送浏览器系统通知。浏览器可能会请求通知权限或默认拒绝，请查看相关提示。'}
+            ? 'عند التمكين، يتم إرسال إعلامات النظام عند انتهاء إنشاء الصور في وضع المعرض ووضع المساعد (بغض النظر عن النجاح أو الفشل). إذا لم تتلق إشعارات، فيرجى التحقق من مفتاح الإشعارات لهذا التطبيق في إعدادات Windows.'
+            : 'عند التمكين، يتم إرسال إعلامات نظام المتصفح عند انتهاء إنشاء الصور في وضع المعرض ووضع المساعد (بغض النظر عن النجاح أو الفشل). قد يطلب المتصفح إذنًا للإشعار أو يرفضه بشكل افتراضي، يرجى التحقق من النصائح ذات الصلة.'}
         />
       </section>
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">隐私</h4>
+        <h4 className="text-sm font-bold text-fg">الخصوصية</h4>
         <SettingRow
-          label="隐私模式快捷键"
+          label="مفاتيح اختصار وضع الخصوصية"
           control={(
             <ShortcutRecorder
               value={draft.privacyModeShortcut}
@@ -344,75 +344,75 @@ export default function GeneralSettingsTab({
               onChange={(value) => commitSettings({ ...draft, privacyModeShortcut: value })}
             />
           )}
-          description="按下后关闭所有弹窗，隐藏历史记录、收藏夹和输入框内容，之前任务的通知不再提示；再按一次恢复。点击按钮后按下新组合即可修改。"
+          description="بعد الضغط، سيتم إغلاق كافة النوافذ المنبثقة، وسيتم إخفاء محتويات السجل والمفضلة ومربع الإدخال. لن يتم المطالبة بإخطارات المهام السابقة بعد الآن؛ اضغط مرة أخرى لاستعادة. انقر فوق الزر واضغط على المجموعة الجديدة لتعديلها."
         />
       </section>
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">Agent 对话</h4>
+        <h4 className="text-sm font-bold text-fg">محادثة Agent</h4>
         <SettingRow
-          label="发送消息后自动滚动到底部"
+          label="قم بالتمرير تلقائيًا إلى الأسفل بعد إرسال الرسالة"
           control={(
             <Switch
               checked={draft.agentScrollToBottomAfterSubmit}
               onChange={(checked) => commitSettings({ ...draft, agentScrollToBottomAfterSubmit: checked })}
-              label="发送消息后自动滚动到底部"
+              label="قم بالتمرير تلقائيًا إلى الأسفل بعد إرسال الرسالة"
             />
           )}
-          description="开启后，在 Agent 模式发送消息成功后会自动滚动到对话底部。"
+          description="بعد تشغيله، وبعد إرسال رسالة بنجاح في وضع المساعد، سيتم التمرير تلقائيًا إلى أسفل المحادثة."
         />
         <SettingRow
-          label="公式输出提示"
+          label="يطالب إخراج الصيغة"
           control={(
             <Switch
               checked={draft.agentMathFormattingPrompt}
               onChange={(checked) => commitSettings({ ...draft, agentMathFormattingPrompt: checked })}
-              label="公式输出提示"
+              label="يطالب إخراج الصيغة"
             />
           )}
           description={(
             <>
-              开启后，Agent 会被要求使用 <code className="inline-code text-[0.9em]">$...$</code> 和 <code className="inline-code text-[0.9em]">$$...$$</code> 输出数学公式，确保渲染效果正常。
+              بعد تشغيله، سيُطلب من Agent استخدامه <code className="inline-code text-[0.9em]">$...$</code> و <code className="inline-code text-[0.9em]">$$...$$</code> إخراج الصيغ الرياضية لضمان تأثيرات العرض العادية.
             </>
           )}
         />
       </section>
       {isTauri && <ProxySettingsSection />}
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">更新</h4>
+        <h4 className="text-sm font-bold text-fg">تحديث</h4>
         <SettingRow
-          label="自动检查更新"
+          label="التحقق تلقائيا من وجود تحديثات"
           control={(
             <Switch
               checked={draft.autoCheckUpdate}
               onChange={(checked) => commitSettings({ ...draft, autoCheckUpdate: checked })}
-              label="自动检查更新"
+              label="التحقق تلقائيا من وجود تحديثات"
             />
           )}
-          description="开启后，启动时会从 GitHub 获取版本信息，有新版本时在左上角显示 NEW 提示。关闭后可在“关于”中手动检查更新。"
+          description="بعد تشغيله، سيتم الحصول على معلومات الإصدار من GitHub عند بدء التشغيل، وسيتم عرض مطالبة NEW في الزاوية اليسرى العليا عند توفر إصدار جديد. بعد الإغلاق، يمكنك التحقق يدويًا من وجود تحديثات في &quot;حول&quot;."
         />
       </section>
       {isTauri && (
         <section className="space-y-4">
-          <h4 className="text-sm font-bold text-fg">诊断</h4>
+          <h4 className="text-sm font-bold text-fg">التشخيص</h4>
           <SettingRow
-            label="写入日志文件"
+            label="الكتابة إلى ملف السجل"
             control={(
               <Switch
                 checked={draft.writeLogFile}
                 onChange={(checked) => commitSettings({ ...draft, writeLogFile: checked })}
-                label="写入日志文件"
+                label="الكتابة إلى ملف السجل"
               />
             )}
-            description="记录警告和错误，便于排查问题。"
+            description="تسجيل التحذيرات والأخطاء لتسهيل استكشاف الأخطاء وإصلاحها."
           />
           <SettingRow
-            label="日志目录"
+            label="دليل السجل"
             control={(
               <button type="button" onClick={handleOpenLogDir} className={SETTING_ACTION_BUTTON_CLASS}>
-                打开
+                مفتوح
               </button>
             )}
-            description="日志保存在数据目录的 logs 文件夹中，反馈问题时可以附上。"
+            description="يتم حفظ السجل في المجلد logs بدليل البيانات ويمكن إرفاقه عند الإبلاغ عن المشكلات."
           />
         </section>
       )}

@@ -15,7 +15,7 @@ use tokio::sync::watch;
 
 use crate::proxy::{Proxy, Route};
 
-const CANCELED: &str = "请求已取消";
+const CANCELED: &str = "تم إلغاء الطلب";
 const USER_AGENT: &str = concat!("gpt-image-playground/", env!("CARGO_PKG_VERSION"));
 
 struct Pending {
@@ -107,7 +107,7 @@ impl Detail {
     /// 没有时按需附最内层的英文说明
     fn note(&self, with_inner: bool) -> String {
         match self.code {
-            Some(code) => format!("（错误码 {code}）"),
+            Some(code) => format!("(رمز الخطأ {code})"),
             None if with_inner => format!("（{}）", self.inner),
             None => String::new(),
         }
@@ -118,43 +118,43 @@ impl Detail {
 /// 只有兜底原因附上最内层说明，前端也据此只对兜底原因追加“请求立即失败”的通用提示
 fn send_error(err: &reqwest::Error, proxied: bool) -> String {
     let detail = describe(err);
-    log::warn!("请求失败：{}", detail.chain);
+    log::warn!("فشل الطلب: {}", detail.chain);
     let kind = detail.kind;
     let lower = detail.chain.to_lowercase();
     let tls = ["certificate", "tls", "handshake", "corrupt message"]
         .iter()
         .any(|s| lower.contains(s));
     let reason = if lower.contains("proxy authorization required") {
-        "代理服务器要求身份验证，请检查代理地址中的用户名和密码"
+        "يتطلب الخادم الوكيل المصادقة، يرجى التحقق من اسم المستخدم وكلمة المرور في عنوان الوكيل"
     } else if lower.contains("tunnel error: unsuccessful") {
-        "代理服务器未能连接到目标地址"
+        "فشل الخادم الوكيل في الاتصال بالعنوان الهدف"
     } else if lower.contains("tunnel error: failed to create underlying connection")
         || (proxied && err.is_connect() && !tls)
     {
-        "无法连接代理服务器，请检查代理地址和端口是否正确、代理软件是否已启动"
+        "غير قادر على الاتصال بالخادم الوكيل، يرجى التحقق مما إذا كان عنوان الوكيل والمنفذ صحيحين وما إذا كان قد تم بدء تشغيل برنامج الوكيل."
     } else if err.is_timeout() || kind == Some(ErrorKind::TimedOut) {
-        "连接超时，服务器长时间没有响应"
+        "انتهت مهلة الاتصال ولم يستجب الخادم لفترة طويلة."
     } else if lower.contains("dns error") {
-        "无法解析域名，请检查 API 地址是否正确"
+        "غير قادر على حل اسم المجال، يرجى التحقق مما إذا كان عنوان API صحيحًا"
     } else if kind == Some(ErrorKind::ConnectionRefused) {
-        "连接被拒绝，请检查 API 地址和端口是否正确、服务是否已启动"
+        "تم رفض الاتصال، يرجى التحقق مما إذا كان عنوان ومنفذ API صحيحين وما إذا كانت الخدمة قد بدأت."
     } else if matches!(
         kind,
         Some(ErrorKind::ConnectionReset | ErrorKind::ConnectionAborted)
     ) {
         // 此文案与下一条、兜底文案被 store/helpers.ts 的 getApiRequestNetworkErrorHint 按开头匹配，修改需同步
-        "连接被服务器重置"
+        "أعاد الخادم تعيين الاتصال"
     } else if lower.contains("connection closed before message completed") {
-        "服务器未返回响应就关闭了连接"
+        "أغلق الخادم الاتصال قبل إرسال الرد"
     } else if tls {
-        "TLS 握手失败，请检查服务器证书"
+        "فشلت مصافحة TLS، يرجى التحقق من شهادة الخادم"
     } else if err.is_redirect() {
-        "重定向次数过多"
+        "عدد كبير جدًا من عمليات إعادة التوجيه"
     } else {
         // 前端按开头匹配此文案，只对它追加“请求立即失败”提示，修改需同步 store/helpers.ts
-        return format!("无法连接到服务器。{}", detail.note(true));
+        return format!("غير قادر على الاتصال بالخادم. {}", detail.note(true));
     };
-    format!("{reason}。{}", detail.note(false))
+    format!("{}. {}", reason.trim_end_matches('.'), detail.note(false))
 }
 
 /// 开始等待取消信号；取消先于请求到达时直接返回已取消
@@ -176,17 +176,17 @@ fn build(
     body: Vec<u8>,
     route: &Route,
 ) -> Result<(reqwest::RequestBuilder, bool), String> {
-    let url = Url::parse(&meta.url).map_err(|err| format!("请求地址不合法：{err}"))?;
+    let url = Url::parse(&meta.url).map_err(|err| format!("عنوان الطلب غير قانوني: {err}"))?;
     // 只允许 http/https，主机和端口不限
     if !matches!(url.scheme(), "http" | "https") {
-        return Err(format!("不支持的请求地址：{url}"));
+        return Err(format!("عنوان الطلب غير المدعوم: {url}"));
     }
     let method = Method::from_bytes(meta.method.as_bytes())
-        .map_err(|_| format!("请求方法不合法：{}", meta.method))?;
+        .map_err(|_| format!("طريقة الطلب غير قانونية: {}", meta.method))?;
     let mut headers = HeaderMap::new();
     for (name, value) in &meta.headers {
         let name = HeaderName::from_bytes(name.as_bytes())
-            .map_err(|_| format!("请求头名称不合法：{name}"))?;
+            .map_err(|_| format!("اسم رأس الطلب غير قانوني: {name}"))?;
         // 前端的请求头值是 ByteString（每个字符不超过 0xFF），与响应头对称按 Latin-1 还原成字节
         let value = value
             .chars()
@@ -194,7 +194,7 @@ fn build(
             .collect::<Result<Vec<u8>, _>>()
             .ok()
             .and_then(|bytes| HeaderValue::from_bytes(&bytes).ok())
-            .ok_or_else(|| format!("请求头 {name} 的值不合法"))?;
+            .ok_or_else(|| format!("قيمة رأس الطلب {name} غير قانونية."))?;
         headers.append(name, value);
     }
     // 与浏览器一致，没有请求体的 POST、PUT 也带上 Content-Length: 0；reqwest 对空请求体不会自动添加
@@ -205,7 +205,7 @@ fn build(
     let client = route
         .apply(reqwest::Client::builder().user_agent(USER_AGENT))
         .and_then(|builder| builder.build())
-        .map_err(|err| format!("创建 HTTP 客户端失败：{err}"))?;
+        .map_err(|err| format!("فشل في إنشاء عميل HTTP: {err}"))?;
     let proxied = route.proxies(&url);
     let req = client.request(method, url).headers(headers);
     Ok((if body.is_empty() { req } else { req.body(body) }, proxied))
@@ -220,8 +220,8 @@ pub async fn http_send(
 ) -> Result<Head, String> {
     let meta = percent_encoding::percent_decode_str(crate::ipc_header(&request, "x-meta"))
         .decode_utf8()
-        .map_err(|_| "请求参数不是合法的 UTF-8".to_string())?;
-    let meta: Meta = serde_json::from_str(&meta).map_err(|err| format!("请求参数不合法：{err}"))?;
+        .map_err(|_| "معلمة الطلب غير قانونية UTF-8".to_string())?;
+    let meta: Meta = serde_json::from_str(&meta).map_err(|err| format!("معلمة الطلب غير قانونية: {err}"))?;
     // 先登记再校验：取消可能已先到达并留下记录，校验失败时也要一并清除
     let mut cancel = subscribe(&state, &meta.id)?;
     let body = match request.body() {
@@ -252,7 +252,7 @@ pub async fn http_send(
     // 前端 Response 只接受 200～599，其他状态码（如未处理的 101）在这里报错，不留下记录
     if !(200..=599).contains(&status) {
         map.remove(&meta.id);
-        return Err(format!("服务器返回了不支持的状态码 {status}"));
+        return Err(format!("قام الخادم بإرجاع رمز الحالة غير المدعوم {status}"));
     }
     let head = Head {
         status,
@@ -283,7 +283,7 @@ pub async fn http_read(id: String, state: State<'_, Requests>) -> Result<Respons
     let (mut res, mut cancel) = {
         let mut map = state.lock();
         let pending = map.get_mut(&id).ok_or(CANCELED)?;
-        let res = pending.res.take().ok_or("响应体正在读取中")?;
+        let res = pending.res.take().ok_or("تتم قراءة نص الاستجابة")?;
         (res, pending.cancel.subscribe())
     };
     loop {
@@ -305,7 +305,7 @@ pub async fn http_read(id: String, state: State<'_, Requests>) -> Result<Respons
             }
             Err(err) => {
                 map.remove(&id);
-                return Err(format!("读取响应时连接中断。{}", describe(&err).note(true)));
+                return Err(format!("انقطع الاتصال أثناء قراءة الرد. {}", describe(&err).note(true)));
             }
         }
     }
@@ -354,10 +354,10 @@ mod tests {
         let (req, proxied) = build(&meta, Vec::new(), &route).unwrap();
         assert!(proxied);
         let err = req.send().await.unwrap_err();
-        assert!(send_error(&err, true).starts_with("无法连接代理服务器"));
+        assert!(send_error(&err, true).starts_with("غير قادر على الاتصال بالخادم الوكيل"));
         // 跟随系统时不知道是否经过代理，也能从隧道错误认出代理连接失败
         let msg = send_error(&err, false);
-        assert!(msg.starts_with("无法连接代理服务器"), "{msg}");
+        assert!(msg.starts_with("غير قادر على الاتصال بالخادم الوكيل"), "{msg}");
     }
 
     #[tokio::test(flavor = "multi_thread")]
@@ -427,7 +427,7 @@ mod tests {
         let code = if cfg!(windows) { 10061 } else { 111 };
         assert_eq!(
             msg,
-            format!("连接被拒绝，请检查 API 地址和端口是否正确、服务是否已启动。（错误码 {code}）")
+            format!("تم رفض الاتصال، يرجى التحقق مما إذا كان عنوان ومنفذ API صحيحين وما إذا كانت الخدمة قد بدأت. (رمز الخطأ {code})")
         );
     }
 
@@ -436,7 +436,7 @@ mod tests {
         init();
         let msg = send_direct("https://gip-test.invalid/".into()).await;
         assert!(
-            msg.starts_with("无法解析域名，请检查 API 地址是否正确。"),
+            msg.starts_with("غير قادر على حل اسم المجال، يرجى التحقق مما إذا كان عنوان API صحيحًا"),
             "{msg}"
         );
         assert!(

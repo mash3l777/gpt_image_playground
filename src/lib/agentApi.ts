@@ -130,7 +130,7 @@ export const AGENT_TITLE_INSTRUCTIONS = [
   'Generate a concise conversation title from the first user message.',
   'Output exactly one XML element in this form: <title>short title</title>',
   'Do not output markdown, code fences, explanations, attributes, or additional XML elements.',
-  'Use the main language of the user message. Chinese titles should be no more than 12 characters. English titles should be no more than 5 words.',
+  'Use the main language of the user message. Keep Arabic and English titles to five words or fewer, and Chinese titles to twelve characters or fewer.',
   'Escape XML special characters when necessary.',
 ].join('\n')
 
@@ -289,7 +289,7 @@ function getImageToolFailureFromOutputItem(event: Record<string, unknown>, item?
   const error = getErrorMessageFromValue(itemRecord?.error)
     ?? getErrorMessageFromValue(event.error)
     ?? getStringValue(event, 'message')
-    ?? '内置 image_generation 工具调用失败'
+    ?? 'فشل استدعاء أداة image_generation المضمنة'
 
   return {
     toolCallId,
@@ -526,7 +526,7 @@ async function parseAgentStreamResponse(
   }, {
     signals: [signal, callerSignal],
     formatErrorMessage: appendStreamingFormatHint,
-    getEventErrorMessage: (event) => getStreamEventErrorMessage(event, 'Agent 流式请求失败'),
+    getEventErrorMessage: (event) => getStreamEventErrorMessage(event, 'فشل طلب البث Agent'),
     isComplete: () => receivedFinal,
   }).catch((err) => {
     throwIfAborted(callerSignal)
@@ -539,7 +539,7 @@ async function parseAgentStreamResponse(
   throwIfAborted(callerSignal)
   if (imageCallbackError) throw imageCallbackError
   const payload: ResponsesApiResponse | null = completedPayload ?? (outputItems.length ? { output: outputItems } : null)
-  if (!payload) throw new Error('Agent 流式接口未返回最终响应数据')
+  if (!payload) throw new Error('لا تقوم واجهة البث Agent بإرجاع بيانات الاستجابة النهائية')
 
   const text = extractText(payload) || streamedText.trim()
   return {
@@ -660,7 +660,7 @@ export async function callAgentResponsesApi(opts: {
     const rawPayload = await response.json() as unknown
     clearTimeout(timer)
     const payload = normalizeResponsesPayload(rawPayload)
-    if (!payload) throw new Error('Agent 接口返回格式无效')
+    if (!payload) throw new Error('تنسيق إرجاع واجهة Agent غير صالح')
     throwIfAborted(signal)
     return {
       responseId: payload.id,
@@ -716,7 +716,7 @@ export async function callAgentConversationTitleApi(opts: {
     }
 
     const payload = normalizeResponsesPayload(await response.json())
-    if (!payload) throw new Error('Agent 标题接口返回格式无效')
+    if (!payload) throw new Error('تنسيق إرجاع واجهة رأس Agent غير صالح')
     return parseAgentConversationTitleXml(extractText(payload))
   } catch (err) {
     rethrowTimeoutOrAbortError(err, controller, signal)
@@ -793,12 +793,12 @@ export async function callBatchImageSingle(opts: {
     return {
       batchItemId,
       image,
-      error: image ? null : '接口未返回图片数据',
+      error: image ? null : 'لم تقم الواجهة بإرجاع بيانات الصورة',
       rawResponsePayload: JSON.stringify(payload, null, 2),
     }
   } catch (err) {
     if (signal?.aborted) {
-      return { batchItemId, image: null, error: '请求已取消' }
+      return { batchItemId, image: null, error: 'تم إلغاء الطلب' }
     }
     const rawResponsePayload = isRecord(err) && typeof err.rawResponsePayload === 'string'
       ? err.rawResponsePayload

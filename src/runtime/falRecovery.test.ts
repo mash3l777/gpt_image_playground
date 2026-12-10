@@ -53,11 +53,11 @@ describe('fal task recovery', () => {
     expect(getFalQueuedImageResult).toHaveBeenCalledTimes(1)
     const saved = await getAllTasks()
     for (const id of ['example-no-receipt', 'example-no-endpoint']) {
-      expect(saved.find((t) => t.id === id)).toMatchObject({ status: 'error', error: '请求中断', finishedAt: expect.any(Number) })
+      expect(saved.find((t) => t.id === id)).toMatchObject({ status: 'error', error: 'طلب المقاطعة', finishedAt: expect.any(Number) })
     }
   })
 
-  it.each(['成功', '失败'])('旧回执迟到%s时保留同一任务的新回执', async (outcome) => {
+  it.each(['成功', 'فشل'])('旧回执迟到%s时保留同一任务的新回执', async (outcome) => {
     const pending = task({ id: 'example-pending', status: 'running', apiProvider: 'fal', apiProfileId: 'fal-profile', falRequestId: 'old', falEndpoint: 'example/queue' })
     const response = deferred<Awaited<ReturnType<typeof getFalQueuedImageResult>>>()
     vi.mocked(getFalQueuedImageResult).mockImplementationOnce(() => response.promise)
@@ -204,7 +204,7 @@ describe('fal task recovery', () => {
     await vi.waitFor(() => expect(getFalQueuedImageResult).toHaveBeenCalledTimes(1))
     expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({
       status: 'error',
-      error: '上次请求已中断',
+      error: 'تمت مقاطعة الطلب الأخير',
     })
 
     const result = await deleteAgentRound('conversation-a', 'round-a')
@@ -240,7 +240,7 @@ describe('fal task recovery', () => {
       apiProfileName: imageProfile.name,
       apiModel: imageProfile.model,
       status: 'error',
-      error: '与 fal.ai 的连接已断开，之后会继续查询任务结果。',
+      error: 'تم قطع الاتصال بـ  fal.ai ، وسيستمر الاستعلام عن نتائج المهمة.',
       falRequestId: 'fal-request-id',
       falEndpoint: 'fal-endpoint',
       falRecoverable: true,
@@ -313,9 +313,9 @@ describe('fal task recovery', () => {
     expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({ status: 'running', error: null })
     expect(await deleteAgentRound(conversation.id, 'round-a')).toBe('running')
     continuation.resolve({
-      text: '已完成。',
+      text: 'مكتمل。',
       images: [],
-      outputItems: [{ type: 'message', content: [{ type: 'output_text', text: '已完成。' }] }],
+      outputItems: [{ type: 'message', content: [{ type: 'output_text', text: 'مكتمل。' }] }],
       responseId: 'response-done',
     })
     await vi.waitFor(() => expect(useStore.getState().agentConversations[0]?.rounds[0]?.status).toBe('done'))
@@ -365,7 +365,7 @@ describe('fal task recovery', () => {
     await initStore()
     await vi.waitFor(() => expect(useStore.getState().tasks.every((task) => task.status === 'done')).toBe(true))
     expect(callAgentResponsesApi).toHaveBeenCalledTimes(1)
-    firstReply.resolve({ text: '完成', images: [], outputItems: [], responseId: 'first' })
+    firstReply.resolve({ text: 'كامل', images: [], outputItems: [], responseId: 'first' })
     await vi.waitFor(() => expect(useStore.getState().agentConversations[0].rounds.map((round) => round.status)).toEqual(['done', 'done', 'error']))
     expect(callAgentResponsesApi).toHaveBeenCalledTimes(2)
   })
@@ -381,7 +381,7 @@ describe('fal task recovery', () => {
       apiProfileName: imageProfile.name,
       apiModel: imageProfile.model,
       status: 'error',
-      error: '与 fal.ai 的连接已断开，之后会继续查询任务结果。',
+      error: 'تم قطع الاتصال بـ  fal.ai ، وسيستمر الاستعلام عن نتائج المهمة.',
       falRequestId: 'fal-request-id',
       falEndpoint: 'fal-endpoint',
       falRecoverable: true,
@@ -461,7 +461,7 @@ describe('fal task recovery', () => {
       apiProfileName: imageProfile.name,
       apiModel: imageProfile.model,
       status: 'error',
-      error: '与 fal.ai 的连接已断开，之后会继续查询任务结果。',
+      error: 'تم قطع الاتصال بـ  fal.ai ، وسيستمر الاستعلام عن نتائج المهمة.',
       falRequestId: 'limit-request-id',
       falEndpoint: 'fal-endpoint',
       falRecoverable: true,
@@ -526,7 +526,7 @@ describe('fal task recovery', () => {
     expect(callAgentResponsesApi).not.toHaveBeenCalled()
     const round = useStore.getState().agentConversations[0].rounds[0]
     expect(round).toMatchObject({ status: 'done', error: null })
-    expect(useStore.getState().agentConversations[0].messages.find((message) => message.id === 'assistant-a')?.content).toContain('已达到最大工具调用次数（1）')
+    expect(useStore.getState().agentConversations[0].messages.find((message) => message.id === 'assistant-a')?.content).toContain('الحد الأقصى لعدد استدعاءات الأداة (1)')
   })
 
   it('does not continue a stopped Agent round when a recoverable fal task later completes', async () => {
@@ -540,7 +540,7 @@ describe('fal task recovery', () => {
       apiProfileName: imageProfile.name,
       apiModel: imageProfile.model,
       status: 'error',
-      error: '与 fal.ai 的连接已断开，之后会继续查询任务结果。',
+      error: 'تم قطع الاتصال بـ  fal.ai ، وسيستمر الاستعلام عن نتائج المهمة.',
       falRequestId: 'fal-request-id',
       falEndpoint: 'fal-endpoint',
       falRecoverable: true,
@@ -566,13 +566,13 @@ describe('fal task recovery', () => {
         outputTaskIds: [agentTask.id],
         responseOutput: [{ type: 'function_call', name: 'generate_image', call_id: 'tool-a', arguments: JSON.stringify({ id: 'cat', prompt: '画一只猫' }) }],
         status: 'error',
-        error: '已停止生成。',
+        error: 'لقد توقف الجيل.',
         createdAt: 1,
         finishedAt: 2,
       }],
       messages: [
         { id: 'user-a', role: 'user', content: '画一只猫', roundId: 'round-a', createdAt: 1 },
-        { id: 'assistant-a', role: 'assistant', content: '已停止生成。', roundId: 'round-a', outputTaskIds: [agentTask.id], createdAt: 2 },
+        { id: 'assistant-a', role: 'assistant', content: 'لقد توقف الجيل.', roundId: 'round-a', outputTaskIds: [agentTask.id], createdAt: 2 },
       ],
     })
     vi.mocked(getFalQueuedImageResult).mockResolvedValueOnce({
@@ -605,7 +605,7 @@ describe('fal task recovery', () => {
 
     expect(callAgentResponsesApi).not.toHaveBeenCalled()
     expect(useStore.getState().tasks.find((item) => item.id === agentTask.id)).toMatchObject({ status: 'done', asyncJob: { kind: 'fal', recoverable: false } })
-    expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({ status: 'error', error: '已停止生成。' })
+    expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({ status: 'error', error: 'لقد توقف الجيل.' })
   })
 
   it.each(['success', 'error', 'deleted'])('does not overwrite a stopped Agent task after a late fal %s', async (result) => {
@@ -617,7 +617,7 @@ describe('fal task recovery', () => {
       apiProfileName: 'fal',
       apiModel: 'fal-model',
       status: 'error',
-      error: '与 fal.ai 的连接已断开，之后会继续查询任务结果。',
+      error: 'تم قطع الاتصال بـ  fal.ai ، وسيستمر الاستعلام عن نتائج المهمة.',
       falRequestId: 'fal-request-id',
       falEndpoint: 'fal-endpoint',
       falRecoverable: true,
@@ -677,12 +677,12 @@ describe('fal task recovery', () => {
     })
     await recovery.promise.catch(() => {})
     await vi.waitFor(() => {
-      expect(useStore.getState().tasks[0]).toMatchObject({ status: 'error', error: '已停止生成。', asyncJob: { kind: 'fal', recoverable: false } })
+      expect(useStore.getState().tasks[0]).toMatchObject({ status: 'error', error: 'لقد توقف الجيل.', asyncJob: { kind: 'fal', recoverable: false } })
     })
 
     expect(useStore.getState().tasks[0]).toMatchObject({
       status: 'error',
-      error: '已停止生成。',
+      error: 'لقد توقف الجيل.',
       asyncJob: { kind: 'fal', recoverable: false },
       outputImages: [],
     })
@@ -693,7 +693,7 @@ describe('fal task recovery', () => {
       id: 'agent-fal-task',
       apiProvider: 'fal',
       status: 'error',
-      error: '与 fal.ai 的连接已断开，之后会继续查询任务结果。',
+      error: 'تم قطع الاتصال بـ  fal.ai ، وسيستمر الاستعلام عن نتائج المهمة.',
       falRequestId: 'fal-request-id',
       falEndpoint: 'fal-endpoint',
       falRecoverable: true,
@@ -735,12 +735,12 @@ describe('fal task recovery', () => {
 
     expect(useStore.getState().tasks[0]).toMatchObject({
       status: 'error',
-      error: '已停止生成。',
+      error: 'لقد توقف الجيل.',
       asyncJob: { kind: 'fal', recoverable: false },
     })
     expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({
       status: 'error',
-      error: '已停止生成。',
+      error: 'لقد توقف الجيل.',
     })
   })
 })

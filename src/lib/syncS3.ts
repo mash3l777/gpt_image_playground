@@ -117,7 +117,7 @@ export function signS3Request(params: {
 }
 
 function parseListObjectsXml(xmlText: string) {
-  const doc = parseXmlDocument(xmlText, '解析 S3 目录列表失败，服务器返回了无效的 XML。')
+  const doc = parseXmlDocument(xmlText, 'فشل تحليل قائمة دليل S3 وقام الخادم بإرجاع XML غير صالح.')
   const contents = Array.from(doc.getElementsByTagNameNS('*', 'Contents'))
   const keys: string[] = []
   for (const node of contents) {
@@ -196,7 +196,7 @@ export function createS3Storage(config: S3SyncConfig): SyncStorage {
           ],
           signal,
         })
-        if (!res.ok) throw formatHttpError('s3', res.status, '连接测试')
+        if (!res.ok) throw formatHttpError('s3', res.status, 'اختبار الاتصال')
         parseListObjectsXml(await res.text())
       }, signal)
     },
@@ -211,7 +211,7 @@ export function createS3Storage(config: S3SyncConfig): SyncStorage {
         }
         if (!res.ok) {
           void res.body?.cancel()
-          throw formatHttpError('s3', res.status, '下载文件')
+          throw formatHttpError('s3', res.status, 'تنزيل الملف')
         }
         return new Uint8Array(await res.arrayBuffer())
       }, signal)
@@ -228,7 +228,7 @@ export function createS3Storage(config: S3SyncConfig): SyncStorage {
           signal,
         })
         void res.body?.cancel()
-        if (!res.ok) throw formatHttpError('s3', res.status, '上传文件')
+        if (!res.ok) throw formatHttpError('s3', res.status, 'تحميل الملفات')
       }, signal)
     },
 
@@ -238,7 +238,7 @@ export function createS3Storage(config: S3SyncConfig): SyncStorage {
         const res = await send({ method: 'HEAD', objectKey: fullKey, signal })
         void res.body?.cancel()
         if (res.status === 404) return false
-        if (!res.ok) throw formatHttpError('s3', res.status, '检查文件')
+        if (!res.ok) throw formatHttpError('s3', res.status, 'التحقق من الملفات')
         return true
       }, signal)
     },
@@ -249,7 +249,7 @@ export function createS3Storage(config: S3SyncConfig): SyncStorage {
         const res = await send({ method: 'DELETE', objectKey: fullKey, signal })
         void res.body?.cancel()
         if (res.status === 404) return
-        if (!res.ok) throw formatHttpError('s3', res.status, '删除文件')
+        if (!res.ok) throw formatHttpError('s3', res.status, 'حذف الملفات')
       }, signal)
     },
 
@@ -265,7 +265,7 @@ export function createS3Storage(config: S3SyncConfig): SyncStorage {
           if (fullPrefix) query.push(['prefix', fullPrefix])
           if (continuationToken) query.push(['continuation-token', continuationToken])
           const res = await send({ method: 'GET', objectKey: '', query, signal })
-          if (!res.ok) throw formatHttpError('s3', res.status, '列举文件')
+          if (!res.ok) throw formatHttpError('s3', res.status, 'قائمة الملفات')
           return parseListObjectsXml(await res.text())
         }, signal)
 

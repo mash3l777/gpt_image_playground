@@ -34,7 +34,7 @@ export default function SearchBar() {
   const privacyMode = useStore((s) => Boolean(s.privacyMode))
   const inCollectionOverview = filterFavorite && !activeFavoriteCollectionId
   const isFailedFilter = filterStatus === 'error'
-  const favoriteTooltip = activeFavoriteCollectionId ? '返回收藏夹' : filterFavorite ? '退出收藏夹' : '收藏夹'
+  const favoriteTooltip = activeFavoriteCollectionId ? 'العودة إلى المفضلة' : filterFavorite ? 'الخروج من المفضلة' : 'مجموعات المفضلة'
 
   useEffect(() => {
     const handleDocumentMouseDown = (event: MouseEvent) => {
@@ -78,10 +78,10 @@ export default function SearchBar() {
     if (failedTaskCount === 0) return
 
     setConfirmDialog({
-      title: '清除失败记录',
-      message: `确定清除筛选范围内的失败记录吗？\n纯失败任务会被删除；部分失败任务只会清除失败标记，保留已成功图片。共 ${failedTaskCount} 条记录。`,
-      confirmText: '清除',
-      cancelText: '取消',
+      title: 'مسح سجلات الفشل',
+      message: `هل أنت متأكد أنك تريد مسح السجلات الفاشلة ضمن نطاق التصفية؟\nسيتم حذف المهام الفاشلة تمامًا؛ لن تؤدي المهام الفاشلة جزئيًا إلا إلى مسح علامة الفشل والاحتفاظ بالصور الناجحة. إجمالي سجلات ${failedTaskCount}.`,
+      confirmText: 'واضح',
+      cancelText: 'إلغاء',
       tone: 'danger',
       action: () => clearFailedTasks(failedTaskIds),
     })
@@ -111,7 +111,7 @@ export default function SearchBar() {
         )}
         {inCollectionOverview && (
           <TooltipButton
-            tooltip="管理收藏夹"
+            tooltip="إدارة مجموعات المفضلة"
             onClick={openManageCollectionsModal}
             className="p-2.5 rounded-xl border border-transparent bg-fill text-fg-faint hover:bg-fill-hover transition-all"
           >
@@ -125,17 +125,17 @@ export default function SearchBar() {
                 value={filterStatus}
                 onChange={handleStatusChange}
                 options={[
-                  { label: '全部', value: 'all' },
-                  { label: '已完成', value: 'done' },
-                  { label: '生成中', value: 'running' },
-                  { label: '失败', value: 'error' },
+                  { label: 'الكل', value: 'all' },
+                  { label: 'مكتمل', value: 'done' },
+                  { label: 'قيد التوليد', value: 'running' },
+                  { label: 'فشل', value: 'error' },
                 ]}
                 className="px-3 py-2.5 rounded-xl border border-transparent bg-fill hover:bg-fill-hover text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition"
               />
             </div>
             {isFailedFilter && (
               <TooltipButton
-                tooltip={failedCount > 0 ? `清除 ${failedCount} 条失败记录` : '没有失败记录'}
+                tooltip={failedCount > 0 ? `مسح السجلات الفاشلة ${failedCount}` : 'لا يوجد سجل الفشل'}
                 onClick={handleClearFailed}
                 disabled={failedCount === 0}
                 className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-transparent bg-fill text-fg-faint transition-all hover:bg-fill-hover hover:text-fg-secondary focus:outline-none focus:ring-2 focus:ring-blue-500/30 disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:bg-fill disabled:hover:text-fg-faint"
@@ -148,12 +148,12 @@ export default function SearchBar() {
       </div>
       <div className="relative z-10 flex-1">
         <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-fg-faint" />
-        <input
+        <input dir="auto"
           ref={inputRef}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           type="text"
-          placeholder={inCollectionOverview ? '搜索收藏夹名称...' : '搜索提示词、参数...'}
+          placeholder={inCollectionOverview ? 'ابحث باسم مجموعة المفضلة…' : 'ابحث في الأوصاف والمعاملات…'}
           className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-transparent bg-fill text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition"
         />
       </div>

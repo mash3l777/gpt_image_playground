@@ -58,7 +58,7 @@ describe('agent image references', () => {
     const currentRound = round({ index: 2, inputImageIds: ['image-a2'] })
 
     expect(replaceAgentPromptImageReferencesForApi(
-      '参考 @第1轮图2 生成',
+      '参考 @جولة1-صورة2 生成',
       currentRound,
       [firstRound, currentRound],
       [task('task-a', ['image-a1', 'image-a2'])],
@@ -70,7 +70,7 @@ describe('agent image references', () => {
     const currentRound = round({ index: 2, inputImageIds: ['image-a2'] })
 
     expect(replaceAgentPromptImageReferencesForApi(
-      `参考 ${getSelectedTextMentionLabel('@第1轮图2')} 生成`,
+      `参考 ${getSelectedTextMentionLabel('@جولة1-صورة2')} 生成`,
       currentRound,
       [firstRound, currentRound],
       [task('task-a', ['image-a1', 'image-a2'])],
@@ -82,7 +82,7 @@ describe('agent image references', () => {
     const currentRound = round({ index: 2, inputImageIds: [] })
 
     expect(replaceAgentPromptImageReferencesForApi(
-      '参考 @1轮图1 生成',
+      '参考 @جولة1-صورة1 生成',
       currentRound,
       [firstRound, currentRound],
       [task('task-a', ['image-a1'])],
@@ -94,7 +94,7 @@ describe('agent image references', () => {
     const currentRound = round({ index: 2, inputImageIds: [] })
 
     expect(replaceAgentPromptImageReferencesForApi(
-      '参考 @1轮图1 和 @1轮图2 生成',
+      '参考 @جولة1-صورة1 和 @جولة1-صورة2 生成',
       currentRound,
       [firstRound, currentRound],
       [task('task-live', ['image-live'])],

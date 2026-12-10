@@ -344,9 +344,9 @@ describe('callGeminiAgentApi', () => {
 
     expect(deltas).toEqual([
       '今天天气晴朗。',
-      '\n\n来源：[https://example.com/guide](https://example.com/guide)',
+      '\n\nالمصدر: [https://example.com/guide](https://example.com/guide)',
     ])
-    expect(result.text).toBe('[今天天气晴朗](https://weather.example.com)。\n\n来源：[https://example.com/guide](https://example.com/guide)')
+    expect(result.text).toBe('[今天天气晴朗](https://weather.example.com)。\n\nالمصدر: [https://example.com/guide](https://example.com/guide)')
     expect(result.responseId).toBe('resp_stream')
 
     // 首个 chunk 产生 in_progress 的 search web_search_call
@@ -390,7 +390,7 @@ describe('callGeminiAgentApi', () => {
     const messageItem = (result.outputItems ?? []).find((item) => item.type === 'message')
     expect(messageItem?.content?.[0]).toMatchObject({
       type: 'output_text',
-      text: '[今天天气晴朗](https://weather.example.com)。\n\n来源：[https://example.com/guide](https://example.com/guide)',
+      text: '[今天天气晴朗](https://weather.example.com)。\n\nالمصدر: [https://example.com/guide](https://example.com/guide)',
       thoughtSignature: 'sig-tail',
     })
   })
@@ -578,7 +578,7 @@ describe('callGeminiAgentApi', () => {
       status: 'completed',
       action: { type: 'search' },
     })
-    expect(result.text).toBe('参考资料：https://already.example.com\n\n来源：[Extra Source](https://extra.example.com)')
+    expect(result.text).toBe('参考资料：https://already.example.com\n\nالمصدر: [Extra Source](https://extra.example.com)')
     const messageItem = (result.outputItems ?? []).find((item) => item.type === 'message')
     expect(messageItem?.content?.[0].annotations).toEqual([
       { type: 'url_citation', url: 'https://extra.example.com', title: 'Extra Source' },
@@ -603,13 +603,13 @@ describe('callGeminiAgentApi', () => {
       settings: { ...DEFAULT_SETTINGS, agentApiConfigMode: 'hybrid' },
       profile: createGeminiProfile({ streamImages: false }),
       input: 'hello',
-    })).rejects.toThrow('Gemini 请求被拦截：SAFETY')
+    })).rejects.toThrow('تم اعتراض طلب Gemini: SAFETY')
 
     await expect(callGeminiAgentApi({
       settings: { ...DEFAULT_SETTINGS, agentApiConfigMode: 'hybrid' },
       profile: createGeminiProfile({ streamImages: false }),
       input: 'hello',
-    })).rejects.toThrow('Gemini 生成被中止：PROHIBITED_CONTENT')
+    })).rejects.toThrow('تم إحباط جيل Gemini: PROHIBITED_CONTENT')
   })
 
   it('generates conversation title via callGeminiAgentTitleApi and handles invalid payloads and caller aborts', async () => {
@@ -652,7 +652,7 @@ describe('callGeminiAgentApi', () => {
     expect(body.generationConfig).toEqual({ thinkingConfig: { thinkingLevel: 'MEDIUM' } })
     expect(title).toBe('橘猫赛博头像')
 
-    await expect(callGeminiAgentTitleApi({ profile, prompt: 'invalid' })).rejects.toThrow('Agent 标题接口返回格式无效')
+    await expect(callGeminiAgentTitleApi({ profile, prompt: 'invalid' })).rejects.toThrow('تنسيق إرجاع واجهة رأس Agent غير صالح')
 
     const abortController = new AbortController()
     const pending = callGeminiAgentTitleApi({ profile, prompt: 'abort me', signal: abortController.signal })
@@ -778,7 +778,7 @@ describe('callGeminiAgentApi', () => {
       settings: { ...DEFAULT_SETTINGS, agentApiConfigMode: 'hybrid', agentWebSearch: true },
       profile: createGeminiProfile({ streamImages: true }),
       input: 'blocked after search',
-    })).rejects.toThrow('Gemini 生成被中止：PROHIBITED_CONTENT')
+    })).rejects.toThrow('تم إحباط جيل Gemini: PROHIBITED_CONTENT')
   })
 
   it('aligns streaming post-tool local grounding offsets and avoids relinking pre-tool text when URL already appears later', async () => {

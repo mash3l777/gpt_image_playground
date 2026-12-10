@@ -62,7 +62,7 @@ export default function CustomProviderModal({
         })
         commitSettings(nextDraft)
         onClose()
-        showToast('服务商配置已更新', 'success')
+        showToast('تم تحديث تكوين مزود الخدمة', 'success')
         return
       }
 
@@ -76,16 +76,16 @@ export default function CustomProviderModal({
       commitSettings(nextDraft)
       onClose()
     } catch (err) {
-      setConfirmDialog(createErrorDialog(editingCustomProviderId ? '无法保存自定义服务商' : '无法创建自定义服务商', err))
+      setConfirmDialog(createErrorDialog(editingCustomProviderId ? 'غير قادر على حفظ الموفر المخصص' : 'غير قادر على إنشاء موفر مخصص', err))
     }
   }
 
   const copyCustomProviderLlmPrompt = async () => {
     try {
       await copyTextToClipboard(CUSTOM_PROVIDER_LLM_PROMPT)
-      showToast('LLM 生成提示词已复制', 'success')
+      showToast('تم نسخ كلمة المطالبة التي تم إنشاؤها بواسطة LLM', 'success')
     } catch (err) {
-      showToast(getClipboardFailureMessage('复制 LLM 生成提示词失败', err), 'error')
+      showToast(getClipboardFailureMessage('فشلت نسخة LLM في إنشاء كلمات سريعة', err), 'error')
     }
   }
 
@@ -95,7 +95,7 @@ export default function CustomProviderModal({
       // 客户端中 navigator.clipboard.readText 会弹出 WebView2 的剪贴板权限框，改由插件读取；剪贴板为空或不是文本时插件抛英文错误，按空处理
       const text = isTauri ? await readText().catch(() => '') : await navigator.clipboard.readText()
       if (!text.trim()) {
-        showToast('剪贴板为空', 'error')
+        showToast('الحافظة فارغة', 'error')
         return
       }
       const imported = importCustomProviderSettingsFromJson(text, draft.customProviders)
@@ -119,18 +119,18 @@ export default function CustomProviderModal({
         for (const provider of imported.customProviders) restorePresetProvider(provider.id)
         onImportSettings(nextDraft)
         onClose()
-        showToast(shouldReplaceActiveProfile ? '已覆盖当前空配置' : switchedToExistingProfile ? '已存在相同配置，已切换到已有配置' : 'JSON 配置已导入并切换', 'success')
+        showToast(shouldReplaceActiveProfile ? 'تمت الكتابة فوق التكوين الفارغ الحالي' : switchedToExistingProfile ? 'نفس التكوين موجود بالفعل وتم تحويله إلى التكوين الحالي' : 'تم استيراد تكوين JSON وتبديله', 'success')
         return
       }
 
       const provider = imported.customProviders[0]
       setJson(serializeCustomProviderManifest(provider))
-      showToast('JSON 配置已导入', 'success')
+      showToast('تم استيراد تكوين JSON', 'success')
     } catch (err) {
       if (isRecord(err) && err.name === 'NotAllowedError') {
-        showToast('无法读取剪贴板，请允许浏览器访问剪贴板，或直接粘贴到输入框中', 'error')
+        showToast('غير قادر على قراءة الحافظة، يرجى السماح للمتصفح بالوصول إلى الحافظة، أو اللصق مباشرة في مربع الإدخال', 'error')
       } else {
-        setConfirmDialog(createErrorDialog('无法导入自定义服务商', err))
+        setConfirmDialog(createErrorDialog('غير قادر على استيراد مزود الخدمة المخصص', err))
       }
     } finally {
       setIsImportingJson(false)
@@ -144,14 +144,14 @@ export default function CustomProviderModal({
       <div className="relative z-10 w-full max-w-md modal-panel p-5 animate-modal-in flex flex-col h-[85vh] sm:h-[680px] max-h-[90vh] overflow-hidden">
         <div className="mb-5 flex items-center justify-between gap-4 shrink-0">
           <h3 className="text-base font-bold text-fg">
-            {provider ? '编辑自定义服务商' : '创建自定义服务商'}
+            {provider ? 'تحرير مزود الخدمة المخصص' : 'إنشاء مزود خدمة مخصص'}
           </h3>
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onClose}
               className="modal-close"
-              aria-label="关闭"
+              aria-label="إغلاق"
             >
               <CloseIcon className="h-5 w-5" />
             </button>
@@ -164,21 +164,21 @@ export default function CustomProviderModal({
               <svg className="h-4 w-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
-              AI 一键生成与导入
+              إنشاء واستيراد AI بنقرة واحدة
             </div>
             <div data-selectable-text className="mb-4 text-xs leading-relaxed text-fg-muted">
-              复制提示词发给 LLM，可根据 API 文档自动生成完整的配置（包含服务商、模型、URL 等）。复制 LLM 输出的 JSON 后，点击“从剪贴板粘贴并导入”即可一键生效。
+              انسخ كلمة المطالبة وأرسلها إلى LLM، ويمكن إنشاء التكوين الكامل (بما في ذلك مزود الخدمة والطراز وURL وما إلى ذلك) تلقائيًا وفقًا لوثيقة API. بعد نسخ مخرجات JSON من LLM، انقر فوق "لصق من الحافظة والاستيراد" ليصبح ساري المفعول بنقرة واحدة.
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <TooltipButton
-                tooltip="生成完整的服务商和配置信息，包含模型和接口地址，导入后只需填入 API Key。"
-                ariaLabel="复制用于生成完整导入 JSON 的 LLM 提示词"
+                tooltip="قم بإنشاء معلومات كاملة عن موفر الخدمة والتكوين، بما في ذلك عنوان الطراز والواجهة. بعد الاستيراد، ما عليك سوى ملء API Key."
+                ariaLabel="انسخ كلمة المطالبة LLM المستخدمة لإنشاء استيراد كامل إلى JSON"
                 tooltipClassName="w-56 whitespace-normal text-center"
                 onClick={copyCustomProviderLlmPrompt}
                 className="btn-secondary flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-fg-body hover:text-fg"
               >
                 <LinkIcon className="h-3.5 w-3.5" />
-                复制生成提示词
+                نسخ وإنشاء كلمات سريعة
               </TooltipButton>
               <button
                 type="button"
@@ -189,19 +189,19 @@ export default function CustomProviderModal({
                 {isImportingJson ? (
                   <>
                     <SpinnerIcon className="w-3.5 h-3.5 animate-spin" />
-                    导入中...
+                    جارٍ الاستيراد...
                   </>
                 ) : (
-                  '从剪贴板粘贴并导入'
+                  'لصق من الحافظة والاستيراد'
                 )}
               </button>
             </div>
           </div>
 
           <div className="flex-1 flex flex-col min-h-0">
-            <span className="mb-1 shrink-0 block text-xs text-fg-muted">手动编辑 (仅接口映射 Manifest)</span>
-            <textarea
-              aria-label="手动编辑 (仅接口映射 Manifest)"
+            <span className="mb-1 shrink-0 block text-xs text-fg-muted">التحرير اليدوي (فقط تعيين الواجهة Manifest)</span>
+            <textarea dir="ltr"
+              aria-label="التحرير اليدوي (فقط تعيين الواجهة Manifest)"
               value={json}
               onChange={(e) => setJson(e.target.value)}
               spellCheck={false}
@@ -215,14 +215,14 @@ export default function CustomProviderModal({
             onClick={onClose}
             className="btn-secondary rounded-xl px-4 py-2 text-sm"
           >
-            取消
+            إلغاء
           </button>
           <button
             type="button"
             onClick={saveCustomProvider}
             className="rounded-xl btn-primary px-4 py-2 text-sm font-medium transition"
           >
-            {provider ? '保存修改' : '创建并使用'}
+            {provider ? 'حفظ التغييرات' : 'إنشاء واستخدام'}
           </button>
         </div>
       </div>

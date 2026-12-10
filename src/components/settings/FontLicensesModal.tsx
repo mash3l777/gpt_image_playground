@@ -16,7 +16,7 @@ export default function FontLicensesModal({ onClose }: FontLicensesModalProps) {
     import('../../assets/third-party-notices.txt?raw')
       .then((mod) => setText(mod.default))
       .catch((err) => {
-        console.error('加载第三方许可清单失败', err)
+        console.error('فشل تحميل بيان ترخيص الطرف الثالث', err)
         setFailed(true)
       })
   }, [])
@@ -35,12 +35,12 @@ export default function FontLicensesModal({ onClose }: FontLicensesModalProps) {
       >
         <div className="shrink-0 p-6 pb-2">
           <div className="flex items-center justify-between gap-4">
-            <h3 className="text-base font-bold text-fg">第三方许可</h3>
+            <h3 className="text-base font-bold text-fg">ترخيص طرف ثالث</h3>
             <button
               type="button"
               onClick={onClose}
               className="modal-close shrink-0"
-              aria-label="关闭"
+              aria-label="إغلاق"
             >
               <CloseIcon className="h-5 w-5" />
             </button>
@@ -49,7 +49,7 @@ export default function FontLicensesModal({ onClose }: FontLicensesModalProps) {
 
         <div className="flex-1 overflow-y-auto px-6 pb-6 pt-2 custom-scrollbar min-h-0">
           {text === null ? (
-            <div className="py-8 text-center text-sm text-fg-muted">{failed ? '许可清单加载失败，请刷新页面后重试' : '正在加载…'}</div>
+            <div className="py-8 text-center text-sm text-fg-muted">{failed ? 'فشل تحميل قائمة التراخيص، يرجى تحديث الصفحة والمحاولة مرة أخرى' : 'جارٍ التحميل…'}</div>
           ) : (
             <pre
               data-selectable-text

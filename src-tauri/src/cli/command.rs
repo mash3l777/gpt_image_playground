@@ -13,39 +13,39 @@ use std::process::ExitCode;
 use base64::Engine;
 use serde_json::{json, Map, Value};
 
-const USAGE: &str = "用法：
-  gpt-image-playground generate <提示词> [--prompt <提示词>]… [--image <图片>]… [--size <尺寸>]
-                                [--aspect-ratio <比例>] [--resolution <档位>]
-                                [--quality <质量>] [--complexity auto|low|medium|high] [-n <{count}>]
+const USAGE: &str = "الاستخدام
+  gpt-image-playground generate <الوصف> [--prompt <الوصف>]… [--image <الصورة>]… [--size <الأبعاد>]
+                                [--aspect-ratio <النسبة>] [--resolution <الدقة>]
+                                [--quality <الجودة>] [--complexity auto|low|medium|high] [-n <{count}>]
                                 [--format png|jpeg|webp|svg|gif] [--frames <{frames}>] [--frame-duration <{duration}>]
-                                [--compression <{compression}>] [--moderation auto|low] [--transparent] [--output <目录>] [--json]
-  gpt-image-playground history [<任务 ID>…] [--limit <数量>] [--offset <数量>] [--json]
-  gpt-image-playground image <图片 ID 或任务 ID> [--output <目录>] [--json]
-  gpt-image-playground result delete <任务 ID> <结果序号> [--json]
-  gpt-image-playground settings [--json]                  设置、生图参数、API 配置、自定义服务商与代理
-  gpt-image-playground parameters [--profile <配置 ID>] [--model <模型 ID>] [--all]
-                                  [--format <格式>] [--aspect-ratio <比例>] [--resolution <档位>] [--with-images | --input-count <数量>] [生图参数] [--json]
-  gpt-image-playground settings set <键> <值> [--json]
-  gpt-image-playground profile fetch-models [--id <配置 ID>] [--append [模型 ID...]] [--json]
-  gpt-image-playground profile use <配置 ID> [--json]      切换启用的 API 配置
-  gpt-image-playground profile save <JSON> [--id <配置 ID>] [--activate | --no-activate] [--json]
-  gpt-image-playground profile delete <配置 ID> [--json]
-  gpt-image-playground provider save <JSON> [--id <服务商 ID>] [--json]
-  gpt-image-playground provider delete <服务商 ID> [--json]
+                                [--compression <{compression}>] [--moderation auto|low] [--transparent] [--output <المجلد>] [--json]
+  gpt-image-playground history [<معرّف المهمة>…] [--limit <العدد>] [--offset <العدد>] [--json]
+  gpt-image-playground image <معرّف الصورة أو المهمة> [--output <المجلد>] [--json]
+  gpt-image-playground result delete <معرّف المهمة> <رقم النتيجة> [--json]
+  gpt-image-playground settings [--json]                  عرض الإعدادات ومعاملات الصور والمزوّدين والوكيل الشبكي
+  gpt-image-playground parameters [--profile <معرّف الإعداد>] [--model <معرّف النموذج>] [--all]
+                                  [--format <الصيغة>] [--aspect-ratio <النسبة>] [--resolution <الدقة>] [--with-images | --input-count <العدد>] [معاملات التوليد] [--json]
+  gpt-image-playground settings set <المفتاح> <القيمة> [--json]
+  gpt-image-playground profile fetch-models [--id <معرّف الإعداد>] [--append [معرّف النموذج...]] [--json]
+  gpt-image-playground profile use <معرّف الإعداد> [--json]      تفعيل ملف اتصال آخر
+  gpt-image-playground profile save <JSON> [--id <معرّف الإعداد>] [--activate | --no-activate] [--json]
+  gpt-image-playground profile delete <معرّف الإعداد> [--json]
+  gpt-image-playground provider save <JSON> [--id <معرّف المزوّد>] [--json]
+  gpt-image-playground provider delete <معرّف المزوّد> [--json]
 
-  用正在运行的 GPT Image Playground 生图、查看历史记录、查看和修改设置，效果与在应用里操作相同；应用需要保持打开。
-  generate 用应用启用的 API 配置生图，提交后先输出任务 ID，全部任务结束后输出图片文件的路径；给出的参数会保存为应用的参数。
-  多个 --prompt 按应用的批量提交方式一起提交。--image 为参考图：本机图片路径或历史记录中的图片 ID，可重复，数量上限按应用当前启用的模型确定；超限时返回错误，不创建任务。
-  质量：auto、low、medium、high、xhigh、max。--output 把结果图片另外复制到该目录。history 给出任务 ID 时只列出这些任务。
-  --aspect-ratio、--resolution 的取值以当前配置为准，不与 --size 同时使用。history 的 outputs 列出真实尺寸和从 1 开始的结果序号。
-  result delete 删除一项图片或失败记录，最后一项不能单独删除；删除后请重新查看序号。
-  parameters 查询与参数面板一致的当前值、选项和禁用原因；默认查询当前配置，--all 列出全部配置和模型。
-  parameters 可用 --input-count 指定参考图数量、--with-images 查询单张参考图编辑，并用生图参数指定查询条件。
-  settings set 的键：设置项名，params.<参数名>，proxy.mode、proxy.url；值按 JSON 解析，不是 JSON 时当作字符串。
-  profile fetch-models 会自动过滤不支持的模型，使用 --append 时仅允许追加受支持的模型。
-  <JSON> 为 API 配置或服务商的字段，写 - 时从标准输入读取。profile save 不带 --id 时新建，新建的配置默认启用。
-  --json 输出 JSON（非 ASCII 字符转义为 \\uXXXX）。
-  退出码：0 成功，1 出错，2 用法错误。";
+  أبقِ تطبيق GPT Image Playground مفتوحًا لاستخدام هذه الأوامر. تعرض النتائج والإعدادات نفسها التي تراها في التطبيق.
+  يستخدم generate ملف الاتصال النشط. يطبع معرّفات المهام بعد الإرسال، ثم مسارات الصور عند اكتمال التوليد. تُحفظ المعاملات المحددة في التطبيق.
+  أضف --prompt لكل وصف إضافي. يقبل --image مسار ملف محلي أو معرّف صورة من السجل، ويمكن تكراره حتى الحد الذي يدعمه النموذج. تجاوز الحد يوقف الإرسال قبل إنشاء المهمة.
+  قيم الجودة هي auto وlow وmedium وhigh وxhigh وmax. ينسخ --output الصور إلى مجلد آخر. مرّر معرّفات المهام إلى history لقصر النتائج عليها.
+  تعتمد قيم --aspect-ratio و--resolution على الإعداد النشط، ولا تجتمع مع --size. يعرض outputs في سجل المهمة الأبعاد الفعلية وأرقام النتائج بدءًا من 1.
+  يحذف result delete صورة أو سجل فشل واحدًا. يتعذر حذف النتيجة الأخيرة منفردة. راجع أرقام النتائج بعد الحذف.
+  يعرض parameters القيم والخيارات وأسباب تعطيلها. يستخدم الإعداد النشط افتراضيًا. استخدم --all لعرض كل الإعدادات والنماذج.
+  استخدم --input-count لتحديد عدد الصور المرجعية أو --with-images لمحاكاة التحرير بصورة واحدة. يمكنك تقييد الاستعلام بمعاملات التوليد.
+  يقبل settings set اسم إعداد أو params.<name> أو proxy.mode أو proxy.url. يُقرأ الإدخال بصيغة JSON إن أمكن، وإلا فيُعامل كنص.
+  يستبعد profile fetch-models النماذج غير المدعومة. يسمح --append بإضافة النماذج المدعومة فقط.
+  يمثل <JSON> حقول ملف الاتصال أو المزوّد. استخدم - للقراءة من الإدخال القياسي. ينشئ profile save ملفًا جديدًا ويفعّله افتراضيًا عند إغفال --id.
+  يطبع --json النتائج بصيغة JSON ويكتب أحرف Unicode غير ASCII بتسلسل \\uXXXX.
+  رموز الخروج هي 0 للنجاح و1 للفشل و2 لخطأ في استخدام الأمر.";
 
 #[derive(serde::Deserialize)]
 struct Range {
@@ -70,7 +70,7 @@ fn parameter_ranges() -> ParameterRanges {
     serde_json::from_str::<ParameterDefs>(include_str!(
         "../../../src/domain/image/parameterDefs.json"
     ))
-    .expect("图像参数范围配置无效")
+    .expect("تكوين نطاق معلمة الصورة غير صالح")
     .ranges
 }
 
@@ -90,7 +90,7 @@ fn is_image_id(text: &str) -> bool {
 
 fn text(v: OsString, what: &str) -> Result<String, String> {
     v.into_string()
-        .map_err(|_| format!("{what} 含有无法识别的字符"))
+        .map_err(|_| format!("يحتوي {what} على أحرف غير معروفة"))
 }
 
 /// `-` 从标准输入读取，其余按 JSON 解析为对象
@@ -99,14 +99,14 @@ fn read_object(
     read_stdin: impl FnOnce() -> io::Result<String>,
 ) -> Result<Value, String> {
     let raw = if arg == "-" {
-        read_stdin().map_err(|err| format!("读取标准输入失败：{err}"))?
+        read_stdin().map_err(|err| format!("فشل في قراءة الإدخال القياسي: {err}"))?
     } else {
         arg
     };
     match serde_json::from_str::<Value>(raw.trim_start_matches('\u{feff}')) {
         Ok(v) if v.is_object() => Ok(v),
-        Ok(_) => Err("<JSON> 应为一个对象".into()),
-        Err(err) => Err(format!("<JSON> 无法解析：{err}")),
+        Ok(_) => Err("<JSON> يجب أن يكون كائنا".into()),
+        Err(err) => Err(format!("<JSON> غير قادر على التحليل: {err}")),
     }
 }
 
@@ -128,12 +128,12 @@ fn reference_image(item: &str, cwd: &Path) -> Result<Value, String> {
         Some("gif") => "image/gif",
         _ => {
             return Err(format!(
-                "不支持的参考图格式（需要 png、jpg、webp 或 gif）：{item}"
+                "تنسيق الصورة المرجعية غير مدعوم (يتطلب png أو jpg أو webp أو gif): {item}"
             ))
         }
     };
     let bytes =
-        std::fs::read(&path).map_err(|err| format!("读取参考图 {} 失败：{err}", path.display()))?;
+        std::fs::read(&path).map_err(|err| format!("فشل في قراءة الصورة المرجعية {}: {err}", path.display()))?;
     Ok(Value::String(format!(
         "data:{mime};base64,{}",
         base64::engine::general_purpose::STANDARD.encode(bytes)
@@ -141,7 +141,7 @@ fn reference_image(item: &str, cwd: &Path) -> Result<Value, String> {
 }
 
 fn need(words: &mut impl Iterator<Item = String>, what: &str) -> Result<String, String> {
-    words.next().ok_or_else(|| format!("缺少{what}"))
+    words.next().ok_or_else(|| format!("{what} مفقود"))
 }
 
 type Opt = (String, Option<OsString>);
@@ -166,7 +166,7 @@ fn tokenize(args: impl IntoIterator<Item = OsString>) -> Result<Tokens, String> 
     let mut args = args.into_iter();
     let cmd = args
         .next()
-        .map(|a| text(a, "命令"))
+        .map(|a| text(a, "الأمر"))
         .transpose()?
         .unwrap_or_default();
     let mut words = Vec::new();
@@ -179,10 +179,10 @@ fn tokenize(args: impl IntoIterator<Item = OsString>) -> Result<Tokens, String> 
         } else if BOOL_FLAGS.contains(&flag.as_str()) {
             opts.push((flag, None));
         } else if flag.starts_with("--") || flag == "-n" {
-            let value = args.next().ok_or_else(|| format!("{flag} 后面缺少值"))?;
+            let value = args.next().ok_or_else(|| format!("قيمة مفقودة بعد {flag}"))?;
             opts.push((flag, Some(value)));
         } else {
-            words.push(text(arg, "参数")?);
+            words.push(text(arg, "المعلمات")?);
         }
     }
     Ok(Tokens {
@@ -198,19 +198,19 @@ fn parse_int(flag: &str, value: &str, min: i64, max: i64) -> Result<i64, String>
         .parse::<i64>()
         .ok()
         .filter(|n| (min..=max).contains(n))
-        .ok_or_else(|| format!("{flag} 应为 {min}–{max} 的整数"))
+        .ok_or_else(|| format!("يجب أن يكون {flag} عددًا صحيحًا من {min} – {max}"))
 }
 
 fn reject_opts(opts: &[Opt]) -> Result<(), String> {
     if let Some((flag, _)) = opts.first() {
-        return Err(format!("无法识别的参数：{flag}"));
+        return Err(format!("معلمة غير معروفة: {flag}"));
     }
     Ok(())
 }
 
 fn reject_extra(mut words: impl Iterator<Item = String>) -> Result<(), String> {
     if let Some(extra) = words.next() {
-        return Err(format!("多余的参数：{extra}"));
+        return Err(format!("المعلمات الزائدة: {extra}"));
     }
     Ok(())
 }
@@ -265,7 +265,7 @@ fn parse_image_param(
             .into(),
         ),
         ("--moderation", Some(v)) => ("moderation", text(v, flag)?.into()),
-        _ => return Err(format!("无法识别的参数：{flag}")),
+        _ => return Err(format!("معلمة غير معروفة: {flag}")),
     };
     args.insert(key.into(), value);
     Ok(())
@@ -292,7 +292,7 @@ fn parse_generate(opts: Vec<Opt>, words: Vec<String>, cwd: &Path) -> Result<Comm
         .filter(|p| !p.trim().is_empty())
         .collect();
     if prompts.is_empty() {
-        return Err("请给出提示词".into());
+        return Err("يرجى إعطاء كلمة تلميح".into());
     }
     args.insert("prompts".into(), prompts.into());
     if !images.is_empty() {
@@ -331,10 +331,10 @@ fn parse_parameters(opts: Vec<Opt>, words: Vec<String>) -> Result<Command, Strin
         }
     }
     if args.contains_key("has_input_images") && args.contains_key("input_image_count") {
-        return Err("--with-images 不与 --input-count 同时使用".into());
+        return Err("لا يمكن استخدام --with-images في نفس الوقت مع --input-count".into());
     }
     if args.contains_key("all") && (args.contains_key("profile_id") || args.contains_key("model")) {
-        return Err("--all 不与 --profile、--model 同时使用".into());
+        return Err("لا يمكن استخدام --all في نفس الوقت مع --profile و--model".into());
     }
     reject_extra(words.into_iter())?;
     Ok(Command {
@@ -351,7 +351,7 @@ fn parse_history(opts: Vec<Opt>, words: Vec<String>) -> Result<Command, String> 
         let (key, value) = match (flag.as_str(), value) {
             ("--limit", Some(v)) => ("limit", parse_int(&flag, &text(v, &flag)?, 1, 50)?),
             ("--offset", Some(v)) => ("offset", parse_int(&flag, &text(v, &flag)?, 0, i64::MAX)?),
-            _ => return Err(format!("无法识别的参数：{flag}")),
+            _ => return Err(format!("معلمة غير معروفة: {flag}")),
         };
         args.insert(key.into(), value.into());
     }
@@ -371,11 +371,11 @@ fn parse_image(opts: Vec<Opt>, words: Vec<String>, cwd: &Path) -> Result<Command
     for (flag, value) in opts {
         match (flag.as_str(), value) {
             ("--output", Some(v)) => output = Some(cwd.join(v)),
-            _ => return Err(format!("无法识别的参数：{flag}")),
+            _ => return Err(format!("معلمة غير معروفة: {flag}")),
         }
     }
     let mut words = words.into_iter();
-    let id = need(&mut words, "图片 ID 或任务 ID")?;
+    let id = need(&mut words, "صورة ID أو المهمة ID")?;
     reject_extra(words)?;
     let mut args = Map::new();
     args.insert(
@@ -398,16 +398,16 @@ fn parse_image(opts: Vec<Opt>, words: Vec<String>, cwd: &Path) -> Result<Command
 fn parse_result(opts: Vec<Opt>, words: Vec<String>) -> Result<Command, String> {
     reject_opts(&opts)?;
     let mut words = words.into_iter();
-    let action = need(&mut words, "操作（delete）")?;
+    let action = need(&mut words, "التشغيل (delete)")?;
     if action != "delete" {
-        return Err(format!("无法识别的操作：result {action}"));
+        return Err(format!("عملية غير معروفة: result {action}"));
     }
     let mut args = Map::new();
-    args.insert("task_id".into(), need(&mut words, "任务 ID")?.into());
-    let index = need(&mut words, "结果序号")?;
+    args.insert("task_id".into(), need(&mut words, "معرّف المهمة")?.into());
+    let index = need(&mut words, "الرقم التسلسلي للنتيجة")?;
     args.insert(
         "index".into(),
-        parse_int("结果序号", &index, 1, i32::MAX as i64)?.into(),
+        parse_int("الرقم التسلسلي للنتيجة", &index, 1, i32::MAX as i64)?.into(),
     );
     reject_extra(words)?;
     Ok(Command {
@@ -425,8 +425,8 @@ fn parse_settings(opts: Vec<Opt>, words: Vec<String>) -> Result<Command, String>
     let tool = match words.next().as_deref() {
         None => "get_settings",
         Some("set") => {
-            let key = need(&mut words, "设置项的键")?;
-            let raw = need(&mut words, "设置项的值")?;
+            let key = need(&mut words, "مفتاح الإعداد")?;
+            let raw = need(&mut words, "قم بتعيين قيمة العنصر")?;
             let value = serde_json::from_str(&raw).unwrap_or(Value::String(raw));
             let (group, key) = match key.split_once('.') {
                 Some(("params", k)) => ("params", k.to_string()),
@@ -437,7 +437,7 @@ fn parse_settings(opts: Vec<Opt>, words: Vec<String>) -> Result<Command, String>
             reject_extra(words)?;
             "update_settings"
         }
-        Some(other) => return Err(format!("无法识别的参数：{other}")),
+        Some(other) => return Err(format!("معلمة غير معروفة: {other}")),
     };
     Ok(Command {
         tool,
@@ -454,7 +454,7 @@ fn parse_profile_or_provider(
     read_stdin: impl FnOnce() -> io::Result<String>,
 ) -> Result<Command, String> {
     let mut words = words.into_iter();
-    let action = need(&mut words, "操作（save、delete 等）")?;
+    let action = need(&mut words, "التشغيل (save، delete، إلخ.)")?;
     let mut args = Map::new();
     let tool = match (cmd, action.as_str()) {
         ("profile", "fetch-models") => {
@@ -466,13 +466,13 @@ fn parse_profile_or_provider(
                     ("--append", None) => {
                         args.insert("append".into(), true.into());
                     }
-                    _ => return Err(format!("无法识别的参数：{flag}")),
+                    _ => return Err(format!("معلمة غير معروفة: {flag}")),
                 }
             }
             let models: Vec<String> = words.collect();
             if !models.is_empty() {
                 if !args.contains_key("append") {
-                    return Err("指定要追加的模型时需要 --append".into());
+                    return Err("مطلوب --append عند تحديد النموذج المراد إضافته.".into());
                 }
                 args.insert("models".into(), models.into());
             }
@@ -482,7 +482,7 @@ fn parse_profile_or_provider(
             reject_opts(&opts)?;
             args.insert(
                 "active_profile_id".into(),
-                need(&mut words, "配置 ID")?.into(),
+                need(&mut words, "التكوين ID")?.into(),
             );
             reject_extra(words)?;
             "update_settings"
@@ -499,7 +499,7 @@ fn parse_profile_or_provider(
                     ("--no-activate", None) if cmd == "profile" => {
                         args.insert("activate".into(), false.into());
                     }
-                    _ => return Err(format!("无法识别的参数：{flag}")),
+                    _ => return Err(format!("معلمة غير معروفة: {flag}")),
                 }
             }
             let body = read_object(need(&mut words, "<JSON>")?, read_stdin)?;
@@ -522,7 +522,7 @@ fn parse_profile_or_provider(
                 "delete_custom_provider"
             }
         }
-        _ => return Err(format!("无法识别的操作：{cmd} {action}")),
+        _ => return Err(format!("عملية غير معروفة: {cmd} {action}")),
     };
     Ok(Command {
         tool,
@@ -552,8 +552,8 @@ pub fn parse(
         "result" => parse_result(opts, words)?,
         "settings" => parse_settings(opts, words)?,
         "profile" | "provider" => parse_profile_or_provider(&cmd, opts, words, read_stdin)?,
-        "" => return Err("请给出命令".into()),
-        _ => return Err(format!("无法识别的命令：{cmd}")),
+        "" => return Err("يرجى إعطاء الأمر".into()),
+        _ => return Err(format!("أمر غير معروف: {cmd}")),
     };
     command.json = json;
     Ok(command)
@@ -589,9 +589,9 @@ async fn forward(tool: &str, args: &Map<String, Value>) -> Result<Value, String>
     let pipe = match super::pipe::open().await {
         Ok(pipe) => pipe,
         Err(err) if err.kind() == ErrorKind::NotFound => {
-            return Err("GPT Image Playground 没有运行，请先打开应用再重试".into());
+            return Err("GPT Image Playground لا يعمل، يرجى فتح التطبيق والمحاولة مرة أخرى".into());
         }
-        Err(err) => return Err(format!("无法连接 GPT Image Playground：{err}")),
+        Err(err) => return Err(format!("غير قادر على الاتصال GPT Image Playground: {err}")),
     };
     let (read, mut write) = tokio::io::split(pipe);
     let mut request = json!({ "tool": tool, "arguments": args })
@@ -601,18 +601,18 @@ async fn forward(tool: &str, args: &Map<String, Value>) -> Result<Value, String>
     write
         .write_all(&request)
         .await
-        .map_err(|err| format!("发送命令失败：{err}"))?;
+        .map_err(|err| format!("فشل إرسال الأمر: {err}"))?;
     let mut read = BufReader::new(read);
     loop {
         let mut line = Vec::new();
         read.read_until(b'\n', &mut line)
             .await
-            .map_err(|err| format!("读取应用的回复失败：{err}"))?;
+            .map_err(|err| format!("فشل في قراءة رد التطبيق: {err}"))?;
         if line.is_empty() {
-            return Err("应用没有回复就断开了连接，可能已经退出".into());
+            return Err("تم قطع اتصال التطبيق دون الرد وربما تم الخروج منه.".into());
         }
         let reply: Value =
-            serde_json::from_slice(&line).map_err(|err| format!("应用的回复无法识别：{err}"))?;
+            serde_json::from_slice(&line).map_err(|err| format!("لم يتم التعرف على رد التطبيق: {err}"))?;
         // 进度写到 stderr，stdout 只留最终结果（--json 时为一行 JSON）
         if let Some(text) = reply["progress"].as_str() {
             eprintln!("{text}");
@@ -627,12 +627,12 @@ async fn forward(tool: &str, args: &Map<String, Value>) -> Result<Value, String>
 
 #[cfg(not(windows))]
 async fn forward(_tool: &str, _args: &Map<String, Value>) -> Result<Value, String> {
-    Err("命令行只在 Windows 客户端中提供".into())
+    Err("يتم توفير سطر الأوامر فقط في عميل Windows".into())
 }
 
 /// 把应用数据目录中的图片复制到 `dir`，按应用给出的文件名（`task-<任务 ID>-01.png` 等）命名，返回复制后的路径
 fn copy_files(dir: &Path, files: &[Value]) -> Result<Vec<String>, String> {
-    std::fs::create_dir_all(dir).map_err(|err| format!("无法创建目录 {}：{err}", dir.display()))?;
+    std::fs::create_dir_all(dir).map_err(|err| format!("غير قادر على إنشاء الدليل {}: {err}", dir.display()))?;
     files
         .iter()
         .filter_map(|f| Some((f["path"].as_str()?, f["name"].as_str()?)))
@@ -640,7 +640,7 @@ fn copy_files(dir: &Path, files: &[Value]) -> Result<Vec<String>, String> {
             let from = Path::new(file);
             let to = dir.join(name);
             std::fs::copy(from, &to)
-                .map_err(|err| format!("复制 {file} 到 {} 失败：{err}", to.display()))?;
+                .map_err(|err| format!("فشل نسخ {file} إلى {}: {err}", to.display()))?;
             Ok(to.to_string_lossy().into_owned())
         })
         .collect()
@@ -674,7 +674,7 @@ pub fn run() -> ExitCode {
     let cmd = match parse(args, &cwd, || io::read_to_string(io::stdin().lock())) {
         Ok(cmd) => cmd,
         Err(message) => {
-            eprintln!("{message}。用法见 gpt-image-playground --help");
+            eprintln!("{message}. للاستخدام، راجع gpt-image-playground --help");
             return ExitCode::from(2);
         }
     };
@@ -684,7 +684,7 @@ pub fn run() -> ExitCode {
     {
         Ok(runtime) => runtime,
         Err(err) => {
-            eprintln!("无法启动异步运行时：{err}");
+            eprintln!("غير قادر على بدء وقت التشغيل غير المتزامن: {err}");
             return ExitCode::from(1);
         }
     };
@@ -696,7 +696,7 @@ pub fn run() -> ExitCode {
                 let copied = copy_files(dir, &files)?;
                 reply["data"]["copied"] = copied.clone().into();
                 let text = reply["text"].as_str().unwrap_or_default().to_string();
-                let lines: Vec<_> = copied.iter().map(|p| format!("已复制到：{p}")).collect();
+                let lines: Vec<_> = copied.iter().map(|p| format!("تم النسخ إلى: {p}")).collect();
                 reply["text"] = format!("{text}\n{}", lines.join("\n")).into();
             }
             Ok(reply)

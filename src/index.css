@@ -72,7 +72,7 @@
   --tone-purple: 147 51 234;
   --tone-purple-strong: 126 34 206;
   /* 字体由 src/lib/fonts.ts 按设置覆盖并按需加载字体文件，这里是脚本运行前的初始值 */
-  --font-ui-sans: 'HarmonyOS Sans SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-ui-sans: 'HarmonyOS Sans SC', 'Segoe UI', Tahoma, Arial, sans-serif;
   --font-mono: 'Maple Mono NF CN', 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
   --safe-area-top: env(safe-area-inset-top, 0px);
   --safe-area-right: env(safe-area-inset-right, 0px);
@@ -450,7 +450,7 @@ input[type="number"] {
 .markdown-renderer :where(h3) { font-size: 1.08em; }
 
 .markdown-renderer :where(ul, ol) {
-  padding-left: 1.35rem;
+  padding-inline-start: 1.35rem;
 }
 
 .markdown-renderer :where(ul) { list-style: disc; }
@@ -461,9 +461,9 @@ input[type="number"] {
 }
 
 .markdown-renderer :where(blockquote) {
-  border-left: 3px solid rgba(59, 130, 246, 0.45);
+  border-inline-start: 3px solid rgba(59, 130, 246, 0.45);
   color: #52525b;
-  padding-left: 0.85rem;
+  padding-inline-start: 0.85rem;
 }
 
 .markdown-renderer :where(a) {
@@ -747,4 +747,9 @@ input[type="number"] {
 /* 文本框自身承载原生滚动条，沿边框圆角裁切。 */
 textarea.ios-rounded-scroll-fix {
   clip-path: border-box;
+}
+
+pre, code, kbd {
+  direction: ltr;
+  unicode-bidi: isolate;
 }

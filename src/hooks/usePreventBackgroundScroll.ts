@@ -39,6 +39,10 @@ function canScrollAxis(element: HTMLElement, axis: 'x' | 'y', delta: number) {
   }
 
   if (element.scrollWidth <= element.clientWidth) return false
+  if (style.direction === 'rtl') {
+    if (delta > 0) return element.scrollLeft < 0
+    return element.scrollLeft > element.clientWidth - element.scrollWidth + 1
+  }
   if (delta < 0) return element.scrollLeft > 0
   return element.scrollLeft + element.clientWidth < element.scrollWidth - 1
 }

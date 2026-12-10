@@ -118,7 +118,7 @@ describe('服务商与设置规整', () => {
       profile = profiles.switchApiProfileProvider(profile, id, id === provider.id ? provider : undefined)
       expect(profile).toMatchObject({ provider: id, model, apiMode: id === 'openai' ? 'responses' : 'images' })
       expect(profiles.normalizeApiProfile(profile).provider).toBe(id)
-      expect(profiles.validateApiProfile(profile)).toBe('缺少 API Key')
+      expect(profiles.validateApiProfile(profile)).toBe('مفقود API Key')
     }
     const saved = settings.normalizeSettings(config)
     for (const model of ['alpha', 'beta', 'missing']) {
@@ -173,13 +173,13 @@ describe('JSON 导入与部署合并', () => {
   })
 
   it.each([
-    ['invalid', 'JSON 格式无效'],
-    [JSON.stringify({ ...manifest, id: 'fal' }), '与内置服务商冲突'],
-    [JSON.stringify({ customProviders: [manifest, manifest] }), '重复'],
-    [JSON.stringify({ ...manifest, submit: { taskIdPath: 'id' } }), '缺少 poll'],
-    [JSON.stringify({ profiles: [{ provider: 'missing' }] }), '引用了不存在的自定义服务商'],
-    [JSON.stringify({ profiles: [{ provider: 'openai' }, { provider: 'fal' }] }), '必须且只能有一项'],
-    [JSON.stringify({ profiles: [{ provider: 'openai', baseUrl: '[link](https://example.com)' }] }), '包含 Markdown 链接'],
+    ['invalid', 'تنسيق JSON غير صالح'],
+    [JSON.stringify({ ...manifest, id: 'fal' }), 'يتعارض مع مزوّد مدمج'],
+    [JSON.stringify({ customProviders: [manifest, manifest] }), 'مكرّر'],
+    [JSON.stringify({ ...manifest, submit: { taskIdPath: 'id' } }), 'يفتقر إلى poll'],
+    [JSON.stringify({ profiles: [{ provider: 'missing' }] }), 'إلى مزوّد مخصّص غير موجود'],
+    [JSON.stringify({ profiles: [{ provider: 'openai' }, { provider: 'fal' }] }), 'إعداد واحد فقط isDefault: true'],
+    [JSON.stringify({ profiles: [{ provider: 'openai', baseUrl: '[link](https://example.com)' }] }), 'على رابط Markdown'],
   ])('保留导入失败的原因 %s', (json, message) => {
     expect(() => merge.importCustomProviderSettingsFromJson(json, [], { deploymentConfig: true })).toThrow(message)
   })
@@ -240,10 +240,10 @@ it.each([...profiles.BUILT_IN_PROVIDER_IDS])('拒绝使用内置 ID %s 的单个
   for (const payload of [provider, wrapped]) {
     for (const deploymentConfig of [false, true]) {
       expect(() => merge.importCustomProviderSettingsFromJson(JSON.stringify(payload), [], { deploymentConfig }))
-        .toThrow(`id「${id}」与内置服务商冲突，请修改`)
+        .toThrow(`معرّف المزوّد «${id}» يتعارض مع مزوّد مدمج. عدّل`)
     }
   }
-  expect(() => merge.mergePresetImportedSettings(config, wrapped)).toThrow('与内置服务商冲突')
+  expect(() => merge.mergePresetImportedSettings(config, wrapped)).toThrow('يتعارض مع مزوّد مدمج')
 })
 
 it('New API 根地址和版本地址在 JSON 与查询参数导入时复用同一配置', () => {
@@ -305,7 +305,7 @@ it('本地升级同时迁移多个保留 ID，并保留服务商顺序、草稿�
 it('分享链接中的保留 ID 在合并配置前报错', () => {
   const raw = { customProviders: [{ id: 'fal', submit: {} }], profiles: [{ provider: 'fal', apiKey: 'example' }] }
   expect(() => buildSettingsFromUrlParams(settings.DEFAULT_SETTINGS, new URLSearchParams({ settings: JSON.stringify(raw) })))
-    .toThrow('id「fal」与内置服务商冲突')
+    .toThrow('معرّف المزوّد «fal» يتعارض مع مزوّد مدمج')
 })
 
 it('恢复缺少或重复 ID 的本地配置时保留显式 ID 和引用', () => {
@@ -385,7 +385,7 @@ it('损坏的旧 Manifest 保留配置和密钥，阻止其回退到内置服务
   expect(saved.customProviders).toEqual([])
   expect(saved.profiles[0]).toMatchObject({ provider: 'custom-openai', apiKey: 'local-key' })
   const { getProviderAdapter } = await import('./registry')
-  expect(() => getProviderAdapter(saved, saved.profiles[0].provider)).toThrow('找不到服务商')
+  expect(() => getProviderAdapter(saved, saved.profiles[0].provider)).toThrow('لم يتم العثور على مزود الخدمة')
 })
 
 it('新预置与本地配置使用相同 ID 时保护已有地址、Key 和 Manifest', () => {
@@ -401,7 +401,7 @@ it('新预置与本地配置使用相同 ID 时保护已有地址、Key 和 Mani
   ])
   expect(() => merge.mergePresetImportedSettings(local, { customProviders: [{ ...manifest, submit: { path: 'other' } }] }, {
     previousPresetConfig: { profiles: [], customProviders: [] }, lockPresetParams: true,
-  })).toThrow('已被本地服务商使用')
+  })).toThrow('من قبل موفر الخدمة المحلي')
 })
 
 it.each([true, false])('首次部署同服务商时按实际端点决定是否迁走 default-openai，锁定 %s', (lockPresetParams) => {
@@ -598,7 +598,7 @@ describe('Agent 混合模式与 Gemini 文本/图像自动选择', () => {
     const profileWithSize = profiles.createDefaultOpenAIProfile({ provider: 'custom-sized', apiKey: 'k', model: 'gpt-image-1' })
     const profileWithoutSize = profiles.createDefaultOpenAIProfile({ provider: 'custom-builtin', apiKey: 'k', model: 'gpt-image-1' })
     expect(profiles.validateApiProfile(profileWithSize, customWithSize)).toBeNull()
-    expect(profiles.validateApiProfile(profileWithoutSize, customWithoutSize)).toBe('仅支持 GPT Image 2 及以上图像模型')
+    expect(profiles.validateApiProfile(profileWithoutSize, customWithoutSize)).toBe('يدعم فقط GPT Image 2 ونماذج الصور أعلاه')
 
     const openaiProfile = profiles.createDefaultOpenAIProfile({ apiMode: 'responses', reasoningEffort: 'xhigh', streamPartialImages: 3 })
     const toGoogle = profiles.switchApiProfileProvider(openaiProfile, 'google')
@@ -672,9 +672,9 @@ describe('Agent 混合模式与 Gemini 文本/图像自动选择', () => {
       model: 'gpt-6.2-sol, gemini-4-hydrogen, gemini-nano-banana-3',
     })
     expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-4-hydrogen', 'hybrid')).toBeNull()
-    expect(getAgentTextModelUnsupportedReason(newApiImages, 'gpt-6.2-sol', 'hybrid')).toContain('仅支持 Gemini 文本模型')
-    expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-nano-banana-3', 'hybrid')).toContain('图像模型')
-    expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-4-hydrogen', 'native')).toContain('支持 Responses API')
+    expect(getAgentTextModelUnsupportedReason(newApiImages, 'gpt-6.2-sol', 'hybrid')).toContain('يدعم فقط نموذج النص Gemini')
+    expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-nano-banana-3', 'hybrid')).toContain('نموذج صورة')
+    expect(getAgentTextModelUnsupportedReason(newApiImages, 'gemini-4-hydrogen', 'native')).toContain('يدعم Responses API')
     expect(hasSupportedAgentTextModel(newApiImages, 'hybrid')).toBe(true)
     expect(hasSupportedAgentTextModel(newApiImages, 'native')).toBe(false)
     expect(getHybridPreferredImageModel(newApiImages)).toBe('gemini-nano-banana-3')
@@ -684,9 +684,9 @@ describe('Agent 混合模式与 Gemini 文本/图像自动选择', () => {
       apiMode: 'responses',
       model: 'gemini-3-pro, gpt-6.2-sol',
     })
-    expect(getAgentTextModelUnsupportedReason(openaiResp, 'gemini-3-pro', 'native')).toContain('原生 Agent 模式仅支持 Responses API 文本模型')
+    expect(getAgentTextModelUnsupportedReason(openaiResp, 'gemini-3-pro', 'native')).toContain('يدعم وضع المساعد الأصلي فقط نموذج النص Responses API')
     expect(getAgentTextModelUnsupportedReason(openaiResp, 'gemini-3-pro', 'hybrid')).toBeNull()
-    expect(getAgentTextModelUnsupportedReason(openaiResp, 'gpt-4o', 'native')).toContain('不支持过旧的文本模型')
+    expect(getAgentTextModelUnsupportedReason(openaiResp, 'gpt-4o', 'native')).toContain('نماذج النص القديمة غير مدعومة')
     expect(getHybridPreferredImageModel(openaiResp)).toBeUndefined()
   })
 })

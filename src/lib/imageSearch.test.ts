@@ -28,13 +28,13 @@ describe('图像搜索', () => {
       const output = getImageOutputOptions({ ...DEFAULT_SETTINGS, customProviders: [provider] }, profile, DEFAULT_PARAMS)
       expect(Boolean(output.search.googleSearch)).toBe(key === 'google_search')
       expect(Boolean(output.search.imageSearch)).toBe(key === 'image_search')
-      if (key === 'thinking_level') expect(output.thinking.reason).toBe('当前模型不提供思考等级选项')
+      if (key === 'thinking_level') expect(output.thinking.reason).toBe('النموذج الحالي لا يوفر خيار مستوى التفكير')
     }
   })
 
   it.each(['google/nano-banana-2.1', 'google/nano-banana-2.1/edit'])('按 fal.ai 端点区分网页搜索和图片搜索：%s', (model) => {
     const profile = createDefaultOpenAIProfile({ provider: 'fal', model })
-    expect(getImageSearchSupport(profile)).toEqual({ googleSearch: undefined, imageSearch: '当前接口不支持 Image Search' })
+    expect(getImageSearchSupport(profile)).toEqual({ googleSearch: undefined, imageSearch: 'الواجهة الحالية لا تدعم Image Search' })
     expect(getImageSearchSupport({ ...profile, model: 'fal-ai/nano-banana-2' })).toEqual({ googleSearch: undefined, imageSearch: undefined })
     const settings = normalizeSettings({ ...DEFAULT_SETTINGS, profiles: [profile], activeProfileId: profile.id })
     expect(normalizeParamsForSettings({ ...DEFAULT_PARAMS, google_search: true, image_search: true }, settings)).toMatchObject({ google_search: true, image_search: undefined })
@@ -73,9 +73,9 @@ describe('图像搜索', () => {
 
   it('兼容接口没有统一搜索字段，自定义接口按模型映射判断', () => {
     const profile = createDefaultOpenAIProfile({ model: 'gemini-3.1-flash-image' })
-    expect(getImageSearchSupport(profile).googleSearch).toBe('当前接口不支持搜索参数')
+    expect(getImageSearchSupport(profile).googleSearch).toBe('الواجهة الحالية لا تدعم معلمات البحث')
     expect(getImageOutputOptions({ ...DEFAULT_SETTINGS, customProviders: [provider] }, { ...profile, provider: provider.id }, DEFAULT_PARAMS).search).toEqual({ googleSearch: undefined, imageSearch: undefined })
-    expect(getImageOutputOptions({ ...DEFAULT_SETTINGS, customProviders: [provider] }, { ...profile, provider: provider.id, model: 'gemini-lite-image' }, DEFAULT_PARAMS).search.imageSearch).toContain('未映射')
+    expect(getImageOutputOptions({ ...DEFAULT_SETTINGS, customProviders: [provider] }, { ...profile, provider: provider.id, model: 'gemini-lite-image' }, DEFAULT_PARAMS).search.imageSearch).toContain('بتعيين معلمات Image Search')
   })
 
   it.each([
@@ -93,9 +93,9 @@ describe('图像搜索', () => {
     expect(body.tools).toEqual(search === undefined ? undefined : [{ googleSearch: search }])
     expect(body.generationConfig.responseModalities).toEqual(['IMAGE'])
     expect(body.contents[0].parts[0].text).toBe([
-      '生成图像：\nexample',
-      search && google_search ? '请使用 google:search 搜索相关信息。' : '',
-      model === 'gemini-3.1-flash-image' && image_search ? '请使用 google:image_search 搜索图片，作为生成图像的参考。' : '',
+      'إنشاء الصورة:\nexample',
+      search && google_search ? 'الرجاء استخدام google:search للبحث عن المعلومات ذات الصلة.' : '',
+      model === 'gemini-3.1-flash-image' && image_search ? 'الرجاء استخدام google:image_search للبحث عن الصور كمرجع لتوليد الصور.' : '',
     ].filter(Boolean).join('\n'))
   })
 
@@ -124,9 +124,9 @@ describe('图像搜索', () => {
     }] })))
     const onPromptHintsPrepared = vi.fn()
     const result = await callImageApi({ settings: normalizeSettings({ ...DEFAULT_SETTINGS, profiles: [profile], activeProfileId: profile.id }), prompt: 'example', params: { ...DEFAULT_PARAMS, n: 2, google_search: true, image_search: true }, inputImageDataUrls: [], onPromptHintsPrepared })
-    expect(onPromptHintsPrepared).toHaveBeenCalledExactlyOnceWith({ prefix: '生成图像：', suffix: '请使用 google:search 搜索相关信息。\n请使用 google:image_search 搜索图片，作为生成图像的参考。' })
+    expect(onPromptHintsPrepared).toHaveBeenCalledExactlyOnceWith({ prefix: 'إنشاء الصورة:', suffix: 'الرجاء استخدام google:search للبحث عن المعلومات ذات الصلة.\nالرجاء استخدام google:image_search للبحث عن الصور كمرجع لتوليد الصور.' })
     for (const [, init] of vi.mocked(globalThis.fetch).mock.calls) {
-      expect(JSON.parse(init!.body as string).contents[0].parts[0].text).toBe('生成图像：\nexample\n请使用 google:search 搜索相关信息。\n请使用 google:image_search 搜索图片，作为生成图像的参考。')
+      expect(JSON.parse(init!.body as string).contents[0].parts[0].text).toBe('إنشاء الصورة:\nexample\nالرجاء استخدام google:search للبحث عن المعلومات ذات الصلة.\nالرجاء استخدام google:image_search للبحث عن الصور كمرجع لتوليد الصور.')
     }
     expect(result.images).toHaveLength(2)
     expect(result.searchGrounding).toHaveLength(2)
@@ -154,8 +154,8 @@ describe('图像搜索', () => {
     expect(body).toMatchObject({ search: google_search, image_search })
     expect(body.prompt).toBe([
       'example',
-      google_search ? '请使用 google:search 搜索相关信息。' : '',
-      image_search ? '请使用 google:image_search 搜索图片，作为生成图像的参考。' : '',
+      google_search ? 'الرجاء استخدام google:search للبحث عن المعلومات ذات الصلة.' : '',
+      image_search ? 'الرجاء استخدام google:image_search للبحث عن الصور كمرجع لتوليد الصور.' : '',
     ].filter(Boolean).join('\n'))
   })
 })

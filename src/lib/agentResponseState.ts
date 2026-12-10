@@ -419,7 +419,7 @@ function createAgentRecoveredToolOutputs(round: AgentRound, tasks: TaskRecord[])
         output: JSON.stringify({
           id: imageId,
           status: ok ? 'done' : 'error',
-          ...(ok ? {} : { error: task.error || '图像生成失败' }),
+          ...(ok ? {} : { error: task.error || 'فشل إنشاء الصورة' }),
         }),
       })
       continue
@@ -452,7 +452,7 @@ function createAgentRecoveredToolOutputs(round: AgentRound, tasks: TaskRecord[])
         return {
           id: batchItem.id,
           status: ok ? 'done' : 'error',
-          ...(ok ? {} : { error: task?.error || '图像生成失败' }),
+          ...(ok ? {} : { error: task?.error || 'فشل إنشاء الصورة' }),
         }
       })
       additions.push({
@@ -531,7 +531,7 @@ export function getAgentRecoveredFailureError(round: AgentRound, tasks: TaskReco
     .map((taskId) => tasks.find((item) => item.id === taskId))
     .filter((task): task is TaskRecord => Boolean(task && getTaskLifecycle(task) === 'error'))
 
-  if (failedTasks.length === 0) return '图像生成失败'
-  if (failedTasks.length === 1) return failedTasks[0].error || '图像生成失败'
-  return '部分图像生成任务失败。'
+  if (failedTasks.length === 0) return 'فشل إنشاء الصورة'
+  if (failedTasks.length === 1) return failedTasks[0].error || 'فشل إنشاء الصورة'
+  return 'فشلت بعض مهام إنشاء الصور.'
 }

@@ -92,7 +92,7 @@ export function isNetworkRecoverableError(err: unknown): boolean {
   if (typeof DOMException !== 'undefined' && err instanceof DOMException && err.name === 'AbortError') return true
   if (err instanceof FetchConnectError) return true
   const message = err instanceof Error ? err.message : String(err)
-  return /abort|network|failed to fetch|fetch failed|load failed|timeout|连接|断开|中断/i.test(message)
+  return /abort|network|failed to fetch|fetch failed|load failed|timeout|اتصال|انقطع|انقطاع|连接|断开|中断/i.test(message)
 }
 
 export function resolveTemplateValue(value: unknown, context: Record<string, unknown>, omitValues?: CustomProviderSubmitMapping['omitValues']): unknown {
@@ -183,8 +183,8 @@ async function createCustomMultipartBody(mapping: CustomProviderSubmitMapping, o
   }
   const maskBlob = needsMask && opts.maskDataUrl ? await maskDataUrlToPngBlob(opts.maskDataUrl) : null
   if (opts.maskDataUrl && (needsInputImages || needsMask)) {
-    assertMaskEditFileSize('遮罩主图文件', imageBlobs[0]?.size ?? 0)
-    assertMaskEditFileSize('遮罩文件', maskBlob?.size ?? 0)
+    assertMaskEditFileSize('قناع ملف الصورة الرئيسي', imageBlobs[0]?.size ?? 0)
+    assertMaskEditFileSize('ملف القناع', maskBlob?.size ?? 0)
   }
   assertImageInputPayloadSize(imageBlobs.reduce((sum, blob) => sum + blob.size, 0) + (maskBlob?.size ?? 0))
 
@@ -211,7 +211,7 @@ export async function extractCustomImages(payload: unknown, result: CustomProvid
     values.push(...getAllByPath(payload, path).filter((value): value is string => isHttpUrl(value) || isDataUrl(value)))
   }
   if (!values.length) {
-    throw Object.assign(new Error('接口没有返回可识别的图片数据，请查看原始响应内容确认接口实际返回的数据结构，并根据 API 文档调整「自定义服务商」配置中的结果提取路径。'), {
+    throw Object.assign(new Error('لا تقوم الواجهة بإرجاع بيانات الصورة المحددة. يرجى التحقق من محتوى الاستجابة الأصلية للتأكد من بنية البيانات التي تم إرجاعها بالفعل بواسطة الواجهة، وضبط مسار استخراج النتائج في تكوين "موفر الخدمة المخصصة" وفقًا لوثيقة API.'), {
       rawResponsePayload: JSON.stringify(payload, null, 2),
     })
   }
@@ -331,7 +331,7 @@ export async function pollCustomTaskResult(
     const state = getTaskState(taskPayload, poll)
     if (state === 'failure') {
       const message = getByPath(taskPayload, poll.errorPath) || getByPath(taskPayload, 'message') || getByPath(taskPayload, 'data.fail_reason') || getByPath(taskPayload, 'error.message')
-      const errorMessage = typeof message === 'string' && message.trim() ? message : '异步任务失败'
+      const errorMessage = typeof message === 'string' && message.trim() ? message : 'فشلت المهمة غير المتزامنة'
       throw new Error(maybeAppendTransparentBackgroundHint(errorMessage))
     }
     if (state === 'success') {
@@ -354,7 +354,7 @@ export async function getCustomQueuedImageResult(
   apiVersion: ProviderApiVersion = 'v1',
 ): Promise<CallApiResult> {
   customProvider = resolveCustomProviderModel(customProvider, profile.model)
-  if (!customProvider.poll) throw new Error('自定义异步任务缺少 poll 配置')
+  if (!customProvider.poll) throw new Error('المهمة المخصصة غير المتزامنة تفتقد تكوين poll')
   const mime = MIME_MAP[getProviderOutputFormat(profile) ?? params.output_format] || 'image/png'
   return pollCustomTaskResult(profile, customProvider.poll, taskId, mime, signal, apiVersion)
 }
@@ -374,13 +374,13 @@ export async function callCustomHttpImageApi(
     const useApiProxy = shouldUseApiProxy(profile.apiProxy, proxyConfig)
     const submitMapping = request.submit
     if (useApiProxy && (submitMapping.taskIdPath || request.poll)) {
-      throw new Error('API 代理暂不支持使用异步任务的自定义服务商。请关闭 API 代理，或改用同步返回图片的自定义服务商配置。')
+      throw new Error('لا يدعم وكيل API حاليًا موفري الخدمات المخصصة الذين يستخدمون المهام غير المتزامنة. الرجاء إيقاف تشغيل وكيل API، أو استخدام تكوين موفر خدمة مخصص يقوم بإرجاع الصور بشكل متزامن بدلاً من ذلك.')
     }
     const submitPayload = await submitCustomRequest(request, opts, profile, controller, proxyConfig, useApiProxy, context)
     const taskIdValue = submitMapping.taskIdPath ? getByPath(submitPayload, submitMapping.taskIdPath) : undefined
     const taskId = typeof taskIdValue === 'string' ? taskIdValue.trim() : String(taskIdValue ?? '').trim()
     if (submitMapping.taskIdPath && !taskId) {
-      throw Object.assign(new Error('无法从响应中提取异步任务 ID，请查看原始响应内容确认接口实际返回的数据结构，并根据 API 文档调整「自定义服务商」配置中的 taskIdPath。'), {
+      throw Object.assign(new Error('لا يمكن استخراج المهمة غير المتزامنة ID من الاستجابة. يرجى التحقق من محتوى الاستجابة الأصلية للتأكد من بنية البيانات التي تم إرجاعها بالفعل بواسطة الواجهة، وضبط taskIdPath في تكوين "موفر الخدمة المخصصة" وفقًا لوثيقة API.'), {
         rawResponsePayload: JSON.stringify(submitPayload, null, 2),
       })
     }
@@ -389,7 +389,7 @@ export async function callCustomHttpImageApi(
       opts.onResultReceived?.()
       return await extractCustomImages(submitPayload, submitMapping.result ?? {}, mime, opts.signal, profile.timeout)
     }
-    if (!request.poll) throw new Error('异步接口返回了 task_id，但服务商配置缺少 poll')
+    if (!request.poll) throw new Error('أعادت الواجهة غير المتزامنة task_id، لكن تكوين مزود الخدمة كان يفتقر إلى poll')
     clearTimeout(timeoutId)
     opts.onCustomTaskEnqueued?.({ taskId })
     return await pollCustomTaskResult(profile, request.poll, taskId, mime, controller.signal)

@@ -68,7 +68,7 @@ export default function ApiSettingsTab({
   // 只有 GPT Image 2.6 及以上通过外部文本模型编写 SVG，才需要填写编写 SVG 的文本模型
   const showSvgModel = !activeProfile.codexCli && (configuredModels.some(isGptImage26PlusModel)
     || isResponsesProfile && isGptImage26PlusModel(activeProfile.imageGenerationModel || DEFAULT_IMAGES_MODEL))
-  const modelFieldLabel = isResponsesProfile && activeProfile.provider !== 'new-api' ? '文本模型 ID' : '模型 ID'
+  const modelFieldLabel = isResponsesProfile && activeProfile.provider !== 'new-api' ? 'معرّف النموذج النصي' : 'معرّف النموذج'
 
   const defaultProviderOrder = [...builtinAdapters.keys(), ...draft.customProviders.map((p) => p.id)]
   const providerOrder = draft.providerOrder || defaultProviderOrder
@@ -77,9 +77,9 @@ export default function ApiSettingsTab({
     ...Array.from(builtinAdapters.values(), (item) => ({ label: item.label, value: item.id, draggable: true })),
     ...draft.customProviders.map((provider) => {
       const actions = [
-        ...(!presetConfigOnly && !isPresetProviderLocked(provider.id) ? [{ label: '编辑', onClick: () => onEditProvider(provider) }] : []),
+        ...(!presetConfigOnly && !isPresetProviderLocked(provider.id) ? [{ label: 'تحرير', onClick: () => onEditProvider(provider) }] : []),
         ...(!presetConfigOnly && !isPresetProviderDeletionPrevented(provider.id, draft.profiles) ? [{
-          label: '删除',
+          label: 'حذف',
           variant: 'danger' as const,
           onClick: () => confirmDeleteCustomProvider(provider),
         }] : []),
@@ -95,7 +95,7 @@ export default function ApiSettingsTab({
 
   const providerOptions = [
     ...(!presetConfigOnly && !activeProfileLocked
-      ? [{ label: '创建自定义服务商', value: ADD_CUSTOM_PROVIDER_VALUE, variant: 'action' as const }]
+      ? [{ label: 'إنشاء مزود خدمة مخصص', value: ADD_CUSTOM_PROVIDER_VALUE, variant: 'action' as const }]
       : []),
     ...unorderedProviderOptions.sort((a, b) => {
       const aIndex = providerOrder.indexOf(String(a.value))
@@ -139,15 +139,15 @@ export default function ApiSettingsTab({
   function confirmDeleteCustomProvider(provider: CustomProviderDefinition) {
     if (presetConfigOnly || isPresetProviderDeletionPrevented(provider.id, draft.profiles)) return
     setConfirmDialog({
-      title: '删除服务商',
-      message: `确定要删除自定义服务商「${provider.name}」吗？正在使用它的配置会切回 OpenAI 兼容接口。`,
+      title: 'حذف مزود الخدمة',
+      message: `هل أنت متأكد أنك تريد حذف موفر الخدمة المخصص "${provider.name}"؟ ستعود التكوينات التي تستخدمه إلى الواجهة المتوافقة مع OpenAI.`,
       action: () => deleteCustomProvider(provider),
     })
   }
 
   function deleteCustomProvider(provider: CustomProviderDefinition) {
     if (applyCustomProviderDeletion(draft, provider.id, { dismissPresetProvider, commit: commitSettings })) return
-    showToast('服务商已删除', 'success')
+    showToast('تم حذف مزود الخدمة', 'success')
   }
 
   const activeProfileId = activeProfile.id
@@ -162,8 +162,8 @@ export default function ApiSettingsTab({
     const { supported, unsupported } = partitionSupportedModels(activeProfile, models, { role, customProvider: activeCustomProvider })
     if (!unsupported.length) return
     setConfirmDialog({
-      title: `${fieldLabel} 包含不支持的模型`,
-      message: '以下模型在当前配置下不受支持，使用这些模型时将无法发起生成请求。',
+      title: `يحتوي ${fieldLabel} على نماذج غير مدعومة`,
+      message: 'النماذج التالية غير مدعومة في التكوين الحالي ولن يتم بدء طلبات البناء عند استخدام هذه النماذج.',
       content: (
         <ul className="space-y-1.5 text-xs text-fg-secondary">
           {unsupported.map((item) => (
@@ -174,8 +174,8 @@ export default function ApiSettingsTab({
           ))}
         </ul>
       ),
-      confirmText: '移除不支持的模型',
-      cancelText: '保留',
+      confirmText: 'إزالة النماذج غير المدعومة',
+      cancelText: 'احتياطي',
       action: () => onRemove(supported),
     })
   }
@@ -198,23 +198,23 @@ export default function ApiSettingsTab({
         {!presetConfigOnly && !activeProfileLocked && (
           <SettingRow
             className="mt-4 block"
-            label="在输入框模型列表中展示"
+            label="يتم عرضها في قائمة نماذج صندوق الإدخال"
             control={(
               <Switch
                 checked={Boolean(activeProfile.showInModelList)}
                 onChange={(checked) => updateActiveProfile({ showInModelList: checked || undefined }, true)}
-                label="在输入框模型列表中展示"
+                label="يتم عرضها في قائمة نماذج صندوق الإدخال"
               />
             )}
-            description="开启后，此配置及其模型会出现在首页输入框的模型列表中，可直接切换模型和配置。"
+            description="بعد تشغيله، سيظهر هذا التكوين ونموذجه في قائمة النماذج في مربع الإدخال بالصفحة الرئيسية، ويمكنك التبديل مباشرة بين النماذج والتكوينات."
           />
         )}
       </div>
 
       <div className="block">
-        <span className="mb-1.5 block text-sm text-fg-secondary">配置名称</span>
-        <input
-          aria-label="配置名称"
+        <span className="mb-1.5 block text-sm text-fg-secondary">اسم التكوين</span>
+        <input dir="auto"
+          aria-label="اسم التكوين"
           value={activeProfile.name}
           onChange={(e) => updateActiveProfile({ name: e.target.value })}
           onBlur={(e) => updateActiveProfile({ name: e.target.value }, true)}
@@ -225,7 +225,7 @@ export default function ApiSettingsTab({
       </div>
 
       <div className="block">
-        <span className="mb-1.5 block text-sm text-fg-secondary">服务商类型</span>
+        <span className="mb-1.5 block text-sm text-fg-secondary">نوع المزوّد</span>
         <Select
           value={activeProfile.provider}
           onChange={handleProviderTypeChange}
@@ -237,8 +237,8 @@ export default function ApiSettingsTab({
       </div>
 
       <div className="block">
-        <span className="mb-1.5 block text-sm text-fg-secondary">API URL</span>
-        <input
+        <span className="mb-1.5 block text-sm text-fg-secondary">عنوان API</span>
+        <input dir="ltr"
           aria-label="API URL"
           value={activeProfile.baseUrl}
           onChange={(e) => updateActiveProfile({ baseUrl: e.target.value })}
@@ -250,22 +250,22 @@ export default function ApiSettingsTab({
         />
         <div data-selectable-text className="mt-1.5 min-h-[22px] flex items-center text-xs leading-relaxed text-fg-muted">
           {apiProxyEnabled ? (
-            <span className="text-yellow-600 dark:text-yellow-500">已开启代理，实际请求目标由部署端决定，此处设置被忽略。</span>
+            <span className="text-yellow-600 dark:text-yellow-500">تم تمكين الوكيل. يتم تحديد هدف الطلب الفعلي بنهاية النشر، ويتم تجاهل الإعداد هنا.</span>
           ) : activeProfile.provider === 'new-api' ? (
-            <span>填写 New API 站点地址，末尾的 <code className="bg-fill px-1 py-0.5 rounded">/v1</code>、<code className="bg-fill px-1 py-0.5 rounded">/v1beta</code> 等后缀会自动去除。</span>
+            <span>املأ عنوان موقع New API، و <code className="bg-fill px-1 py-0.5 rounded">/v1</code>、<code className="bg-fill px-1 py-0.5 rounded">/v1beta</code> ستتم إزالة اللاحقة تلقائيًا.</span>
           ) : activeProfile.provider === 'fal' ? (
-            <span>默认使用 <code className="bg-fill px-1 py-0.5 rounded">{defaults.baseUrl}</code>；填写自定义地址时将作为 fal.ai 代理 URL。</span>
+            <span>تستخدم بشكل افتراضي <code className="bg-fill px-1 py-0.5 rounded">{defaults.baseUrl}</code>؛ عند ملء العنوان المخصص، سيكون بمثابة وكيل fal.ai URL.</span>
           ) : defaults.apiVersion !== 'v1' ? (
-            <span>末尾带 <code className="bg-fill px-1 py-0.5 rounded">/</code> 时直接使用该地址拼接接口，不补 <code className="bg-fill px-1 py-0.5 rounded">/{defaults.apiVersion}</code> 前缀；可通过配置分享链接导入。</span>
+            <span>تنتهي ب <code className="bg-fill px-1 py-0.5 rounded">/</code> عند ربط الواجهة، استخدم هذا العنوان مباشرة دون إضافة <code className="bg-fill px-1 py-0.5 rounded">/{defaults.apiVersion}</code> بادئة؛ يمكن استيرادها عن طريق تكوين رابط المشاركة.</span>
           ) : (
-            <span>末尾带 <code className="bg-fill px-1 py-0.5 rounded">/</code> 时直接使用该地址拼接接口，不补 <code className="bg-fill px-1 py-0.5 rounded">/v1</code> 前缀；支持通过链接参数导入：<code className="bg-fill px-1 py-0.5 rounded">?apiUrl=</code>。</span>
+            <span>تنتهي ب <code className="bg-fill px-1 py-0.5 rounded">/</code> عند ربط الواجهة، استخدم هذا العنوان مباشرة دون إضافة <code className="bg-fill px-1 py-0.5 rounded">/v1</code> بادئة؛ يدعم الاستيراد عبر معلمات الارتباط:<code className="bg-fill px-1 py-0.5 rounded">?apiUrl=</code>。</span>
           )}
         </div>
       </div>
 
       {proxy.available && (
         <SettingRow
-          label="API 代理"
+          label="وكيل API"
           control={(
             <Switch
               checked={proxy.checked}
@@ -273,34 +273,34 @@ export default function ApiSettingsTab({
                 if (!proxy.locked && !activeProfileLocked) updateActiveProfile({ apiProxy: checked }, true)
               }}
               disabled={proxy.locked || activeProfileLocked}
-              label="API 代理"
+              label="وكيل API"
             />
           )}
           description={proxy.locked
-            ? '部署端已锁定代理开启，请求经服务器转发到上游 API，上方 URL 设置将失效。'
-            : '开启后请求经服务器转发到上游 API，可绕过浏览器跨域限制，上方 URL 设置将失效。'}
+            ? 'قامت نهاية النشر بتأمين الوكيل وتم إعادة توجيه الطلب إلى API الأولي عبر الخادم. إعدادات URL المذكورة أعلاه ستكون غير صالحة.'
+            : 'بعد تمكينه، تتم إعادة توجيه الطلب إلى API الرئيسي من خلال الخادم، والذي يمكنه تجاوز قيود المتصفح عبر المجال. سيكون إعداد URL أعلاه غير صالح.'}
         />
       )}
 
       <div className="block">
-        <span className="mb-1.5 block text-sm text-fg-secondary">API Key</span>
+        <span className="mb-1.5 block text-sm text-fg-secondary">مفتاح API</span>
         <PasswordInput
           value={activeProfile.apiKey}
           onChange={(e) => updateActiveProfile({ apiKey: e.target.value })}
           onBlur={(e) => updateActiveProfile({ apiKey: e.target.value }, true)}
           placeholder={defaults.apiKeyPlaceholder ?? 'sk-...'}
-          showLabel="显示 API Key"
-          hideLabel="隐藏 API Key"
+          showLabel="عرض API Key"
+          hideLabel="إخفاء API Key"
           className={SETTING_INPUT_CLASS}
         />
         <div data-selectable-text className="mt-1.5 text-xs leading-relaxed text-fg-muted">
-          支持通过链接参数导入：<code className="bg-fill px-1 py-0.5 rounded">?apiKey=</code>
+          يدعم الاستيراد عبر معلمات الارتباط:<code className="bg-fill px-1 py-0.5 rounded">?apiKey=</code>
         </div>
       </div>
 
       {features.apiModes.includes('responses') && (
         <div className="block">
-          <span className="mb-1.5 block text-sm text-fg-secondary">API 接口</span>
+          <span className="mb-1.5 block text-sm text-fg-secondary">واجهة API</span>
           <Select
             value={activeProfile.apiMode ?? DEFAULT_SETTINGS.apiMode}
             onChange={(value) => {
@@ -315,7 +315,7 @@ export default function ApiSettingsTab({
             className={SETTING_SELECT_MD_CLASS}
           />
           <div data-selectable-text className="mt-1.5 text-xs leading-relaxed text-fg-muted">
-            Images API 直接请求图像模型；Responses API 由文本模型调用图像生成工具。{activeProfile.provider === 'new-api' ? '此选项用于 GPT Image，Gemini、Grok 和 Seedream 直接调用各自的原生图像接口。' : ''}支持通过链接参数导入：<code className="rounded bg-fill px-1 py-0.5">?apiMode=images</code> 或 <code className="rounded bg-fill px-1 py-0.5">?apiMode=responses</code>。
+            Images API يطلب نموذج الصورة مباشرة؛ يستدعي Responses API أداة إنشاء الصور من نموذج النص.{activeProfile.provider === 'new-api' ? 'يتم استخدام هذا الخيار لـ GPT وImage وGemini وGrok وSeedream للاتصال مباشرة بواجهات الصور الأصلية الخاصة بها.' : ''}يدعم الاستيراد عبر معلمات الارتباط:<code className="rounded bg-fill px-1 py-0.5">?apiMode=images</code> أو <code className="rounded bg-fill px-1 py-0.5">?apiMode=responses</code>。
           </div>
         </div>
       )}
@@ -328,7 +328,7 @@ export default function ApiSettingsTab({
               event.currentTarget.focus()
               onOpenModelList()
             }}
-              className="text-xs text-blue-500 hover:text-blue-600 disabled:opacity-50">获取模型列表</button>
+              className="text-xs text-blue-500 hover:text-blue-600 disabled:opacity-50">الحصول على قائمة النماذج</button>
           )}
         </div>
         <ModelIdInput
@@ -348,40 +348,40 @@ export default function ApiSettingsTab({
         <div data-selectable-text className="mt-1.5 text-xs leading-relaxed text-fg-muted">
           {activeProfile.provider === 'fal' ? (
             <MarkdownRenderer
-              content="支持 [GPT Image](https://fal.ai/explore/search?q=gpt-image)、[Gemini（Nano Banana）](https://fal.ai/explore/search?q=nano-banana)、[Grok](https://fal.ai/explore/search?q=grok-imagine-image) 和 [Seedream 5.5](https://fal.ai/explore/search?q=seedream)，点击模型名称查看相关模型 ID，添加参考图后自动使用编辑接口。"
+              content="الدعم [GPT Image](https://fal.ai/explore/search?q=gpt-image)、[Gemini（Nano Banana）](https://fal.ai/explore/search?q=nano-banana)、[Grok](https://fal.ai/explore/search?q=grok-imagine-image) و [Seedream 5.5](https://fal.ai/explore/search?q=seedream)، انقر فوق اسم النموذج لعرض النموذج ذي الصلة ID، واستخدم واجهة التحرير تلقائيًا بعد إضافة الصورة المرجعية."
             />
           ) : activeProfile.provider === 'google' ? (
-            <>支持 Gemini 图像模型（如 <code className="rounded bg-fill px-1 py-0.5">{defaultModel}</code>）和文本模型（可用于混合 Agent）。</>
+            <>دعم نموذج الصورة Gemini (مثل <code className="rounded bg-fill px-1 py-0.5">{defaultModel}</code>) ونموذج النص (متوفر لـ Agent الهجين).</>
           ) : activeProfile.provider === 'new-api' && isResponsesProfile ? (
-            <>填写文本模型（如 <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>），也可同时填入 GPT Image、Gemini、Grok 和 Seedream 5.5 图像模型。</>
+            <>املأ نموذج النص (على سبيل المثال. <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>)، يمكنك أيضًا ملء نماذج الصور GPT Image وGemini وGrok وSeedream 5.5 في نفس الوقت.</>
           ) : activeProfile.provider === 'new-api' ? (
-            <>支持 GPT Image、Gemini、Grok 和 Seedream 5.5 图像模型，也可填入 Gemini 文本模型用于混合 Agent。</>
+            <>يدعم نماذج الصور GPT، وImage، وGemini، وGrok، وSeedream 5.5، ويمكنه أيضًا ملء نموذج النص Gemini لخلط Agent.</>
           ) : !features.openAICompatible ? (
-            <>图像模型，例如 <code className="rounded bg-fill px-1 py-0.5">{defaultModel}</code>。</>
+            <>نموذج الصورة، على سبيل المثال. <code className="rounded bg-fill px-1 py-0.5">{defaultModel}</code>。</>
           ) : activeCustomProvider ? (
-            <>当前使用 <code className="rounded bg-fill px-1 py-0.5">{activeCustomProvider.name}</code>。</>
+            <>قيد الاستخدام حاليا <code className="rounded bg-fill px-1 py-0.5">{activeCustomProvider.name}</code>。</>
           ) : isResponsesProfile ? (
-            <>填写用于调用图像工具的文本模型，例如 <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>。</>
+            <>املأ نموذج النص المستخدم لاستدعاء أداة الصورة، على سبيل المثال. <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>。</>
           ) : (
-            <>支持 GPT Image、Gemini、Grok 和 Seedream 5.5 图像模型。</>
+            <>يدعم نماذج الصور GPT، وImage، وGemini، وGrok، وSeedream 5.5.</>
           )}
-          多个模型以逗号分隔，可在首页的模型参数中切换。
+          يتم فصل النماذج المتعددة بفواصل ويمكن تبديلها في معلمات النموذج على الصفحة الرئيسية.
           {features.apiModes.includes('responses') && (
-            <>支持通过链接参数导入：<code className="rounded bg-fill px-1 py-0.5">?model=</code>。</>
+            <>يدعم الاستيراد عبر معلمات الارتباط:<code className="rounded bg-fill px-1 py-0.5">?model=</code>。</>
           )}
         </div>
       </div>
 
       {showReasoningEffort && (
         <SettingRow
-          label="推理强度"
+          label="قوة المنطق"
           control={(
             <div className="w-28 shrink-0">
               <Select
                 value={activeProfile.reasoningEffort ?? ''}
                 onChange={(value) => updateActiveProfile({ reasoningEffort: value ? value as ReasoningEffort : undefined }, true)}
                 options={[
-                  { label: '默认', value: '' },
+                  { label: 'افتراضي', value: '' },
                   ...REASONING_EFFORT_VALUES.map((value) => ({ label: value, value })),
                 ]}
                 disabled={activeProfileLocked}
@@ -391,7 +391,7 @@ export default function ApiSettingsTab({
           )}
           description={(
             <>
-              文本模型的思考深度，档位越高耗时越长，有助于 Agent 模式完成复杂任务。并非所有模型都支持全部档位，Responses API 调用图像生成工具时不支持 <code className="rounded bg-fill px-1 py-0.5">minimal</code>。支持通过链接参数导入：<code className="rounded bg-fill px-1 py-0.5">?reasoningEffort=</code>。
+              عمق التفكير في النموذج النصي، كلما زاد الترس، كلما استغرق وقتًا أطول، مما يساعد وضع المساعد على إكمال المهام المعقدة. لا تدعم جميع الموديلات جميع التروس، ولا يدعم Responses API عند استدعاء أداة إنشاء الصور <code className="rounded bg-fill px-1 py-0.5">minimal</code>. يدعم الاستيراد عبر معلمات الارتباط:<code className="rounded bg-fill px-1 py-0.5">?reasoningEffort=</code>。
             </>
           )}
         />
@@ -399,9 +399,9 @@ export default function ApiSettingsTab({
 
       {isResponsesProfile && (
         <div className="block">
-          <span className="mb-1.5 block text-sm text-fg-secondary">图像模型 ID</span>
-          <input
-            aria-label="图像模型 ID"
+          <span className="mb-1.5 block text-sm text-fg-secondary">معرّف نموذج الصور</span>
+          <input dir="ltr"
+            aria-label="معرّف نموذج الصور"
             value={activeProfile.imageGenerationModel ?? ''}
             onChange={(e) => updateActiveProfile({ imageGenerationModel: e.target.value })}
             onBlur={(e) => {
@@ -409,18 +409,18 @@ export default function ApiSettingsTab({
               updateActiveProfile({ imageGenerationModel: value }, true)
               const trimmed = value.trim()
               if (trimmed) {
-                confirmUnsupportedModels('图像模型 ID', [trimmed], 'image', (supported) => {
+                confirmUnsupportedModels('معرّف نموذج الصور', [trimmed], 'image', (supported) => {
                   updateActiveProfile({ imageGenerationModel: supported[0] ?? '' }, true, activeProfileId)
                 })
               }
             }}
             type="text"
             disabled={activeProfileLocked}
-            placeholder="留空使用接口默认值"
+            placeholder="اتركه فارغًا لاستخدام الإعدادات الافتراضية للواجهة"
             className={SETTING_INPUT_CLASS}
           />
           <div data-selectable-text className="mt-1.5 text-xs leading-relaxed text-fg-muted">
-            <code className="rounded bg-fill px-1 py-0.5">image_generation</code> 工具实际出图的 GPT Image 模型，复杂度和输出格式由此模型决定。留空使用接口默认模型，例如 <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_IMAGES_MODEL}</code>。支持通过链接参数导入：<code className="rounded bg-fill px-1 py-0.5">?imageGenerationModel=</code>。
+            <code className="rounded bg-fill px-1 py-0.5">image_generation</code> نموذج GPT Image الذي تم إنتاجه بالفعل بواسطة الأداة، يتم تحديد التعقيد وتنسيق الإخراج بواسطة هذا النموذج. اتركه فارغًا لاستخدام النموذج الافتراضي للواجهة، على سبيل المثال. <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_IMAGES_MODEL}</code>. يدعم الاستيراد عبر معلمات الارتباط:<code className="rounded bg-fill px-1 py-0.5">?imageGenerationModel=</code>。
           </div>
         </div>
       )}
@@ -428,43 +428,43 @@ export default function ApiSettingsTab({
       {showSvgModel && (
         <div className="space-y-3">
           <div className="block">
-            <span className="mb-1.5 block text-sm text-fg-secondary">SVG 编写模型 ID</span>
-            <input
-              aria-label="SVG 编写模型 ID"
+            <span className="mb-1.5 block text-sm text-fg-secondary">نموذج الكتابة SVG ID</span>
+            <input dir="ltr"
+              aria-label="نموذج الكتابة SVG ID"
               value={activeProfile.svgModel ?? ''}
               onChange={(e) => updateActiveProfile({ svgModel: e.target.value })}
               onBlur={(e) => {
                 const trimmed = e.target.value.trim()
                 updateActiveProfile({ svgModel: trimmed || undefined }, true)
                 if (trimmed) {
-                  confirmUnsupportedModels('SVG 编写模型 ID', [trimmed], 'text', (supported) => {
+                  confirmUnsupportedModels('نموذج الكتابة SVG ID', [trimmed], 'text', (supported) => {
                     updateActiveProfile({ svgModel: supported[0] || undefined }, true, activeProfileId)
                   })
                 }
               }}
               type="text"
               disabled={activeProfileLocked}
-              placeholder={!features.supportsSvgOptions ? '留空使用接口默认模型' : isResponsesProfile ? '留空使用 Responses 模型' : DEFAULT_SVG_MODEL}
+              placeholder={!features.supportsSvgOptions ? 'اتركه فارغًا لاستخدام النموذج الافتراضي للواجهة' : isResponsesProfile ? 'اتركه فارغًا لاستخدام طراز Responses' : DEFAULT_SVG_MODEL}
               className={SETTING_INPUT_CLASS}
             />
             <div data-selectable-text className="mt-1.5 text-xs leading-relaxed text-fg-muted">
               {!features.supportsSvgOptions
-                ? '输出 SVG 时，图像模型先生成位图，再由文本模型转换为矢量图。'
-                : <>输出 SVG 时，图像模型先生成位图，再由该文本模型编写 SVG，其 token 用量另行计费。{isResponsesProfile
-                  ? '留空时不指定 SVG 编写模型，由接口使用 Responses 模型或默认编写模型。'
-                  : <>留空时使用 <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_SVG_MODEL}</code>。</>}</>}
+                ? 'عند إخراج SVG، يقوم نموذج الصورة أولاً بإنشاء صورة نقطية، ثم يقوم بتحويل نموذج النص إلى صورة متجهة.'
+                : <>عند إخراج SVG، يقوم نموذج الصورة أولاً بإنشاء صورة نقطية، ثم يكتب نموذج النص SVG، وتتم فوترة استخدام token بشكل منفصل.{isResponsesProfile
+                  ? 'عند تركه فارغًا، لا يتم تحديد نموذج الكتابة SVG، وتستخدم الواجهة نموذج Responses أو نموذج الكتابة الافتراضي.'
+                  : <>تستخدم عند تركها فارغة <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_SVG_MODEL}</code>。</>}</>}
             </div>
           </div>
           {features.supportsSvgOptions && (
             <SettingRow
-              label="SVG 推理强度"
+              label="قوة المنطق SVG"
               control={(
                 <div className="w-28 shrink-0">
                   <Select
                     value={activeProfile.svgReasoningEffort ?? ''}
                     onChange={(value) => updateActiveProfile({ svgReasoningEffort: value ? value as ReasoningEffort : undefined }, true)}
                     options={[
-                      { label: '默认', value: '' },
+                      { label: 'افتراضي', value: '' },
                       ...REASONING_EFFORT_VALUES.map((value) => ({ label: value, value })),
                     ]}
                     disabled={activeProfileLocked}
@@ -472,7 +472,7 @@ export default function ApiSettingsTab({
                   />
                 </div>
               )}
-              description="SVG 编写模型的思考深度，档位越高耗时越长，有助于完成复杂任务。并非所有模型都支持全部档位，默认使用模型自身设置。"
+              description="لدى SVG تفكير عميق في كتابة النماذج. كلما زاد الترس، كلما استغرق وقتًا أطول، مما يساعد على إكمال المهام المعقدة. لا تدعم جميع الطرز جميع التروس، ويتم استخدام إعدادات النموذج الخاصة بشكل افتراضي."
             />
           )}
         </div>
@@ -481,23 +481,23 @@ export default function ApiSettingsTab({
       {showStreamingSwitch && (
         <div className="block space-y-3">
           <SettingRow
-            label="流式传输"
+            label="البث التدريجي"
             control={(
               <Switch
                 checked={Boolean(activeProfile.streamImages)}
                 onChange={(checked) => updateActiveProfile({ streamImages: checked }, true)}
                 disabled={activeProfileLocked}
-                label="流式传输"
+                label="البث التدريجي"
               />
             )}
             description={showStreamPartialImages
-              ? '开启后请求以流式传输。并非所有服务商和网关都支持此功能。OpenAI Images API 需要配合请求中间步骤图像来维持连接，且数量大于 1 时会将多图生成拆分为并发单图；GIF 仅在 Responses API 下流式返回任务状态和最终结果，不请求中间图；SVG 不启用流式。'
-              : '开启后请求以流式传输。生图时可流式预览中间图像，并非所有网关都支持此功能。'}
+              ? 'عند التمكين، يتم دفق الطلبات. لا يدعم جميع موفري الخدمة والبوابات هذه الميزة. يحتاج OpenAI Images API إلى التعاون مع طلب صور الخطوة المتوسطة للحفاظ على الاتصال، وعندما يكون العدد أكبر من 1، سيتم تقسيم إنشاء الصور المتعددة إلى صور مفردة متزامنة؛ يقوم GIF ببث حالة المهمة والنتائج النهائية فقط ضمن Responses API، ولا يطلب صورًا وسيطة؛ SVG لا يتيح البث.'
+              : 'عند التمكين، يتم دفق الطلبات. يمكن معاينة الصور المتوسطة أثناء البث، ولكن لا تدعم كافة البوابات هذه الميزة.'}
           />
           {showStreamPartialImages && (
             <SettingRow
               className={activeProfile.streamImages ? 'block' : 'block opacity-60'}
-              label="请求中间步骤图像数"
+              label="اطلب عدد صور الخطوة المتوسطة"
               control={(
                 <div className="w-28 shrink-0">
                   <Select
@@ -505,10 +505,10 @@ export default function ApiSettingsTab({
                     onChange={(value) => updateActiveProfile({ streamPartialImages: normalizeStreamPartialImages(value) }, true)}
                     disabled={!activeProfile.streamImages || activeProfileLocked}
                     options={[
-                      { label: '0，不请求', value: 0 },
-                      { label: '1 张', value: 1 },
-                      { label: '2 张', value: 2 },
-                      { label: '3 张', value: 3 },
+                      { label: '0، لا يوجد طلب', value: 0 },
+                      { label: 'صورة واحدة', value: 1 },
+                      { label: 'صورتان', value: 2 },
+                      { label: 'ثلاث صور', value: 3 },
                     ]}
                     className={SETTING_SELECT_SM_CLASS}
                   />
@@ -516,7 +516,7 @@ export default function ApiSettingsTab({
               )}
               description={(
                 <>
-                  对应 <code className="rounded bg-fill px-1 py-0.5">partial_images</code> 参数（0-3）。建议设为 2 或 3 以避免长时间生成时连接超时断开。实际返回的每张中间图像会产生少量额外计费。设为 0 时不请求中间步骤图像，连接可能因无数据传输而被断开。
+                  تتوافق <code className="rounded bg-fill px-1 py-0.5">partial_images</code> المعلمات (0-3). يوصى بضبطه على 2 أو 3 لتجنب انتهاء مهلة الاتصال وانقطاعه عند الإنشاء لفترة طويلة. هناك رسوم إضافية صغيرة مقابل كل صورة وسيطة يتم إرجاعها فعليًا. عند الضبط على 0، لا يتم طلب صور الخطوة المتوسطة وقد يتم قطع الاتصال بسبب عدم نقل البيانات.
                 </>
               )}
             />
@@ -525,15 +525,15 @@ export default function ApiSettingsTab({
       )}
 
       <SettingRow
-        label="透明背景实现方式"
+        label="تنفيذ خلفية شفافة"
         control={(
           <div className="w-28 shrink-0">
             <Select
               value={resolvedActiveProfile.transparentBackgroundMethod}
               onChange={(value) => updateActiveProfile({ transparentBackgroundMethod: value as ApiProfile['transparentBackgroundMethod'] }, true)}
               options={[
-                { label: 'API 原生', value: 'api' },
-                { label: '本地后处理', value: 'local' },
+                { label: 'API أصلي', value: 'api' },
+                { label: 'مرحلة ما بعد المعالجة المحلية', value: 'local' },
               ]}
               disabled={activeProfileLocked || !supportsNativeTransparent}
               className={SETTING_SELECT_SM_CLASS}
@@ -543,26 +543,26 @@ export default function ApiSettingsTab({
         description={(
           <>
             {supportsNativeTransparent
-              ? `API 原生会请求接口直接生成透明背景，需当前接口支持；本地后处理会生成纯色背景并在${isTauri ? '本地' : '浏览器中'}去除。`
-              : activeImageFamily ? '当前图像模型使用本地后处理生成透明背景。' : <>当前自定义服务商 Manifest 未映射 <code className="rounded bg-fill px-1 py-0.5">$params.background</code>，无法使用 API 原生透明背景。</>}
+              ? `سيطلب API من الواجهة أصلاً إنشاء خلفية شفافة مباشرة، والتي تحتاج إلى دعم من الواجهة الحالية؛ ستقوم المعالجة اللاحقة المحلية بإنشاء خلفية ملونة صلبة وإزالتها في ${isTauri ? 'محلي' : 'في المتصفح'}.`
+              : activeImageFamily ? 'يستخدم نموذج الصورة الحالي المعالجة اللاحقة المحلية لإنشاء خلفيات شفافة.' : <>لم يتم تعيين موفر الخدمة المخصصة الحالي Manifest <code className="rounded bg-fill px-1 py-0.5">$params.background</code>، لا يمكن استخدام الخلفية الشفافة الأصلية لـ API.</>}
           </>
         )}
       />
 
       {features.responseFormatB64Json && !(activeProfile.provider === 'new-api' && (activeImageFamily === 'gemini' || resolvedActiveProfile.apiMode === 'responses' || usesNativeGeminiTextApi(resolvedActiveProfile))) && (
         <SettingRow
-          label="返回 Base64 图片数据"
+          label="إرجاع بيانات الصورة Base64"
           control={(
             <Switch
               checked={shouldReturnBase64(activeProfile)}
               onChange={(checked) => updateActiveProfile({ responseFormatB64Json: checked }, true)}
               disabled={activeProfileLocked}
-              label="返回 Base64 图片数据"
+              label="إرجاع بيانات الصورة Base64"
             />
           )}
           description={(
             <>
-              开启后在请求体中追加 <code className="bg-fill px-1 py-0.5 rounded">response_format: b64_json</code>，使接口直接返回 Base64 编码的图片数据而非 URL。{!isTauri && '由于跨域限制，网页版使用 xAI、字节跳动官方 API URL 时默认开启，手动设置后不随地址变化。'}并非所有服务商和网关都支持此功能。
+              بعد الفتح، قم بإلحاقه بنص الطلب. <code className="bg-fill px-1 py-0.5 rounded">response_format: b64_json</code>، مما يتسبب في قيام الواجهة بإرجاع بيانات الصورة المشفرة Base64 مباشرةً بدلاً من URL.{!isTauri && 'نظرًا للقيود عبر النطاقات، يتم تمكين إصدار الويب افتراضيًا عند استخدام xAI وByteDance Official API URL. لن يتغير مع العنوان بعد الإعداد اليدوي.'}لا يدعم جميع موفري الخدمة والبوابات هذه الميزة.
             </>
           )}
         />
@@ -570,18 +570,18 @@ export default function ApiSettingsTab({
 
       {features.codexCli && !activeImageFamily && !usesNativeGeminiTextApi(resolvedActiveProfile) && (
         <SettingRow
-          label="Codex CLI 兼容模式"
+          label="وضع التوافق Codex CLI"
           control={(
             <Switch
               checked={activeProfile.codexCli}
               onChange={(checked) => updateActiveProfile({ codexCli: checked }, true)}
               disabled={activeProfileLocked}
-              label="Codex CLI 兼容模式"
+              label="وضع التوافق Codex CLI"
             />
           )}
           description={(
             <>
-              开启后应用 Codex CLI 实际支持的参数。支持通过链接参数导入：<code className="bg-fill px-1 py-0.5 rounded">codexCli=true</code>。
+              بعد الفتح، سيتم تطبيق المعلمات المدعومة فعليًا بواسطة Codex وCLI. يدعم الاستيراد عبر معلمات الارتباط:<code className="bg-fill px-1 py-0.5 rounded">codexCli=true</code>。
             </>
           )}
         />
@@ -589,12 +589,12 @@ export default function ApiSettingsTab({
 
       {!features.optionalBaseUrl && (
         <SettingRow
-          label="请求超时 (秒)"
+          label="مهلة الطلب (بالثواني)"
           control={(
             <div className="w-20 shrink-0">
               <BoundedNumberInput
                 key={`${activeProfileId}-timeout`}
-                label="请求超时 (秒)"
+                label="مهلة الطلب (بالثواني)"
                 value={activeProfile.timeout}
                 min={10}
                 max={600}
@@ -605,7 +605,7 @@ export default function ApiSettingsTab({
               />
             </div>
           )}
-          description={`单次请求等待上限（10–600 秒，默认 ${DEFAULT_SETTINGS.timeout} 秒）。`}
+          description={`الحد الأعلى لانتظار طلب واحد (10 – 600 ثانية، افتراضي ${DEFAULT_SETTINGS.timeout} ثانية).`}
         />
       )}
     </div>

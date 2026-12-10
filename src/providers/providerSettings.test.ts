@@ -34,7 +34,7 @@ afterEach(() => {
 })
 
 describe('isPristineNewOpenAIProfile', () => {
-  const profile = normalizeApiProfile(createDefaultOpenAIProfile({ id: 'new-profile', name: '新配置' }))
+  const profile = normalizeApiProfile(createDefaultOpenAIProfile({ id: 'new-profile', name: 'التكوين الجديد' }))
 
   it('allows replacing an untouched new profile during clipboard import', () => {
     expect(isPristineNewOpenAIProfile(profile)).toBe(true)
@@ -45,7 +45,7 @@ describe('isPristineNewOpenAIProfile', () => {
     { responseFormatB64Json: true },
     { responseFormatB64Json: false },
     { selectedModel: profile.model },
-    { description: '配置说明' },
+    { description: 'تعليمات التكوين' },
     { providerDrafts: { google: { model: 'example-model' } } },
     { apiKey: 'example-key' },
     { timeout: 120 },
@@ -71,31 +71,31 @@ describe('validateApiProfile', () => {
       baseUrl: '',
       apiKey: 'test-key',
       apiProxy: true,
-    }))).toBe('缺少 API URL')
+    }))).toBe('مفقود API URL')
   })
 
   it('returns an unsupported model error for deprecated or mismatched models', () => {
     expect(validateApiProfile(createDefaultOpenAIProfile({
       apiKey: 'test-key',
       model: 'gpt-image-1',
-    }))).toBe('仅支持 GPT Image 2 及以上图像模型')
+    }))).toBe('يدعم فقط GPT Image 2 ونماذج الصور أعلاه')
     expect(validateApiProfile(createDefaultOpenAIProfile({
       provider: 'google',
       apiKey: 'test-key',
       model: 'imagen-3.0-generate-002',
-    }))).toBe('Google 已下线 Imagen 系列，请改用 Nano Banana')
+    }))).toBe('تم إيقاف إنتاج Google. سلسلة Imagen، يرجى استخدام Nano Banana بدلاً من ذلك.')
     expect(validateApiProfile(createDefaultOpenAIProfile({
       apiKey: 'test-key',
       apiMode: 'responses',
       model: 'gpt-6.2-sol',
       imageGenerationModel: 'gpt-image-1.5',
-    }))).toBe('仅支持 GPT Image 2 及以上图像模型')
+    }))).toBe('يدعم فقط GPT Image 2 ونماذج الصور أعلاه')
     expect(validateApiProfile(createDefaultOpenAIProfile({
       apiKey: 'test-key',
       apiMode: 'responses',
       model: 'gpt-6.2-sol',
       imageGenerationModel: 'gemini-4-hydrogen',
-    }))).toBe('此模型为文本模型，不支持直接生成图像')
+    }))).toBe('هذا النموذج عبارة عن نموذج نصي ولا يدعم إنشاء الصور بشكل مباشر.')
   })
 })
 

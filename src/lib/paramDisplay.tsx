@@ -19,7 +19,7 @@ interface ActualValueBadgeProps {
   tooltip?: string
 }
 
-export function ActualValueBadge({ value, className = '', variant = 'highlight', tooltip = 'API 实际响应值' }: ActualValueBadgeProps) {
+export function ActualValueBadge({ value, className = '', variant = 'highlight', tooltip = 'API قيمة الاستجابة الفعلية' }: ActualValueBadgeProps) {
   const [tooltipVisible, setTooltipVisible] = useState(false)
   const touchTimerRef = useRef<number | null>(null)
   const colorClass = variant === 'normal'
@@ -65,6 +65,16 @@ export function ActualValueBadge({ value, className = '', variant = 'highlight',
   )
 }
 
+const parameterLabels = new Map([
+  ['auto', 'تلقائي'], ['minimal', 'أدنى'], ['low', 'منخفض'], ['medium', 'متوسط'],
+  ['high', 'مرتفع'], ['xhigh', 'مرتفع جدًا'], ['max', 'أقصى'],
+  ['opaque', 'معتم'], ['transparent', 'شفاف'],
+])
+
+export function displayParameterValue(value: string) {
+  return parameterLabels.get(value) ?? value
+}
+
 export function getParamDisplay(task: TaskRecord, paramKey: ParamKey, actualParams = task.actualParams) {
   const requestedValue = task.sourceMode === 'agent' && paramKey === 'n'
     ? 'auto'
@@ -72,7 +82,7 @@ export function getParamDisplay(task: TaskRecord, paramKey: ParamKey, actualPara
   const actualValue = actualParams?.[paramKey]
   const hasActualValue = actualValue !== undefined && actualValue !== null
   const actualOnly = hasActualValue && (requestedValue == null || !supportsTaskParam(task, paramKey))
-  const displayValue = actualValue ?? requestedValue ?? '未设置'
+  const displayValue = actualValue ?? requestedValue ?? 'لم يتم ضبطه'
   const isMismatch =
     hasActualValue && !actualOnly &&
     requestedValue !== 'auto' &&

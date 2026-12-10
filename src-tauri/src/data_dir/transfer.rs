@@ -13,7 +13,7 @@ use crate::migrate;
 use super::dialog;
 use super::validate::{check_target, write_pointer};
 
-const CANCELLED: &str = "已取消";
+const CANCELLED: &str = "تم الإلغاء";
 
 /// Progress::cancel 的取值：0 进行中，1 已取消，2 已开始切换、不能再取消
 pub(super) const COMMITTED: i32 = 2;
@@ -133,7 +133,7 @@ fn copy_tree(from: &Path, to: &Path, progress: &Progress) -> io::Result<()> {
         let meta = fs::symlink_metadata(&src)?;
         if meta.file_type().is_symlink() {
             return Err(io::Error::other(format!(
-                "数据目录中有符号链接，无法复制：{}",
+                "يوجد رابط رمزي في دليل البيانات ولا يمكن نسخه: {}",
                 fs_util::shown(&src)
             )));
         }
@@ -145,18 +145,18 @@ fn copy_tree(from: &Path, to: &Path, progress: &Progress) -> io::Result<()> {
         let start = progress.done.load(Ordering::Relaxed);
         copy_file(&src, &dst, progress).map_err(|err| match err.kind() {
             ErrorKind::Interrupted => err,
-            kind => io::Error::new(kind, format!("复制 {} 失败：{err}", fs_util::shown(&src))),
+            kind => io::Error::new(kind, format!("فشل نسخ {}: {err}", fs_util::shown(&src))),
         })?;
         if fs::metadata(&dst)?.len() != meta.len() {
             return Err(io::Error::other(format!(
-                "{} 复制后大小不一致",
+                "حجم {} غير متناسق بعد النسخ",
                 fs_util::shown(&src)
             )));
         }
         sync_file(&dst).map_err(|err| {
             io::Error::new(
                 err.kind(),
-                format!("{} 写入磁盘失败：{err}", fs_util::shown(&dst)),
+                format!("فشل {} في الكتابة إلى القرص: {err}", fs_util::shown(&dst)),
             )
         })?;
         progress.done.store(start + meta.len(), Ordering::Relaxed);
@@ -180,8 +180,8 @@ fn discard(to: &Path, created: &[PathBuf]) -> Option<String> {
         let _ = fs::remove_dir(dir);
     }
     result.err().map(|err| {
-        log::warn!("新目录中未复制完的文件未能删除：{err}");
-        "新目录中有未复制完的文件，可以删除。".to_string()
+        log::warn!("لا يمكن حذف الملفات غير المنسوخة في الدليل الجديد: {err}");
+        "توجد ملفات لم يكتمل نسخها في المجلد الجديد. يمكنك حذفها.".to_string()
     })
 }
 
@@ -229,13 +229,13 @@ fn copy_verified(
         .map(Path::to_path_buf)
         .collect();
     if let Err(err) = fs::create_dir_all(to) {
-        return Err(Failure::new(format!("无法创建新目录：{err}")).discarding(to, &created));
+        return Err(Failure::new(format!("غير قادر على إنشاء دليل جديد: {err}")).discarding(to, &created));
     }
     // 规范化为带 \\?\ 前缀的绝对路径，支持超过 260 个字符的长路径
     let result = from.canonicalize().and_then(|src| {
         copy_tree(&src, &to.canonicalize()?, progress)?;
         if migrate::dir_stats(to, false) != stats {
-            return Err(io::Error::other("复制结果与原目录不一致"));
+            return Err(io::Error::other("نتيجة النسخ غير متوافقة مع الدليل الأصلي"));
         }
         Ok(())
     });
@@ -267,7 +267,7 @@ pub(super) fn change(
         return Err(Failure::cancelled().discarding(to, &created));
     }
     if let Err(err) = write_pointer(base, pointer) {
-        let failure = Failure::new(format!("无法写入数据目录设置：{err}"));
+        let failure = Failure::new(format!("غير قادر على كتابة إعدادات دليل البيانات: {err}"));
         return Err(failure.discarding(to, &created));
     }
     Ok(fs::remove_dir_all(from).err().map(|err| err.to_string()))
@@ -306,8 +306,8 @@ pub(super) fn wait_previous(
             return Err(Failure::cancelled());
         }
         if !exited {
-            log::warn!("原来的客户端进程 30 秒内没有退出");
-            return Err(Failure::new("客户端未能及时退出"));
+            log::warn!("لم يتم إنهاء عملية العميل الأصلية خلال ثواني 30.");
+            return Err(Failure::new("فشل العميل في الخروج في الوقت المناسب"));
         }
     }
     let lockfile = from.join("webview").join("EBWebView").join("lockfile");
@@ -327,8 +327,8 @@ pub(super) fn wait_previous(
             _ => return Ok(()),
         }
     }
-    log::warn!("WebView2 15 秒内没有释放原数据目录");
-    Err(Failure::new("原数据目录仍被占用"))
+    log::warn!("WebView2 15 لا يتم تحرير دليل البيانات الأصلي في غضون ثوان");
+    Err(Failure::new("لا يزال دليل البيانات الأصلي مشغولاً"))
 }
 
 #[cfg(not(windows))]
@@ -363,6 +363,6 @@ pub(super) fn with_progress(
         }
         worker
             .join()
-            .unwrap_or_else(|_| Err(Failure::new("迁移线程异常结束")))
+            .unwrap_or_else(|_| Err(Failure::new("انتهى مؤشر ترابط الترحيل بشكل غير طبيعي")))
     })
 }

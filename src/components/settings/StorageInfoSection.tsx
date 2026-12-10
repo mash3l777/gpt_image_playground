@@ -19,7 +19,7 @@ export default function StorageInfoSection() {
     getStorageInfo()
       .then(setInfo)
       .catch((err) => {
-        console.error('读取存储信息失败：', err)
+        console.error('فشل في قراءة معلومات التخزين:', err)
         setError(err instanceof Error ? err.message : String(err))
       })
   }, [])
@@ -28,18 +28,18 @@ export default function StorageInfoSection() {
     try {
       await openStorageDir()
     } catch (err) {
-      console.error('打开数据目录失败：', err)
-      showToast(err instanceof Error ? err.message : '打开数据目录失败', 'error')
+      console.error('فشل في فتح دليل البيانات:', err)
+      showToast(err instanceof Error ? err.message : 'فشل في فتح دليل البيانات', 'error')
     }
   }
 
   const handleChange = async () => {
     const change = await pickDataDir().catch((err) => {
-      console.error('选择数据目录失败：', err)
+      console.error('فشل في تحديد دليل البيانات:', err)
       setConfirmDialog({
-        title: '无法使用该目录',
+        title: 'لا يمكن استخدام الدليل',
         message: err instanceof Error ? err.message : String(err),
-        confirmText: '我知道了',
+        confirmText: 'حسنًا',
         showCancel: false,
       })
       return null
@@ -47,27 +47,27 @@ export default function StorageInfoSection() {
     if (!change) return
     if (change.blocked) {
       setConfirmDialog({
-        title: '无法使用该目录',
+        title: 'لا يمكن استخدام الدليل',
         message: change.blocked,
-        content: <PathBox rows={[['当前目录', change.from], ['所选目录', change.to]]} />,
-        confirmText: '我知道了',
+        content: <PathBox rows={[['الدليل الحالي', change.from], ['الدليل المحدد', change.to]]} />,
+        confirmText: 'حسنًا',
         showCancel: false,
       })
       return
     }
     setConfirmDialog({
-      title: '更改数据目录',
-      message: `将 **${change.files}** 个文件（${formatBytes(change.bytes)}）复制到新目录，然后重启客户端。`,
+      title: 'تغيير دليل البيانات',
+      message: `سوف **${change.files}** انسخ الملف (${formatBytes(change.bytes)}) إلى الدليل الجديد، ثم قم بإعادة تشغيل العميل.`,
       content: (
         <div className="space-y-3">
-          <PathBox rows={[['原目录', change.from], ['新目录', change.to]]} />
+          <PathBox rows={[['الكتالوج الأصلي', change.from], ['دليل جديد', change.to]]} />
           <p className="text-xs leading-relaxed text-fg-muted">
-            完成后会删除原目录。正在生成的任务会中断。
+            سيتم حذف الدليل الأصلي عند اكتماله. سيتم مقاطعة المهمة التي يتم إنشاؤها.
           </p>
         </div>
       ),
-      confirmText: '重启并更改',
-      busyText: '正在重启…',
+      confirmText: 'إعادة التشغيل والتغيير',
+      busyText: 'جارٍ إعادة التشغيل...',
       awaitAction: true,
       action: async () => {
         try {
@@ -76,8 +76,8 @@ export default function StorageInfoSection() {
           await changeDataDir()
           return false
         } catch (err) {
-          console.error('更改数据目录失败：', err)
-          showToast(err instanceof Error ? err.message : '更改数据目录失败', 'error')
+          console.error('فشل في تغيير دليل البيانات:', err)
+          showToast(err instanceof Error ? err.message : 'فشل في تغيير دليل البيانات', 'error')
           return true
         }
       },
@@ -86,9 +86,9 @@ export default function StorageInfoSection() {
 
   const rows = info
     ? [
-        ['数据库', formatBytes(info.dbBytes)],
-        ['原图', `${formatBytes(info.imageBytes)}（${info.imageCount} 张）`],
-        ['缩略图', formatBytes(info.thumbnailBytes)],
+        ['قاعدة البيانات', formatBytes(info.dbBytes)],
+        ['الصورة الأصلية', `${formatBytes(info.imageBytes)} (${info.imageCount} تشانغ)`],
+        ['صورة مصغرة', formatBytes(info.thumbnailBytes)],
       ]
     : []
 
@@ -96,19 +96,19 @@ export default function StorageInfoSection() {
     <div className={`${SETTING_CARD_CLASS} space-y-4`}>
       <div className="flex items-center gap-2 mb-1">
         <DatabaseIcon className="w-4 h-4 text-fg-body" />
-        <h4 className="text-sm font-bold text-fg">本地存储</h4>
+        <h4 className="text-sm font-bold text-fg">التخزين المحلي</h4>
       </div>
       {error ? (
         <p className="text-xs text-tone-red break-all">{error}</p>
       ) : (
         <div className="space-y-2 text-xs text-fg-muted">
           <div className="break-all">
-            <span className="text-fg-secondary">数据目录：</span>
-            <span className="select-text">{info?.dataDir ?? '读取中…'}</span>
+            <span className="text-fg-secondary">دليل البيانات:</span>
+            <span className="select-text">{info?.dataDir ?? 'القراءة…'}</span>
             {info && (
               // 紧跟在路径末尾，与文字同高同色，悬停时才加深
               <TooltipButton
-                tooltip="打开数据目录"
+                tooltip="فتح دليل البيانات"
                 onClick={handleOpen}
                 wrapperClassName="relative ml-1 inline-flex align-[-2px]"
                 className="inline-flex text-fg-faint transition hover:text-tone-blue"
@@ -128,7 +128,7 @@ export default function StorageInfoSection() {
               ))}
             </div>
           ) : (
-            <div>正在统计占用空间…</div>
+            <div>حساب المساحة المحتلة...</div>
           )}
         </div>
       )}
@@ -136,7 +136,7 @@ export default function StorageInfoSection() {
         onClick={handleChange}
         className={SETTING_BLOCK_BUTTON_CLASS}
       >
-        更改数据目录
+        تغيير دليل البيانات
       </button>
     </div>
   )

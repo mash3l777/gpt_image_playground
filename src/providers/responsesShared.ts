@@ -13,7 +13,7 @@ export function getNumberValue(source: Record<string, unknown>, key: string): nu
   return typeof value === 'number' && Number.isFinite(value) ? value : undefined
 }
 
-export function getStreamEventErrorMessage(event: Record<string, unknown>, fallbackMessage = '流式请求失败'): string | null {
+export function getStreamEventErrorMessage(event: Record<string, unknown>, fallbackMessage = 'فشل طلب البث'): string | null {
   const error = event.error
   if (isRecord(error)) {
     const message = getStringValue(error, 'message')

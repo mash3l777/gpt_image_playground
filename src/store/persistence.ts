@@ -73,7 +73,7 @@ export function bindAgentConversationPersistence() {
       if (byId) for (const id of byId.keys()) pendingAgentConversations.set(id, null)
     }
     if (getAgentConversationPersistenceState().ready && !agentConversationWrite && (replaceAllAgentConversations || pendingAgentConversations.size)) {
-      void flushAgentConversations().catch((err) => console.warn('保存 Agent 会话失败', err))
+      void flushAgentConversations().catch((err) => console.warn('فشل حفظ جلسة Agent', err))
     }
   })
 }

@@ -107,7 +107,7 @@ pub fn data_dir() -> std::io::Result<PathBuf> {
 /// 启动时调用：打开存储并在后台清理孤儿文件；失败只记录日志，由命令把错误交给前端
 pub fn init() -> StorageState {
     let opened = data_dir()
-        .map_err(|err| StorageError::new("unavailable", format!("无法定位数据目录：{err}")))
+        .map_err(|err| StorageError::new("unavailable", format!("غير قادر على تحديد موقع دليل البيانات: {err}")))
         .and_then(|dir| Storage::open(&dir))
         .map(Arc::new);
     match &opened {
@@ -115,11 +115,11 @@ pub fn init() -> StorageState {
             let storage = storage.clone();
             std::thread::spawn(move || match storage.cleanup_orphans() {
                 Ok(0) => {}
-                Ok(n) => log::info!("已清理 {n} 个孤儿文件"),
-                Err(err) => log::warn!("清理孤儿文件失败：{err}"),
+                Ok(n) => log::info!("تنظيف الملفات اليتيمة {n}"),
+                Err(err) => log::warn!("فشل في تنظيف الملفات المعزولة: {err}"),
             });
         }
-        Err(err) => log::error!("存储初始化失败：{err}"),
+        Err(err) => log::error!("فشلت تهيئة التخزين: {err}"),
     }
     StorageState(opened)
 }
@@ -147,7 +147,7 @@ fn migrate(conn: &mut Connection, migrations: &[&str]) -> Result<()> {
         Some(v) => v.parse().map_err(|_| {
             StorageError::new(
                 "unavailable",
-                format!("数据库版本信息已损坏（{v}），无法打开数据库"),
+                format!("معلومات إصدار قاعدة البيانات تالفة ({v}) ولا يمكن فتح قاعدة البيانات"),
             )
         })?,
     };
@@ -155,7 +155,7 @@ fn migrate(conn: &mut Connection, migrations: &[&str]) -> Result<()> {
         return Err(StorageError::new(
             "unavailable",
             format!(
-                "数据库版本（{version}）高于当前客户端支持的版本（{}），请升级客户端",
+                "إصدار قاعدة البيانات ({version}) أحدث من إصدار التطبيق المدعوم ({})، يرجى ترقية العميل",
                 migrations.len()
             ),
         ));
@@ -174,11 +174,11 @@ fn migrate(conn: &mut Connection, migrations: &[&str]) -> Result<()> {
 
 fn put_doc(conn: &Connection, table: &str, doc: &Doc, now: i64) -> Result<()> {
     if doc.id.is_empty() {
-        return Err(StorageError::new("invalid_argument", "id 不能为空"));
+        return Err(StorageError::new("invalid_argument", "لا يمكن أن يكون id فارغًا"));
     }
     // 读取时会把所有记录拼成一个 JSON 数组，提前拦下非法 JSON，避免一条坏数据导致全部读取失败
     serde_json::from_str::<serde::de::IgnoredAny>(&doc.data).map_err(|err| {
-        StorageError::new("invalid_argument", format!("数据不是合法 JSON：{err}"))
+        StorageError::new("invalid_argument", format!("البيانات غير صالحة JSON: {err}"))
     })?;
     conn.execute(
         &format!("INSERT OR REPLACE INTO {table} (id, data, updated_at) VALUES (?1, ?2, ?3)"),
@@ -196,7 +196,7 @@ impl Storage {
         let unavailable = |err: std::io::Error| {
             StorageError::new(
                 "unavailable",
-                format!("数据目录不可写（{}）：{err}", root.display()),
+                format!("دليل البيانات غير قابل للكتابة ({}): {err}", root.display()),
             )
         };
         for dir in ["images", "thumbnails", "tmp"] {
@@ -211,7 +211,7 @@ impl Storage {
         }
 
         let mut conn = Connection::open(root.join("data.db"))
-            .map_err(|err| StorageError::new("unavailable", format!("无法打开数据库：{err}")))?;
+            .map_err(|err| StorageError::new("unavailable", format!("غير قادر على فتح قاعدة البيانات: {err}")))?;
         conn.execute_batch("PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;")?;
         migrate(&mut conn, migrations)?;
         Ok(Self {

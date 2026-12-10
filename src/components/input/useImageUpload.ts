@@ -11,7 +11,7 @@ async function handleFiles(files: FileList | File[]) {
     }
   } catch (err) {
     useStore.getState().showToast(
-      `图片添加失败：${err instanceof Error ? err.message : String(err)}`,
+      `فشلت إضافة الصورة: ${err instanceof Error ? err.message : String(err)}`,
       'error',
     )
   }
@@ -96,13 +96,13 @@ export function useImageUpload() {
         Promise.all(imageIds.map(async (imageId) => {
           const dataUrl = await ensureImageCached(imageId)
           if (!dataUrl) {
-            showToast('部分图片已不存在', 'error')
+            showToast('بعض الصور لم تعد موجودة', 'error')
             return
           }
           addInputImage(await toReferenceImage(imageId, dataUrl))
         })).then(() => {
-          showToast('已上传图片', 'success')
-        }).catch((err) => showToast(`上传图片失败：${err instanceof Error ? err.message : String(err)}`, 'error'))
+          showToast('تم تحميل الصورة', 'success')
+        }).catch((err) => showToast(`فشل تحميل الصورة: ${err instanceof Error ? err.message : String(err)}`, 'error'))
       }
     }
 

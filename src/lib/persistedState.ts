@@ -191,7 +191,7 @@ export function normalizePersistedState(
         try {
           agent = normalizePresetAgent(previous.agent, normalized.profiles)
         } catch (err) {
-          console.warn('忽略无效的 Agent 预置快照', err)
+          console.warn('تجاهل لقطات توفير Agent غير الصالحة', err)
         }
         return {
           customProviders: normalized.customProviders,

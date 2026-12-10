@@ -16,11 +16,11 @@ const FIELD_TYPES = {
 } satisfies Record<ImageCapabilityParameter | 'mode', string>
 
 function invalid(path: string): never {
-  throw new Error(`模型能力规则无效：${path}`)
+  throw new Error(`قاعدة قدرة النموذج غير صالحة: ${path}`)
 }
 
 export function assertImageCapabilityRules(input: unknown): asserts input is ImageCapabilityRule[] {
-  if (!Array.isArray(input)) invalid('capabilityRules 应为数组')
+  if (!Array.isArray(input)) invalid('يجب أن يكون capabilityRules مصفوفة')
   for (const [index, rule] of input.entries()) {
     const path = `capabilityRules[${index}]`
     if (!isRecord(rule) || Object.keys(rule).some((key) => !['when', 'params', 'reason'].includes(key))) invalid(path)
@@ -37,7 +37,7 @@ export function assertImageCapabilityRules(input: unknown): asserts input is Ima
             && (key !== 'mode' || item === 'generate' || item === 'edit')
         }
         if (group === 'when') {
-          if (Object.prototype.hasOwnProperty.call(rule.params, key)) invalid(`${field} 不能同时作为条件和限制目标`)
+          if (Object.prototype.hasOwnProperty.call(rule.params, key)) invalid(`${field} لا يمكن استخدامه كشرط وقيد معًا`)
           if (Array.isArray(value) ? value.length && value.every(validValue) : validValue(value)) continue
         } else if (value === false) continue
         if (!isRecord(value) || !Object.keys(value).length) invalid(field)
@@ -79,30 +79,30 @@ export function evaluateImageCapabilities(rules: readonly ImageModelRule[], data
 
   function disabledReason(key: string) {
     const disabled = limits.get(key)?.find((item) => item.limit === false)
-    return disabled && (disabled.rule.reason ?? `当前接口不支持参数 ${key}`)
+    return disabled && (disabled.rule.reason ?? `الواجهة الحالية لا تدعم المعلمة ${key}`)
   }
 
   function valueReason(key: string, value: unknown, forSubmission = false) {
     for (const { limit, rule } of limits.get(key) ?? []) {
       if (forSubmission && rule.allowSubmissionFallback) continue
       if (value == null) {
-        if (limit && limit.required) return rule.reason ?? `当前接口需要参数 ${key}`
+        if (limit && limit.required) return rule.reason ?? `تتطلب الواجهة الحالية المعلمات ${key}`
         continue
       }
       if (limit === false) {
         // 数量、格式描述实际操作，禁用字段只影响选择和发送。
         if (key === 'output_format' || key === 'n' && value === 1) continue
         if (key === 'mask' && value === false || key === 'input_image_count' && value === 0) continue
-        return rule.reason ?? `当前接口不支持参数 ${key}`
+        return rule.reason ?? `الواجهة الحالية لا تدعم المعلمة ${key}`
       }
       const scalar = value as ImageCapabilityValue
       if ((!limit.allowed || limit.allowed.includes(scalar)) && !limit.excluded?.includes(scalar)
         && (limit.min === undefined && limit.max === undefined || inRange(value, limit))) continue
       if (rule.reason) return rule.reason
-      if (key === 'input_image_count' && limit.max !== undefined && typeof value === 'number' && value > limit.max) return `当前模型最多支持 ${limit.max} 张参考图`
-      if (key === 'mask') return value ? '当前接口不支持遮罩编辑' : '当前接口需要遮罩'
-      if (key === 'output_format') return `当前接口不支持 ${String(value).toUpperCase()} 输出`
-      return `当前接口不支持 ${key}=${value}`
+      if (key === 'input_image_count' && limit.max !== undefined && typeof value === 'number' && value > limit.max) return `يدعم النموذج الحالي حتى ${limit.max} من الصور المرجعية`
+      if (key === 'mask') return value ? 'الواجهة الحالية لا تدعم تحرير القناع' : 'الواجهة الحالية تتطلب إخفاء'
+      if (key === 'output_format') return `الواجهة الحالية لا تدعم إخراج ${String(value).toUpperCase()}`
+      return `لا تدعم الواجهة الحالية ${key}=${value}`
     }
   }
 

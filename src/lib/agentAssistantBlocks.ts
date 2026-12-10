@@ -22,7 +22,7 @@ function isAgentRoundInterrupted(round: AgentRound | null) {
 
 function markToolStatusStopped(status: AgentWebSearchStatus, stoppedByUser: boolean): AgentWebSearchStatus {
   if (status.completed) return status
-  return { text: status.text.replace(/^正在/, stoppedByUser ? '已停止' : '已中断'), completed: true }
+  return { text: status.text.replace(/^(?:جارٍ|正在)/, stoppedByUser ? 'توقف' : 'انقطع'), completed: true }
 }
 
 function taskMatchesImageOutputItem(task: TaskRecord, item: ResponsesOutputItem) {
@@ -202,8 +202,8 @@ export function getAgentAssistantBlocks(round: AgentRound | null, taskSlots: Age
       blocks.push({
         type: 'batch-params',
         status: roundEndedWithError
-          ? markToolStatusStopped({ text: '正在填写并发图像生成参数', completed: false }, roundInterrupted)
-          : { text: '正在填写并发图像生成参数', completed: false },
+          ? markToolStatusStopped({ text: 'جارٍ إعداد معاملات توليد الصور بالتوازي', completed: false }, roundInterrupted)
+          : { text: 'جارٍ إعداد معاملات توليد الصور بالتوازي', completed: false },
         key: `batch-params:${item.call_id ?? item.id ?? outputIndex}:${outputIndex}`,
       })
       continue

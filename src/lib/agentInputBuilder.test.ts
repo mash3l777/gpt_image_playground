@@ -166,7 +166,7 @@ describe('agent input builder', () => {
     await expect(buildAgentApiInput({
       conversation: conversation([currentRound], [message(currentRound, prompt)]),
       currentRound, tasks: [], loadImage: async (id) => id === 'live' ? 'data:live' : null,
-    })).rejects.toThrow('第 1 张输入图片已不存在')
+    })).rejects.toThrow('لم تعد صورة الإدخال 1 موجودة')
   })
 
   it('marks missing output images in history and advertises only live continuation slots', async () => {
@@ -175,7 +175,7 @@ describe('agent input builder', () => {
     const loadImage = async (id: string) => id === 'live' ? 'data:live' : null
     const tasks = [task('batch', { outputImages: ['missing', 'live'] })]
     const input = await buildAgentApiInput({
-      conversation: conversation([first, next], [message(first, '生成'), message(next, '参考 @第1轮图1')]),
+      conversation: conversation([first, next], [message(first, '生成'), message(next, '参考 @جولة1-صورة1')]),
       currentRound: next, tasks, loadImage,
     })
     expect(input).toContainEqual({ role: 'user', content: [{ type: 'input_text', text: '参考 <removed_ref id="round-1-image-1" />' }] })
@@ -498,7 +498,7 @@ describe('agent input builder', () => {
     })
     expect(input[input.length - 2]).toEqual({
       role: 'assistant',
-      content: [{ type: 'output_text', text: '已完成当前工具调用。' }],
+      content: [{ type: 'output_text', text: 'تم إكمال استدعاء الأداة الحالية.' }],
     })
     expect(input[input.length - 1]).toEqual({
       role: 'user',

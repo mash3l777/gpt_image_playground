@@ -14,7 +14,7 @@ describe('API error hints', () => {
     const message = 'Transparent background is not supported for this model.'
 
     expect(maybeAppendStreamingHint(message, 400, streamImages)).toBe(
-      `${message}\n提示：当前使用的 API 不支持为该模型使用原生透明背景，请将「透明背景实现方式」切换为「本地后处理」。`,
+      `${message}\nتلميح: لا يدعم API الحالي استخدام الخلفية الشفافة الأصلية لهذا الطراز. الرجاء تبديل "أسلوب تنفيذ الخلفية الشفافة" إلى "المعالجة اللاحقة المحلية".`,
     )
   })
 
@@ -88,7 +88,7 @@ describe('generated URL downloads', () => {
     expect(result).toMatchObject({
       images: ['data:image/png;base64,aW1hZ2U='], revisedPrompts: ['local'],
       remoteOutputs: [
-        { requestIndex: 0, url, revisedPrompt: 'remote', downloadError: expect.stringContaining('可能因跨域限制') },
+        { requestIndex: 0, url, revisedPrompt: 'remote', downloadError: expect.stringContaining('القيود عبر النطاقات') },
         { requestIndex: 1, url: url + '?missing', downloadError: expect.stringContaining('HTTP 404') },
       ], rawImageUrls: [url, url + '?missing'],
     })
@@ -176,7 +176,7 @@ describe('generated URL downloads', () => {
     const result = await callImageApi(options)
     expect(result).toMatchObject({ images: [], remoteOutputs: [
       { url, downloadError: expect.stringContaining('HTML') },
-      { url: url + '?blank', downloadError: expect.stringContaining('空内容') },
+      { url: url + '?blank', downloadError: expect.stringContaining('محتوى فارغًا') },
     ] })
   })
 
@@ -194,7 +194,7 @@ describe('generated URL downloads', () => {
     const pending = callImageApi({ ...options, settings: { ...options.settings, timeout: 1 } })
     await vi.advanceTimersByTimeAsync(1001)
     expect(await pending).toMatchObject({
-      remoteOutputs: [{ url, downloadError: expect.stringContaining('超时') }],
+      remoteOutputs: [{ url, downloadError: expect.stringContaining('مهلة الطلب') }],
       downloadedImageUrls: [url + '?fast'],
     })
     expect(vi.getTimerCount()).toBe(0)

@@ -29,7 +29,7 @@ describe('模型能力规则', () => {
   it('缺省的上下文字段不匹配 false，遮罩的开关值可分别限制', () => {
     const rules: ImageCapabilityRule[] = [{ when: { google_search: false }, params: { mask: { allowed: [true] } } }]
     expect(evaluateImageCapabilities(rules, data).validate()).toBeUndefined()
-    expect(evaluateImageCapabilities(rules, { ...data, google_search: false }).validate()).toBe('当前接口需要遮罩')
+    expect(evaluateImageCapabilities(rules, { ...data, google_search: false }).validate()).toBe('الواجهة الحالية تتطلب إخفاء')
     expect(evaluateImageCapabilities([{ params: { mask: false } }], data).validate()).toBeUndefined()
   })
 
@@ -60,7 +60,7 @@ describe('模型能力规则', () => {
     const query = evaluateImageCapabilities(rules, data)
     expect(query.disabledReason('quality')).toBeTruthy()
     expect(query.disabledReason('image_search')).toBeUndefined()
-    expect(query.validate()).toContain('需要参数 image_search')
+    expect(query.validate()).toContain('تتطلب الواجهة الحالية المعلمات image_search')
     expect(query.valueReason('image_search', false)).toBeUndefined()
     expect(query.valueReason('image_search', true)).toBeTruthy()
     expect(evaluateImageCapabilities(rules, { ...data, image_search: false }).validate()).toBeUndefined()
@@ -106,13 +106,13 @@ describe('模型能力规则', () => {
     const result = evaluateImageCapabilities([{ params: { output_format: false, n: false, input_image_count: false, mask: false } }],
       { output_format: 'webp', n: 1, input_image_count: 0, mask: false })
     expect(result.validate()).toBeUndefined()
-    expect(result.disabledReason('output_format')).toBe('当前接口不支持参数 output_format')
+    expect(result.disabledReason('output_format')).toBe('الواجهة الحالية لا تدعم المعلمة output_format')
     expect(result.range('n', 1, 5)).toEqual({ allowedValues: [] })
     expect(result.range('input_image_count', 0, 5)).toEqual({ min: 0, max: 0 })
     expect(result.maxInputImages).toBe(0)
     expect(result.maxOutputImages).toBe(1)
     for (const [key, value] of [['mask', true], ['n', 2], ['input_image_count', 1]] as const) {
-      expect(result.valueReason(key, value)).toBe(`当前接口不支持参数 ${key}`)
+      expect(result.valueReason(key, value)).toBe(`الواجهة الحالية لا تدعم المعلمة ${key}`)
     }
   })
 
@@ -120,12 +120,12 @@ describe('模型能力规则', () => {
     const rules: ImageCapabilityRule[] = [{ params: { input_image_count: { max: 2 }, output_format: { excluded: ['svg'] }, mask: { allowed: [false] } } }]
     const result = evaluateImageCapabilities(rules, { input_image_count: 3, output_format: 'svg', mask: true })
     expect(result.maxInputImages).toBe(2)
-    expect(result.validate()).toBe('当前模型最多支持 2 张参考图')
-    expect(result.valueReason('mask', true)).toBe('当前接口不支持遮罩编辑')
-    expect(result.valueReason('output_format', 'svg')).toBe('当前接口不支持 SVG 输出')
+    expect(result.validate()).toBe('يدعم النموذج الحالي حتى 2 من الصور المرجعية')
+    expect(result.valueReason('mask', true)).toBe('الواجهة الحالية لا تدعم تحرير القناع')
+    expect(result.valueReason('output_format', 'svg')).toBe('الواجهة الحالية لا تدعم إخراج SVG')
     const required = evaluateImageCapabilities([{ params: { n: false } }, { params: { n: { required: true } } }], { n: 1 })
-    expect(required.valueReason('n', null)).toBe('当前接口需要参数 n')
-    expect(required.validate()).toBe('当前接口需要参数 n')
+    expect(required.valueReason('n', null)).toBe('تتطلب الواجهة الحالية المعلمات n')
+    expect(required.validate()).toBe('تتطلب الواجهة الحالية المعلمات n')
   })
 
   it('取多个允许值列表的交集，连续值只返回范围', () => {
@@ -153,8 +153,8 @@ describe('自定义规则 JSON 校验', () => {
   })
 
   it.each([
-    [null, 'capabilityRules 应为数组'],
-    [{}, 'capabilityRules 应为数组'],
+    [null, 'يجب أن يكون capabilityRules مصفوفة'],
+    [{}, 'يجب أن يكون capabilityRules مصفوفة'],
     [[{}], 'capabilityRules[0].params'],
     [[{ params: { n: false } }, []], 'capabilityRules[1]'],
     [[{ params: {}, extra: true }], 'capabilityRules[0]'],
@@ -166,7 +166,7 @@ describe('自定义规则 JSON 校验', () => {
     [[{ params: { n: false }, reason: '  ' }], 'capabilityRules[0].reason'],
     [[{ params: { n: false }, reason: false }], 'capabilityRules[0].reason'],
   ] as const)('拒绝无效结构 %j', (input, message) => {
-    expect(() => assertImageCapabilityRules(input)).toThrowError(new Error(`模型能力规则无效：${message}`))
+    expect(() => assertImageCapabilityRules(input)).toThrowError(new Error(`قاعدة قدرة النموذج غير صالحة: ${message}`))
   })
 
   it.each([
@@ -177,8 +177,8 @@ describe('自定义规则 JSON 校验', () => {
     [{ when: { mask: [] } }, 'when.mask'],
     [{ when: { mask: { allowed: [true] } } }, 'when.mask.allowed'],
     [{ when: { mask: { min: 1 } } }, 'when.mask.min'],
-    [{ when: { n: 1 } }, 'when.n 不能同时作为条件和限制目标'],
-    [{ when: { n: { min: 2 } }, params: { n: { max: 3 } } }, 'when.n 不能同时作为条件和限制目标'],
+    [{ when: { n: 1 } }, 'when.n لا يمكن استخدامه كشرط وقيد معًا'],
+    [{ when: { n: { min: 2 } }, params: { n: { max: 3 } } }, 'when.n لا يمكن استخدامه كشرط وقيد معًا'],
     [{ when: { frame_count: { min: 3, max: 2 } } }, 'when.frame_count'],
     [{ when: { frame_count: [1, 2.5] } }, 'when.frame_count'],
     [{ params: { mode: false } }, 'params.mode'],
@@ -198,7 +198,7 @@ describe('自定义规则 JSON 校验', () => {
     [{ params: { n: { required: false } } }, 'params.n.required'],
     [{ params: { quality: { other: true } } }, 'params.quality.other'],
   ] as const)('报告无效字段的准确路径 %s', (rule, path) => {
-    expect(() => assertImageCapabilityRules([Object.assign({ params: { n: false } }, rule)])).toThrowError(new Error(`模型能力规则无效：capabilityRules[0].${path}`))
+    expect(() => assertImageCapabilityRules([Object.assign({ params: { n: false } }, rule)])).toThrowError(new Error(`قاعدة قدرة النموذج غير صالحة: capabilityRules[0].${path}`))
   })
 })
 
@@ -267,7 +267,7 @@ describe('自定义服务商模板', () => {
     const result = getCustomRequestCapabilities({ ...provider, submit }, profile, true, null)!
     expect(result.inputLimit).toBe(3)
     expect([...result.urlSlots]).toEqual([1])
-    expect(result.inputUrlError([], 2)).toBe('当前服务商只接受链接参考图，有 1 张参考图不是通过链接添加的。请在输入框的「+ → 添加链接」中添加，或移除这些参考图后重试。')
+    expect(result.inputUrlError([], 2)).toBe('حاليًا، يقبل مزود الخدمة فقط الصور المرجعية المرتبطة، وهناك صور مرجعية 1 لم تتم إضافتها من خلال الروابط. الرجاء إضافتها في "+ → إضافة رابط" في مربع الإدخال، أو قم بإزالة هذه الصور المرجعية وحاول مرة أخرى.')
     expect(result.inputUrlError([null, 'https://example.com/image'])).toBeUndefined()
     expect(result.inputUrlError([null, null], 1)).toBeUndefined()
     expect(result.inputUrlError([])).toBeUndefined()
@@ -279,7 +279,7 @@ describe('自定义服务商模板', () => {
     expect(result.inputLimit).toBe(MAX_INPUT_IMAGES)
     if (variable === '$inputImages.urls') {
       expect(result.urlSlots.size).toBe(MAX_INPUT_IMAGES)
-      expect(result.inputUrlError([null, ''])).toContain('有 2 张参考图')
+      expect(result.inputUrlError([null, ''])).toContain('صور مرجعية 2')
     } else {
       expect(result.urlSlots.size).toBe(0)
       expect(result.inputUrlError([undefined, null])).toBeUndefined()

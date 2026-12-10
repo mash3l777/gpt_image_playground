@@ -56,7 +56,7 @@ function normalizeImageApiPayload(value: unknown): ImageApiResponse {
 async function parseResponsesImageResults(payload: ResponsesApiResponse, mime: string, signal: AbortSignal | undefined, timeout: number): Promise<CallApiResult> {
   const output = payload.output
   if (!Array.isArray(output) || !output.length) {
-    const err = new Error('接口未返回图片数据')
+    const err = new Error('لم تقم الواجهة بإرجاع بيانات الصورة')
     throw Object.assign(err, { rawResponsePayload: JSON.stringify(payload, null, 2) })
   }
 
@@ -69,7 +69,7 @@ async function parseResponsesImageResults(payload: ResponsesApiResponse, mime: s
     }] : []
   })
   if (!items.length) {
-    const err = new Error('接口没有返回可识别的图片数据，请查看原始响应内容确认服务商实际返回的数据结构。如果使用的是中转或兼容接口，建议创建并使用「自定义服务商」配置。')
+    const err = new Error('لا تقوم الواجهة بإرجاع بيانات الصورة المحددة. يرجى التحقق من محتوى الاستجابة الأصلية للتأكد من بنية البيانات التي تم إرجاعها بالفعل بواسطة مزود الخدمة. إذا كنت تستخدم واجهة نقل أو متوافقة، فمن المستحسن إنشاء تكوين "موفر خدمة مخصص" واستخدامه.')
     throw Object.assign(err, { rawResponsePayload: JSON.stringify(payload, null, 2) })
   }
 
@@ -85,14 +85,14 @@ async function parseResponsesImageResults(payload: ResponsesApiResponse, mime: s
 export async function parseImagesApiResponse(payload: ImageApiResponse, mime: string, signal: AbortSignal | undefined, timeout: number): Promise<CallApiResult> {
   const data = payload.data
   if (!Array.isArray(data) || !data.length) {
-    const err = new Error('接口没有返回图片数据，请查看原始响应内容确认服务商实际返回的数据结构。如果使用的是中转或兼容接口，建议创建并使用「自定义服务商」配置。')
+    const err = new Error('لا تقوم الواجهة بإرجاع بيانات الصورة. يرجى التحقق من محتوى الاستجابة الأصلية للتأكد من بنية البيانات التي تم إرجاعها بالفعل بواسطة مزود الخدمة. إذا كنت تستخدم واجهة نقل أو متوافقة، فمن المستحسن إنشاء تكوين "موفر خدمة مخصص" واستخدامه.')
     throw Object.assign(err, { rawResponsePayload: JSON.stringify(payload, null, 2) })
   }
 
   const actualParams = mergeActualParams(pickActualParams(payload))
   const items = await collectImageResponseItems(data, mime, signal, timeout, actualParams)
   if (!items.result.images.length && !items.result.remoteOutputs?.length) {
-    const err = new Error('接口没有返回可识别的图片数据，请查看原始响应内容确认服务商实际返回的数据结构。如果使用的是中转或兼容接口，建议创建并使用「自定义服务商」配置。')
+    const err = new Error('لا تقوم الواجهة بإرجاع بيانات الصورة المحددة. يرجى التحقق من محتوى الاستجابة الأصلية للتأكد من بنية البيانات التي تم إرجاعها بالفعل بواسطة مزود الخدمة. إذا كنت تستخدم واجهة نقل أو متوافقة، فمن المستحسن إنشاء تكوين "موفر خدمة مخصص" واستخدامه.')
     throw Object.assign(err, { rawResponsePayload: JSON.stringify(payload, null, 2) })
   }
 
@@ -208,12 +208,12 @@ async function parseImagesApiStreamResponse(
   }
 
   if (!completedItems.length) {
-    throw new Error('流式接口未返回最终图片数据')
+    throw new Error('لم تُرجع واجهة البث بيانات الصورة النهائية')
   }
 
   const { downloaded, result } = await collectImageResponseItems(completedItems, mime, opts.signal, timeout)
   const count = result.images.length + (result.remoteOutputs?.length ?? 0)
-  if (!count) throw new Error('流式接口未返回可用图片数据')
+  if (!count) throw new Error('لم تُرجع واجهة البث بيانات الصورة المتاحة')
 
   const actualParamsList = downloaded.map((item) => item.actualParams)
   return {
@@ -265,7 +265,7 @@ async function parseResponsesApiStreamResponse(
 
   onStreamEnd?.()
   const payload = completedPayload as ResponsesApiResponse | null
-  if (!payload && !outputItems.length) throw new Error('流式接口未返回最终图片数据')
+  if (!payload && !outputItems.length) throw new Error('لم تُرجع واجهة البث بيانات الصورة النهائية')
   const pending = outputItems.filter((item) => item.type === 'image_generation_call' && getResponsesImageResult(item.result))
   const output = (payload?.output ?? []).map((item) => {
     if (item.type !== 'image_generation_call') return item
@@ -346,11 +346,11 @@ async function callImagesApiSingle(opts: CallApiOptions, profile: ApiProfile, ou
 
       const maskBlob = opts.maskDataUrl ? await maskDataUrlToPngBlob(opts.maskDataUrl) : null
       if (opts.maskDataUrl) {
-        assertMaskEditFileSize('遮罩主图文件', imageBlobs[0]?.size ?? 0)
-        assertMaskEditFileSize('遮罩文件', maskBlob?.size ?? 0)
+        assertMaskEditFileSize('قناع ملف الصورة الرئيسي', imageBlobs[0]?.size ?? 0)
+        assertMaskEditFileSize('ملف القناع', maskBlob?.size ?? 0)
       }
       const markupBlob = opts.markupDataUrl ? await dataUrlToBlob(opts.markupDataUrl, 'image/png') : null
-      if (markupBlob) assertMaskEditFileSize('标注文件', markupBlob.size)
+      if (markupBlob) assertMaskEditFileSize('إضافة تعليقات توضيحية إلى الملفات', markupBlob.size)
       assertImageInputPayloadSize(
         imageBlobs.reduce((sum, blob) => sum + blob.size, 0) + (maskBlob?.size ?? 0) + (markupBlob?.size ?? 0),
       )
@@ -444,8 +444,8 @@ export async function executeResponsesImageSingle(
 
   try {
     if (opts.maskDataUrl) {
-      assertMaskEditFileSize('遮罩主图文件', getDataUrlDecodedByteSize(inputImageDataUrls[0] ?? ''))
-      assertMaskEditFileSize('遮罩文件', getDataUrlDecodedByteSize(opts.maskDataUrl))
+      assertMaskEditFileSize('قناع ملف الصورة الرئيسي', getDataUrlDecodedByteSize(inputImageDataUrls[0] ?? ''))
+      assertMaskEditFileSize('ملف القناع', getDataUrlDecodedByteSize(opts.maskDataUrl))
     }
     assertImageInputPayloadSize(
       inputImageDataUrls.reduce((sum, dataUrl) => sum + getDataUrlEncodedByteSize(dataUrl), 0) +
@@ -487,7 +487,7 @@ export async function executeResponsesImageSingle(
 
     const rawPayload = await response.json() as unknown
     clearTimeout(timeoutId)
-    if (!isRecord(rawPayload)) throw new Error('图像接口返回格式无效')
+    if (!isRecord(rawPayload)) throw new Error('تنسيق إرجاع واجهة الصورة غير صالح')
     const payload = rawPayload as ResponsesApiResponse
     opts.onResultReceived?.()
     const result = await parseResponsesImageResults(payload, mime, opts.signal, requestProfile.timeout)
@@ -518,7 +518,7 @@ export async function fetchPaginatedModels(options: {
   const { endpoint, headers, nextCursorPath, cursorParam, signal } = options
   const models = new Set<string>()
   const cursors = new Set<string>()
-  if (Boolean(nextCursorPath) !== Boolean(cursorParam)) throw new Error('模型列表分页映射需要同时填写 nextCursorPath 和 cursorParam')
+  if (Boolean(nextCursorPath) !== Boolean(cursorParam)) throw new Error('يحتاج تعيين ترحيل قائمة النماذج إلى ملء nextCursorPath وcursorParam في نفس الوقت')
   const url = new URL(endpoint, 'http://localhost')
   for (const [key, value] of Object.entries(options.query ?? {})) url.searchParams.set(key, value)
   for (;;) {
@@ -527,7 +527,7 @@ export async function fetchPaginatedModels(options: {
     if (!response.ok) throw new Error(await getApiErrorMessage(response) || `HTTP ${response.status}`)
     const page = await response.json()
     const entries = getByPath(page, options.listPath)
-    if (!Array.isArray(entries)) throw new Error('接口未返回有效的模型列表')
+    if (!Array.isArray(entries)) throw new Error('لم تُرجع الواجهة قائمة نماذج صالحة')
     let hasModelId = false
     for (const entry of entries) {
       const id = getByPath(entry, options.idPath)
@@ -538,13 +538,13 @@ export async function fetchPaginatedModels(options: {
       models.add(model)
     }
 
-    if (options.requireMappedId && entries.length && !hasModelId) throw new Error('未能从列表项中读取模型 ID，请检查模型列表映射的 idPath')
+    if (options.requireMappedId && entries.length && !hasModelId) throw new Error('فشلت قراءة الطراز ID من عنصر القائمة، برجاء التحقق من تعيين قائمة الطرازات لـ idPath')
     if (!nextCursorPath || !cursorParam) return [...models]
     const next = getByPath(page, nextCursorPath)
     if (next == null || next === '') return [...models]
-    if (typeof next !== 'string' && typeof next !== 'number') throw new Error('模型列表分页游标无效')
+    if (typeof next !== 'string' && typeof next !== 'number') throw new Error('مؤشر ترحيل قائمة النماذج غير صالح')
     const cursor = String(next)
-    if (cursors.has(cursor)) throw new Error('模型列表分页游标重复')
+    if (cursors.has(cursor)) throw new Error('تم تكرار مؤشر ترحيل قائمة النماذج')
     cursors.add(cursor)
     url.searchParams.set(cursorParam, cursor)
   }

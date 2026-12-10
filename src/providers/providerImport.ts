@@ -8,42 +8,42 @@ export function validateDeploymentProviderIds(input: unknown) {
   validateCustomProviderIds(input)
   if (!Array.isArray(input)) return []
   return input.map((item) => {
-    if (!isRecord(item)) throw new Error('部署文件中的服务商配置必须是对象')
+    if (!isRecord(item)) throw new Error('يجب أن يكون تكوين موفر الخدمة في ملف النشر كائنًا')
     const name = typeof item.name === 'string' ? item.name.trim() : ''
     const label = name ? `「${name}」` : ''
     const id = typeof item.id === 'string' ? item.id.trim() : ''
-    if (!id) throw new Error(`部署服务商${label}缺少 id`)
+    if (!id) throw new Error(`موفر خدمة النشر ${label} يفتقر إلى id`)
     const provider = normalizeCustomProviderDefinition(item)
-    if (!provider) throw new Error(`部署服务商${label}的 Manifest 无效`)
+    if (!provider) throw new Error(`موفر خدمة النشر Manifest الخاص بـ ${label} غير صالح`)
     return provider
   })
 }
 
 export function normalizeDeploymentProfileEntries(input: unknown, customProviderIds: Set<string>, nativeTransparentProviderIds = new Set<string>(), deploymentConfig = false) {
-  if (input !== undefined && !Array.isArray(input)) throw new Error('profiles 必须是数组')
+  if (input !== undefined && !Array.isArray(input)) throw new Error('يجب أن يكون profiles مصفوفة')
   const records = input ?? []
   const usedIds = new Set<string>()
   for (const record of records) {
-    if (!isRecord(record)) throw new Error('API 配置必须是对象')
+    if (!isRecord(record)) throw new Error('يجب أن يكون تكوين API كائنًا')
     const name = typeof record.name === 'string' ? record.name.trim() : ''
     const label = name ? `「${name}」` : ''
     const id = typeof record.id === 'string' ? record.id.trim() : ''
     if (typeof record.provider !== 'string' || (!BUILT_IN_PROVIDER_IDS.has(record.provider) && !customProviderIds.has(record.provider))) {
-      throw new Error(`API 配置${label || (id ? `「${id}」` : '')}引用了不存在的自定义服务商「${record.provider ?? ''}」`)
+      throw new Error(`يشير إعداد API${label || (id ? `「${id}」` : '')} إلى مزوّد مخصّص غير موجود «${record.provider ?? ''}»`)
     }
-    if (id && usedIds.has(id)) throw new Error(`API 配置${label}的 id「${id}」重复`)
+    if (id && usedIds.has(id)) throw new Error(`معرّف الإعداد «${id}» مكرّر في إعدادات API${label}`)
     if (id) usedIds.add(id)
     const baseUrl = typeof record.baseUrl === 'string' ? record.baseUrl.trim() : ''
     if (baseUrl && (baseUrl.startsWith('[') || baseUrl.includes(']('))) {
-      throw new Error('JSON 包含 Markdown 链接，请粘贴纯文本')
+      throw new Error('يحتوي JSON على رابط Markdown، يرجى لصق نص عادي')
     }
 
     if (typeof record.apiMode === 'string' && record.apiMode !== 'images' && record.apiMode !== 'responses') {
-      throw new Error('apiMode 格式无效，应为 images 或 responses')
+      throw new Error('تنسيق apiMode غير صالح، يجب أن يكون images أو responses')
     }
   }
   if (deploymentConfig && records.length > 1 && records.filter((record) => record.isDefault === true).length !== 1) {
-    throw new Error('部署文件包含多个 API 配置时，必须且只能有一项设置 isDefault: true')
+    throw new Error('عندما يحتوي ملف النشر على تكوينات API متعددة، يجب أن يكون هناك إعداد واحد فقط isDefault: true')
   }
 
   return records.map((record) => {
@@ -63,21 +63,21 @@ export interface ImportedProviderSettings extends PresetConfig {
 
 export function normalizePresetAgent(value: unknown, profiles: ApiProfile[]): PresetAgentConfig | undefined {
   if (value === undefined) return undefined
-  if (!isRecord(value)) throw new Error('agent 必须是对象')
+  if (!isRecord(value)) throw new Error('يجب أن يكون agent كائنًا')
   if (value.apiConfigMode !== undefined && value.apiConfigMode !== 'off' && value.apiConfigMode !== 'native' && value.apiConfigMode !== 'hybrid') {
-    throw new Error('agent.apiConfigMode 必须是 off、native 或 hybrid')
+    throw new Error('يجب أن يكون agent.apiConfigMode off أو native أو hybrid')
   }
   const mode = value.apiConfigMode as AgentApiConfigMode | undefined
   if (value.textProfileId !== undefined) {
     const textProfile = profiles.find((p) => p.id === value.textProfileId)
     if (!textProfile || !hasSupportedAgentTextModel(textProfile, mode)) {
       throw new Error(mode === 'hybrid'
-        ? `agent.textProfileId「${value.textProfileId}」必须引用包含文本模型的 Responses API、Google 或 New API 配置`
-        : `agent.textProfileId「${value.textProfileId}」必须引用包含文本模型的 Responses API 配置`)
+        ? `يجب أن يشير agent.textProfileId "${value.textProfileId}" إلى تكوين Responses أو API أو Google أو New API الذي يحتوي على نموذج نصي`
+        : `يجب أن يشير agent.textProfileId "${value.textProfileId}" إلى تكوين Responses API الذي يحتوي على نموذج النص`)
     }
   }
   if (value.imageProfileId !== undefined && !profiles.some((p) => p.id === value.imageProfileId)) {
-    throw new Error(`agent.imageProfileId「${value.imageProfileId}」引用的配置不存在`)
+    throw new Error(`التكوين المشار إليه بواسطة agent.imageProfileId "${value.imageProfileId}" غير موجود`)
   }
   return {
     ...(value.apiConfigMode !== undefined ? { apiConfigMode: value.apiConfigMode as AgentApiConfigMode } : {}),
@@ -91,12 +91,12 @@ function validateImportedProfileModels(profile: ApiProfile, customProvider: Cust
   if (!warnings.length) return
   const label = profile.name.trim() ? `「${profile.name.trim()}」` : ''
   const firstField = warnings[0].field
-  const fieldName = firstField === 'imageGenerationModel' ? '图像模型' : firstField === 'svgModel' ? 'SVG 编写模型' : '模型'
+  const fieldName = firstField === 'imageGenerationModel' ? 'نموذج الصورة' : firstField === 'svgModel' ? 'نموذج الكتابة SVG' : 'نموذج'
   const detail = warnings
     .filter((item) => item.field === firstField)
     .map((item) => `${item.model}（${item.reason}）`)
     .join('、')
-  throw new Error(`API 配置${label}包含不支持的${fieldName}：${detail}`)
+  throw new Error(`تكوين API يحتوي ${label} على ${fieldName} غير مدعوم: ${detail}`)
 }
 
 function stripMarkdownCodeFence(text: string): string {
@@ -114,11 +114,11 @@ export function importCustomProviderSettingsFromJson(
   try {
     record = JSON.parse(stripMarkdownCodeFence(jsonText))
   } catch {
-    throw new Error('JSON 格式无效')
+    throw new Error('تنسيق JSON غير صالح')
   }
 
   if (isRecord(record) && 'settings' in record) record = record.settings
-  if (!isRecord(record)) throw new Error('JSON 根节点必须是对象')
+  if (!isRecord(record)) throw new Error('يجب أن تكون العقدة الجذرية JSON كائنًا')
 
   // 包裹结构：profiles 可独立于自定义服务商配置导入。
   if ('profiles' in record || 'customProviders' in record) {
@@ -127,7 +127,7 @@ export function importCustomProviderSettingsFromJson(
       ? validateDeploymentProviderIds(record.customProviders)
       : normalizeCustomProviderDefinitions(record.customProviders)
     if (!options.deploymentConfig && Array.isArray(record.customProviders) && record.customProviders.length > 0 && !customProviders.length) {
-      throw new Error('customProviders 数组中没有有效的服务商配置')
+      throw new Error('لا يوجد تكوين صالح لموفر الخدمة في صفيف customProviders')
     }
     validateCustomProviderTaskMappings(customProviders)
     const { customProviderIds, nativeTransparentProviderIds } = getCustomProviderIds(customProviders)
@@ -161,5 +161,5 @@ export function importCustomProviderSettingsFromJson(
     return { customProviders: [direct], profiles: [] }
   }
 
-  throw new Error('无法识别该 JSON。请粘贴自定义服务商配置。')
+  throw new Error('لم يتم التعرف على JSON. الرجاء لصق تكوين موفر الخدمة المخصص.')
 }

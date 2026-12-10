@@ -42,7 +42,7 @@ async function createUserInputItem(options: BuildAgentApiInputOptions, round: Ag
     const ref = getAgentCurrentReferenceId(round, index)
     const dataUrl = await options.loadImage(id)
     if (!dataUrl) {
-      if (current) throw new Error(`第 ${index + 1} 张输入图片已不存在`)
+      if (current) throw new Error(`لم تعد صورة الإدخال ${index + 1} موجودة`)
       missing.add(ref)
       continue
     }
@@ -121,7 +121,7 @@ export async function buildAgentApiInput(options: BuildAgentApiInputOptions): Pr
   if (options.maskTargetImageId) {
     const index = options.currentRound.inputImageIds.indexOf(options.maskTargetImageId)
     const image = await options.loadImage(options.maskTargetImageId)
-    if (index < 0 || !image) throw new Error('遮罩底图已不存在')
+    if (index < 0 || !image) throw new Error('لم تعد صورة القناع الأصلية متاحة')
     input.push({ role: 'user', content: [
       { type: 'input_text', text: `Mask edit target: <ref id="${getAgentCurrentReferenceId(options.currentRound, index)}" />` },
       { type: 'input_image', image_url: image },
@@ -145,7 +145,7 @@ export async function buildAgentApiInput(options: BuildAgentApiInputOptions): Pr
         const lastItem = sanitizedOutput[sanitizedOutput.length - 1]
         endedWithFunctionOutput = isRecord(lastItem) && lastItem.type === 'function_call_output'
       } else {
-        input.push(createAssistantFallbackItem(assistantMessage?.content || '图像已生成。'))
+        input.push(createAssistantFallbackItem(assistantMessage?.content || 'تم إنشاء الصورة.'))
       }
     } else {
       input.push(createAssistantFallbackItem(assistantMessage?.content || '[No text response]'))
@@ -156,7 +156,7 @@ export async function buildAgentApiInput(options: BuildAgentApiInputOptions): Pr
       if (images.item) input.push(images.item)
     }
     if (endedWithFunctionOutput) {
-      input.push(createAssistantFallbackItem('已完成当前工具调用。'))
+      input.push(createAssistantFallbackItem('تم إكمال استدعاء الأداة الحالية.'))
     }
   }
 

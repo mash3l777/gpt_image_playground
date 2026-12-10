@@ -418,7 +418,7 @@ describe('callImageApi (custom providers)', () => {
       params: { ...DEFAULT_PARAMS },
       inputImageDataUrls: ['data:image/png;base64,aW1hZ2U=', 'data:image/png;base64,aW1hZ2Uy'],
       inputImageUrls: ['https://cdn.example.com/a.png', null],
-    })).rejects.toThrow('有 1 张参考图不是通过链接添加的')
+    })).rejects.toThrow('صور مرجعية 1 لم تتم إضافتها من خلال الروابط')
 
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -607,7 +607,7 @@ describe('callImageApi (custom providers)', () => {
       params: { ...DEFAULT_PARAMS },
       nativeTransparentBackground: true,
       inputImageDataUrls: [],
-    })).rejects.toThrow('请将「透明背景实现方式」切换为「本地后处理」')
+    })).rejects.toThrow('الرجاء تبديل')
   })
 
   it('rejects API proxy for async custom providers', async () => {
@@ -655,7 +655,7 @@ describe('callImageApi (custom providers)', () => {
       prompt: 'prompt',
       params: { ...DEFAULT_PARAMS },
       inputImageDataUrls: [],
-    })).rejects.toThrow('异步任务的自定义服务商')
+    })).rejects.toThrow('موفري الخدمات المخصصة الذين يستخدمون المهام غير المتزامنة')
 
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -878,15 +878,15 @@ describe('自定义请求按模型、模式和格式读取能力', () => {
     expect(getImageEditSupport(active, { ...DEFAULT_PARAMS, output_format: 'gif' }, settings).inputImageLimit).toBe(1)
     expect(getImageEditSupport(active, { ...DEFAULT_PARAMS, output_format: 'svg' }, settings).inputImageLimit).toBe(0)
     expect(getImageEditSupport(active, { ...DEFAULT_PARAMS, output_format: 'png' }, settings).maskDisabledReason).toBeUndefined()
-    expect(getImageEditSupport(active, { ...DEFAULT_PARAMS, output_format: 'gif' }, settings).maskDisabledReason).toContain('不支持遮罩')
+    expect(getImageEditSupport(active, { ...DEFAULT_PARAMS, output_format: 'gif' }, settings).maskDisabledReason).toContain('GIF لا يدعم تحرير القناع')
     const controls = resolveImageSpec(settings, active, opts.params, { hasInputImages: true }).controls
     expect(controls.frame_count).toMatchObject({ min: 2, max: 16 })
     expect(controls.output_format.options).toContainEqual(expect.objectContaining({ value: 'svg', disabledReason: undefined }))
     expect(resolveImageSpec(settings, active, opts.params).controls.frame_count).toMatchObject({ min: 2, max: 16 })
     expect(normalizeParamsForSettings({ ...opts.params, size: '512x512', quality: 'high', frame_count: 8, frame_duration_ms: 140 }, settings, { hasInputImages: true })).toMatchObject({ size: '816x816', quality: 'high', frame_count: 8, frame_duration_ms: 140 })
     const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ image: 'YQ==' })))
-    await expect(callImageApi({ ...opts, inputImageDataUrls: [image, image] })).rejects.toThrow('最多支持 1 张')
-    await expect(callImageApi({ ...opts, params: { ...opts.params, output_format: 'svg' } })).rejects.toThrow('不支持参考图')
+    await expect(callImageApi({ ...opts, inputImageDataUrls: [image, image] })).rejects.toThrow('حتى 1 من الصور المرجعية')
+    await expect(callImageApi({ ...opts, params: { ...opts.params, output_format: 'svg' } })).rejects.toThrow('الصور المرجعية')
     expect(fetch).not.toHaveBeenCalled()
     await callImageApi({ ...opts, params: { ...opts.params, size: '832x832', frame_count: 8 } })
     expect(new Headers(fetch.mock.calls[0][1]?.headers).get('Content-Type')).toBe('application/json')

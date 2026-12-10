@@ -43,7 +43,7 @@ export function useAgentConversationActions(opts: UseAgentConversationActionsOpt
   const startRename = (e: MouseEvent | TouchEvent, id: string, currentTitle: string) => {
     e.stopPropagation()
     if (agentGeneratingTitleIds[id]) {
-      if (opts.toastWhenGeneratingTitle) showToast('标题生成中，暂不能修改标题', 'info')
+      if (opts.toastWhenGeneratingTitle) showToast('يتم إنشاء العنوان. لا يمكن تعديل العنوان بعد.', 'info')
       return
     }
     setEditingId(id)
@@ -80,13 +80,13 @@ export function useAgentConversationActions(opts: UseAgentConversationActionsOpt
     const previousCount = conversations.length
 
     setConfirmDialog({
-      title: '删除对话',
-      message: '确定要删除这个 Agent 对话吗？',
+      title: 'حذف المحادثة',
+      message: 'هل أنت متأكد أنك تريد حذف محادثة Agent هذه؟',
       checkbox: relatedTaskIds.length > 0
         ? {
             label: generatedImageCount > 0
-              ? `同时删除对话中生成的图片（${generatedImageCount} 张）和关联任务`
-              : `同时删除对话关联任务（${relatedTaskIds.length} 个）`,
+              ? `قم أيضًا بحذف الصور (صور ${generatedImageCount}) والمهام المرتبطة بها التي تم إنشاؤها في المحادثة`
+              : `حذف المهام المتعلقة بالمحادثة في نفس الوقت (${relatedTaskIds.length})`,
             tone: 'danger',
           }
         : undefined,

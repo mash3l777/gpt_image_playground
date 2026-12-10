@@ -11,6 +11,28 @@ function Dialog({ confirm, close }: { confirm?: boolean; close: () => void }) {
   return createPortal(<input defaultValue="草稿" />, layer)
 }
 
+it('allows horizontal scrolling inside an RTL dialog until it reaches either edge', () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+  document.body.innerHTML = '<div id="app-layer"></div><div id="app-dialogs"></div><div id="confirm-dialogs"></div>'
+  const root = createRoot(document.getElementById('app-layer')!)
+  try {
+    act(() => root.render(<Dialog close={() => {}} />))
+    const scroller = getTopDialog() as HTMLElement
+    scroller.style.cssText = 'direction:rtl; overflow-x:auto'
+    Object.defineProperties(scroller, { clientWidth: { value: 100 }, scrollWidth: { value: 300 } })
+    const wheel = (deltaX: number) => scroller.dispatchEvent(new WheelEvent('wheel', { deltaX, bubbles: true, cancelable: true }))
+    expect(wheel(-40)).toBe(true)
+    expect(wheel(40)).toBe(false)
+    scroller.scrollLeft = -200
+    expect(wheel(-40)).toBe(false)
+    expect(wheel(40)).toBe(true)
+  } finally {
+    act(() => root.unmount())
+    document.body.replaceChildren()
+    vi.unstubAllGlobals()
+  }
+})
+
 it('后打开的子弹窗让位于全局确认，确认关闭后恢复未保存的输入', () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
   document.body.innerHTML = '<div id="app-layer"></div><div id="app-dialogs"></div><div id="confirm-dialogs"></div>'

@@ -17,7 +17,7 @@ export function Switch({ checked, onChange, label, disabled, className }: Switch
       aria-checked={checked}
       aria-label={label}
     >
-      <span className={`inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-[14px]' : 'translate-x-[2px]'}`} />
+      <span className={`inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform ${checked ? '-translate-x-[14px]' : '-translate-x-[2px]'}`} />
     </button>
   )
 }

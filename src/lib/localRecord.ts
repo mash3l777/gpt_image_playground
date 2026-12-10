@@ -15,6 +15,6 @@ export function writeLocal(key: string, value: string) {
     if (isTauri) tauriStorage.setItem(key, value)
     else localStorage.setItem(key, value)
   } catch (err) {
-    console.warn(`保存本地记录失败（${key}）：`, err)
+    console.warn(`فشل حفظ السجلات المحلية (${key}):`, err)
   }
 }

@@ -150,7 +150,7 @@ describe('cloudSync end-to-end incremental sync', () => {
     useStore.setState({
       tasks: [],
       agentConversations: [],
-      favoriteCollections: [{ id: 'default', name: '默认收藏夹', createdAt: 1, updatedAt: 1 }],
+      favoriteCollections: [{ id: 'default', name: 'افتراضيمجموعات المفضلة', createdAt: 1, updatedAt: 1 }],
       defaultFavoriteCollectionId: 'default',
       settings: { ...DEFAULT_SETTINGS },
       syncConfig: TEST_SYNC_CONFIG,
@@ -747,8 +747,8 @@ describe('cloudSync end-to-end incremental sync', () => {
 
       const res = await lockedSync({ reason: 'manual', configOverride: withSettingsConfig, storageOverride: remote })
       expect(res.synced).toBe(false)
-      expect(lockedStore.getState().confirmDialog?.message).toContain('服务商或接口地址与当前部署锁定的预置配置不一致')
-      expect(lockedStore.getState().confirmDialog?.message).toContain('取消勾选「包含配置」')
+      expect(lockedStore.getState().confirmDialog?.message).toContain('غير متوافق مع التكوين المحدد مسبقًا والمقفل بواسطة النشر الحالي')
+      expect(lockedStore.getState().confirmDialog?.message).toContain('إلغاء تحديد')
     } finally {
       vi.unstubAllEnvs()
       vi.resetModules()
@@ -849,7 +849,7 @@ describe('cloudSync end-to-end incremental sync', () => {
       lock: { action: 'sync', deviceId: 'other-device', lockedAt: Date.now() },
     })))
     expect((await syncCloudData({ reason: 'manual', configOverride: TEST_SYNC_CONFIG, storageOverride: remote })).synced).toBe(false)
-    expect(useStore.getState().confirmDialog?.message).toContain('另一台设备正在同步')
+    expect(useStore.getState().confirmDialog?.message).toContain('تتم مزامنة جهاز آخر')
     expect((await cleanupUnusedCloudImages({ configOverride: TEST_SYNC_CONFIG, storageOverride: remote })).cleaned).toBe(false)
     expect((await clearCloudSyncData({ configOverride: TEST_SYNC_CONFIG, storageOverride: remote })).cleared).toBe(false)
 
@@ -1036,7 +1036,7 @@ describe('cloudSync end-to-end incremental sync', () => {
     useStore.setState({ tasks: [] })
     await recordSyncDeletion('tasks', [tSrc.id])
     await syncCloudData({ reason: 'manual', configOverride: TEST_SYNC_CONFIG, storageOverride: remote })
-    expect(useStore.getState().toast?.message).toContain('已同步变更')
+    expect(useStore.getState().toast?.message).toContain('تمت مزامنة التغييرات')
 
     // 2. 启动非严格读取失败时，不覆写已有 syncState
     const { refreshSyncStatusFromStorage } = await import('../lib/syncStateStorage')

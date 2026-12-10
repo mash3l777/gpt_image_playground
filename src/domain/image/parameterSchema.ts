@@ -47,30 +47,30 @@ type ImageParameterSchema = { [K in keyof TaskParams]-?: ImageParameterDef<K> }
 
 // 定义顺序也是 CLI 同时收到多个无效参数时的报错顺序。
 const schema = {
-  size: { key: 'size', label: '尺寸', kind: 'string', defaultValue: 'auto' },
-  aspect_ratio: { key: 'aspect_ratio', label: '比例', kind: 'string', defaultValue: undefined },
-  resolution: { key: 'resolution', label: '分辨率', kind: 'string', defaultValue: undefined },
+  size: { key: 'size', label: 'الأبعاد', kind: 'string', defaultValue: 'auto' },
+  aspect_ratio: { key: 'aspect_ratio', label: 'النسبة', kind: 'string', defaultValue: undefined },
+  resolution: { key: 'resolution', label: 'الدقة', kind: 'string', defaultValue: undefined },
   output_format: {
-    key: 'output_format', label: '输出格式', kind: 'enum', choices: OUTPUT_FORMATS, defaultValue: 'png',
+    key: 'output_format', label: 'تنسيق الإخراج', kind: 'enum', choices: OUTPUT_FORMATS, defaultValue: 'png',
     formatValue: (value: string) => value === 'webp' ? 'WebP' : value.toUpperCase(),
   },
-  quality: { key: 'quality', label: '质量', kind: 'enum', choices: IMAGE_PARAMETER_VALUES.quality, defaultValue: 'auto' },
-  complexity: { key: 'complexity', label: '复杂度', kind: 'enum', choices: IMAGE_COMPLEXITIES, defaultValue: 'auto', omitAuto: true },
-  moderation: { key: 'moderation', label: '审核等级', kind: 'enum', choices: IMAGE_PARAMETER_VALUES.moderation, defaultValue: 'auto' },
-  safety_tolerance: { key: 'safety_tolerance', label: '安全容忍度', kind: 'enum', choices: IMAGE_SAFETY_TOLERANCES, defaultValue: undefined },
-  frame_count: { key: 'frame_count', label: '帧数', kind: 'integer', range: GIF_FRAME_COUNT_RANGE, defaultValue: 9 },
-  frame_duration_ms: { key: 'frame_duration_ms', label: '每帧时长', kind: 'integer', range: GIF_FRAME_DURATION_RANGE, defaultValue: 200 },
-  output_compression: { key: 'output_compression', label: '压缩率', kind: 'integer', range: OUTPUT_COMPRESSION_RANGE, defaultValue: null, nullable: true },
-  n: { key: 'n', label: '数量', kind: 'integer', range: OUTPUT_IMAGE_COUNT_RANGE, defaultValue: 1 },
-  transparent_output: { key: 'transparent_output', label: '透明背景', kind: 'boolean', defaultValue: false },
-  watermark: { key: 'watermark', label: '水印', kind: 'boolean', defaultValue: undefined },
+  quality: { key: 'quality', label: 'الجودة', kind: 'enum', choices: IMAGE_PARAMETER_VALUES.quality, defaultValue: 'auto' },
+  complexity: { key: 'complexity', label: 'درجة التعقيد', kind: 'enum', choices: IMAGE_COMPLEXITIES, defaultValue: 'auto', omitAuto: true },
+  moderation: { key: 'moderation', label: 'مستوى التدقيق', kind: 'enum', choices: IMAGE_PARAMETER_VALUES.moderation, defaultValue: 'auto' },
+  safety_tolerance: { key: 'safety_tolerance', label: 'مستوى التساهل في فلترة المحتوى', kind: 'enum', choices: IMAGE_SAFETY_TOLERANCES, defaultValue: undefined },
+  frame_count: { key: 'frame_count', label: 'عدد الإطارات', kind: 'integer', range: GIF_FRAME_COUNT_RANGE, defaultValue: 9 },
+  frame_duration_ms: { key: 'frame_duration_ms', label: 'مدة كل إطار', kind: 'integer', range: GIF_FRAME_DURATION_RANGE, defaultValue: 200 },
+  output_compression: { key: 'output_compression', label: 'معدل الضغط', kind: 'integer', range: OUTPUT_COMPRESSION_RANGE, defaultValue: null, nullable: true },
+  n: { key: 'n', label: 'العدد', kind: 'integer', range: OUTPUT_IMAGE_COUNT_RANGE, defaultValue: 1 },
+  transparent_output: { key: 'transparent_output', label: 'خلفية شفافة', kind: 'boolean', defaultValue: false },
+  watermark: { key: 'watermark', label: 'علامة مائية', kind: 'boolean', defaultValue: undefined },
   background: {
-    key: 'background', label: '背景', kind: 'enum', choices: IMAGE_BACKGROUNDS, defaultValue: 'auto',
-    formatValue: (value?: string) => value === 'auto' ? '自动' : value === 'transparent' ? '透明' : value === 'opaque' ? '不透明' : value ?? '',
+    key: 'background', label: 'الخلفية', kind: 'enum', choices: IMAGE_BACKGROUNDS, defaultValue: 'auto',
+    formatValue: (value?: string) => value === 'auto' ? 'تلقائي' : value === 'transparent' ? 'شفاف' : value === 'opaque' ? 'معتم' : value ?? '',
   },
   google_search: { key: 'google_search', label: 'Google Search', kind: 'boolean', defaultValue: false },
   image_search: { key: 'image_search', label: 'Image Search', kind: 'boolean', defaultValue: false },
-  thinking_level: { key: 'thinking_level', label: '思考等级', kind: 'enum', choices: IMAGE_THINKING_LEVELS, defaultValue: undefined, omitAuto: true },
+  thinking_level: { key: 'thinking_level', label: 'مستوى التفكير', kind: 'enum', choices: IMAGE_THINKING_LEVELS, defaultValue: undefined, omitAuto: true },
 } satisfies ImageParameterSchema
 
 export const IMAGE_PARAMETER_SCHEMA: ImageParameterSchema = schema
@@ -130,7 +130,7 @@ export function normalizeStoredTaskParams(value: Record<string, unknown>, fallba
 
 export function parseCliParameterPatch(args: Record<string, unknown>): Partial<TaskParams> {
   if (args.size !== undefined && (args.aspect_ratio !== undefined || args.resolution !== undefined)) {
-    throw new Error('size 与 aspect_ratio、resolution 请分开设置')
+    throw new Error('يرجى ضبط size وaspect_ratio وresolution بشكل منفصل.')
   }
   const patch: Partial<TaskParams> = {}
   for (const key of IMAGE_PARAMETER_KEYS) {
@@ -139,15 +139,15 @@ export function parseCliParameterPatch(args: Record<string, unknown>): Partial<T
     if (value === undefined) continue
     switch (def.kind) {
       case 'string':
-        if (key === 'size' && (typeof value !== 'string' || !value.trim())) throw new Error('size 必须是非空字符串')
-        if (typeof value !== 'string') throw new Error(`${key} 必须是字符串`)
+        if (key === 'size' && (typeof value !== 'string' || !value.trim())) throw new Error('يجب أن يكون size سلسلة غير فارغة')
+        if (typeof value !== 'string') throw new Error(`يجب أن يكون ${key} سلسلة`)
         patch[def.key] = key === 'resolution' ? value.trim().toUpperCase() : value.trim()
         break
       case 'enum': {
         const normalized = typeof value === 'number' && Number.isInteger(value) ? String(value) : value
-        if (!isImageParameterValue(def.choices, normalized)) throw new Error(`${key} 只能是 ${def.choices.join('、')}`)
+        if (!isImageParameterValue(def.choices, normalized)) throw new Error(`${key} يمكن أن يكون ${def.choices.join('、')} فقط`)
         if (key === 'background' && patch.transparent_output !== undefined && patch.transparent_output !== (normalized === 'transparent')) {
-          throw new Error('background 与 transparent_output 的设置冲突')
+          throw new Error('إعدادات background وtransparent_output تتعارض')
         }
         Object.assign(patch, { [key]: normalized })
         break
@@ -158,14 +158,14 @@ export function parseCliParameterPatch(args: Record<string, unknown>): Partial<T
           break
         }
         if (typeof value !== 'number' || !Number.isInteger(value) || value < def.range.min || (key !== 'n' && value > def.range.max)) {
-          if (key === 'n') throw new Error('n 必须是正整数')
-          const suffix = 'nullable' in def ? '或 null' : ''
-          throw new Error(`${key} 必须是 ${def.range.min}–${def.range.max} 的整数${suffix}`)
+          if (key === 'n') throw new Error('يجب أن يكون n عددًا صحيحًا موجبًا')
+          const suffix = 'nullable' in def ? 'أو null' : ''
+          throw new Error(`يجب أن يكون ${key} عددًا صحيحًا من ${def.range.min} – ${def.range.max} ${suffix}`)
         }
         patch[def.key] = value
         break
       case 'boolean':
-        if (typeof value !== 'boolean') throw new Error(`${key} 必须是 true 或 false`)
+        if (typeof value !== 'boolean') throw new Error(`يجب أن يكون ${key} true أو false`)
         patch[def.key] = value
         break
     }

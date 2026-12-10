@@ -39,7 +39,7 @@ export function getUrlSettingsPayload(searchParams: URLSearchParams, validate = 
       for (const profile of value.profiles) {
         if (isRecord(profile) && typeof profile.provider === 'string' && !isBuiltInProvider(profile.provider)
           && !providers.some((p) => p.id === profile.provider)) {
-          throw new Error(`分享配置引用了不存在的服务商「${profile.provider}」`)
+          throw new Error(`يشير التكوين المشترك إلى مزود خدمة غير موجود "${profile.provider}"`)
         }
       }
     }
@@ -300,7 +300,7 @@ function buildRegularSettingsFromUrlParams(current: AppSettings, searchParams: U
   const defaults = provider === 'openai'
     ? createDefaultOpenAIProfile({ apiMode, model: getDefaultModelForMode(apiMode) })
     : { apiKey: '', apiProxy: false, ...(supportsResponsesApi(provider) ? { imageGenerationModel: DEFAULT_IMAGES_MODEL } : {}) }
-  const profile = { ...defaults, provider, name: 'URL 参数配置', ...patch, id }
+  const profile = { ...defaults, provider, name: 'تكوين المعلمة URL', ...patch, id }
   if (target) return updateProfile(target.id, { ...normalizeApiProfile(profile), isDefault: target.isDefault })
   return mergeUrlSettings(settings, ensureUrlSettingsProfileIds({ profiles: [profile] }, settings, patch), patch)
 }

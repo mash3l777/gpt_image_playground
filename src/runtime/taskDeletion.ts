@@ -107,7 +107,7 @@ export async function deleteAgentRoundAndTasks(conversationId: string, roundId: 
   } catch (err) {
     if (!deleted) throw err
     if (becameEmpty) void recordSyncDeletion('agentConversations', [conversationId])
-    console.warn('Agent 轮次已删除，但持久化或图片清理失败', err)
+    console.warn('تم حذف جولة Agent، لكن فشل الثبات أو تنظيف الصورة', err)
     return 'deleted-with-warning'
   }
   return deleted ? 'deleted' : 'not-found'
@@ -177,7 +177,7 @@ export async function deleteAgentAssistantMessageAndTasks(conversationId: string
     })
   } catch (err) {
     if (!deleted) throw err
-    console.warn('Agent 消息已删除，但持久化或图片清理失败', err)
+    console.warn('تم حذف رسالة Agent، لكن فشل الثبات أو تنظيف الصورة', err)
     return 'deleted-with-warning'
   }
   return deleted ? 'deleted' : 'not-found'
@@ -232,17 +232,17 @@ export async function removeTaskOutput(taskId: string, output: { imageId: string
   try {
     await putTask(updated)
   } catch (err) {
-    console.error('保存结果删除失败', err)
+    console.error('فشل في حذف النتيجة بعد الحفظ', err)
     useStore.setState((state) => ({ tasks: state.tasks.map((item) => item === updated ? task : item) }))
-    useStore.getState().showToast('删除失败，请重试', 'error')
+    useStore.getState().showToast('فشل الحذف، يرجى المحاولة مرة أخرى', 'error')
     return false
   }
   try {
     await deleteUnreferencedImageIds([imageId, task.transparentOriginalImages?.[index] ?? ''])
   } catch (err) {
-    console.warn('清理已删除的结果图片失败', err)
+    console.warn('فشل تنظيف صور النتائج المحذوفة', err)
   }
-  useStore.getState().showToast('结果已删除', 'success')
+  useStore.getState().showToast('تم حذف النتيجة', 'success')
   return true
 }
 
@@ -306,7 +306,7 @@ export async function removeMultipleTasks(taskIds: string[]) {
 
   const deletedCount = await removeTasks(taskIds)
   if (deletedCount === 0) return
-  useStore.getState().showToast(`已删除 ${deletedCount} 个任务`, 'success')
+  useStore.getState().showToast(`تم حذف مهام ${deletedCount}`, 'success')
 }
 
 export async function clearFailedTasks(taskIds?: string[]) {
@@ -334,14 +334,14 @@ export async function clearFailedTasks(taskIds?: string[]) {
     const nextSelectedTaskIds = selectedTaskIds.filter((id) => !partialFailedTaskIds.has(id))
     if (nextSelectedTaskIds.length !== selectedTaskIds.length) setSelectedTaskIds(nextSelectedTaskIds)
     await Promise.all(updated.filter((task) => partialFailedTaskIds.has(task.id)).map((task) => putTask(task)))
-    showToast(`已清除 ${partialFailedTaskIds.size} 条部分失败记录`, 'success')
+    showToast(`تم مسح سجلات الفشل الجزئي لـ ${partialFailedTaskIds.size}`, 'success')
   }
 }
 
 export async function removeTask(task: TaskRecord) {
   const deletedCount = await removeTasks([task.id])
   if (deletedCount === 0) return
-  useStore.getState().showToast('任务已删除', 'success')
+  useStore.getState().showToast('تم حذف المهمة', 'success')
 }
 
 export async function deleteAgentConversation(id: string, deleteRelatedTasks = false) {

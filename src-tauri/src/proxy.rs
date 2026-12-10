@@ -10,8 +10,8 @@ use tauri::State;
 use crate::storage::{Storage, StorageState};
 
 const META_KEY: &str = "proxy";
-const SOCKS: &str = "暂不支持 SOCKS 代理，请使用代理软件提供的 HTTP 端口";
-const EXAMPLE: &str = "例如 http://127.0.0.1:7890";
+const SOCKS: &str = "وكيل SOCKS غير مدعوم حتى الآن، يرجى استخدام منفذ HTTP الذي يوفره برنامج الوكيل";
+const EXAMPLE: &str = "على سبيل المثال http://127.0.0.1:7890";
 /// 自定义代理时本机地址仍直连，代理服务器通常访问不到本机上的服务
 const LOOPBACK: &str = "localhost,127.0.0.1,::1";
 
@@ -48,7 +48,7 @@ impl Route {
                 Ok((_, url)) => Route::Via(url),
                 // 只会来自手动改过的数据库，按默认的跟随系统处理
                 Err(err) => {
-                    log::warn!("代理设置无效，改为跟随系统：{err}");
+                    log::warn!("إعداد الوكيل غير صالح، اتبع النظام بدلاً من ذلك: {err}");
                     Route::System
                 }
             },
@@ -90,12 +90,12 @@ impl Proxy {
 fn read(storage: &Storage) -> Setting {
     match storage.meta_get(META_KEY) {
         Ok(Some(raw)) => serde_json::from_str(&raw).unwrap_or_else(|err| {
-            log::warn!("代理设置无法解析，改为跟随系统：{err}");
+            log::warn!("لا يمكن تحليل إعدادات الوكيل، اتبع النظام بدلاً من ذلك: {err}");
             Setting::default()
         }),
         Ok(None) => Setting::default(),
         Err(err) => {
-            log::warn!("读取代理设置失败：{err}");
+            log::warn!("فشل في قراءة إعدادات الوكيل: {err}");
             Setting::default()
         }
     }
@@ -106,7 +106,7 @@ fn read(storage: &Storage) -> Setting {
 pub fn parse(input: &str) -> Result<(String, Url), String> {
     let text = input.trim().trim_end_matches('/');
     if text.is_empty() {
-        return Err("请填写代理地址".into());
+        return Err("يرجى ملء عنوان الوكيل".into());
     }
     let text = match text.split_once("://") {
         None => format!("http://{text}"),
@@ -116,20 +116,20 @@ pub fn parse(input: &str) -> Result<(String, Url), String> {
         }
         Some(_) => {
             return Err(format!(
-                "只支持 HTTP 代理，地址需以 http:// 开头，{EXAMPLE}"
+                "يدعم فقط وكيل HTTP، ويجب أن يبدأ العنوان بـ http://، {EXAMPLE}"
             ))
         }
     };
     let url = Url::parse(&text).map_err(|_| {
         let hint = if text.contains('@') {
-            "。用户名或密码含特殊字符时请使用百分号编码"
+            ". الرجاء استخدام ترميز النسبة المئوية عندما يحتوي اسم المستخدم أو كلمة المرور على أحرف خاصة."
         } else {
             ""
         };
-        format!("代理地址格式不正确，{EXAMPLE}{hint}")
+        format!("تنسيق عنوان الوكيل غير صحيح، {EXAMPLE}{hint}")
     })?;
     if url.path() != "/" || url.query().is_some() || url.fragment().is_some() {
-        return Err(format!("代理地址只需填写主机和端口，{EXAMPLE}"));
+        return Err(format!("ما عليك سوى ملء المضيف والمنفذ لعنوان الوكيل، {EXAMPLE}"));
     }
     // Url 会省略默认端口 80，从原文判断是否写了端口；IPv6 地址形如 [::1]:7890
     let authority = text["http://".len()..]
@@ -144,7 +144,7 @@ pub fn parse(input: &str) -> Result<(String, Url), String> {
         .is_some_and(|(_, port)| !port.is_empty() && port.bytes().all(|b| b.is_ascii_digit()))
         && url.port() != Some(0);
     if !has_port {
-        return Err(format!("代理地址需包含端口，{EXAMPLE}"));
+        return Err(format!("يجب أن يتضمن عنوان الوكيل المنفذ {EXAMPLE}"));
     }
     Ok((text, url))
 }
@@ -174,7 +174,7 @@ pub async fn proxy_set(
     // 持写锁期间写库再替换，并发保存时数据库和内存中的设置保持一致
     let mut route = proxy.0.write().unwrap_or_else(|err| err.into_inner());
     tokio::task::block_in_place(|| storage.meta_set(META_KEY, &raw))
-        .map_err(|err| format!("保存代理设置失败：{}", err.message))?;
+        .map_err(|err| format!("فشل حفظ إعدادات الوكيل: {}", err.message))?;
     *route = Route::from_setting(&setting);
     Ok(setting)
 }
@@ -200,20 +200,20 @@ mod tests {
     #[test]
     fn rejects_invalid_proxy() {
         let err = |input: &str| parse(input).unwrap_err();
-        assert_eq!(err(" "), "请填写代理地址");
+        assert_eq!(err(" "), "يرجى ملء عنوان الوكيل");
         assert_eq!(err("socks5://127.0.0.1:7891"), SOCKS);
         assert_eq!(err("SOCKS5H://127.0.0.1:7891"), SOCKS);
-        assert!(err("https://127.0.0.1:7890").contains("只支持 HTTP 代理"));
-        assert!(err("127.0.0.1").contains("端口"));
-        assert!(err("http://127.0.0.1:").contains("端口"));
-        assert!(err("http://[::1]").contains("端口"));
-        assert!(err("http://user:pass@host").contains("端口"));
-        assert!(err("http://127.0.0.1:0").contains("端口"));
-        assert!(err("http://127.0.0.1:99999").ends_with("例如 http://127.0.0.1:7890"));
-        assert!(err("http://u:p@ss:w@rd@h:99999").ends_with("请使用百分号编码"));
-        assert!(err("http://:7890").contains("格式不正确"));
-        assert!(err("http://127.0.0.1:7890/path").contains("只需填写主机和端口"));
-        assert!(err("http://127.0.0.1:7890?a=1").contains("只需填写主机和端口"));
+        assert!(err("https://127.0.0.1:7890").contains("يدعم فقط وكيل HTTP"));
+        assert!(err("127.0.0.1").contains("المنفذ"));
+        assert!(err("http://127.0.0.1:").contains("المنفذ"));
+        assert!(err("http://[::1]").contains("المنفذ"));
+        assert!(err("http://user:pass@host").contains("المنفذ"));
+        assert!(err("http://127.0.0.1:0").contains("المنفذ"));
+        assert!(err("http://127.0.0.1:99999").ends_with("على سبيل المثال http://127.0.0.1:7890"));
+        assert!(err("http://u:p@ss:w@rd@h:99999").ends_with("الرجاء استخدام ترميز النسبة المئوية عندما يحتوي اسم المستخدم أو كلمة المرور على أحرف خاصة."));
+        assert!(err("http://:7890").contains("تنسيق عنوان الوكيل غير صحيح"));
+        assert!(err("http://127.0.0.1:7890/path").contains("ما عليك سوى ملء المضيف والمنفذ"));
+        assert!(err("http://127.0.0.1:7890?a=1").contains("ما عليك سوى ملء المضيف والمنفذ"));
     }
 
     #[test]

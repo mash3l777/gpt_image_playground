@@ -52,7 +52,7 @@ fn download_dir(storage: &Storage) -> Result<PathBuf, String> {
     if let Some(dir) = saved {
         return Ok(PathBuf::from(dir));
     }
-    let base = data_dir::base_dir().map_err(|err| format!("无法定位安装目录：{err}"))?;
+    let base = data_dir::base_dir().map_err(|err| format!("غير قادر على تحديد موقع دليل التثبيت: {err}"))?;
     Ok(initial_download_dir(storage.root(), &base))
 }
 
@@ -74,9 +74,9 @@ pub async fn download_dir_get(state: State<'_, StorageState>) -> Result<String, 
 #[derive(Default)]
 pub struct MigrateSource(Mutex<Option<PathBuf>>);
 
-const NESTED: &str = "新旧地址不能互相包含。";
-const CONTAINS_DATA: &str = "原地址里有应用数据或程序文件。";
-const SYSTEM_DIR: &str = "原地址是磁盘根目录、用户文件夹或系统文件夹。";
+const NESTED: &str = "لا يمكن أن تحتوي العناوين القديمة والجديدة على بعضها البعض.";
+const CONTAINS_DATA: &str = "يحتوي العنوان الأصلي على بيانات التطبيق أو ملفات البرنامج.";
+const SYSTEM_DIR: &str = "العنوان الأصلي هو دليل جذر القرص أو مجلد المستخدم أو مجلد النظام.";
 
 /// 不能迁移的原因，参数均已规范化；数据目录只按包含关系判断（原地址在数据目录内另由 check_outside 拦截）
 fn migration_block(
@@ -188,7 +188,7 @@ pub async fn download_dir_pick(
     let start = Some(old.clone()).filter(|d| d.is_dir());
     let picked = tauri::async_runtime::spawn_blocking(move || fs_util::pick_folder(window, start))
         .await
-        .map_err(|err| format!("目录选择框异常结束：{err}"))??;
+        .map_err(|err| format!("انتهى مربع اختيار الدليل بشكل غير طبيعي: {err}"))??;
     let Some(path) = picked else {
         return Ok(None);
     };
@@ -196,7 +196,7 @@ pub async fn download_dir_pick(
         check_outside(&path, Some(storage.root()))?;
         storage
             .meta_set(DOWNLOAD_DIR_KEY, &path.display().to_string())
-            .map_err(|err| format!("保存默认保存地址失败：{}", err.message))?;
+            .map_err(|err| format!("فشل حفظ عنوان الحفظ الافتراضي: {}", err.message))?;
         Ok::<_, String>(previous_dir(&old, &path, storage.root(), &dirs))
     })?;
     *source.0.lock().unwrap_or_else(|err| err.into_inner()) = previous
@@ -222,7 +222,7 @@ pub async fn download_dir_migrate(
         .lock()
         .unwrap_or_else(|err| err.into_inner())
         .take()
-        .ok_or("没有待迁移的原地址，请重新更改默认保存地址")?;
+        .ok_or("لا يوجد عنوان أصلي ليتم ترحيله، يرجى تغيير عنوان الحفظ الافتراضي مرة أخرى.")?;
     let dirs = fs_util::system_dirs(&app);
     let (to, keep_source) = tokio::task::block_in_place(|| {
         let to = download_dir(storage)?;
@@ -231,8 +231,8 @@ pub async fn download_dir_migrate(
     })?;
     tauri::async_runtime::spawn_blocking(move || migrate::move_contents(&from, &to, keep_source))
         .await
-        .map_err(|err| format!("迁移异常结束：{err}"))?
-        .map_err(|err| format!("迁移失败：{err}"))
+        .map_err(|err| format!("انتهت عملية الترحيل بشكل غير طبيعي: {err}"))?
+        .map_err(|err| format!("فشل الترحيل: {err}"))
 }
 
 /// “默认地址”模式下保存前调用：确认默认保存地址可写，并像 save_dir_pick 一样登记，之后用 save_dir_begin 写入
@@ -247,9 +247,9 @@ pub async fn download_dir_use(
         // 纵深防御：meta 中的值只能经 download_dir_pick 写入，写入前仍再确认不在数据目录内
         check_outside(&dir, Some(storage.root()))?;
         ensure_writable(&dir).map_err(|err| {
-            log::warn!("默认保存地址不可用（{}）：{err}", dir.display());
+            log::warn!("عنوان الحفظ الافتراضي غير متوفر ({}): {err}", dir.display());
             format!(
-                "默认保存地址不可用：{}。请在「设置 → 习惯配置」中重新选择，或改为“每次询问”。",
+                "عنوان الحفظ الافتراضي غير متاح: {}. الرجاء التحديد مرة أخرى في \"الإعدادات → التفضيلات\" أو التغيير إلى \"السؤال في كل مرة\".",
                 dir.display()
             )
         })?;
@@ -264,12 +264,12 @@ pub async fn download_dir_open(state: State<'_, StorageState>) -> Result<(), Str
     let storage = Arc::clone(state.0.as_ref().map_err(|err| err.message.clone())?);
     tauri::async_runtime::spawn_blocking(move || {
         let dir = download_dir(&storage)?;
-        fs::create_dir_all(&dir).map_err(|err| format!("无法创建 {}：{err}", dir.display()))?;
+        fs::create_dir_all(&dir).map_err(|err| format!("غير قادر على إنشاء {}: {err}", dir.display()))?;
         tauri_plugin_opener::open_path(&dir, None::<&str>)
-            .map_err(|err| format!("打开默认保存地址失败：{err}"))
+            .map_err(|err| format!("فشل في فتح عنوان الحفظ الافتراضي: {err}"))
     })
     .await
-    .map_err(|err| format!("打开默认保存地址异常结束：{err}"))?
+    .map_err(|err| format!("انتهى فتح عنوان الحفظ الافتراضي بشكل غير طبيعي: {err}"))?
 }
 
 #[cfg(test)]

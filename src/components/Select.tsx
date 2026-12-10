@@ -213,7 +213,7 @@ export default function Select({ value, onChange, onReorder, options, disabled, 
                     {option.draggable && (
                       <div
                         {...reorder.getHandleProps(optionId)}
-                        aria-label="拖拽排序"
+                        aria-label="السحب والإفلات الفرز"
                         className="flex cursor-grab active:cursor-grabbing items-center justify-center text-fg-faint opacity-60 transition-opacity hover:opacity-100 touch-none select-none"
                       >
                         <DragHandleIcon className="h-3.5 w-3.5" />
@@ -241,9 +241,9 @@ export default function Select({ value, onChange, onReorder, options, disabled, 
                             ? 'text-tone-red hover:bg-danger-hover'
                             : 'text-fg-faint hover:bg-fill hover:text-fg-secondary'}`}
                         >
-                          {action.label === '编辑' ? (
+                          {action.label === 'تحرير' ? (
                             <EditIcon className="w-3.5 h-3.5" />
-                          ) : action.label === '删除' ? (
+                          ) : action.label === 'حذف' ? (
                             <TrashIcon className="w-3.5 h-3.5" />
                           ) : (
                             action.label

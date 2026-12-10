@@ -1,6 +1,6 @@
 [[permission]]
 identifier = "cli"
-description = "允许主窗口接收并回传命令行发来的命令；安装或移除随附的 Skill（只限 ~/.claude/skills/gpt-image-playground 与 ~/.agents/skills/gpt-image-playground），打开随安装包附带的 Skill 文件夹"
+description = "السماح للنافذة الرئيسية بتلقي الأوامر وإرجاعها من سطر الأوامر؛ قم بتثبيت أو إزالة Skill المضمن (فقط ~/.claude/skills/gpt-image-playground و~/.agents/skills/gpt-image-playground)، وافتح مجلد Skill المتضمن مع حزمة التثبيت"
 commands.allow = [
   "cli_ready",
   "cli_progress",

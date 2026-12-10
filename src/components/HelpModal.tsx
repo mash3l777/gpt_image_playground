@@ -41,13 +41,13 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
         <div className="mb-5 flex items-center justify-between gap-4">
           <h3 className="text-base font-bold text-fg flex items-center gap-2">
             <HelpCircleIcon className="w-5 h-5 text-blue-500" />
-            操作指南
+            دليل الاستخدام
           </h3>
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
               className="modal-close"
-              aria-label="关闭"
+              aria-label="إغلاق"
             >
               <CloseIcon className="h-5 w-5" />
             </button>
@@ -59,12 +59,12 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
             <>
               <section>
                 <div className="space-y-4">
-                  <ul className="list-disc pl-4 space-y-2">
-                    <li>原生模式使用 Responses API 配置；其他图像接口可在<strong className="font-semibold">「设置 → Agent 配置」</strong>中将“使用独立的 API 配置”切换为<strong className="font-semibold">「混合」</strong>模式，由文本模型驱动任意图像模型。</li>
-                    <li>如需 Agent 搜索互联网或读取网页内容，可在<strong className="font-semibold">「设置 → Agent 配置」</strong>中开启“网络搜索”（需所用模型和接口支持）。</li>
-                    <li>输入 <strong className="text-tone-blue font-medium">@</strong> 可引用参考图或前面轮次生成的图片；Agent 也会自行参考上下文中的图片。</li>
-                    <li>重新发送或编辑用户消息后，可在用户卡片上切换分支。重新生成回复后，可在模型卡片上切换同一条消息的不同回复。</li>
-                    <li>生成的图片会同步到画廊；删除对话默认不会删除画廊中的任务。</li>
+                  <ul className="list-disc ps-4 space-y-2">
+                    <li>يستخدم الوضع الأصلي تكوين Responses API؛ يمكن العثور على واجهات الصور الأخرى في<strong className="font-semibold">"الإعدادات ← إعدادات المساعد"</strong>قم بالتبديل "استخدام تكوين API المستقل" إلى<strong className="font-semibold">«مختلط»</strong>الوضع، حيث يقود نموذج النص نموذج صورة عشوائيًا.</li>
+                    <li>إذا كنت بحاجة إلى Agent للبحث في الإنترنت أو قراءة محتوى الويب، فيمكنك ذلك<strong className="font-semibold">"الإعدادات ← إعدادات المساعد"</strong>قم بتشغيل "بحث الشبكة" (يجب أن يكون مدعومًا بالنموذج والواجهة المستخدمة).</li>
+                    <li>إدخال <strong className="text-tone-blue font-medium">@</strong> يمكن الرجوع إلى الصور المرجعية أو الصور التي تم إنشاؤها في الجولات السابقة؛ سوف يشير Agent أيضًا إلى الصور الموجودة في السياق بمفرده.</li>
+                    <li>بعد إعادة إرسال رسالة المستخدم أو تحريرها، يمكنك تبديل الفروع على بطاقة المستخدم. بعد إعادة إنشاء الردود، يمكنك التبديل بين ردود مختلفة على نفس الرسالة الموجودة على بطاقة النموذج.</li>
+                    <li>تتم مزامنة الصور التي تم إنشاؤها مع المعرض؛ لا يؤدي حذف محادثة إلى حذف المهام الموجودة في المعرض بشكل افتراضي.</li>
                   </ul>
                 </div>
               </section>
@@ -76,17 +76,17 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                   <svg className="w-4 h-4 text-fg-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h7" />
                   </svg>
-                  多选收藏夹
+                  اختيار متعدد المفضلة
                 </h4>
                 <div className="space-y-4">
                   {isMobile ? (
-                    <p>在收藏夹卡片上<strong className="text-tone-blue font-medium">左右滑动</strong>即可选中或取消选中该卡片。</p>
+                    <p>على بطاقة المفضلة<strong className="text-tone-blue font-medium">حرك لليسار أو لليمين</strong>لتحديد أو إلغاء تحديد البطاقة.</p>
                   ) : (
-                    <ul className="list-disc pl-4 space-y-2">
-                      <li>使用鼠标在空白处<strong className="text-tone-blue font-medium">拖拽框选</strong>收藏夹卡片。</li>
-                      <li>按住 <kbd className="kbd-key">Ctrl</kbd> 或 <kbd className="kbd-key">⌘</kbd> 并点击卡片，可添加或移除单项。</li>
-                      <li>再次框选已选中的卡片会将其取消选中。</li>
-                      <li>点击卡片外任意空白处可取消所有选择。</li>
+                    <ul className="list-disc ps-4 space-y-2">
+                      <li>استخدام الماوس في مساحة فارغة<strong className="text-tone-blue font-medium">سحب وإسقاط التحديد</strong>بطاقة المفضلة.</li>
+                      <li>اضغط مع الاستمرار <kbd className="kbd-key">Ctrl</kbd> أو <kbd className="kbd-key">⌘</kbd> وانقر على البطاقة لإضافة أو إزالة العناصر الفردية.</li>
+                      <li>سيؤدي التحقق من البطاقة المحددة مرة أخرى إلى إلغاء تحديدها.</li>
+                      <li>انقر على أي مساحة فارغة خارج البطاقة لإلغاء كافة التحديدات.</li>
                     </ul>
                   )}
                 </div>
@@ -94,10 +94,10 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
               <section>
                 <h4 className="mb-4 text-sm font-bold text-fg flex items-center gap-1.5">
                   <CheckIcon className="w-4 h-4 text-fg-faint" />
-                  批量操作
+                  عمليات جماعية
                 </h4>
                 <div className="space-y-4">
-                  <p>选中一个或多个收藏夹后，页面底部会出现操作栏，支持<strong className="text-fg-muted font-medium">取消选择</strong>、<strong className="text-tone-blue font-medium">全选收藏夹</strong>、<strong className="text-tone-purple font-medium">反选收藏夹</strong>、<strong className="text-tone-green font-medium">下载选中</strong>，和<strong className="text-tone-red font-medium">删除选中</strong>。</p>
+                  <p>بعد تحديد مفضلة واحدة أو أكثر، سيظهر شريط التشغيل في أسفل الصفحة، يدعم ذلك<strong className="text-fg-muted font-medium">إلغاء التحديد</strong>、<strong className="text-tone-blue font-medium">حدد كافة المفضلة</strong>、<strong className="text-tone-purple font-medium">عكس المفضلة</strong>、<strong className="text-tone-green font-medium">تنزيل العناصر المحددة</strong>، و<strong className="text-tone-red font-medium">حذف العناصر المحددة</strong>。</p>
                 </div>
               </section>
             </>
@@ -108,19 +108,19 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                   <svg className="w-4 h-4 text-fg-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h7" />
                   </svg>
-                  多选任务
+                  مهام الاختيار من متعدد
                 </h4>
                 <div className="space-y-4">
-                  <p>在历史任务卡片上<strong className="text-tone-blue font-medium">左右滑动</strong>即可选中或取消选中该卡片。</p>
+                  <p>على بطاقة المهمة التاريخية<strong className="text-tone-blue font-medium">حرك لليسار أو لليمين</strong>لتحديد أو إلغاء تحديد البطاقة.</p>
                 </div>
               </section>
               <section>
                 <h4 className="mb-4 text-sm font-bold text-fg flex items-center gap-1.5">
                   <CheckIcon className="w-4 h-4 text-fg-faint" />
-                  批量操作
+                  عمليات جماعية
                 </h4>
                 <div className="space-y-4">
-                  <p>选中一个或多个任务后，页面底部会出现操作栏，支持<strong className="text-fg-muted font-medium">取消选择</strong>、<strong className="text-tone-blue font-medium">全选任务</strong>、<strong className="text-tone-purple font-medium">反选任务</strong>、<strong className="text-tone-yellow font-medium">编辑收藏夹</strong>、<strong className="text-tone-green font-medium">下载选中</strong>，和<strong className="text-tone-red font-medium">删除选中</strong>。</p>
+                  <p>بعد تحديد مهمة واحدة أو أكثر، سيظهر شريط العمليات في أسفل الصفحة، يدعم ذلك<strong className="text-fg-muted font-medium">إلغاء التحديد</strong>、<strong className="text-tone-blue font-medium">حدد كافة المهام</strong>、<strong className="text-tone-purple font-medium">مهمة اختيار العداد</strong>、<strong className="text-tone-yellow font-medium">تحرير المفضلة</strong>、<strong className="text-tone-green font-medium">تنزيل العناصر المحددة</strong>، و<strong className="text-tone-red font-medium">حذف العناصر المحددة</strong>。</p>
                 </div>
               </section>
             </>
@@ -131,24 +131,24 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                   <svg className="w-4 h-4 text-fg-faint" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h7" />
                   </svg>
-                  多选任务
+                  مهام الاختيار من متعدد
                 </h4>
                 <div className="space-y-4">
-                  <ul className="list-disc pl-4 space-y-2">
-                    <li>使用鼠标在空白处<strong className="text-tone-blue font-medium">拖拽框选</strong>。</li>
-                    <li>按住 <kbd className="kbd-key">Ctrl</kbd> 或 <kbd className="kbd-key">⌘</kbd> 并点击卡片，可添加或移除单项。</li>
-                    <li>再次框选已选中的卡片会将其取消选中。</li>
-                    <li>点击卡片外任意空白处可取消所有选择。</li>
+                  <ul className="list-disc ps-4 space-y-2">
+                    <li>استخدام الماوس في مساحة فارغة<strong className="text-tone-blue font-medium">سحب وإسقاط التحديد</strong>。</li>
+                    <li>اضغط مع الاستمرار <kbd className="kbd-key">Ctrl</kbd> أو <kbd className="kbd-key">⌘</kbd> وانقر على البطاقة لإضافة أو إزالة العناصر الفردية.</li>
+                    <li>سيؤدي التحقق من البطاقة المحددة مرة أخرى إلى إلغاء تحديدها.</li>
+                    <li>انقر على أي مساحة فارغة خارج البطاقة لإلغاء كافة التحديدات.</li>
                   </ul>
                 </div>
               </section>
               <section>
                 <h4 className="mb-4 text-sm font-bold text-fg flex items-center gap-1.5">
                   <CheckIcon className="w-4 h-4 text-fg-faint" />
-                  批量操作
+                  عمليات جماعية
                 </h4>
                 <div className="space-y-4">
-                  <p>选中一个或多个任务后，页面底部会出现操作栏，支持<strong className="text-fg-muted font-medium">取消选择</strong>、<strong className="text-tone-blue font-medium">全选任务</strong>、<strong className="text-tone-purple font-medium">反选任务</strong>、<strong className="text-tone-yellow font-medium">编辑收藏夹</strong>、<strong className="text-tone-green font-medium">下载选中</strong>，和<strong className="text-tone-red font-medium">删除选中</strong>。</p>
+                  <p>بعد تحديد مهمة واحدة أو أكثر، سيظهر شريط العمليات في أسفل الصفحة، يدعم ذلك<strong className="text-fg-muted font-medium">إلغاء التحديد</strong>、<strong className="text-tone-blue font-medium">حدد كافة المهام</strong>、<strong className="text-tone-purple font-medium">مهمة اختيار العداد</strong>、<strong className="text-tone-yellow font-medium">تحرير المفضلة</strong>、<strong className="text-tone-green font-medium">تنزيل العناصر المحددة</strong>، و<strong className="text-tone-red font-medium">حذف العناصر المحددة</strong>。</p>
                 </div>
               </section>
             </>
@@ -157,11 +157,11 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
             <section>
               <h4 className="mb-4 text-sm font-bold text-fg flex items-center gap-1.5">
                 <LinkIcon className="w-4 h-4 text-fg-faint" />
-                导入配置链接
+                استيراد رابط التكوين
               </h4>
-              <ul className="list-disc pl-4 space-y-2">
-                <li>在浏览器或其他地方<strong className="text-tone-blue font-medium">复制导入链接</strong>后切回客户端，客户端会提示导入，确认后才会导入。</li>
-                <li>点击 <code className="inline-code text-[0.85em]">gpt-image-playground://</code> 开头的链接可以直接唤起客户端并提示导入。</li>
+              <ul className="list-disc ps-4 space-y-2">
+                <li>في المتصفح أو في أي مكان آخر<strong className="text-tone-blue font-medium">انسخ رابط الاستيراد</strong>بعد التبديل مرة أخرى إلى العميل، سيطالب العميل بالاستيراد، وسيتم استيراده بعد التأكيد.</li>
+                <li>انقر <code className="inline-code text-[0.85em]">gpt-image-playground://</code> يمكن للارتباط الموجود في البداية أن يثير العميل مباشرة ويطالبه بالاستيراد.</li>
               </ul>
             </section>
           )}

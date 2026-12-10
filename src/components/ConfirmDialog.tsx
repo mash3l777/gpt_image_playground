@@ -78,11 +78,11 @@ export default function ConfirmDialog() {
 
   const layer = useDialogLayer(handleClose, 'confirm-dialogs', Boolean(confirmDialog))
   if (!confirmDialog) return null
-  const isDestructive = confirmDialog.title.includes('删除') || confirmDialog.title.includes('清空')
+  const isDestructive = confirmDialog.title.includes('حذف') || confirmDialog.title.includes('مسح الكل')
   const confirmTone = confirmDialog.tone ?? (isDestructive ? 'danger' : undefined)
   const confirmClassName = getActionButtonClass(confirmTone === 'danger' || confirmTone === 'warning' ? confirmTone : 'primary')
-  const confirmText = confirmDialog.confirmText ?? (isDestructive ? '确认删除' : '确认')
-  const cancelText = confirmDialog.cancelText ?? '取消'
+  const confirmText = confirmDialog.confirmText ?? (isDestructive ? 'تأكيد الحذف' : 'تأكيد')
+  const cancelText = confirmDialog.cancelText ?? 'إلغاء'
   const customButtons = confirmDialog.buttons?.filter((button) => button.label.trim()) ?? []
 
   return createPortal(

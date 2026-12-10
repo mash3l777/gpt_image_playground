@@ -7,7 +7,7 @@ use windows_sys::core::HRESULT;
 use windows_sys::Win32::Foundation::{HWND, LPARAM, S_FALSE, S_OK, WPARAM};
 use windows_sys::Win32::System::LibraryLoader::{GetProcAddress, LoadLibraryW};
 use windows_sys::Win32::UI::Controls::{
-    TASKDIALOGCONFIG, TASKDIALOG_BUTTON, TDCBF_CANCEL_BUTTON, TDE_CONTENT, TDF_CALLBACK_TIMER,
+    TASKDIALOGCONFIG, TASKDIALOG_BUTTON, TDCBF_CANCEL_BUTTON, TDE_CONTENT, TDF_RTL_LAYOUT, TDF_CALLBACK_TIMER,
     TDF_SHOW_PROGRESS_BAR, TDM_CLICK_BUTTON, TDM_ENABLE_BUTTON, TDM_SET_PROGRESS_BAR_POS,
     TDM_SET_PROGRESS_BAR_RANGE, TDM_UPDATE_ELEMENT_TEXT, TDN_BUTTON_CLICKED, TDN_CREATED,
     TDN_TIMER, TD_WARNING_ICON,
@@ -101,7 +101,7 @@ unsafe extern "system" fn callback(
             let permille = (done.min(total) * 1000 / total) as usize;
             unsafe { SendMessageW(hwnd, TDM_SET_PROGRESS_BAR_POS as u32, permille, 0) };
             let text = format!(
-                "已复制 {} / {}（{}%）",
+                "تم نسخ {} / {} ({} %)",
                 size(done),
                 size(total),
                 permille / 10
@@ -119,7 +119,7 @@ unsafe extern "system" fn callback(
                 .compare_exchange(0, 1, Ordering::AcqRel, Ordering::Relaxed)
                 .is_ok()
             {
-                set_content(hwnd, "正在取消…");
+                set_content(hwnd, "جارٍ الإلغاء…");
             }
             return S_FALSE;
         }
@@ -133,12 +133,12 @@ pub(super) fn progress(progress: &Progress) {
         return;
     };
     let title = wide(TITLE);
-    let heading = wide("正在更改数据目录");
-    let content = wide("正在准备…");
-    let footer = wide("完成后自动打开。");
+    let heading = wide("تغيير دليل البيانات");
+    let content = wide("جارٍ التحضير…");
+    let footer = wide("يفتح تلقائيا عند الانتهاء.");
     let config = TASKDIALOGCONFIG {
         cbSize: size_of::<TASKDIALOGCONFIG>() as u32,
-        dwFlags: TDF_SHOW_PROGRESS_BAR | TDF_CALLBACK_TIMER,
+        dwFlags: TDF_RTL_LAYOUT | TDF_SHOW_PROGRESS_BAR | TDF_CALLBACK_TIMER,
         dwCommonButtons: TDCBF_CANCEL_BUTTON,
         pszWindowTitle: title.as_ptr(),
         pszMainInstruction: heading.as_ptr(),
@@ -157,7 +157,7 @@ pub(super) fn progress(progress: &Progress) {
         )
     };
     if result != S_OK {
-        eprintln!("[data-dir] 无法显示进度框：0x{result:08X}");
+        eprintln!("[ data-dir ] غير قادر على عرض مربع التقدم: 0x {result:08X}");
     }
 }
 
@@ -176,6 +176,7 @@ fn choose(heading: &str, content: &str, footer: &str, buttons: &[&str]) -> Optio
         })
         .collect();
     let mut config = TASKDIALOGCONFIG {
+        dwFlags: TDF_RTL_LAYOUT,
         cbSize: size_of::<TASKDIALOGCONFIG>() as u32,
         pszWindowTitle: title.as_ptr(),
         pszMainInstruction: heading.as_ptr(),
@@ -208,16 +209,16 @@ fn choose(heading: &str, content: &str, footer: &str, buttons: &[&str]) -> Optio
 pub(super) fn ask(problem: &Problem, default: &Path) -> Choice {
     let (heading, content, footer) = match problem {
         Problem::Missing(dir) => (
-            "找不到数据目录",
-            "存储设备可能未连接。".to_string(),
-            format!("数据目录：{}", dir.display()),
+            "لم يتم العثور على دليل البيانات",
+            "قد لا يكون جهاز التخزين متصلاً.".to_string(),
+            format!("دليل البيانات: {}", dir.display()),
         ),
         Problem::Invalid {
             reason,
             label,
             path,
         } => (
-            "数据目录设置无效",
+            "إعداد دليل البيانات غير صالح",
             reason.clone(),
             format!("{label}：{}", path.display()),
         ),
@@ -227,7 +228,7 @@ pub(super) fn ask(problem: &Problem, default: &Path) -> Choice {
             heading,
             &content,
             &footer,
-            &["重试", "改用默认目录", "退出"],
+            &["إعادة المحاولة", "استخدم الدليل الافتراضي بدلاً من ذلك", "خروج"],
         ) {
             // 无法显示对话框：本次使用默认目录，指向文件不动
             None if task_dialog().is_none() => return Choice::Skip,
@@ -236,7 +237,7 @@ pub(super) fn ask(problem: &Problem, default: &Path) -> Choice {
                 let old = match problem {
                     Problem::Missing(dir) => Some(dir),
                     Problem::Invalid {
-                        label: "数据目录",
+                        label: "دليل البيانات",
                         path,
                         ..
                     } => Some(path),
@@ -244,17 +245,17 @@ pub(super) fn ask(problem: &Problem, default: &Path) -> Choice {
                 };
                 let footer = match old {
                     Some(old) => format!(
-                        "原数据目录：{}\n默认目录：{}",
+                        "دليل البيانات الأصلي: {}\nالدليل الافتراضي: {}",
                         old.display(),
                         default.display()
                     ),
-                    None => format!("默认目录：{}", default.display()),
+                    None => format!("الدليل الافتراضي: {}", default.display()),
                 };
                 let confirm = choose(
-                    "改用默认目录？",
-                    "原目录中的图片和设置不会转移。",
+                    "هل تريد استخدام الدليل الافتراضي بدلاً من ذلك؟",
+                    "لن يتم نقل الصور والإعدادات الموجودة في الدليل الأصلي.",
                     &footer,
-                    &["改用默认目录", "返回"],
+                    &["استخدم الدليل الافتراضي بدلاً من ذلك", "العودة"],
                 );
                 if confirm == Some(0) {
                     return Choice::UseDefault;

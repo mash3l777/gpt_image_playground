@@ -84,7 +84,7 @@ export function createDefaultOpenAIProfile(overrides: Partial<ApiProfile> = {}):
     ...(!overrides.id && OPENAI_DEFAULTS?.showInModelList !== undefined
       ? { showInModelList: OPENAI_DEFAULTS.showInModelList }
       : {}),
-    name: OPENAI_DEFAULTS?.name ?? '默认',
+    name: OPENAI_DEFAULTS?.name ?? 'افتراضي',
     provider: 'openai',
     baseUrl: DEFAULT_BASE_URL,
     apiKey: '',
@@ -110,14 +110,14 @@ export function createDefaultDeploymentProfile(): ApiProfile {
     return createDefaultOpenAIProfile({ apiKey: DEFAULT_API_URL_PATCH?.apiKey ?? '' })
   }
   return normalizeApiProfile({
-    id: DEFAULT_OPENAI_PROFILE_ID, name: '默认', imageGenerationModel: DEFAULT_IMAGES_MODEL, ...DEFAULT_API_URL_PATCH,
+    id: DEFAULT_OPENAI_PROFILE_ID, name: 'افتراضي', imageGenerationModel: DEFAULT_IMAGES_MODEL, ...DEFAULT_API_URL_PATCH,
   })
 }
 
 export function createDefaultFalProfile(overrides: Partial<ApiProfile> = {}): ApiProfile {
   return {
     id: `fal-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
-    name: '新配置',
+    name: 'التكوين الجديد',
     provider: 'fal',
     baseUrl: DEFAULT_FAL_BASE_URL,
     apiKey: '',
@@ -504,10 +504,10 @@ export function validateApiProfile(
   customProvider?: CustomProviderDefinition | null,
   options?: { checkImageGenerationModel?: boolean },
 ): string | null {
-  if (!profile.name.trim()) return '缺少名称'
-  if (profile.provider !== 'fal' && !profile.baseUrl.trim() && !shouldUseApiProxy(profile.apiProxy)) return '缺少 API URL'
-  if (!profile.apiKey.trim()) return '缺少 API Key'
-  if (!profile.model.trim()) return '缺少模型 ID'
+  if (!profile.name.trim()) return 'الاسم مفقود'
+  if (profile.provider !== 'fal' && !profile.baseUrl.trim() && !shouldUseApiProxy(profile.apiProxy)) return 'مفقود API URL'
+  if (!profile.apiKey.trim()) return 'مفقود API Key'
+  if (!profile.model.trim()) return 'الموديل ID مفقود'
   const resolved = resolveApiProfileModel(profile, undefined, customProvider)
   const unsupported = getUnsupportedModelReason(resolved, resolved.model, { customProvider })
   if (unsupported) return unsupported
@@ -565,7 +565,7 @@ export function getApiProfileContentKey(profile: ApiProfile): string {
 
 export function isPristineNewOpenAIProfile(profile: ApiProfile): boolean {
   if (profile.apiKey || profile.isDefault || profile.provider !== 'openai') return false
-  const initial = normalizeApiProfile(createDefaultOpenAIProfile({ id: profile.id, name: '新配置' }))
+  const initial = normalizeApiProfile(createDefaultOpenAIProfile({ id: profile.id, name: 'التكوين الجديد' }))
   return getApiProfileContentKey(profile) === getApiProfileContentKey(initial)
 }
 

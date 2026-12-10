@@ -326,7 +326,7 @@ describe('GPT Image 2.6 custom providers', () => {
 describe('moderation details', () => {
   it('appends the blocking stage and categories', () => {
     expect(appendModerationDetails('blocked', { moderation_stage: 'output', categories: ['violence', 'sexual'] }))
-      .toBe('blocked\n拦截来源：生成结果；类别：violence、sexual')
+      .toBe('blocked\nمصدر الاعتراض: توليد النتائج；الفئة: violence、sexual')
   })
 
   it('keeps the message when details are missing or unknown', () => {
@@ -364,7 +364,7 @@ describe('SVG editing and GIF masks', () => {
       settings: createSettings({ model: 'gpt-image-2.6-flare' }),
       prompt: 'animate', params: { ...DEFAULT_PARAMS, output_format: 'gif' },
       inputImageDataUrls: [], maskDataUrl: 'data:image/png;base64,aW1hZ2U=',
-    })).rejects.toThrow('GIF 不支持遮罩')
+    })).rejects.toThrow('GIF لا يدعم تحرير القناع')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 })

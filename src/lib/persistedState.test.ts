@@ -7,7 +7,7 @@ import { DEFAULT_FAVORITE_COLLECTION_ID } from './favoriteState'
 import { createPersistedState, mergePersistedAgentConversations, migratePersistedState, normalizePersistedState } from './persistedState'
 
 const imageA = { id: 'image-a', dataUrl: 'data:image/png;base64,image-a' }
-const collectionA: FavoriteCollection = { id: 'collection-a', name: '收藏夹 A', createdAt: 1, updatedAt: 1 }
+const collectionA: FavoriteCollection = { id: 'collection-a', name: 'مجموعات المفضلة A', createdAt: 1, updatedAt: 1 }
 
 function conversation(patch: Partial<AgentConversation> = {}): AgentConversation {
   return {
@@ -26,7 +26,7 @@ function source(settings: AppSettings = DEFAULT_SETTINGS) {
   return {
     settings,
     params: { ...DEFAULT_PARAMS },
-    prompt: '画廊输入',
+    prompt: 'المعرضإدخال',
     inputImages: [imageA],
     maskDraft: null,
     maskEditorImageId: null,
@@ -216,7 +216,7 @@ describe('persisted state codec', () => {
     expect(result.hasLegacyAgentConversations).toBe(true)
     expect(result.shouldMigrateAgentConversations).toBe(true)
     expect(result.state.activeAgentConversationId).toBe('conversation-a')
-    expect(result.state.agentConversations[0].rounds[0]).toMatchObject({ status: 'error', error: '上次请求已中断' })
+    expect(result.state.agentConversations[0].rounds[0]).toMatchObject({ status: 'error', error: 'تمت مقاطعة الطلب الأخير' })
     expect(result.state.agentInputDrafts['conversation-a']).toMatchObject({ prompt: '旧版 Agent 草稿', inputImages: [imageA] })
     expect(result.state.prompt).toBe('旧版 Agent 草稿')
     expect(result.state.galleryInputDraft).toBeNull()
@@ -231,13 +231,13 @@ describe('persisted state codec', () => {
 
   it('keeps the gallery draft out of an empty Agent composer on reload', () => {
     const state = { ...source(), appMode: 'agent' as const, prompt: '', inputImages: [],
-      galleryInputDraft: { prompt: '画廊输入', inputImages: [imageA], maskDraft: null, maskEditorImageId: null },
+      galleryInputDraft: { prompt: 'المعرضإدخال', inputImages: [imageA], maskDraft: null, maskEditorImageId: null },
     }
     const stored = createPersistedState(state)
-    expect(stored.prompt).toBe('画廊输入')
+    expect(stored.prompt).toBe('المعرضإدخال')
     for (const activeAgentConversationId of [state.activeAgentConversationId, null]) {
       const restored = normalizePersistedState({ ...stored, activeAgentConversationId }, { ...fallback(), agentConversations: [] })!.state
-      expect(restored).toMatchObject({ prompt: '', inputImages: [], agentInputDrafts: {}, galleryInputDraft: { prompt: '画廊输入' } })
+      expect(restored).toMatchObject({ prompt: '', inputImages: [], agentInputDrafts: {}, galleryInputDraft: { prompt: 'المعرضإدخال' } })
     }
   })
 
@@ -291,7 +291,7 @@ describe('persisted state codec', () => {
     })
     const withLegacyConversation = createPersistedState({ ...source(), agentConversations: [legacyConversation] }, true)
 
-    expect(enabled.prompt).toBe('画廊输入')
+    expect(enabled.prompt).toBe('المعرضإدخال')
     expect(enabled.inputImages).toEqual([{ id: imageA.id, dataUrl: '' }])
     expect(enabled.galleryInputDraft?.inputImages).toEqual([{ id: imageA.id, dataUrl: '' }])
     expect(enabled.agentInputDrafts['conversation-a'].inputImages).toEqual([{ id: imageA.id, dataUrl: '' }])
@@ -418,7 +418,7 @@ describe('persisted state codec', () => {
       inputImages: [{ id: imageA.id, dataUrl: 123 }],
       favoriteCollections: [
         { id: '', name: '无效' },
-        { id: 'collection-b', name: '  收藏夹 B  ', createdAt: 2, updatedAt: 3 },
+        { id: 'collection-b', name: '  مجموعات المفضلة B  ', createdAt: 2, updatedAt: 3 },
       ],
       defaultFavoriteCollectionId: 'missing',
     }, fallback(), 100)!
@@ -434,7 +434,7 @@ describe('persisted state codec', () => {
     const emptyFavorites = normalizePersistedState({ favoriteCollections: [] }, fallback(), 100)!
 
     expect(gallery.state.galleryInputDraft).toMatchObject({ prompt: '旧画廊草稿', inputImages: [{ id: imageA.id, dataUrl: '' }] })
-    expect(gallery.state.favoriteCollections).toEqual([{ id: 'collection-b', name: '收藏夹 B', createdAt: 2, updatedAt: 3 }])
+    expect(gallery.state.favoriteCollections).toEqual([{ id: 'collection-b', name: 'مجموعات المفضلة B', createdAt: 2, updatedAt: 3 }])
     expect(gallery.state.defaultFavoriteCollectionId).toBe('collection-b')
     expect(agent.state.activeAgentConversationId).toBe('indexed-conversation')
     expect(agent.state.prompt).toBe('IndexedDB 对话草稿')

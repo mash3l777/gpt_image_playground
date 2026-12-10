@@ -9,8 +9,8 @@ export function ManageCollectionsModal() {
     <FavoriteCollectionListModal
       open={open}
       onClose={closeManage}
-      title="管理收藏夹"
-      description="在这里管理你的收藏夹列表及排序。"
+      title="إدارة مجموعات المفضلة"
+      description="إدارة قائمة المفضلة لديك والفرز هنا."
     />
   )
 }

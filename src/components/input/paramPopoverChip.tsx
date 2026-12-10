@@ -45,7 +45,7 @@ export default function ParamPopoverChip({
         className={`flex w-full items-center gap-1 min-w-0 ${CHIP_BASE_CLASS} ${active ? ACTIVE_CLASS : CHIP_IDLE_CLASS} ${open && !active ? '!bg-fill-hover' : ''}`}
       >
         <span className="flex-shrink-0">{label}</span>
-        {summary && <span className={`flex-1 truncate text-left ${active ? 'opacity-75' : 'text-fg-faint'}`}>· {summary}</span>}
+        {summary && <span className={`flex-1 truncate text-start ${active ? 'opacity-75' : 'text-fg-faint'}`}>· {summary}</span>}
         <ChevronDownIcon className={`w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200 ${active ? '' : 'text-fg-faint'} ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (

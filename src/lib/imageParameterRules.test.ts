@@ -139,7 +139,7 @@ describe('模型能力规则的请求参数', () => {
     const params = { ...DEFAULT_PARAMS, n: 2, resolution: '4K' }
     const opts = { settings: config, params, prompt: 'example', inputImageDataUrls: [] }
     await expect(callImageApi(opts)).rejects.toThrow('n=2')
-    await expect(callImageApi({ ...opts, params: { ...params, n: 1 }, inputImageDataUrls: ['first', 'second'] })).rejects.toThrow('1 张参考图')
+    await expect(callImageApi({ ...opts, params: { ...params, n: 1 }, inputImageDataUrls: ['first', 'second'] })).rejects.toThrow('حتى 1 من الصور المرجعية')
     expect(fetch).not.toHaveBeenCalled()
   })
 

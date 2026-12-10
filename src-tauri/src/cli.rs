@@ -53,7 +53,7 @@ pub fn start(app: &AppHandle) {
             let mut listener = match pipe::Listener::bind() {
                 Ok(listener) => listener,
                 Err(err) => {
-                    log::warn!("无法创建命令行管道，命令行将无法调用应用：{err}");
+                    log::warn!("غير قادر على إنشاء خط أنابيب لسطر الأوامر، لن يتمكن سطر الأوامر من استدعاء التطبيق: {err}");
                     return;
                 }
             };
@@ -64,7 +64,7 @@ pub fn start(app: &AppHandle) {
                     }
                     Ok(None) => {}
                     Err(err) => {
-                        log::warn!("命令行管道无法继续接受连接：{err}");
+                        log::warn!("لا يمكن أن يستمر توجيه سطر الأوامر في قبول الاتصالات: {err}");
                         return;
                     }
                 }
@@ -92,7 +92,7 @@ async fn serve(app: AppHandle, conn: tokio::net::windows::named_pipe::NamedPipeS
     let reply = async {
         match serde_json::from_slice::<Value>(&line) {
             Ok(request) => call(&app, request, tx).await,
-            Err(err) => json!({ "error": format!("无法识别的请求：{err}") }),
+            Err(err) => json!({ "error": format!("طلب غير معروف: {err}") }),
         }
     };
     tokio::pin!(reply);
@@ -115,7 +115,7 @@ async fn serve(app: AppHandle, conn: tokio::net::windows::named_pipe::NamedPipeS
 async fn call(app: &AppHandle, request: Value, progress: mpsc::UnboundedSender<String>) -> Value {
     let cli = app.state::<Cli>();
     if !cli.ready.load(Ordering::SeqCst) {
-        return json!({ "error": "GPT Image Playground 还没有加载完成，请稍后重试" });
+        return json!({ "error": "GPT Image Playground لم يكتمل التحميل، يرجى المحاولة مرة أخرى لاحقًا." });
     }
     let id = cli.next_id.fetch_add(1, Ordering::SeqCst);
     let (tx, rx) = oneshot::channel();
@@ -129,13 +129,13 @@ async fn call(app: &AppHandle, request: Value, progress: mpsc::UnboundedSender<S
             .lock()
             .unwrap_or_else(|err| err.into_inner())
             .remove(&id);
-        return json!({ "error": format!("无法联系应用主窗口：{err}") });
+        return json!({ "error": format!("غير قادر على الاتصال بالنافذة الرئيسية للتطبيق: {err}") });
     }
     match rx.await {
         Ok(Ok(result)) => result,
         Ok(Err(message)) => json!({ "error": message }),
         Err(_) => {
-            json!({ "error": "应用页面重新加载，命令已中断；已开始的任务可能仍在继续，可用 history 查看" })
+            json!({ "error": "يتم إعادة تحميل صفحة التطبيق وتمت مقاطعة الأمر؛ قد تظل المهمة التي بدأت مستمرة ويمكن مشاهدتها باستخدام history" })
         }
     }
 }
@@ -170,7 +170,7 @@ pub fn cli_respond(id: u64, result: Option<Value>, error: Option<String>, cli: S
     if let Some(waiting) = waiting {
         let _ = waiting.done.send(match (result, error) {
             (Some(result), None) => Ok(result),
-            (_, error) => Err(error.unwrap_or_else(|| "前端没有返回结果".into())),
+            (_, error) => Err(error.unwrap_or_else(|| "الواجهة الأمامية لم ترجع أي نتائج".into())),
         });
     }
 }

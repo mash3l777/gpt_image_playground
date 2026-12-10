@@ -54,7 +54,7 @@ export function getTaskOutputSlots(task: TaskRecord) {
   }).filter((slot) => slot.imageId || slot.error || slot.remoteOutput)
 }
 
-export const AGENT_STOPPED_MESSAGE = '已停止生成。'
+export const AGENT_STOPPED_MESSAGE = 'لقد توقف الجيل.'
 
 export function getTaskAsyncJob(task: TaskRecord): TaskAsyncJob | null {
   if (!task.apiProvider) return null
@@ -140,7 +140,7 @@ export function markInterruptedRunningTasks(tasks: TaskRecord[], now: number) {
 
     const updated = normalizeTaskAsyncJob({
       ...task,
-      ...createTaskErrorPatch(task, '请求中断', now),
+      ...createTaskErrorPatch(task, 'طلب المقاطعة', now),
       elapsed: Math.max(0, now - (task.startedAt ?? task.createdAt)),
     })
     interruptedTasks.push(updated)
@@ -180,7 +180,7 @@ export function normalizeActualParams(params: ActualParams | undefined): ActualP
 }
 
 export function normalizeTaskImageMetadata(task: TaskRecord): TaskRecord {
-  if (task.status === 'error' && task.rawImageUrls?.length && task.error && /^(?:图片已生成，但因服务商未允许跨域，图片链接下载失败。|图片链接下载失败（|图片 URL 下载失败：HTTP )/.test(task.error)) {
+  if (task.status === 'error' && task.rawImageUrls?.length && task.error && /^(?:فشل تنزيل رابط الصورة|فشل تنزيل الصورة URL: HTTP |图片已生成，但因服务商未允许跨域，图片链接下载失败。|图片链接下载失败（|图片 URL 下载失败：HTTP )/.test(task.error)) {
     const downloadError = task.error
     task = { ...task, status: 'done', error: null, remoteOutputs: task.rawImageUrls.map((url, requestIndex) => ({ url, requestIndex, downloadError })) }
   }

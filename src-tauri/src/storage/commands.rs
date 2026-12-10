@@ -22,7 +22,7 @@ async fn run<T: Send + 'static>(
     let storage: Arc<Storage> = state.0.clone()?;
     tauri::async_runtime::spawn_blocking(move || f(&storage))
         .await
-        .map_err(|err| StorageError::new("io", format!("存储任务异常结束：{err}")))?
+        .map_err(|err| StorageError::new("io", format!("انتهت مهمة التخزين بشكل غير طبيعي: {err}")))?
 }
 
 fn header(headers: &HeaderMap, name: &str) -> Option<String> {
@@ -48,20 +48,20 @@ async fn put_from_request(
     kind: Kind,
 ) -> Result<()> {
     let InvokeBody::Raw(bytes) = request.body() else {
-        return Err(StorageError::new("invalid_argument", "请求体必须是二进制"));
+        return Err(StorageError::new("invalid_argument", "يجب أن يكون نص الطلب ثنائيًا"));
     };
     let headers = request.headers();
     let meta = FileMeta {
         // 前端用 encodeURIComponent 编码，id 可以包含任意字符
         id: percent_encoding::percent_decode_str(&header(headers, "x-id").unwrap_or_default())
             .decode_utf8()
-            .map_err(|_| StorageError::new("invalid_argument", "x-id 不是合法的 UTF-8"))?
+            .map_err(|_| StorageError::new("invalid_argument", "x-id ليس UTF-8 قانونيًا"))?
             .into_owned(),
         mime: match headers.get("x-mime") {
-            None => return Err(StorageError::new("invalid_argument", "缺少 x-mime")),
+            None => return Err(StorageError::new("invalid_argument", "x-mime مفقود")),
             Some(v) => v
                 .to_str()
-                .map_err(|_| StorageError::new("invalid_argument", "x-mime 只能包含 ASCII 字符"))?
+                .map_err(|_| StorageError::new("invalid_argument", "يمكن أن يحتوي x-mime على أحرف ASCII فقط"))?
                 .to_string(),
         },
         width: number_header(headers, "x-width"),
@@ -252,7 +252,7 @@ pub async fn storage_info(state: State<'_, StorageState>) -> Result<StorageInfo>
 pub async fn storage_open_dir(state: State<'_, StorageState>) -> Result<()> {
     run(state, |s| {
         tauri_plugin_opener::open_path(s.root(), None::<&str>)
-            .map_err(|err| StorageError::new("io", format!("打开数据目录失败：{err}")))
+            .map_err(|err| StorageError::new("io", format!("فشل فتح دليل البيانات: {err}")))
     })
     .await
 }

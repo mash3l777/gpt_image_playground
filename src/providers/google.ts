@@ -18,7 +18,7 @@ import { fetchPaginatedModels } from './openai'
 
 function requireImageDataUrl(url: string, label: string) {
   const parsed = parseImageDataUrl(url)
-  if (!parsed) throw new Error(`${label}不是有效的 Base64 图片`)
+  if (!parsed) throw new Error(`${label} ليست صورة Base64 صالحة`)
   return parsed
 }
 
@@ -110,10 +110,10 @@ async function callGoogleImageApiSingle(
   const useHardMask = Boolean(binaryMaskDataUrl) && opts.inputImageDataUrls.length > 0
   const parts: Array<Record<string, unknown>> = [{ text: opts.prompt }]
   for (const [idx, url] of opts.inputImageDataUrls.entries()) {
-    const inlineData = requireImageDataUrl(url, '参考图')
+    const inlineData = requireImageDataUrl(url, 'صورة مرجعية')
     if (useHardMask && idx === 0) {
       parts.push({ inlineData, imageMetadata: { referenceType: 'BASE_IMAGE' } })
-      parts.push({ inlineData: requireImageDataUrl(binaryMaskDataUrl!, '遮罩'), imageMetadata: { referenceType: 'MASK' } })
+      parts.push({ inlineData: requireImageDataUrl(binaryMaskDataUrl!, 'القناع'), imageMetadata: { referenceType: 'MASK' } })
       continue
     }
     parts.push({ inlineData })
@@ -201,7 +201,7 @@ async function callGoogleImageApiSingle(
     }, {
       stream: streaming,
       signals: [controller.signal],
-      errorFallback: 'Google 图像请求失败',
+      errorFallback: 'فشل طلب صورة Google',
     })
 
     const svgImages = isSvg ? collectedImages.filter((item) => item.mime.toLowerCase().startsWith('image/svg+xml')) : []
@@ -213,7 +213,7 @@ async function callGoogleImageApiSingle(
         : Array.isArray(consumed.rawPayload)
           ? consumed.rawPayload.map((item) => isRecord(item) ? summarizeStreamEvent(item) : item)
           : isRecord(consumed.rawPayload) ? summarizeStreamEvent(consumed.rawPayload) : consumed.rawPayload
-      throw Object.assign(new Error(`接口未返回图片${reason ? `：${reason}` : ''}`), { rawResponsePayload: JSON.stringify(summarizedPayload, null, 2) })
+      throw Object.assign(new Error(`لم تقم الواجهة بإرجاع الصورة ${reason ? `：${reason}` : ''}`), { rawResponsePayload: JSON.stringify(summarizedPayload, null, 2) })
     }
 
     const images: string[] = []
@@ -230,7 +230,7 @@ async function callGoogleImageApiSingle(
     }
     return { images, actualParamsList, ...(mergedSearchGrounding ? { searchGrounding: [mergedSearchGrounding] } : {}) }
   } catch (err) {
-    console.warn('Google 图像请求失败', err)
+    console.warn('فشل طلب صورة Google', err)
     rethrowTimeoutOrAbortError(err, controller, opts.signal)
   } finally {
     dispose()
@@ -239,7 +239,7 @@ async function callGoogleImageApiSingle(
 
 export async function fetchGoogleModels(profile: ApiProfile, useProxy: boolean, signal: AbortSignal, mapping?: CustomProviderDefinition['modelList']): Promise<string[]> {
   const base = profile.baseUrl.trim()
-  if (!useProxy && !base) throw new Error('请先填写 API URL')
+  if (!useProxy && !base) throw new Error('أدخل عنوان واجهة API أولًا')
   const apiKey = profile.apiKey.trim()
   const endpoint = buildApiUrl(base, mapping?.path ?? 'models', readClientDevProxyConfig(), useProxy, 'v1beta')
   return fetchPaginatedModels({

@@ -10,16 +10,16 @@ use super::default_dir;
 
 pub(super) const POINTER: &str = "data-dir";
 
-pub(super) const NETWORK: &str = "不支持网络位置。";
-pub(super) const ROOT: &str = "不能使用磁盘根目录。";
-pub(super) const PROTECTED: &str = "不能使用用户文件夹或 AppData。";
-pub(super) const KNOWN: &str = "不能直接使用下载、图片、文档等系统文件夹，可以在里面新建一个。";
-pub(super) const SYSTEM: &str = "不能使用 Windows、Program Files 等系统位置。";
-pub(super) const CLOUD: &str = "不能使用 OneDrive 等云同步文件夹。";
-pub(super) const IN_INSTALL: &str = "不能使用安装目录，卸载时可能被删除。";
-pub(super) const SAME: &str = "与当前数据目录相同。";
-pub(super) const NESTED: &str = "不能与当前数据目录互相包含。";
-pub(super) const NOT_EMPTY: &str = "请选择一个空文件夹。";
+pub(super) const NETWORK: &str = "مواقع الشبكة غير مدعومة.";
+pub(super) const ROOT: &str = "لا يمكن استخدام جذر القرص.";
+pub(super) const PROTECTED: &str = "لا يمكن استخدام مجلدات المستخدم أو AppData.";
+pub(super) const KNOWN: &str = "لا يمكن استخدام مجلدات النظام مثل التنزيلات والصور والمستندات وما إلى ذلك مباشرة. يمكنك إنشاء واحدة جديدة فيها.";
+pub(super) const SYSTEM: &str = "لا يمكن استخدام مواقع النظام مثل Windows وProgram وFiles.";
+pub(super) const CLOUD: &str = "لا يمكن مزامنة المجلدات باستخدام السحابات مثل OneDrive.";
+pub(super) const IN_INSTALL: &str = "لا يمكن استخدام دليل التثبيت وقد يتم حذفه أثناء عملية إلغاء التثبيت.";
+pub(super) const SAME: &str = "نفس دليل البيانات الحالي.";
+pub(super) const NESTED: &str = "لا يمكن أن تكون شاملة بشكل متبادل مع دليل البيانات الحالي.";
+pub(super) const NOT_EMPTY: &str = "الرجاء تحديد مجلد فارغ.";
 
 fn disk(path: &Path) -> Option<u8> {
     match path.components().next() {
@@ -210,8 +210,8 @@ pub(super) fn resolve(base: &Path, dirs: &SystemDirs) -> Result<PathBuf, Problem
         Ok(Some(line)) => line,
         Err(err) => {
             return Err(invalid(
-                format!("无法读取数据目录设置：{err}"),
-                "设置文件",
+                format!("غير قادر على قراءة إعدادات دليل البيانات: {err}"),
+                "ملف الإعدادات",
                 &pointer,
             ))
         }
@@ -219,15 +219,15 @@ pub(super) fn resolve(base: &Path, dirs: &SystemDirs) -> Result<PathBuf, Problem
     let dir = parse_pointer(base, &line);
     if !dir.is_absolute() {
         return Err(invalid(
-            "数据目录设置中记录的不是有效的文件夹路径。".into(),
-            "设置文件",
+            "ما تم تسجيله في إعدادات دليل البيانات ليس مسار مجلد صالحًا.".into(),
+            "ملف الإعدادات",
             &pointer,
         ));
     }
     if is_network(&dir) {
         return Err(invalid(
-            "数据目录位于网络位置，不支持。".into(),
-            "数据目录",
+            "دليل البيانات موجود في موقع على الشبكة، وهو غير مدعوم.".into(),
+            "دليل البيانات",
             &dir,
         ));
     }
@@ -237,8 +237,8 @@ pub(super) fn resolve(base: &Path, dirs: &SystemDirs) -> Result<PathBuf, Problem
     let real = fs_util::normalize(&dir);
     if let Some(reason) = location_block(&real, &fs_util::normalize(base), dirs) {
         return Err(invalid(
-            format!("数据目录位于不支持的位置。{reason}"),
-            "数据目录",
+            format!("دليل البيانات موجود في موقع غير معتمد. {reason}"),
+            "دليل البيانات",
             &dir,
         ));
     }
@@ -326,7 +326,7 @@ pub(super) fn check_target(
 ) -> Result<(), String> {
     let real = fs_util::normalize(to);
     if !to.is_absolute() || real.components().any(|c| c == Component::ParentDir) {
-        return Err("请选择一个文件夹。".into());
+        return Err("الرجاء تحديد مجلد.".into());
     }
     if is_network(to) {
         return Err(NETWORK.into());
@@ -336,12 +336,12 @@ pub(super) fn check_target(
         return Err(reason.into());
     }
     if to.exists() && !to.is_dir() {
-        return Err("请选择一个文件夹。".into());
+        return Err("الرجاء تحديد مجلد.".into());
     }
     match fs::read_dir(to).map(|mut entries| entries.next().is_none()) {
         Ok(true) => Ok(()),
         Ok(false) => Err(NOT_EMPTY.into()),
         Err(err) if err.kind() == ErrorKind::NotFound => Ok(()),
-        Err(err) => Err(format!("无法读取所选文件夹：{err}")),
+        Err(err) => Err(format!("غير قادر على قراءة المجلد المحدد: {err}")),
     }
 }

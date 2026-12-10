@@ -141,7 +141,7 @@ export default function InputBar() {
     if (reason) return reason
     if (appMode === 'agent' && settings.agentApiConfigMode === 'hybrid'
       && isAgentTextModel(model) && getHybridPreferredImageModel(profile, customProvider)) {
-      return '当前配置已包含图像模型，混合模式将优先使用图像模型'
+      return 'يحتوي التكوين الحالي بالفعل على نموذج صورة، وسيستخدم وضع المزج نموذج الصورة أولاً.'
     }
     return null
   }, [settings, appMode])
@@ -205,27 +205,27 @@ export default function InputBar() {
   const loadingImages = inputImages.some((img) => !img.dataUrl)
   const inputImageLimit = imageSpec.output.inputImageLimit
   const inputLimitHint = inputImageLimit === 0
-    ? `${params.output_format.toUpperCase()} 输出不支持参考图，请移除参考图或切换格式`
-    : `超出当前模型的 ${inputImageLimit} 张参考图上限，请移除超限图片或切换模型后提交`
+    ? `لا يدعم إخراج ${params.output_format.toUpperCase()} الصور المرجعية، يرجى إزالة الصور المرجعية أو تبديل التنسيقات`
+    : `تم تجاوز حد الصور المرجعية ${inputImageLimit} للنموذج الحالي. يرجى إزالة الصور الزائدة عن الحد أو تبديل النموذج قبل الإرسال.`
   const batchEnabled = appMode === 'gallery' && settings.showBatchPrompt && settings.batchPromptEnabled
   // 批量进行中始终在画廊显示入口，以便查看进度和停止
   const showBatch = appMode === 'gallery' && (settings.showBatchPrompt || batchRunning)
   const batchPromptCount = useMemo(() => batchEnabled ? splitBatchPrompts(prompt).length : 0, [batchEnabled, prompt])
   const submitButtonAriaLabel = activeAgentIsRunning
-    ? '停止生成'
+    ? 'إيقاف التوليد'
     : hasSubmitApiConfig
-    ? maskDraft ? '遮罩编辑' : batchEnabled ? `批量生成 ${batchPromptCount} 条` : '生成图像'
-    : '请先配置 API'
-  const submitDisabledReason = !hasSubmitApiConfig ? '尚未完成 API 配置，请在右上角设置中进行'
-    : unsupportedModelReason ?? imageSpec.error ?? (loadingImages ? '正在读取参考图'
+    ? maskDraft ? 'تحرير القناع' : batchEnabled ? `توليد دفعة من ${batchPromptCount} طلبات` : 'توليد صورة'
+    : 'أعِدّ الاتصال بواجهة API أولًا'
+  const submitDisabledReason = !hasSubmitApiConfig ? 'أكمل إعداد الاتصال بواجهة API من الإعدادات أعلى الصفحة'
+    : unsupportedModelReason ?? imageSpec.error ?? (loadingImages ? 'قراءة الصورة المرجعية'
     : !batchRunning ? ''
-    : appMode === 'agent' ? '画廊批量任务进行中，请等待完成或回到画廊停止后再提交' : '批量任务进行中，请等待完成或停止后再提交')
+    : appMode === 'agent' ? 'المهمة المجمعة للمعرض قيد التقدم، يرجى الانتظار حتى اكتمالها أو العودة إلى المعرض للتوقف قبل الإرسال.' : 'المهمة المجمعة قيد التقدم، يرجى الانتظار حتى تكتمل أو تتوقف قبل الإرسال.')
   const canSubmit = Boolean(prompt.trim() && !activeAgentIsRunning && !submitDisabledReason)
-  const submitTooltipText = activeAgentIsRunning ? '停止生成' : submitDisabledReason
+  const submitTooltipText = activeAgentIsRunning ? 'إيقاف التوليد' : submitDisabledReason
   const showSubmitTooltip = submitHover && Boolean(submitTooltipText)
   const promptPlaceholder = batchEnabled
-    ? '每条提示词之间空两行分隔，可输入 @ 来指定参考图...'
-    : '描述你想生成的图片，可输入 @ 来指定参考图...'
+    ? 'افصل بين الأوصاف بسطرين فارغين. اكتب @ لإضافة صورة مرجعية…'
+    : 'صِف الصورة التي تريد توليدها. اكتب @ للإشارة إلى صورة مرجعية…'
   const submitCurrentMode = useCallback(() => {
     if (appMode === 'agent') {
       void submitAgentMessage()
@@ -240,7 +240,7 @@ export default function InputBar() {
   const autoSizeReason = imageSpec.sizePolicy.mode === 'seedream' && sizeOptions?.slice(1).some((option) => !option.disabledReason)
     ? undefined : sizeOptions?.[0]?.disabledReason
 
-  const uploadImageTooltipText = '添加图片'
+  const uploadImageTooltipText = 'إضافة صورة'
   useEffect(() => {
     if (Object.keys(imageSpec.draftChanges).length) setParams(imageSpec.draftChanges)
   }, [imageSpec.draftChanges, setParams])
@@ -334,7 +334,7 @@ export default function InputBar() {
         <div className={`absolute bottom-full ${isMobile ? 'left-0' : 'right-0'} mb-2 w-32 bg-popover rounded-xl shadow-lg border border-line overflow-hidden z-50 animate-in fade-in slide-in-from-bottom-2 duration-200`}>
           {isMobile && (
             <button
-              className="w-full px-4 py-3 text-left text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
+              className="w-full px-4 py-3 text-start text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
               onClick={() => {
                 setShowUploadMenu(false)
                 cameraInputRef.current?.click()
@@ -344,38 +344,38 @@ export default function InputBar() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              拍照
+              التقاط صورة
             </button>
           )}
           <button
-            className="w-full px-4 py-3 text-left text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
+            className="w-full px-4 py-3 text-start text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
             onClick={() => {
               setShowUploadMenu(false)
               fileInputRef.current?.click()
             }}
           >
             <ImportIcon className="w-4 h-4" />
-            上传图片
+            رفع صور
           </button>
           <button
-            className="w-full px-4 py-3 text-left text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
+            className="w-full px-4 py-3 text-start text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
             onClick={() => {
               setShowUploadMenu(false)
               setShowAddImageUrls(true)
             }}
           >
             <LinkIcon className="w-4 h-4" />
-            添加链接
+            إضافة رابط
           </button>
           <button
-            className="w-full px-4 py-3 text-left text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
+            className="w-full px-4 py-3 text-start text-sm text-fg-body hover:bg-fill flex items-center gap-2 transition-colors"
             onClick={() => {
               setShowUploadMenu(false)
               setSketchBoard({ baseImageSrc: null })
             }}
           >
             <SketchIcon className="w-4 h-4" />
-            画板
+            لوحة الرسم
           </button>
         </div>
       )}
@@ -499,13 +499,13 @@ export default function InputBar() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
                   )}
-                  <span className="sm:hidden">{activeAgentIsRunning ? '停止生成' : maskDraft ? '遮罩编辑' : batchEnabled ? `批量生成 ${batchPromptCount} 条` : '生成图像'}</span>
+                  <span className="sm:hidden">{activeAgentIsRunning ? 'إيقاف التوليد' : maskDraft ? 'تحرير القناع' : batchEnabled ? `توليد دفعة من ${batchPromptCount} طلبات` : 'توليد صورة'}</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <input
+          <input dir="auto"
             ref={fileInputRef}
             type="file"
             accept="image/*"
@@ -513,7 +513,7 @@ export default function InputBar() {
             className="hidden"
             onChange={handleFileUpload}
           />
-          <input
+          <input dir="auto"
             ref={cameraInputRef}
             type="file"
             accept="image/*"

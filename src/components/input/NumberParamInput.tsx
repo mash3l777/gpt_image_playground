@@ -19,9 +19,9 @@ export function useNumberParam(spec: ReturnType<typeof resolveImageSpec>, field:
   function parse(text: string) {
     const trimmed = text.trim()
     const value = trimmed ? Number(trimmed) : empty
-    const reason = trimmed && !Number.isInteger(value) ? '此值须为整数'
-      : field === 'n' && value !== null && control.min !== undefined && value < control.min ? `最小请求数量为 ${control.min}`
-      : field === 'n' && value !== null && control.max !== undefined && value > control.max ? `最大请求数量为 ${control.max}`
+    const reason = trimmed && !Number.isInteger(value) ? 'يجب أن تكون هذه القيمة عددًا صحيحًا'
+      : field === 'n' && value !== null && control.min !== undefined && value < control.min ? `الحد الأدنى لكمية الطلب هو ${control.min}`
+      : field === 'n' && value !== null && control.max !== undefined && value > control.max ? `الحد الأقصى لعدد الطلبات هو ${control.max}`
       : spec.output.valueReason(field, value)
     return { value, reason }
   }
@@ -79,7 +79,7 @@ export default function NumberParamInput({
   }
 
   return (
-    <input
+    <input dir="auto"
       aria-label={label}
       value={param.input}
       onChange={(e) => {

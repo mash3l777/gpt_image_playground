@@ -48,7 +48,7 @@ pub fn plugin<R: Runtime>() -> TauriPlugin<R> {
             .filter(|_| FILE_ENABLED.load(Ordering::Relaxed)),
         ),
         Err(err) => {
-            eprintln!("[log] 日志文件不可写，日志不会写入文件：{err}");
+            eprintln!("[log] ملف السجل غير قابل للكتابة ولن يتم كتابة السجل إلى الملف: {err}");
             builder
         }
     }
@@ -65,11 +65,11 @@ pub fn log_set_enabled(enabled: bool) {
 #[tauri::command]
 pub async fn log_open_dir() -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(|| {
-        let dir = logs_dir().map_err(|err| format!("无法定位日志目录：{err}"))?;
-        fs::create_dir_all(&dir).map_err(|err| format!("创建日志目录失败：{err}"))?;
+        let dir = logs_dir().map_err(|err| format!("غير قادر على تحديد موقع دليل السجل: {err}"))?;
+        fs::create_dir_all(&dir).map_err(|err| format!("فشل إنشاء دليل السجل: {err}"))?;
         tauri_plugin_opener::open_path(&dir, None::<&str>)
-            .map_err(|err| format!("打开日志目录失败：{err}"))
+            .map_err(|err| format!("فشل في فتح دليل السجل: {err}"))
     })
     .await
-    .map_err(|err| format!("打开日志目录异常结束：{err}"))?
+    .map_err(|err| format!("انتهى فتح دليل السجل بشكل غير طبيعي: {err}"))?
 }

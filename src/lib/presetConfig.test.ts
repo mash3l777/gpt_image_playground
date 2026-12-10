@@ -41,10 +41,10 @@ describe('preset config policy', () => {
     const policy = await import('./presetConfig')
     policy.setPresetConfig({
       customProviders: [],
-      profiles: [createDefaultOpenAIProfile({ id: 'preset-a', description: '使用 [说明](https://example.com)' })],
+      profiles: [createDefaultOpenAIProfile({ id: 'preset-a', description: 'استخدم [说明](https://example.com)' })],
     })
 
-    expect(policy.getPresetProfileDescription('preset-a')).toBe('使用 [说明](https://example.com)')
+    expect(policy.getPresetProfileDescription('preset-a')).toBe('استخدم [说明](https://example.com)')
     expect(policy.getPresetProfileDescription('missing')).toBeUndefined()
   })
 

@@ -2,7 +2,7 @@ import type { FavoriteCollection, TaskRecord } from '../types'
 
 export const ALL_FAVORITES_COLLECTION_ID = '__all_favorites__'
 export const DEFAULT_FAVORITE_COLLECTION_ID = '__default_favorites__'
-export const DEFAULT_FAVORITE_COLLECTION_NAME = '默认'
+export const DEFAULT_FAVORITE_COLLECTION_NAME = 'افتراضي'
 
 export function normalizeFavoriteCollectionName(value: string) {
   return value.trim().replace(/\s+/g, ' ')

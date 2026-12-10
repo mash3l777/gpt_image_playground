@@ -31,7 +31,7 @@ describe('Select', () => {
         onChange={onChange}
         options={[
           { value: 'enabled', label: '可用选项' },
-          { value: 'locked', label: '不可用选项', disabledReason: '当前模型不支持此选项' },
+          { value: 'locked', label: '不可用选项', disabledReason: '当前نموذج不支持此选项' },
         ]}
       />,
     ))
@@ -51,7 +51,7 @@ describe('Select', () => {
     // 禁用项即使未开启 showValueTooltips，长按也显示禁用原因，且不触发选择或收起菜单
     act(() => { disabledOption.dispatchEvent(new Event('touchstart', { bubbles: true, cancelable: true })) })
     act(() => { vi.advanceTimersByTime(500) })
-    expect(document.body.querySelector('.fixed.pointer-events-none')?.textContent).toBe('当前模型不支持此选项')
+    expect(document.body.querySelector('.fixed.pointer-events-none')?.textContent).toBe('当前نموذج不支持此选项')
     act(() => {
       disabledOption.dispatchEvent(new Event('touchend', { bubbles: true, cancelable: false }))
       vi.advanceTimersByTime(50)
@@ -70,7 +70,7 @@ describe('Select', () => {
       disabledOption.dispatchEvent(new Event('pointerdown', { bubbles: true, cancelable: true }))
       disabledOption.click()
     })
-    expect(document.body.querySelector('.fixed.pointer-events-none')?.textContent).toBe('当前模型不支持此选项')
+    expect(document.body.querySelector('.fixed.pointer-events-none')?.textContent).toBe('当前نموذج不支持此选项')
 
     // 再次外部点关后通过长按重新弹出
     act(() => {
@@ -80,7 +80,7 @@ describe('Select', () => {
 
     act(() => { disabledOption.dispatchEvent(new Event('touchstart', { bubbles: true, cancelable: true })) })
     act(() => { vi.advanceTimersByTime(500) })
-    expect(document.body.querySelector('.fixed.pointer-events-none')?.textContent).toBe('当前模型不支持此选项')
+    expect(document.body.querySelector('.fixed.pointer-events-none')?.textContent).toBe('当前نموذج不支持此选项')
 
     // 长按弹出气泡后取消触摸或滑动时同步收起气泡
     act(() => { disabledOption.dispatchEvent(new Event('touchcancel', { bubbles: true })) })

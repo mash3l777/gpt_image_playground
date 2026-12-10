@@ -69,7 +69,7 @@ export function stripReleaseHeading(body: string, version: string) {
 
 /** 解析 Releases API 的一页；rawCount 用于判断是否还有下一页（草稿和预发布会被过滤掉） */
 export function parseReleasePage(data: unknown) {
-  if (!Array.isArray(data)) throw new Error('Release 数据格式不正确')
+  if (!Array.isArray(data)) throw new Error('تنسيق بيانات Release غير صحيح')
   return {
     rawCount: data.length,
     releases: data.map(normalizeRelease).filter((item): item is ReleaseInfo => item !== null),

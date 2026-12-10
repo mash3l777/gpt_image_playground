@@ -79,14 +79,14 @@ describe('serverSentEvents', () => {
     const onEvent = vi.fn()
     const response = new Response(new ReadableStream<Uint8Array>({
       start(controller) {
-        controller.enqueue(new TextEncoder().encode('data: {"error":"生成失败"}\n\n'))
+        controller.enqueue(new TextEncoder().encode('data: {"error":"تعذّر توليد الصورة"}\n\n'))
         controller.close()
       },
     }))
 
     await expect(readJsonServerSentEvents(response, onEvent, {
       getEventErrorMessage: (event) => typeof event.error === 'string' ? event.error : null,
-    })).rejects.toThrow('生成失败')
+    })).rejects.toThrow('تعذّر توليد الصورة')
     expect(onEvent).not.toHaveBeenCalled()
   })
 
@@ -101,7 +101,7 @@ describe('serverSentEvents', () => {
   it('rejects streams without data blocks', async () => {
     const response = new Response('event: ping\r\n\r\n')
 
-    await expect(readJsonServerSentEvents(response, vi.fn())).rejects.toThrow('未从流式响应中解析到有效的 data 事件')
+    await expect(readJsonServerSentEvents(response, vi.fn())).rejects.toThrow('لم يتم تحليل حدث data صالح من استجابة البث')
   })
 
   it('cancels the reader when any signal aborts', async () => {

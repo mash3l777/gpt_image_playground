@@ -5,9 +5,9 @@ export function createErrorDialog(title: string, error: unknown, fallback = titl
   const message = (typeof detail === 'string' && detail.trim()) || fallback
   return {
     title,
-    message: /[！？!?]$/.test(message) ? message : message.replace(/[.。]*$/, '。'),
+    message: /[！？!?؟]$/.test(message) ? message : message.replace(/[.。]*$/, '.'),
     icon: 'error' as const,
-    confirmText: '我知道了',
+    confirmText: 'حسنًا',
     showCancel: false,
   }
 }

@@ -1,7 +1,9 @@
 {
+  "lang": "ar",
+  "dir": "rtl",
   "name": "GPT Image Playground",
   "short_name": "GPT Image",
-  "description": "GPT Image Playground 图像生成工作台",
+  "description": "GPT Image Playground منضدة توليد الصور",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

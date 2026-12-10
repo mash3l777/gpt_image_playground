@@ -57,7 +57,7 @@ function RawDialog({ title, response, onClose, onCopy, children }: RawDialogProp
               className="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-fill-subtle text-fg-secondary hover:bg-fill transition-colors text-xs font-medium"
             >
               <CopyIcon className="w-3.5 h-3.5" />
-              全部复制
+              نسخ الكل
             </button>
             <button
               type="button"
@@ -92,23 +92,23 @@ export default function TaskRawModals({
   const copy = async (value: string) => {
     try {
       await copyTextToClipboard(value)
-      showToast('复制成功', 'success')
+      showToast('تم النسخ بنجاح', 'success')
     } catch (err) {
-      showToast(getClipboardFailureMessage('复制失败', err), 'error')
+      showToast(getClipboardFailureMessage('فشل النسخ', err), 'error')
     }
   }
 
   return (
     <>
       {showUrls && rawImageUrls.length > 0 && (
-        <RawDialog title={`原始图片链接 (${rawImageUrls.length})`} onCopy={() => copy(rawImageUrls.join('\n'))} onClose={onCloseUrls}>
+        <RawDialog title={`رابط الصورة الأصلية (${rawImageUrls.length})`} onCopy={() => copy(rawImageUrls.join('\n'))} onClose={onCloseUrls}>
           <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-5 bg-sunken overscroll-contain">
             <div className="space-y-2.5">
               {rawImageUrls.map((url, i) => (
                 <div key={i} className="group flex items-center gap-3 p-3 sm:p-4 rounded-xl bg-card border border-line shadow-sm hover:shadow-md transition-all">
                   <div className="flex-1 min-w-0 flex flex-col gap-1">
                     <div className="text-xs font-medium text-fg-faint">
-                      图片 {i + 1}
+                      صورة {i + 1}
                     </div>
                     <div className="text-sm text-fg-body truncate select-text">
                       {url}
@@ -118,10 +118,10 @@ export default function TaskRawModals({
                     type="button"
                     onClick={() => copy(url)}
                     className="flex-shrink-0 p-2 sm:px-3 sm:py-1.5 flex items-center justify-center gap-1.5 rounded-lg bg-fill-subtle text-fg-secondary hover:bg-fill transition-colors text-xs font-medium border border-transparent dark:border-white/[0.04]"
-                    aria-label={`复制第 ${i + 1} 张图片链接`}
+                    aria-label={`انسخ الرابط إلى صورة ${i + 1}`}
                   >
                     <CopyIcon className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
-                    <span className="hidden sm:inline">复制</span>
+                    <span className="hidden sm:inline">نسخ</span>
                   </button>
                 </div>
               ))}
@@ -130,7 +130,7 @@ export default function TaskRawModals({
         </RawDialog>
       )}
       {showResponse && rawResponsePayload && (
-        <RawDialog title="原始响应数据" response onCopy={() => copy(rawResponsePayload)} onClose={onCloseResponse}>
+        <RawDialog title="بيانات الاستجابة الأولية" response onCopy={() => copy(rawResponsePayload)} onClose={onCloseResponse}>
           <div className="flex-1 min-h-0 overflow-y-auto p-5 bg-sunken overscroll-contain">
             <pre data-selectable-text className="text-xs leading-relaxed text-fg-secondary font-mono whitespace-pre-wrap break-all select-text">
               {rawResponsePayload.replace(/"(b64_json|base64|data)":\s*"[^"]+"/g, '"$1": "<base64_data>"')}

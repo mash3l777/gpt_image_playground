@@ -5,7 +5,7 @@ import { getAgentRoundResponseOutput } from './agentResponseState'
 import { stripImageMentionMarkers } from './promptImageMentions'
 import { normalizeResponsesOutputItems } from './responsesOutputState'
 
-const AGENT_ROUND_IMAGE_MENTION_RE = /@(?:第)?(\d+)轮图(\d+)/g
+const AGENT_ROUND_IMAGE_MENTION_RE = /@(?:جولة|第)?(\d+)(?:-صورة|轮图)(\d+)/g
 
 export function createAgentRound(
   input: Pick<AgentRound, 'id' | 'index' | 'parentRoundId' | 'userMessageId' | 'userBranchId' | 'prompt' | 'inputImageIds' | 'maskTargetImageId' | 'maskImageId'>,
@@ -86,7 +86,7 @@ function normalizeAgentRound(value: unknown, fallbackIndex: number): AgentRound 
     ...(responseOutput ? { responseOutput } : {}),
     status,
     error: status === 'error'
-      ? typeof round.error === 'string' ? round.error : '上次请求已中断'
+      ? typeof round.error === 'string' ? round.error : 'تمت مقاطعة الطلب الأخير'
       : null,
     createdAt: typeof round.createdAt === 'number' ? round.createdAt : Date.now(),
     finishedAt: typeof round.finishedAt === 'number' ? round.finishedAt : null,
@@ -174,7 +174,7 @@ export function normalizeAgentConversations(value: unknown): AgentConversation[]
       }
       return {
         id: conversation.id,
-        title: typeof conversation.title === 'string' && conversation.title.trim() ? conversation.title : '新对话',
+        title: typeof conversation.title === 'string' && conversation.title.trim() ? conversation.title : 'محادثة جديدة',
         ...(Array.isArray(conversation.visitedRoundIds) ? {
           visitedRoundIds: uniqueIds(normalizeStringArray(conversation.visitedRoundIds).filter((id) => roundIds.has(id))),
         } : {}),
@@ -285,8 +285,8 @@ export function remapAgentRoundMentionsForPathChange(content: string, oldPath: A
     const oldRound = oldPath[Number(roundNumber) - 1]
     if (!oldRound) return match
     const newRoundIndex = newIndexByRoundId.get(oldRound.id)
-    if (!newRoundIndex) return `@已删除轮次图${imageNumber}`
-    return `@第${newRoundIndex}轮图${imageNumber}`
+    if (!newRoundIndex) return `@جولة-محذوفة-صورة${imageNumber}`
+    return `@جولة${newRoundIndex}-صورة${imageNumber}`
   })
   // 工具参数和输出中也会保存 JSON 编码的引用标签
   return text.replace(/<ref\b[^<>]*?\bid=(\\*["'])(round-(\d+)-(?:image|reference)-\d+)\1[^<>]*>/g,

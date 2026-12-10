@@ -47,20 +47,20 @@ describe('client update install', () => {
     useStore.setState({ tasks: [runningTask] })
     requestClientUpdateInstall('1.2.0')
     const dialog = useStore.getState().confirmDialog
-    expect(dialog?.message).toContain('中断')
+    expect(dialog?.message).toContain('مقاطعة هذه العمليات')
     expect(installUpdate).not.toHaveBeenCalled()
     dialog?.action?.()
     await vi.waitFor(() => expect(calls).toEqual(['flush', 'install']))
 
     useStore.setState({ tasks: [], batchProgress: { total: 3, started: 1, finished: 0 }, confirmDialog: null })
     requestClientUpdateInstall('1.2.0')
-    expect(useStore.getState().confirmDialog?.title).toBe('安装更新')
+    expect(useStore.getState().confirmDialog?.title).toBe('تثبيت التحديثات')
   })
 
   it('已下载的版本过旧时，取消保留安装包，也可改为下载新版本', async () => {
     requestClientUpdateInstall('1.3.0')
     const buttons = useStore.getState().confirmDialog?.buttons ?? []
-    expect(buttons.map((b) => b.label)).toEqual(['取消', '下载新版本', '继续安装'])
+    expect(buttons.map((b) => b.label)).toEqual(['إلغاء', 'تحميل النسخة الجديدة', 'متابعة التثبيت'])
     buttons[0].action()
     expect(useClientUpdate.getState()).toMatchObject({ status: 'ready', readyVersion: '1.2.0' })
     expect(installUpdate).not.toHaveBeenCalled()
@@ -72,8 +72,8 @@ describe('client update install', () => {
     useStore.setState({ tasks: [runningTask] })
     requestClientUpdateInstall('1.3.0')
     const dialog = useStore.getState().confirmDialog
-    expect(dialog?.message.split('\n\n')).toEqual(['最新版本为 v1.3.0，已下载的是 v1.2.0。', '当前有任务或数据操作正在进行。', '安装更新会关闭客户端，并中断这些操作。'])
-    expect(dialog?.buttons?.find((b) => b.label === '继续安装')?.tone).toBe('warning')
+    expect(dialog?.message.split('\n\n')).toEqual(['أحدث إصدار هو v 1.3.0، والإصدار الذي تم تنزيله هو v 1.2.0. ', 'توجد حالياً مهمة أو عملية بيانات قيد التقدم.', 'سيؤدي تثبيت التحديث إلى إيقاف تشغيل العميل ومقاطعة هذه العمليات.'])
+    expect(dialog?.buttons?.find((b) => b.label === 'متابعة التثبيت')?.tone).toBe('warning')
   })
 
   it('下载失败后用错误提示显示原因，并按磁盘上的实际情况显示安装包状态', async () => {

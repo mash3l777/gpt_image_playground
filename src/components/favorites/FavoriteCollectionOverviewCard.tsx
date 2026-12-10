@@ -118,7 +118,7 @@ export function FavoriteCollectionOverviewCard({
               <div className="flex items-center gap-2 text-sm font-bold text-fg mb-2">
                 {isVirtualAll ? <FavoriteIcon filled className="h-4 w-4 shrink-0 text-yellow-500" /> : <FolderIcon className="h-4 w-4 shrink-0 text-fg-faint" />}
                 {editingId === card.id ? (
-                  <input
+                  <input dir="auto"
                     type="text"
                     className="h-6 min-w-0 flex-1 input-inline text-sm leading-6"
                     value={editingName}
@@ -132,13 +132,13 @@ export function FavoriteCollectionOverviewCard({
                   <span className="truncate">{card.name}</span>
                 )}
               </div>
-              <p className="text-xs text-fg-muted mt-2">{card.tasks.length} 条任务</p>
+              <p className="text-xs text-fg-muted mt-2">{card.tasks.length} مهمة</p>
             </div>
             <div className="mt-auto flex items-center justify-end gap-1">
               {!isVirtualAll && card.collection && (
                 <>
                   <FavoriteActionButton
-                    tooltip={isDefault ? '取消默认收藏夹' : '设为默认收藏夹'}
+                    tooltip={isDefault ? 'إلغاء المفضلة الافتراضية' : 'تعيين كمفضلة افتراضية'}
                     onClick={(e) => {
                       e.stopPropagation()
                       handleSetDefault(card.collection!)
@@ -149,7 +149,7 @@ export function FavoriteCollectionOverviewCard({
                   </FavoriteActionButton>
                   {editingId === card.id ? (
                     <FavoriteActionButton
-                      tooltip="确认"
+                      tooltip="تأكيد"
                       onMouseDown={(e) => {
                         e.preventDefault()
                         e.stopPropagation()
@@ -161,7 +161,7 @@ export function FavoriteCollectionOverviewCard({
                     </FavoriteActionButton>
                   ) : (
                     <FavoriteActionButton
-                      tooltip="编辑名称"
+                      tooltip="تعديل الاسم"
                       onClick={(e) => startRename(e, card.collection!)}
                       className="p-1.5 rounded-md hover:bg-tint-green text-fg-faint hover:text-green-500 transition"
                     >
@@ -169,7 +169,7 @@ export function FavoriteCollectionOverviewCard({
                     </FavoriteActionButton>
                   )}
                   <FavoriteActionButton
-                    tooltip={canDelete ? '删除收藏夹' : '至少保留一个收藏夹'}
+                    tooltip={canDelete ? 'حذف المفضلة' : 'احتفظ بمفضلة واحدة على الأقل'}
                     disabled={!canDelete}
                     onClick={(e) => {
                       e.stopPropagation()

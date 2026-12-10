@@ -226,18 +226,18 @@ export async function reconcileTaskDomainAndImages({
     (id) => !localImageIds.has(id) && !remoteImagesMap[id],
   )
   if (missingOutboundImageIds.length) {
-    throw new Error(`本机缺少待上传任务引用的图片文件（${missingOutboundImageIds[0].slice(0, 12)}），同步已中止。`)
+    throw new Error(`يفتقد هذا الجهاز ملف الصورة (${missingOutboundImageIds[0].slice(0, 12)}) المشار إليه بواسطة المهمة المراد تحميلها، وتم إنهاء المزامنة.`)
   }
 
   let uploadedImages = 0
   if (uploadCandidates.length) {
     let uploadedDone = 0
-    updateDataProgress('上传图片', 0, uploadCandidates.length, 'image')
+    updateDataProgress('رفع صور', 0, uploadCandidates.length, 'image')
     await runWithConcurrency(uploadCandidates, concurrency, signal, async (imageId, workerSignal) => {
       const binary = await readLocalImageBytes(imageId)
       if (!binary) {
         if (!remoteImagesMap[imageId]) {
-          throw new Error(`本机缺少待上传任务引用的图片文件（${imageId.slice(0, 12)}），同步已中止。`)
+          throw new Error(`يفتقد هذا الجهاز ملف الصورة (${imageId.slice(0, 12)}) المشار إليه بواسطة المهمة المراد تحميلها، وتم إنهاء المزامنة.`)
         }
         return
       }
@@ -269,7 +269,7 @@ export async function reconcileTaskDomainAndImages({
         }
         knownRemoteBlobs.add(blobHash)
       }
-      updateDataProgress('上传图片', ++uploadedDone, uploadCandidates.length, 'image')
+      updateDataProgress('رفع صور', ++uploadedDone, uploadCandidates.length, 'image')
     })
   }
 
@@ -282,14 +282,14 @@ export async function reconcileTaskDomainAndImages({
   const importedImageIds: string[] = []
   if (missingImageMetas.length) {
     let downloadDone = 0
-    updateDataProgress('下载图片', 0, missingImageMetas.length, 'image')
+    updateDataProgress('تحميل الصور', 0, missingImageMetas.length, 'image')
     await runWithConcurrency(missingImageMetas, concurrency, signal, async (meta, workerSignal) => {
       const remoteKey = blobHashToRemoteKey(meta.blobHash)
       const bytes = await storage.get(remoteKey, workerSignal)
-      if (!bytes) throw new Error(`云端缺少图片文件（${meta.blobHash.slice(0, 12)}），同步已中止。`)
+      if (!bytes) throw new Error(`ملفات الصور مفقودة من السحابة (${meta.blobHash.slice(0, 12)}) وتم إلغاء المزامنة.`)
       const actualHash = await sha256HexAsync(bytes)
       if (actualHash !== meta.blobHash) {
-        throw new Error(`云端图片文件校验失败（${meta.blobHash.slice(0, 12)}），文件可能已损坏。`)
+        throw new Error(`فشل التحقق من ملف الصورة السحابية (${meta.blobHash.slice(0, 12)})، قد يكون الملف تالفًا.`)
       }
       const dataUrl = payloadToDataUrl(meta.mime, bytes)
       await putImage({
@@ -307,7 +307,7 @@ export async function reconcileTaskDomainAndImages({
       knownRemoteBlobs.add(meta.blobHash)
       importedImageIds.push(meta.id)
       downloadedImages++
-      updateDataProgress('下载图片', ++downloadDone, missingImageMetas.length, 'image')
+      updateDataProgress('تحميل الصور', ++downloadDone, missingImageMetas.length, 'image')
     })
   }
 

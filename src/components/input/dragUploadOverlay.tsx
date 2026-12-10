@@ -10,8 +10,8 @@ export default function DragUploadOverlay({ visible, maxImages }: { visible: boo
           <ImageIcon className="w-10 h-10 text-blue-500" />
         </div>
         <div className="text-center">
-          <p className="text-lg font-semibold text-fg-body">释放以上传图片</p>
-          <p className="text-sm text-fg-faint mt-1">当前模型每次最多使用 {maxImages} 张，超限图片会保留并置灰</p>
+          <p className="text-lg font-semibold text-fg-body">الافراج عن تحميل الصور</p>
+          <p className="text-sm text-fg-faint mt-1">يمكن استخدام النموذج الحالي على الأكثر في كل مرة {maxImages} سيتم الاحتفاظ بالصور التي تتجاوز الحد الأقصى وستظل باللون الرمادي.</p>
         </div>
       </div>
     </div>

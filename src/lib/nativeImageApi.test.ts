@@ -145,8 +145,8 @@ describe('图像模型配置和参数', () => {
     const config = settings({})
     config.profiles[0].provider = 'custom-missing'
     const fetch = vi.spyOn(globalThis, 'fetch')
-    await expect(callImageApi({ settings: config, prompt: '猫', params: DEFAULT_PARAMS, inputImageDataUrls: [] })).rejects.toThrow('找不到服务商')
-    await expect(pollProviderAsyncJob(config, config.profiles[0], { jobId: 'example' }, DEFAULT_PARAMS)).rejects.toThrow('找不到服务商')
+    await expect(callImageApi({ settings: config, prompt: '猫', params: DEFAULT_PARAMS, inputImageDataUrls: [] })).rejects.toThrow('لم يتم العثور على مزود الخدمة')
+    await expect(pollProviderAsyncJob(config, config.profiles[0], { jobId: 'example' }, DEFAULT_PARAMS)).rejects.toThrow('لم يتم العثور على مزود الخدمة')
     expect(fetch).not.toHaveBeenCalled()
   })
 
@@ -215,14 +215,14 @@ describe('New API 混合模型配置', () => {
       expect(url).toBe('https://example.com/gateway/v1beta/models/gemini-3.1-flash-image:streamGenerateContent?alt=sse')
       expect(init?.headers).toMatchObject({ 'x-goog-api-key': 'test-key' })
       const body = JSON.parse(String(init?.body))
-      const text = imagePromptHints ? '生成图像：\n画猫\n请使用 google:search 搜索相关信息。\n请使用 google:image_search 搜索图片，作为生成图像的参考。' : '画猫'
+      const text = imagePromptHints ? 'إنشاء الصورة:\n画猫\nالرجاء استخدام google:search للبحث عن المعلومات ذات الصلة.\nالرجاء استخدام google:image_search للبحث عن الصور كمرجع لتوليد الصور.' : '画猫'
       expect(body.contents[0].parts[0]).toEqual({ text })
       expect(body.contents[0].parts.slice(1)).toEqual(Array(14).fill({ inlineData: { mimeType: 'image/png', data: 'aW1hZ2U=' } }))
       expect(body.generationConfig).toEqual({ imageConfig: { imageSize: '512', aspectRatio: '16:9' }, responseModalities: ['IMAGE'], thinkingConfig: { thinkingLevel: 'HIGH', includeThoughts: true } })
       expect(body.tools).toEqual([{ googleSearch: { searchTypes: { webSearch: {}, imageSearch: {} } } }])
       expect(body).not.toHaveProperty('response_format')
     }
-    await expect(callImageApi({ ...request, inputImageDataUrls: Array(15).fill(PNG) })).rejects.toThrow('14 张')
+    await expect(callImageApi({ ...request, inputImageDataUrls: Array(15).fill(PNG) })).rejects.toThrow('14 من الصور المرجعية')
     expect(fetch).toHaveBeenCalledTimes(2)
   })
 
@@ -255,7 +255,7 @@ describe('Google 单次生成', () => {
   it('发送单轮图文、比例和分辨率，使用实际 MIME 并排除思考图片', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(json({ candidates: [{ content: { parts: [
       { thought: true, inlineData: { mimeType: 'image/png', data: 'draft' } },
-      { text: '完成' },
+      { text: 'كامل' },
       { inlineData: { mimeType: 'image/jpeg', data: 'aW1hZ2U=' } },
     ] } }] }))
     const result = await callImageApi({
@@ -267,7 +267,7 @@ describe('Google 单次生成', () => {
     expect(url).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent')
     expect(init?.headers).toEqual({ 'Content-Type': 'application/json', 'x-goog-api-key': 'test-key' })
     expect(JSON.parse(String(init?.body))).toEqual({
-      contents: [{ role: 'user', parts: [{ text: '生成图像：\n修改背景' }, { inlineData: { mimeType: 'image/png', data: 'aW1hZ2U=' } }] }],
+      contents: [{ role: 'user', parts: [{ text: 'إنشاء الصورة:\n修改背景' }, { inlineData: { mimeType: 'image/png', data: 'aW1hZ2U=' } }] }],
       generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '16:9', imageSize: '2K' } },
     })
     expect(result.images).toEqual(['data:image/jpeg;base64,aW1hZ2U='])
@@ -275,7 +275,7 @@ describe('Google 单次生成', () => {
 
   it('拒绝过旧的 Gemini 2.5 图像模型', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch')
-    await expect(callImageApi({ settings: settings({ provider: 'google', model: 'gemini-2.5-flash-image' }), prompt: '猫', params: DEFAULT_PARAMS, inputImageDataUrls: [] })).rejects.toThrow('仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型')
+    await expect(callImageApi({ settings: settings({ provider: 'google', model: 'gemini-2.5-flash-image' }), prompt: '猫', params: DEFAULT_PARAMS, inputImageDataUrls: [] })).rejects.toThrow('يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
@@ -306,7 +306,7 @@ describe('Google 单次生成', () => {
     const partials: Array<{ image: string; partialImageIndex?: number; requestIndex?: number }> = []
     const streamResult = await callImageApi({
       settings: settings({ provider: 'google', model: 'gemini-nano-banana-3', streamImages: true, transparentBackgroundMethod: 'api', baseUrl: 'https://generativelanguage.googleapis.com/v1beta' }),
-      prompt: '局部重绘',
+      prompt: 'إعادة رسم جزء من الصورة',
       params: { ...DEFAULT_PARAMS, background: 'transparent', resolution: '8K', aspect_ratio: '16:9' },
       inputImageDataUrls: [PNG, 'data:image/jpeg;base64,/9j/cmVmMg=='],
       maskDataUrl: 'data:image/png;base64,YWxwaGFtYXNr',
@@ -322,7 +322,7 @@ describe('Google 单次生成', () => {
       thinkingConfig: { includeThoughts: true },
     })
     expect(streamBody.contents[0].parts).toEqual([
-      { text: '生成图像：\n局部重绘' },
+      { text: 'إنشاء الصورة:\nإعادة رسم جزء من الصورة' },
       { inlineData: { mimeType: 'image/png', data: 'aW1hZ2U=' }, imageMetadata: { referenceType: 'BASE_IMAGE' } },
       { inlineData: { mimeType: 'image/png', data: 'YmluYXJ5bWFzaw==' }, imageMetadata: { referenceType: 'MASK' } },
       { inlineData: { mimeType: 'image/jpeg', data: '/9j/cmVmMg==' } },
@@ -367,7 +367,7 @@ describe('Google 单次生成', () => {
 
   it('没有图片时保留拦截原因和原始响应', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(json({ promptFeedback: { blockReason: 'SAFETY' } }))
-    await expect(callImageApi({ settings: settings({ provider: 'google', model: 'gemini-nano-banana-3' }), prompt: '猫', params: DEFAULT_PARAMS, inputImageDataUrls: [] })).rejects.toMatchObject({ message: '接口未返回图片：SAFETY', rawResponsePayload: expect.stringContaining('SAFETY') })
+    await expect(callImageApi({ settings: settings({ provider: 'google', model: 'gemini-nano-banana-3' }), prompt: '猫', params: DEFAULT_PARAMS, inputImageDataUrls: [] })).rejects.toMatchObject({ message: 'لم تقم الواجهة بإرجاع الصورة ：SAFETY', rawResponsePayload: expect.stringContaining('SAFETY') })
   })
 
   it('多张拆分独立请求，保留全部返回图片和部分失败信息', async () => {
@@ -382,7 +382,7 @@ describe('Google 单次生成', () => {
     expect(fetchMock).toHaveBeenCalledTimes(3)
     for (const [, init] of fetchMock.mock.calls) {
       const body = JSON.parse(String(init?.body))
-      expect(body.contents).toEqual([{ role: 'user', parts: [{ text: '生成图像：\n猫' }] }])
+      expect(body.contents).toEqual([{ role: 'user', parts: [{ text: 'إنشاء الصورة:\n猫' }] }])
       expect(body).not.toHaveProperty('n')
       expect(body.generationConfig).not.toHaveProperty('candidateCount')
     }
@@ -478,7 +478,7 @@ describe('OpenAI Images 模型适配', () => {
     const params = { ...DEFAULT_PARAMS, n: 2, aspect_ratio: '16:9', resolution: '2K', quality: 'medium' as const }
     const prepared = resolveImageSpec(config, profile, params, { inputImageCount: 2 })
     expect(prepared.params.output_format).toBe('jpeg')
-    expect(prepared.controls.output_format.disabledReason).toBe('输出格式由接口决定')
+    expect(prepared.controls.output_format.disabledReason).toBe('يتم تحديد تنسيق الإخراج بواسطة الواجهة')
     const transparent = resolveImageSpec(config, profile, { ...params, transparent_output: true })
     expect(transparent.params).toMatchObject({ output_format: 'png', transparent_output: true })
     const result = await callImageApi({ settings: config, prepared, prompt: '合并', params, inputImageDataUrls: [PNG, PNG] })
@@ -503,7 +503,7 @@ describe('OpenAI Images 模型适配', () => {
     ['openai', 'gemini-3.1-flash-image'],
   ])('%s 拒绝不支持的遮罩编辑', async (provider, model) => {
     const fetchMock = vi.spyOn(globalThis, 'fetch')
-    await expect(callImageApi({ settings: settings({ provider, model }), prompt: '猫', params: DEFAULT_PARAMS, inputImageDataUrls: [PNG], maskDataUrl: PNG })).rejects.toThrow('不支持遮罩编辑')
+    await expect(callImageApi({ settings: settings({ provider, model }), prompt: '猫', params: DEFAULT_PARAMS, inputImageDataUrls: [PNG], maskDataUrl: PNG })).rejects.toThrow('لا يدعم تحرير القناع')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 })
@@ -607,7 +607,7 @@ describe('异步任务和自定义多模型映射', () => {
   it('仅接受链接的自定义服务商不静默丢弃本地参考图', async () => {
     const preset = EXAMPLE_CONFIG
     const fetchMock = vi.spyOn(globalThis, 'fetch')
-    await expect(callImageApi({ settings: settings(preset.profiles[0], preset.customProviders), prompt: '猫', params: DEFAULT_PARAMS, inputImageDataUrls: [PNG], inputImageUrls: [null] })).rejects.toThrow('只接受链接参考图')
+    await expect(callImageApi({ settings: settings(preset.profiles[0], preset.customProviders), prompt: '猫', params: DEFAULT_PARAMS, inputImageDataUrls: [PNG], inputImageUrls: [null] })).rejects.toThrow('يقبل مزود الخدمة فقط الصور المرجعية المرتبطة')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
@@ -646,7 +646,7 @@ describe('异步任务和自定义多模型映射', () => {
       prompt: '猫',
       params: DEFAULT_PARAMS,
       inputImageDataUrls: [],
-    })).rejects.toThrow('接口未返回图片：IMAGE_SAFETY')
+    })).rejects.toThrow('لم تقم الواجهة بإرجاع الصورة ：IMAGE_SAFETY')
 
     let caught: (Error & { rawResponsePayload?: string }) | undefined
     try {
@@ -659,7 +659,7 @@ describe('异步任务和自定义多模型映射', () => {
     } catch (err) {
       caught = err as Error & { rawResponsePayload?: string }
     }
-    expect(caught?.message).toBe('接口未返回图片：SAFETY')
+    expect(caught?.message).toBe('لم تقم الواجهة بإرجاع الصورة ：SAFETY')
     expect(caught?.rawResponsePayload).not.toContain('VERY_LARGE_BASE64_PAYLOAD')
     expect(caught?.rawResponsePayload).toContain('"omitted": true')
   })

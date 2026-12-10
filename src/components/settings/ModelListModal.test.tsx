@@ -105,9 +105,9 @@ describe('ModelListModal', () => {
       search.dispatchEvent(new Event('input', { bubbles: true }))
     })
     const button = (text: string) => Array.from(document.body.querySelectorAll('button')).find((el) => el.textContent === text)!
-    act(() => button('清除').click())
+    act(() => button('واضح').click())
     expect(Array.from(document.body.querySelectorAll<HTMLInputElement>('label input[type="checkbox"]')).map((el) => el.checked)).toEqual([false, false, false, false])
-    act(() => button('全选').click())
+    act(() => button('تحديد الكل').click())
     expect(Array.from(document.body.querySelectorAll<HTMLInputElement>('label input[type="checkbox"]')).map((el) => el.checked)).toEqual([true, true, false, false])
   })
 
@@ -115,28 +115,28 @@ describe('ModelListModal', () => {
     await renderModal(['imagen-3.0-generate-002', 'gemini-3.1-flash-image'])
 
     const button = (text: string) => Array.from(document.body.querySelectorAll('button')).find((el) => el.textContent === text)!
-    act(() => button('文本列表').click())
-    const textarea = document.body.querySelector<HTMLTextAreaElement>('textarea[aria-label="模型列表"]')!
+    act(() => button('قائمة النص').click())
+    const textarea = document.body.querySelector<HTMLTextAreaElement>('textarea[aria-label="قائمة النماذج"]')!
     expect(textarea.value).toBe('gemini-3.1-flash-image')
 
     act(() => {
       Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(textarea, 'gemini-3.1-flash-image\nimagen-3.0-generate-002\nveo-2.0-generate-001')
       textarea.dispatchEvent(new Event('input', { bubbles: true }))
     })
-    act(() => button('保存').click())
+    act(() => button('حفظ').click())
     expect(onSave).not.toHaveBeenCalled()
-    expect(useStore.getState().confirmDialog?.title).toBe('包含不支持的模型')
+    expect(useStore.getState().confirmDialog?.title).toBe('يحتوي على نماذج غير مدعومة')
     expect(document.body.textContent).toContain('imagen-3.0-generate-002')
     expect(document.body.textContent).toContain('veo-2.0-generate-001')
 
     // 点击「返回修改」不保存
-    act(() => button('返回修改').click())
+    act(() => button('العودة إلى التعديل').click())
     expect(onSave).not.toHaveBeenCalled()
     expect(useStore.getState().confirmDialog).toBeNull()
 
     // 再次保存并点击「移除不支持的模型并保存」
-    act(() => button('保存').click())
-    act(() => button('移除不支持的模型并保存').click())
+    act(() => button('حفظ').click())
+    act(() => button('قم بإزالة النماذج غير المدعومة وحفظها').click())
     expect(onSave).toHaveBeenCalledExactlyOnceWith(['gemini-3.1-flash-image'])
   })
 
@@ -145,14 +145,14 @@ describe('ModelListModal', () => {
     const button = (text: string) => Array.from(document.body.querySelectorAll('button')).find((el) => el.textContent === text)
 
     // 切到文本列表粘贴一个受支持 + 一个不支持模型，再切回卡片列表
-    act(() => button('文本列表')!.click())
-    const textarea = document.body.querySelector<HTMLTextAreaElement>('textarea[aria-label="模型列表"]')!
+    act(() => button('قائمة النص')!.click())
+    const textarea = document.body.querySelector<HTMLTextAreaElement>('textarea[aria-label="قائمة النماذج"]')!
     act(() => {
       Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(textarea, 'gemini-3.1-flash-image\nimagen-3.0-generate-002')
       textarea.dispatchEvent(new Event('input', { bubbles: true }))
     })
-    act(() => button('卡片列表')!.click())
-    expect(document.body.textContent).toContain('已选 1 个模型')
+    act(() => button('قائمة البطاقات')!.click())
+    expect(document.body.textContent).toContain('المحدد 1 نماذج')
     const checkboxes = Array.from(document.body.querySelectorAll<HTMLInputElement>('label input[type="checkbox"]'))
     expect(checkboxes.map((el) => [el.closest('label')?.textContent, el.checked, el.disabled])).toEqual([
       ['gemini-3.1-flash-image', true, false],
@@ -160,20 +160,20 @@ describe('ModelListModal', () => {
     ])
 
     // 切回文本列表只留不支持模型，点击保存只显示「返回修改」，按 ESC 只关确认框不关 ModelListModal
-    act(() => button('文本列表')!.click())
-    const textarea2 = document.body.querySelector<HTMLTextAreaElement>('textarea[aria-label="模型列表"]')!
+    act(() => button('قائمة النص')!.click())
+    const textarea2 = document.body.querySelector<HTMLTextAreaElement>('textarea[aria-label="قائمة النماذج"]')!
     act(() => {
       Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(textarea2, 'imagen-3.0-generate-002')
       textarea2.dispatchEvent(new Event('input', { bubbles: true }))
     })
-    act(() => button('保存')!.click())
-    expect(useStore.getState().confirmDialog?.title).toBe('包含不支持的模型')
-    expect(button('移除不支持的模型并保存')).toBeUndefined()
-    expect(button('返回修改')).toBeDefined()
+    act(() => button('حفظ')!.click())
+    expect(useStore.getState().confirmDialog?.title).toBe('يحتوي على نماذج غير مدعومة')
+    expect(button('قم بإزالة النماذج غير المدعومة وحفظها')).toBeUndefined()
+    expect(button('العودة إلى التعديل')).toBeDefined()
 
     act(() => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) })
     expect(useStore.getState().confirmDialog).toBeNull()
     expect(onClose).not.toHaveBeenCalled()
-    expect(document.body.querySelector('[aria-label="获取模型列表"]')).not.toBeNull()
+    expect(document.body.querySelector('[aria-label="الحصول على قائمة النماذج"]')).not.toBeNull()
   })
 })

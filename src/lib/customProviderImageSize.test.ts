@@ -8,7 +8,7 @@ import { getImageActualParams } from './imageActualParams'
 import { getImageModelOptions, resolveCustomProviderModel, normalizeParamsForSettings } from '../domain/image'
 
 const provider: CustomProviderDefinition = {
-  id: 'custom-size', name: '尺寸配置',
+  id: 'custom-size', name: 'الأبعاد配置',
   imageSize: { mode: 'aspect-ratio', ratios: ['auto', '1:1', '16:9'], resolutions: ['1K', '2K'] },
   submit: {
     path: 'generate',

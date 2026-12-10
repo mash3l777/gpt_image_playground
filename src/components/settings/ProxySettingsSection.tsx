@@ -27,8 +27,8 @@ export default function ProxySettingsSection() {
         setUrl(setting.url)
       })
       .catch((err) => {
-        console.error('读取代理设置失败：', err)
-        setError(typeof err === 'string' ? err : '读取代理设置失败')
+        console.error('فشل في قراءة إعدادات الوكيل:', err)
+        setError(typeof err === 'string' ? err : 'فشل في قراءة إعدادات الوكيل')
       })
   }, [])
 
@@ -41,8 +41,8 @@ export default function ProxySettingsSection() {
       setError('')
       setEditing(false)
     } catch (err) {
-      console.warn('保存代理设置失败：', err)
-      setError(typeof err === 'string' ? err : '保存代理设置失败')
+      console.warn('فشل حفظ إعدادات الوكيل:', err)
+      setError(typeof err === 'string' ? err : 'فشل في حفظ إعدادات الوكيل')
       if (!saved || next.mode !== 'custom') return
       setMode(saved.mode)
       setEditing(true)
@@ -59,19 +59,19 @@ export default function ProxySettingsSection() {
 
   return (
     <section className="space-y-4">
-      <h4 className="text-sm font-bold text-fg">网络</h4>
+      <h4 className="text-sm font-bold text-fg">شبكة</h4>
       <div className="block">
         <div className="mb-1 flex items-center justify-between gap-3">
-          <span className="block text-sm text-fg-secondary">网络代理</span>
+          <span className="block text-sm text-fg-secondary">الوكيل الشبكي</span>
           <div className="w-28 shrink-0">
             <Select
               value={mode}
               onChange={handleModeChange}
               disabled={!saved}
               options={[
-                { label: '跟随系统', value: 'system' },
-                { label: '不使用代理', value: 'none' },
-                { label: '自定义', value: 'custom' },
+                { label: 'حسب النظام', value: 'system' },
+                { label: 'عدم استخدام الوكيل', value: 'none' },
+                { label: 'مخصّص', value: 'custom' },
               ]}
               className={SETTING_SELECT_SM_CLASS}
             />
@@ -90,11 +90,11 @@ export default function ProxySettingsSection() {
                 if (e.key === 'Enter') void apply({ mode: 'custom', url })
               }}
               maskable={hasAuth}
-              showLabel="显示代理地址"
-              hideLabel="隐藏代理地址"
+              showLabel="إظهار عنوان الوكيل"
+              hideLabel="إخفاء عنوان الوكيل"
               spellCheck={false}
               placeholder="http://127.0.0.1:7890"
-              aria-label="代理地址"
+              aria-label="عنوان الوكيل"
               className={SETTING_INPUT_CLASS}
             />
           </div>
@@ -102,10 +102,10 @@ export default function ProxySettingsSection() {
         {error && <div data-selectable-text className="mb-1 text-xs text-tone-red">{error}</div>}
         <div data-selectable-text className="text-xs leading-relaxed text-fg-muted">
           {showInput
-            ? '只支持 HTTP 代理，可带用户名和密码。本机地址始终直连。'
+            ? 'يدعم فقط وكيل HTTP، ويمكن توفير اسم المستخدم وكلمة المرور. العنوان المحلي متصل دائمًا بشكل مباشر.'
             : mode === 'none'
-              ? 'API 请求和应用内更新不经过代理。'
-              : 'API 请求和应用内更新使用的代理，修改后立即生效。系统使用自动配置脚本（PAC）时，请改为自定义并填写代理地址。'}
+              ? 'لا تمر طلبات API والتحديثات داخل التطبيق عبر وكيل.'
+              : 'الوكيل الذي يستخدمه API للطلبات والتحديثات داخل التطبيق. التعديلات سوف تصبح نافذة المفعول على الفور. عندما يستخدم النظام البرنامج النصي للتكوين التلقائي (PAC)، يرجى تخصيص عنوان الوكيل وملؤه بدلاً من ذلك.'}
         </div>
       </div>
     </section>

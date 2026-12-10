@@ -166,7 +166,7 @@ describe('agent assistant blocks', () => {
     const blocks = getAgentAssistantBlocks(currentRound, [], [], true)
 
     expect(blocks.map((block) => block.type)).toEqual(['web-search', 'text'])
-    expect(blocks[0]).toMatchObject({ type: 'web-search', status: { text: '完成搜索', completed: true } })
+    expect(blocks[0]).toMatchObject({ type: 'web-search', status: { text: 'بحث كامل', completed: true } })
   })
 
   it('appends unmatched tasks and de-duplicates repeated calls and task slots', () => {
@@ -177,7 +177,7 @@ describe('agent assistant blocks', () => {
       responseOutput: [
         { type: 'function_call', name: 'generate_image', call_id: 'image-call-1', arguments: '{}' },
         { type: 'function_call', name: 'generate_image', call_id: 'image-call-1', arguments: '{}' },
-        { type: 'message', content: [{ type: 'output_text', text: '完成' }] },
+        { type: 'message', content: [{ type: 'output_text', text: 'كامل' }] },
       ],
     })
     const tasks = [matchedTask, unmatchedTask]
@@ -295,24 +295,24 @@ describe('agent assistant blocks', () => {
   it('marks running web searches as stopped when the round is interrupted', () => {
     const output = [{ type: 'web_search_call', id: 'search-1', status: 'in_progress', action: { type: 'search' } }]
     const runningBlocks = getAgentAssistantBlocks(round({ status: 'running', finishedAt: null, responseOutput: output }), [], [], false)
-    const stoppedBlocks = getAgentAssistantBlocks(round({ status: 'error', error: '已停止生成。', responseOutput: output }), [], [], false)
+    const stoppedBlocks = getAgentAssistantBlocks(round({ status: 'error', error: 'لقد توقف الجيل.', responseOutput: output }), [], [], false)
 
-    expect(runningBlocks[0]).toMatchObject({ type: 'web-search', status: { text: '正在搜索网页', completed: false } })
-    expect(stoppedBlocks[0]).toMatchObject({ type: 'web-search', status: { text: '已停止搜索网页', completed: true } })
+    expect(runningBlocks[0]).toMatchObject({ type: 'web-search', status: { text: 'جارٍ البحث في الويب', completed: false } })
+    expect(stoppedBlocks[0]).toMatchObject({ type: 'web-search', status: { text: 'توقف البحث في الويب', completed: true } })
     const erroredBlocks = getAgentAssistantBlocks(round({ status: 'error', error: '网络超时', responseOutput: output }), [], [], false)
-    expect(erroredBlocks[0]).toMatchObject({ type: 'web-search', status: { text: '已中断搜索网页', completed: true } })
+    expect(erroredBlocks[0]).toMatchObject({ type: 'web-search', status: { text: 'انقطع البحث في الويب', completed: true } })
   })
 
   it('shows interrupted batch parameter collection as stopped', () => {
     const currentRound = round({
       status: 'error',
-      error: '已停止生成。',
+      error: 'لقد توقف الجيل.',
       responseOutput: [{ type: 'function_call', name: 'generate_image_batch', call_id: 'batch-1' }],
     })
 
     expect(getAgentAssistantBlocks(currentRound, [], [], false)[0]).toMatchObject({
       type: 'batch-params',
-      status: { text: '已停止填写并发图像生成参数', completed: true },
+      status: { text: 'توقف إعداد معاملات توليد الصور بالتوازي', completed: true },
     })
   })
 

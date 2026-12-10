@@ -91,12 +91,12 @@ export default function AgentWorkspace() {
         }}
         className="inline-flex items-center text-sm font-bold text-fg-faint mr-1"
       >
-        <AgentActionButton tooltip="上一分支" className={buttonClass} onClick={() => switchBranch(-1)}>
-          <ChevronLeftIcon className="w-4 h-4" />
+        <AgentActionButton tooltip="الفرع السابق" className={buttonClass} onClick={() => switchBranch(-1)}>
+          <ChevronLeftIcon className="w-4 h-4 rotate-180" />
         </AgentActionButton>
         <span className="px-1 tabular-nums tracking-widest">{index + 1}/{siblings.length}</span>
-        <AgentActionButton tooltip="下一分支" className={buttonClass} onClick={() => switchBranch(1)}>
-          <ChevronRightIcon className="w-4 h-4" />
+        <AgentActionButton tooltip="الفرع التالي" className={buttonClass} onClick={() => switchBranch(1)}>
+          <ChevronRightIcon className="w-4 h-4 rotate-180" />
         </AgentActionButton>
       </div>
     )
@@ -130,7 +130,7 @@ export default function AgentWorkspace() {
             onTouchMove={viewport.handleTouchMove}
             onTouchEnd={viewport.handleTouchEnd}
           >
-            <AgentActionButton tooltip="展开对话列表" onClick={() => setSidebarCollapsed(false)} className="p-2 text-fg-muted hover:text-fg hover:bg-fill rounded-lg transition-colors">
+            <AgentActionButton tooltip="إظهار قائمة المحادثات" onClick={() => setSidebarCollapsed(false)} className="p-2 text-fg-muted hover:text-fg hover:bg-fill rounded-lg transition-colors">
               <SidebarLeftIcon className="w-5 h-5" />
             </AgentActionButton>
             <button
@@ -145,7 +145,7 @@ export default function AgentWorkspace() {
             >
               {conversation?.title || 'Agent'}
             </button>
-            <AgentActionButton tooltip="新对话" onClick={createConversation} className="p-2 text-fg-muted hover:text-fg hover:bg-fill rounded-lg transition-colors">
+            <AgentActionButton tooltip="محادثة جديدة" onClick={createConversation} className="p-2 text-fg-muted hover:text-fg hover:bg-fill rounded-lg transition-colors">
               <EditIcon className="w-5 h-5" />
             </AgentActionButton>
           </div>
@@ -160,13 +160,13 @@ export default function AgentWorkspace() {
         >
           {!conversation ? (
             <div className="py-20 text-center text-fg-faint">
-              <p className="mb-3">还没有 Agent 对话</p>
-              <button type="button" onClick={createConversation} className="rounded-lg btn-primary px-4 py-2 transition-colors">创建对话</button>
+              <p className="mb-3">لا توجد محادثات مع المساعد بعد</p>
+              <button type="button" onClick={createConversation} className="rounded-lg btn-primary px-4 py-2 transition-colors">إنشاء محادثة</button>
             </div>
           ) : activeMessages.length === 0 ? (
             <div className="py-20 text-center text-fg-faint">
-              <p className="mb-2">开始新的 Agent 对话</p>
-              <p className="text-xs">在底部输入框发送消息即可创建第一轮对话。</p>
+              <p className="mb-2">ابدأ محادثة Agent جديدة</p>
+              <p className="text-xs">أرسل رسالة في مربع الإدخال السفلي لإنشاء الجولة الأولى من المحادثة.</p>
             </div>
           ) : (
             activeMessages.map((message, index) => {
@@ -192,7 +192,7 @@ export default function AgentWorkspace() {
           className={`fixed bottom-[calc(var(--input-bar-clearance,12rem)+1.5rem)] left-[calc((100%-var(--page-scrollbar-width))/2)] -translate-x-1/2 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-popover backdrop-blur shadow-[0_2px_12px_rgba(0,0,0,0.1)] border border-line text-fg-muted transition-all duration-300 hover:bg-gray-50 hover:text-fg dark:hover:bg-gray-700 ${
             !viewport.isScrolledToBottom && activeMessages.length > 0 ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0 pointer-events-none'
           }`}
-          aria-label="滚动到底部"
+          aria-label="قم بالتمرير إلى الأسفل"
         >
           <ArrowDownIcon className="h-5 w-5" />
         </button>

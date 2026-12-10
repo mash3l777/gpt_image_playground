@@ -81,7 +81,7 @@ pub fn base_dir() -> io::Result<PathBuf> {
     let exe = std::env::current_exe()?;
     exe.parent()
         .map(Path::to_path_buf)
-        .ok_or_else(|| io::Error::other("无法确定程序所在目录"))
+        .ok_or_else(|| io::Error::other("غير قادر على تحديد الدليل حيث يوجد البرنامج"))
 }
 
 fn default_dir(base: &Path) -> PathBuf {
@@ -103,15 +103,15 @@ pub fn current() -> io::Result<PathBuf> {
 fn run_pending(base: &Path, current: &Path) -> (PathBuf, Option<Notice>) {
     let failed = |failure: Failure, to: &Path| {
         let (title, mut details) = match failure.reason {
-            None => ("已取消更改数据目录", vec![]),
-            Some(reason) => ("更改数据目录失败", vec![format!("原因：{reason}")]),
+            None => ("تم إلغاء تغيير دليل البيانات", vec![]),
+            Some(reason) => ("فشل في تغيير دليل البيانات", vec![format!("السبب: {reason}")]),
         };
         details.extend(failure.leftover);
-        let mut rows = vec![("原目录", current)];
+        let mut rows = vec![("الكتالوج الأصلي", current)];
         if !to.as_os_str().is_empty() {
-            rows.push(("新目录", to));
+            rows.push(("دليل جديد", to));
         }
-        let notice = notice("warning", title, "数据仍在原目录。", &rows, details);
+        let notice = notice("warning", title, "لا تزال البيانات في المجلد الأصلي.", &rows, details);
         (current.to_path_buf(), notice)
     };
     let (pending, running) = (base.join(PENDING), base.join(RUNNING));
@@ -138,7 +138,7 @@ fn run_pending(base: &Path, current: &Path) -> (PathBuf, Option<Notice>) {
         || to.as_os_str().is_empty()
         || fs_util::normalize(&from) != fs_util::normalize(current)
     {
-        Err(Failure::new("数据目录在确认更改后发生了变化"))
+        Err(Failure::new("تم تغيير دليل البيانات بعد تأكيد التغيير"))
     } else {
         let progress = Progress::default();
         with_progress(&progress, || {
@@ -149,16 +149,16 @@ fn run_pending(base: &Path, current: &Path) -> (PathBuf, Option<Notice>) {
     let _ = fs::remove_file(&running);
     match result {
         Ok(None) => {
-            let notice = notice("success", "数据目录已更改", "数据目录已更改", &[], vec![]);
+            let notice = notice("success", "تم تغيير دليل البيانات", "تم تغيير دليل البيانات", &[], vec![]);
             (to, notice)
         }
         Ok(Some(detail)) => {
-            log::warn!("原数据目录未能完全删除：{detail}");
+            log::warn!("لا يمكن حذف دليل البيانات الأصلي بالكامل: {detail}");
             let notice = notice(
                 "warning",
-                "数据目录已更改",
-                "原目录未能清理完成，可以手动删除。",
-                &[("新目录", &to), ("原目录", &from)],
+                "تم تغيير دليل البيانات",
+                "لا يمكن تنظيف الدليل الأصلي ويمكن حذفه يدويًا.",
+                &[("دليل جديد", &to), ("الكتالوج الأصلي", &from)],
                 vec![],
             );
             (to, notice)
@@ -180,13 +180,13 @@ fn interrupted(
     let from = Path::new(lines.next().unwrap_or_default());
     let to = Path::new(lines.next().unwrap_or_default());
     let expected = lines.nth(1);
-    let rows = [("原目录", from), ("新目录", to)];
-    let title = "上次更改数据目录未完成";
+    let rows = [("الكتالوج الأصلي", from), ("دليل جديد", to)];
+    let title = "لم يكتمل التغيير الأخير في دليل البيانات";
     let (Some(expected), Ok(raw)) = (expected, pointer) else {
         return notice(
             "warning",
             title,
-            "无法确定是否已复制完成。请比较两个目录中的文件，确认新目录完整后再删除原目录。",
+            "غير قادر على تحديد ما إذا كان النسخ قد اكتمل. يرجى مقارنة الملفات الموجودة في الدليلين والتأكد من اكتمال الدليل الجديد قبل حذف الدليل الأصلي.",
             &rows,
             vec![],
         );
@@ -199,7 +199,7 @@ fn interrupted(
         return notice(
             "warning",
             title,
-            "数据仍在原目录，新目录可以删除。",
+            "لا تزال البيانات في المجلد الأصلي. يمكنك حذف المجلد الجديد.",
             &rows,
             vec![],
         );
@@ -212,8 +212,8 @@ fn interrupted(
     if same_path(dir, &recorded) {
         return notice(
             "warning",
-            "数据目录已更改",
-            "已切换到新目录，原目录可以删除。",
+            "تم تغيير دليل البيانات",
+            "انتقل التطبيق إلى المجلد الجديد. يمكنك حذف المجلد الأصلي.",
             &rows,
             vec![],
         );
@@ -221,7 +221,7 @@ fn interrupted(
     notice(
         "warning",
         title,
-        "数据已复制到新目录，但新目录现在无法访问。请勿删除原目录。",
+        "تم نسخ البيانات إلى الدليل الجديد، لكن الدليل الجديد غير قابل للوصول الآن. احتفظ بالمجلد الأصلي.",
         &rows,
         vec![],
     )
@@ -267,8 +267,8 @@ fn startup(
         _ => PathBuf::new(),
     };
     let rows: Vec<(&str, &Path)> = [
-        ("原数据目录", recorded.as_path()),
-        ("默认目录", default.as_path()),
+        ("دليل البيانات الأصلي", recorded.as_path()),
+        ("الدليل الافتراضي", default.as_path()),
     ]
     .into_iter()
     .filter(|(_, path)| !path.as_os_str().is_empty())
@@ -282,8 +282,8 @@ fn startup(
                     let _ = fs::remove_file(base.join(POINTER));
                     notices.extend(notice(
                         "warning",
-                        "已改用默认数据目录",
-                        "原目录中的图片和设置不会转移。",
+                        "تم التغيير إلى دليل البيانات الافتراضي",
+                        "لن يتم نقل الصور والإعدادات الموجودة في الدليل الأصلي.",
                         &rows,
                         vec![],
                     ));
@@ -292,12 +292,12 @@ fn startup(
                 Choice::Skip => {
                     notices.extend(notice(
                         "warning",
-                        "本次使用默认数据目录",
+                        "استخدم دليل البيانات الافتراضي هذه المرة",
                         match problem {
                             Problem::Missing(_) => {
-                                "找不到原数据目录，本次使用默认目录。重新连接存储设备后，重启即可恢复。"
+                                "لا يمكن العثور على دليل البيانات الأصلي. يتم استخدام الدليل الافتراضي هذه المرة. بعد إعادة توصيل جهاز التخزين، أعد التشغيل للاستعادة."
                             }
-                            Problem::Invalid { .. } => "原数据目录设置无效，本次使用默认目录。",
+                            Problem::Invalid { .. } => "إعداد دليل البيانات الأصلي غير صالح. يتم استخدام الدليل الافتراضي هذه المرة.",
                         },
                         &rows,
                         vec![],
@@ -319,10 +319,10 @@ fn startup(
             let _ = fs::remove_file(base.join(PENDING));
             notices.extend(notice(
                 "warning",
-                "更改数据目录失败",
-                "数据仍在原目录。",
-                &[("原目录", &dir)],
-                vec![format!("原因：无法写入安装目录（{err}）")],
+                "فشل في تغيير دليل البيانات",
+                "لا تزال البيانات في المجلد الأصلي.",
+                &[("الكتالوج الأصلي", &dir)],
+                vec![format!("السبب: غير قادر على الكتابة إلى دليل التثبيت ({err})")],
             ));
         }
         Ok(_lock) => {
@@ -418,13 +418,13 @@ pub async fn data_dir_pick(
         .lock()
         .unwrap_or_else(|err| err.into_inner())
         .take();
-    let base = base_dir().map_err(|err| format!("无法定位安装目录：{err}"))?;
-    let from = current().map_err(|err| format!("无法定位数据目录：{err}"))?;
+    let base = base_dir().map_err(|err| format!("غير قادر على تحديد موقع دليل التثبيت: {err}"))?;
+    let from = current().map_err(|err| format!("غير قادر على تحديد موقع دليل البيانات: {err}"))?;
     let dirs = fs_util::system_dirs(window.app_handle());
     let start = from.parent().map(Path::to_path_buf);
     let chosen = tauri::async_runtime::spawn_blocking(move || fs_util::pick_folder(window, start))
         .await
-        .map_err(|err| format!("目录选择框异常结束：{err}"))??;
+        .map_err(|err| format!("انتهى مربع اختيار الدليل بشكل غير طبيعي: {err}"))??;
     let Some(to) = chosen else {
         return Ok(None);
     };
@@ -455,9 +455,9 @@ pub async fn data_dir_change(app: AppHandle, picked: State<'_, PickedDir>) -> Re
         .lock()
         .unwrap_or_else(|err| err.into_inner())
         .take()
-        .ok_or("没有待确认的新数据目录，请重新选择。")?;
-    let base = base_dir().map_err(|err| format!("无法定位安装目录：{err}"))?;
-    let from = current().map_err(|err| format!("无法定位数据目录：{err}"))?;
+        .ok_or("لا توجد أدلة بيانات جديدة لتأكيدها، يرجى التحديد مرة أخرى.")?;
+    let base = base_dir().map_err(|err| format!("غير قادر على تحديد موقع دليل التثبيت: {err}"))?;
+    let from = current().map_err(|err| format!("غير قادر على تحديد موقع دليل البيانات: {err}"))?;
     let dirs = fs_util::system_dirs(&app);
     tokio::task::block_in_place(|| {
         check_target(&to, &from, &base, &dirs)?;
@@ -469,7 +469,7 @@ pub async fn data_dir_change(app: AppHandle, picked: State<'_, PickedDir>) -> Re
             pointer_text(&base, &to, removable_base(&base)).unwrap_or_default()
         );
         write_atomic(&base.join(PENDING), &text)
-            .map_err(|err| format!("无法开始更改数据目录，请确认安装目录可以写入后重试。（{err}）"))
+            .map_err(|err| format!("غير قادر على البدء في تغيير دليل البيانات، يرجى التأكد من إمكانية كتابة دليل التثبيت والمحاولة مرة أخرى. ({err})"))
     })?;
     // 触发正常退出流程（单实例锁、未完成的保存等在 Exit 事件中清理），随后启动新进程
     app.request_restart();

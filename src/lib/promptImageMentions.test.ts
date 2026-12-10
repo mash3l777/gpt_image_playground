@@ -17,7 +17,7 @@ describe('prompt image mentions', () => {
   })
 
   it('keeps a completed image mention query selectable', () => {
-    expect(getAtImageQuery('参考 @图2', 6, images)).toEqual({ start: 3, query: '图2' })
+    expect(getAtImageQuery('参考 @صورة2', '参考 @صورة2'.length, images)).toEqual({ start: 3, query: 'صورة2' })
   })
 
   it('detects @ query in the middle of text without requiring whitespace prefix', () => {
@@ -27,21 +27,21 @@ describe('prompt image mentions', () => {
   it('replaces middle-text @ query with selected current reference image mention', () => {
     expect(insertImageMentionAtVisibleRange('参考@生成', 2, 3, 1)).toEqual({
       prompt: `参考${getSelectedImageMentionLabel(1)}生成`,
-      cursor: 5,
+      cursor: '参考@صورة2'.length,
     })
   })
 
   it('does not add extra spaces around line breaks when inserting mentions', () => {
     expect(insertImageMentionAtVisibleRange('参考\n@\n生成', 3, 4, 0)).toEqual({
       prompt: `参考\n${getSelectedImageMentionLabel(0)}\n生成`,
-      cursor: 6,
+      cursor: '参考\n@صورة1'.length,
     })
   })
 
   it('inserts selected agent round image mentions', () => {
-    expect(insertTextMentionAtVisibleRange('参考@生成', 2, 3, '@第1轮图2')).toEqual({
-      prompt: `参考${getSelectedTextMentionLabel('@第1轮图2')}生成`,
-      cursor: 8,
+    expect(insertTextMentionAtVisibleRange('参考@生成', 2, 3, '@جولة1-صورة2')).toEqual({
+      prompt: `参考${getSelectedTextMentionLabel('@جولة1-صورة2')}生成`,
+      cursor: '参考@جولة1-صورة2'.length,
     })
   })
 
@@ -50,7 +50,7 @@ describe('prompt image mentions', () => {
   it('splits valid image mentions for tag rendering', () => {
     expect(getPromptMentionParts(`用${getSelectedImageMentionLabel(1)}的方式生成@图9`, images)).toEqual([
       { type: 'text', text: '用' },
-      { type: 'mention', text: '@图2', imageIndex: 1 },
+      { type: 'mention', text: '@صورة2', imageIndex: 1 },
       { type: 'text', text: '的方式生成@图9' },
     ])
   })
@@ -62,9 +62,9 @@ describe('prompt image mentions', () => {
   })
 
   it('splits selected agent round image mentions for tag rendering', () => {
-    expect(getPromptMentionParts(`用${getSelectedTextMentionLabel('@第2轮图4')}生成`, images)).toEqual([
+    expect(getPromptMentionParts(`用${getSelectedTextMentionLabel('@جولة2-صورة4')}生成`, images)).toEqual([
       { type: 'text', text: '用' },
-      { type: 'mention', text: '@第2轮图4', mentionText: getSelectedTextMentionLabel('@第2轮图4') },
+      { type: 'mention', text: '@جولة2-صورة4', mentionText: getSelectedTextMentionLabel('@جولة2-صورة4') },
       { type: 'text', text: '生成' },
     ])
   })
@@ -74,16 +74,16 @@ describe('prompt image mentions', () => {
 
     expect(isCursorInSelectedImageMention(prompt, 6)).toBe(true)
     expect(isCursorInSelectedImageMention(prompt, 3)).toBe(false)
-    expect(isCursorInSelectedImageMention(prompt, 7)).toBe(false)
-    expect(isCursorInSelectedImageMention('参考 @图2 生成', 6)).toBe(false)
+    expect(isCursorInSelectedImageMention(prompt, '参考 @صورة2 '.length)).toBe(false)
+    expect(isCursorInSelectedImageMention('参考 @صورة2 生成', 6)).toBe(false)
   })
 
   it('detects cursor inside selected agent round image mentions', () => {
-    const prompt = `参考 ${getSelectedTextMentionLabel('@第1轮图2')} 生成`
+    const prompt = `参考 ${getSelectedTextMentionLabel('@جولة1-صورة2')} 生成`
 
     expect(isCursorInSelectedImageMention(prompt, 9)).toBe(true)
     expect(isCursorInSelectedImageMention(prompt, 3)).toBe(false)
-    expect(isCursorInSelectedImageMention(prompt, 10)).toBe(false)
+    expect(isCursorInSelectedImageMention(prompt, '参考 @جولة1-صورة2 '.length)).toBe(false)
   })
 
   describe('remapImageMentionsForOrder', () => {
@@ -92,7 +92,7 @@ describe('prompt image mentions', () => {
     })
 
     it('marks removed image mentions as unavailable', () => {
-      expect(remapImageMentionsForOrder(`用 ${getSelectedImageMentionLabel(1)}`, images, [images[0]])).toBe('用 @已移除图片')
+      expect(remapImageMentionsForOrder(`用 ${getSelectedImageMentionLabel(1)}`, images, [images[0]])).toBe('用 @صورة-محذوفة')
     })
 
     it('keeps mentions attached when an image id is replaced with an equivalent id', () => {
@@ -116,8 +116,13 @@ describe('prompt image mentions', () => {
       expect(replaceImageMentionsForApi(`把 ${getSelectedImageMentionLabel(1)} 的背景换到 ${getSelectedImageMentionLabel(0)} 上`)).toBe('把 [image 2] 的背景换到 [image 1] 上')
     })
 
+    it('reads saved Chinese references alongside new Arabic references', () => {
+      const prompt = [getSelectedTextMentionLabel('@图1'), getSelectedImageMentionLabel(1), '@صورة3'].join(' ')
+      expect(replaceImageMentionsForApi(prompt, 2)).toBe('[image 1] [image 2] @صورة3')
+    })
+
     it('does not replace manually typed mentions', () => {
-      expect(replaceImageMentionsForApi('把 @图1 变蓝')).toBe('把 @图1 变蓝')
+      expect(replaceImageMentionsForApi('把 @صورة1 变蓝')).toBe('把 @صورة1 变蓝')
     })
 
     it('returns prompt unchanged when no mentions', () => {
@@ -125,21 +130,21 @@ describe('prompt image mentions', () => {
     })
 
     it('does not replace mentions outside the current image range', () => {
-      expect(replaceImageMentionsForApi(`把 ${getSelectedImageMentionLabel(2)} 变蓝`, 2)).toBe('把 @图3 变蓝')
+      expect(replaceImageMentionsForApi(`把 ${getSelectedImageMentionLabel(2)} 变蓝`, 2)).toBe('把 @صورة3 变蓝')
     })
   })
 
   describe('image comment mentions', () => {
-    const comments = [{ x: 0.52, y: 0.41, text: '改成红色 "引号"' }, { x: 0.1, y: 0.8, text: '删除' }]
+    const comments = [{ x: 0.52, y: 0.41, text: '改成红色 "引号"' }, { x: 0.1, y: 0.8, text: 'حذف' }]
 
     it('round-trips comments and hides the data segment from visible text', () => {
       const prompt = `参考${getImageCommentMention(1, comments)}调整`
       expect(getImageComments(prompt, 1)).toEqual(comments)
       expect(getImageComments(prompt, 0)).toEqual([])
-      expect(stripImageMentionMarkers(prompt)).toBe('参考@图2 评论调整')
+      expect(stripImageMentionMarkers(prompt)).toBe('参考@صورة2 تعليق调整')
       // 可见偏移 8 位于胶囊之后，应跳过隐藏的数据段
-      expect(prompt.slice(getPromptIndexFromVisibleIndex(prompt, 8))).toBe('调整')
-      expect(getPromptMentionParts(prompt, images)[1]).toEqual({ type: 'mention', text: '@图2 评论', imageIndex: 1, mentionText: getImageCommentMention(1, comments) })
+      expect(prompt.slice(getPromptIndexFromVisibleIndex(prompt, '参考@صورة2 تعليق'.length))).toBe('调整')
+      expect(getPromptMentionParts(prompt, images)[1]).toEqual({ type: 'mention', text: '@صورة2 تعليق', imageIndex: 1, mentionText: getImageCommentMention(1, comments) })
     })
 
     it('inserts a comment mention right before an existing mention without breaking it', () => {
@@ -152,20 +157,20 @@ describe('prompt image mentions', () => {
 
     it('replaces the selected mention and returns the cursor after the new comment mention', () => {
       const prompt = `前${getSelectedImageMentionLabel(0)}后`
-      const result = upsertImageCommentMention(prompt, 1, comments, 1, 4)
+      const result = upsertImageCommentMention(prompt, 1, comments, 1, '前@صورة1'.length)
       expect(result.prompt).toBe(`前${getImageCommentMention(1, comments)}后`)
-      expect(result.cursor).toBe(7)
-      expect(upsertImageCommentMention(result.prompt, 1, comments.slice(1), 0, 8).cursor).toBeNull()
+      expect(result.cursor).toBe('前@صورة2 تعليق'.length)
+      expect(upsertImageCommentMention(result.prompt, 1, comments.slice(1), 0, '前@صورة2 تعليق后'.length).cursor).toBeNull()
     })
 
     it('inserts, replaces and removes the comment mention of an image', () => {
       const inserted = upsertImageCommentMention('前后', 0, comments, 1).prompt
-      expect(stripImageMentionMarkers(inserted)).toBe('前@图1 评论后')
+      expect(stripImageMentionMarkers(inserted)).toBe('前@صورة1 تعليق后')
       const replaced = upsertImageCommentMention(inserted, 0, comments.slice(1), 0).prompt
       expect(getImageComments(replaced, 0)).toEqual(comments.slice(1))
-      expect(stripImageMentionMarkers(replaced)).toBe('前@图1 评论后')
+      expect(stripImageMentionMarkers(replaced)).toBe('前@صورة1 تعليق后')
       expect(upsertImageCommentMention(replaced, 0, [], 0)).toEqual({ prompt: '前后', cursor: null })
-      expect(stripImageMentionMarkers(upsertImageCommentMention('文本', 1, comments, Infinity).prompt)).toBe('文本@图2 评论')
+      expect(stripImageMentionMarkers(upsertImageCommentMention('文本', 1, comments, Infinity).prompt)).toBe('文本@صورة2 تعليق')
     })
 
     it('follows image reordering and disappears with the removed image', () => {
@@ -179,12 +184,12 @@ describe('prompt image mentions', () => {
       expect(stripImageMentionMarkers(expandImageCommentMentions(prompt))).toBe([
         '把背景换掉',
         '',
-        '@图1 notes:',
+        '@صورة1 notes:',
         '1. (X=52%, Y=41%) 改成红色 "引号"',
-        '2. (X=10%, Y=80%) 删除',
+        '2. (X=10%, Y=80%) حذف',
         '',
-        '@图2 notes:',
-        '1. (X=10%, Y=80%) 删除',
+        '@صورة2 notes:',
+        '1. (X=10%, Y=80%) حذف',
         '',
         '整体偏暖色调',
       ].join('\n'))
@@ -193,9 +198,9 @@ describe('prompt image mentions', () => {
 
     it('shows the exact request text for task records', () => {
       const prompt = `参考 ${getSelectedImageMentionLabel(0)} ${getImageCommentMention(0, [comments[1]])}`
-      expect(getTaskPromptText(prompt, 1)).toBe('参考 [image 1]\n\n[image 1] notes:\n1. (X=10%, Y=80%) 删除')
+      expect(getTaskPromptText(prompt, 1)).toBe('参考 [image 1]\n\n[image 1] notes:\n1. (X=10%, Y=80%) حذف')
       // 原本就空了一行时不再重复补空行
-      expect(getTaskPromptText(`前\n\n${getImageCommentMention(0, [comments[1]])}\n\n后`, 1)).toBe('前\n\n[image 1] notes:\n1. (X=10%, Y=80%) 删除\n\n后')
+      expect(getTaskPromptText(`前\n\n${getImageCommentMention(0, [comments[1]])}\n\n后`, 1)).toBe('前\n\n[image 1] notes:\n1. (X=10%, Y=80%) حذف\n\n后')
     })
   })
 })

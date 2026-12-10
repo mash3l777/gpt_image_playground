@@ -191,7 +191,7 @@ export function mergePresetImportedSettings(
     const matched = currentProvidersById.get(provider.id)
     const previous = previousProvidersById.get(provider.id)
     if (matched && !previous && options.previousPresetConfig && JSON.stringify(matched) !== JSON.stringify(provider)) {
-      throw new Error(`预置服务商 ID「${provider.id}」已被本地服务商使用，请修改预置服务商 ID 及其引用`)
+      throw new Error(`تم استخدام موفر الخدمة المضبوط مسبقًا ID "${provider.id}" من قبل موفر الخدمة المحلي. يرجى تعديل مزود الخدمة المحدد مسبقًا ID ومرجعه.`)
     }
     if (!matched || options.lockPresetParams) return provider
     if (!previous || JSON.stringify(provider) === JSON.stringify(previous)) return matched

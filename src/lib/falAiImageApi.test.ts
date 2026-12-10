@@ -32,7 +32,7 @@ describe('callFalAiImageApi', () => {
     await callFalAiImageApi(opts, profile)
     expect(falMock.subscribe.mock.calls[0][1].input.image_urls).toHaveLength(5)
     falMock.subscribe.mockClear()
-    await expect(callFalAiImageApi({ ...opts, inputImageDataUrls: [...opts.inputImageDataUrls, opts.inputImageDataUrls[0]] }, profile)).rejects.toThrow('最多支持 5 张')
+    await expect(callFalAiImageApi({ ...opts, inputImageDataUrls: [...opts.inputImageDataUrls, opts.inputImageDataUrls[0]] }, profile)).rejects.toThrow('حتى 5 من الصور المرجعية')
     expect(falMock.subscribe).not.toHaveBeenCalled()
   })
 
@@ -238,7 +238,7 @@ describe('callFalAiImageApi', () => {
       params: { ...DEFAULT_PARAMS, output_format: 'svg' },
       inputImageDataUrls: ['data:image/png;base64,aW1hZ2U='],
       maskDataUrl: 'data:image/png;base64,YWxwaGFtYXNr',
-    }, profile)).rejects.toThrow('SVG 输出不支持遮罩编辑')
+    }, profile)).rejects.toThrow('لا يدعم إخراج SVG تحرير القناع')
     expect(maskSpy).not.toHaveBeenCalled()
     expect(falMock.subscribe).not.toHaveBeenCalled()
 
@@ -247,12 +247,12 @@ describe('callFalAiImageApi', () => {
       prompt: '海报',
       params: { ...DEFAULT_PARAMS, output_format: 'svg' },
       inputImageDataUrls: Array(15).fill('data:image/png;base64,aW1hZ2U='),
-    }, profile)).rejects.toThrow('最多支持 14 张')
+    }, profile)).rejects.toThrow('حتى 14 من الصور المرجعية')
     expect(falMock.subscribe).not.toHaveBeenCalled()
   })
 
   it('rejects deprecated 1st gen nano-banana on fal.ai', async () => {
-    await expect(callFalAiImageApi({ settings: DEFAULT_SETTINGS, prompt: 'prompt', params: DEFAULT_PARAMS, inputImageDataUrls: [] }, createDefaultFalProfile({ model: 'fal-ai/nano-banana/edit' }))).rejects.toThrow('仅支持 Gemini 3（Nano Banana Pro / 2 / 3）及以上图像模型')
+    await expect(callFalAiImageApi({ settings: DEFAULT_SETTINGS, prompt: 'prompt', params: DEFAULT_PARAMS, inputImageDataUrls: [] }, createDefaultFalProfile({ model: 'fal-ai/nano-banana/edit' }))).rejects.toThrow('يدعم فقط Gemini 3 (Nano Banana Pro/2/3) ونماذج الصور أعلاه')
     expect(falMock.subscribe).not.toHaveBeenCalled()
   })
 
@@ -272,17 +272,17 @@ describe('callFalAiImageApi', () => {
   })
 
   it('rejects too many Grok references before submitting', async () => {
-    await expect(callFalAiImageApi({ settings: DEFAULT_SETTINGS, prompt: 'prompt', params: DEFAULT_PARAMS, inputImageDataUrls: Array(4).fill('data:image/png;base64,aW1hZ2U=') }, createDefaultFalProfile({ model: 'xai/grok-imagine-image' }))).rejects.toThrow('最多支持 3 张参考图')
+    await expect(callFalAiImageApi({ settings: DEFAULT_SETTINGS, prompt: 'prompt', params: DEFAULT_PARAMS, inputImageDataUrls: Array(4).fill('data:image/png;base64,aW1hZ2U=') }, createDefaultFalProfile({ model: 'xai/grok-imagine-image' }))).rejects.toThrow('حتى 3 من الصور المرجعية')
     expect(falMock.subscribe).not.toHaveBeenCalled()
   })
 
   it('rejects too many Seedream references before submitting', async () => {
-    await expect(callFalAiImageApi({ settings: DEFAULT_SETTINGS, prompt: 'prompt', params: DEFAULT_PARAMS, inputImageDataUrls: Array(11).fill('data:image/png;base64,aW1hZ2U=') }, createDefaultFalProfile({ model: 'bytedance/seedream/v5.5/edit' }))).rejects.toThrow('最多支持 10 张参考图')
+    await expect(callFalAiImageApi({ settings: DEFAULT_SETTINGS, prompt: 'prompt', params: DEFAULT_PARAMS, inputImageDataUrls: Array(11).fill('data:image/png;base64,aW1hZ2U=') }, createDefaultFalProfile({ model: 'bytedance/seedream/v5.5/edit' }))).rejects.toThrow('حتى 10 من الصور المرجعية')
     expect(falMock.subscribe).not.toHaveBeenCalled()
   })
 
   it.each(['google/nano-banana-2.1', 'xai/grok-imagine-image', 'bytedance/seedream/v5.5/edit'])('rejects unsupported masks for %s', async (model) => {
-    await expect(callFalAiImageApi({ settings: DEFAULT_SETTINGS, prompt: 'prompt', params: DEFAULT_PARAMS, inputImageDataUrls: ['data:image/png;base64,aW1hZ2U='], maskDataUrl: 'data:image/png;base64,aW1hZ2U=' }, createDefaultFalProfile({ model }))).rejects.toThrow('不支持遮罩编辑')
+    await expect(callFalAiImageApi({ settings: DEFAULT_SETTINGS, prompt: 'prompt', params: DEFAULT_PARAMS, inputImageDataUrls: ['data:image/png;base64,aW1hZ2U='], maskDataUrl: 'data:image/png;base64,aW1hZ2U=' }, createDefaultFalProfile({ model }))).rejects.toThrow('لا يدعم تحرير القناع')
     expect(falMock.subscribe).not.toHaveBeenCalled()
   })
 
