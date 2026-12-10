@@ -62,7 +62,7 @@ describe('AgentSettingsTab', () => {
     }
     const hybridHtml = renderToStaticMarkup(<AgentSettingsTab draft={hybridDraft} commitSettings={vi.fn()} />)
     expect(hybridHtml).toContain('切换为「混合」模式，由文本模型驱动任意图像模型')
-    expect(hybridHtml).toContain('تكوين نموذج نصي يدعم Responses API أو Google أو New API')
+    expect(hybridHtml).toContain('يدعم تكوين نموذج نصي عبر Responses API أو Google أو New API')
     expect(hybridHtml).toContain('允许 Agent 搜索互联网或读取网页内容（需所用模型和接口支持）')
     expect(hybridHtml).toContain('Google 文本 · Google · gemini-3-pro')
     expect(hybridHtml).toContain('fal 图像 · fal.ai · google/nano-banana-2.1')

@@ -9,6 +9,7 @@ import { installBrowserBehaviorGuards, installExternalLinkHandler, isTauri, TITL
 import { installTauriLog } from './lib/tauriLog'
 import { installTauriStorageFlush, loadTauriStorage } from './lib/tauriStorage'
 import { installMobileViewportGuards } from './lib/viewport'
+import { isLandingPath } from './components/landing/landingRoute'
 
 installMobileViewportGuards()
 
@@ -52,6 +53,16 @@ async function start() {
   if (isTauri) {
     await loadTauriStorage()
     void installTauriStorageFlush().catch((err) => console.error('注册关闭前保存失败：', err))
+  }
+  // 产品规划：/image-generation 是产品落地页，图片工作室本体在更深的 /image-generation/studio；其余路径（含根路径）仍直接进入工作室
+  if (isLandingPath(window.location.pathname)) {
+    const { default: ImageGenerationLanding } = await import('./components/landing/ImageGenerationLanding')
+    createRoot(document.getElementById('root')!).render(
+      <StrictMode>
+        <ImageGenerationLanding />
+      </StrictMode>,
+    )
+    return
   }
   const { default: App } = await import('./App')
   createRoot(document.getElementById('root')!).render(

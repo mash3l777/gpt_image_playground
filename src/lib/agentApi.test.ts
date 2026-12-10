@@ -183,7 +183,7 @@ describe('callBatchImageSingle', () => {
     expect(maskResult).toMatchObject({
       batchItemId: 'oversized_mask',
       image: null,
-      error: expect.stringContaining('遮罩文件过大'),
+      error: expect.stringContaining('ملف القناع كبير جدا'),
     })
 
     const largeRef = `data:image/png;base64,${'A'.repeat(50 * 1024 * 1024)}`
@@ -198,7 +198,7 @@ describe('callBatchImageSingle', () => {
     expect(payloadResult).toMatchObject({
       batchItemId: 'oversized_payload',
       image: null,
-      error: expect.stringContaining('图像输入有效负载总大小过大'),
+      error: expect.stringContaining('الحجم الإجمالي لمدخلات الصورة كبير جدا'),
     })
     expect(fetchMock).not.toHaveBeenCalled()
   })

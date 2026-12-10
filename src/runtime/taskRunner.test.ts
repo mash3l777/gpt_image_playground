@@ -1123,7 +1123,7 @@ describe('task failure notification', () => {
     await vi.waitFor(() => expect(useStore.getState().batchProgress).toBeNull())
 
     expect(showBrowserNotification).toHaveBeenCalledOnce()
-    expect(showBrowserNotification).toHaveBeenCalledWith('دفعةاكتمل التوليد', { body: 'اكتملت الدفعة：نجحت 1 مهمة،فشلت 1 مهمة。', tag: 'task-completion' })
+    expect(showBrowserNotification).toHaveBeenCalledWith('اكتملت الدفعة', { body: 'اكتملت الدفعة：نجحت 1 مهمة，فشلت 1 مهمة。', tag: 'task-completion' })
   })
 
   it('releases a batch slot while a disconnected task waits for its result', async () => {
@@ -1139,7 +1139,7 @@ describe('task failure notification', () => {
 
     await submitTask()
     expect(useStore.getState().batchProgress).toBeNull()
-    expect(showBrowserNotification).toHaveBeenCalledWith('انتهى الدفع الجماعي', { body: '批量提交结束：成功 1 条，待恢复 1 条。', tag: 'task-completion' })
+    expect(showBrowserNotification).toHaveBeenCalledWith('انتهى الدفع الجماعي', { body: 'انتهى الدفع الجماعي：نجحت 1 مهمة，قيد الاستعادة 1 مهمة。', tag: 'task-completion' })
     const pending = useStore.getState().tasks.find((t) => t.asyncJob?.recoverable)!
     expect(pending).toMatchObject({ finishedAt: null, elapsed: null })
     expect(taskMatchesFilterStatus(pending, 'running')).toBe(true)
@@ -1318,7 +1318,7 @@ describe('client connection errors', () => {
     await vi.waitFor(() => expect(useStore.getState().tasks[0]?.status).toBe('error'))
 
     const error = useStore.getState().tasks[0].error!
-    expect(error.startsWith('لا يمكن الاتصال بالخادم。（unexpected eof）\\nتلميح: طلب فشل فورًا، الأسباب المحتملة:')).toBe(true)
+    expect(error.startsWith('لا يمكن الاتصال بالخادم。（unexpected eof）\nتلميح: طلب فشل فورًا، الأسباب المحتملة:')).toBe(true)
     expect(error).not.toContain('Failed to fetch')
   })
 

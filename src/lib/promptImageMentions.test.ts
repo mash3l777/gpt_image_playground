@@ -193,9 +193,9 @@ describe('prompt image mentions', () => {
 
     it('shows the exact request text for task records', () => {
       const prompt = `参考 ${getSelectedImageMentionLabel(0)} ${getImageCommentMention(0, [comments[1]])}`
-      expect(getTaskPromptText(prompt, 1)).toBe('参考 [image 1]\\n\\n[image 1] notes:\\n1. (X=10%, Y=80%) حذف')
+      expect(getTaskPromptText(prompt, 1)).toBe('参考 [image 1]\n\n[image 1] notes:\n1. (X=10%, Y=80%) حذف')
       // 原本就空了一行时不再重复补空行
-      expect(getTaskPromptText(`前\n\n${getImageCommentMention(0, [comments[1]])}\n\n后`, 1)).toBe('前\n\n[image 1] notes:\n1. (X=10%, Y=80%) 删除\n\n后')
+      expect(getTaskPromptText(`前\n\n${getImageCommentMention(0, [comments[1]])}\n\n后`, 1)).toBe('前\n\n[image 1] notes:\n1. (X=10%, Y=80%) حذف\n\n后')
     })
   })
 })

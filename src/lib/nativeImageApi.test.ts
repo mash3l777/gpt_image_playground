@@ -215,7 +215,7 @@ describe('New API 混合模型配置', () => {
       expect(url).toBe('https://example.com/gateway/v1beta/models/gemini-3.1-flash-image:streamGenerateContent?alt=sse')
       expect(init?.headers).toMatchObject({ 'x-goog-api-key': 'test-key' })
       const body = JSON.parse(String(init?.body))
-      const text = imagePromptHints ? 'توليد صورة:\\n画猫\\nيرجى استخدام google:search للبحث عن معلومات ذات صلة.\\nيرجى استخدام google:image_search للبحث عن صور كمرجع لتوليد الصورة.' : '画猫'
+      const text = imagePromptHints ? 'توليد صورة:\n画猫\nيرجى استخدام google:search للبحث عن معلومات ذات صلة.\nيرجى استخدام google:image_search للبحث عن صور كمرجع لتوليد الصورة.' : '画猫'
       expect(body.contents[0].parts[0]).toEqual({ text })
       expect(body.contents[0].parts.slice(1)).toEqual(Array(14).fill({ inlineData: { mimeType: 'image/png', data: 'aW1hZ2U=' } }))
       expect(body.generationConfig).toEqual({ imageConfig: { imageSize: '512', aspectRatio: '16:9' }, responseModalities: ['IMAGE'], thinkingConfig: { thinkingLevel: 'HIGH', includeThoughts: true } })
@@ -267,7 +267,7 @@ describe('Google 单次生成', () => {
     expect(url).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent')
     expect(init?.headers).toEqual({ 'Content-Type': 'application/json', 'x-goog-api-key': 'test-key' })
     expect(JSON.parse(String(init?.body))).toEqual({
-      contents: [{ role: 'user', parts: [{ text: 'توليد صورة:\\n修改背景' }, { inlineData: { mimeType: 'image/png', data: 'aW1hZ2U=' } }] }],
+      contents: [{ role: 'user', parts: [{ text: 'توليد صورة:\n修改背景' }, { inlineData: { mimeType: 'image/png', data: 'aW1hZ2U=' } }] }],
       generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '16:9', imageSize: '2K' } },
     })
     expect(result.images).toEqual(['data:image/jpeg;base64,aW1hZ2U='])
@@ -382,7 +382,7 @@ describe('Google 单次生成', () => {
     expect(fetchMock).toHaveBeenCalledTimes(3)
     for (const [, init] of fetchMock.mock.calls) {
       const body = JSON.parse(String(init?.body))
-      expect(body.contents).toEqual([{ role: 'user', parts: [{ text: 'توليد صورة:\\n猫' }] }])
+      expect(body.contents).toEqual([{ role: 'user', parts: [{ text: 'توليد صورة:\n猫' }] }])
       expect(body).not.toHaveProperty('n')
       expect(body.generationConfig).not.toHaveProperty('candidateCount')
     }

@@ -28,7 +28,7 @@ it('本地文件、远程 JSON、内嵌值和部署链接都在加载时拒绝�
 
 it.each([
   [{ profiles: [{ provider: 'openai', id: 'p', isDefault: true }, { provider: 'fal', id: ' p ' }] }, 'id「p」重复'],
-  [{ profiles: [{ provider: 'missing' }] }, '引用了不存在'],
+  [{ profiles: [{ provider: 'missing' }] }, 'يشير إلى مزود خدمة مخصص غير موجود'],
   [{ profiles: [{ provider: 'openai', id: 'p' }], agent: { textProfileId: 'p' } }, 'agent.textProfileId'],
   [{ profiles: [{ provider: 'new-api', apiMode: 'responses', model: 'gpt-image-2', id: 'p' }], agent: { textProfileId: 'p' } }, 'agent.textProfileId'],
   [{ profiles: [{ provider: 'fal' }], agent: { imageProfileId: 'missing' } }, 'agent.imageProfileId'],

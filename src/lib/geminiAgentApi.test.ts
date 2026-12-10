@@ -344,9 +344,9 @@ describe('callGeminiAgentApi', () => {
 
     expect(deltas).toEqual([
       '今天天气晴朗。',
-      '\n\n来源：[https://example.com/guide](https://example.com/guide)',
+      '\n\nالمصدر:[https://example.com/guide](https://example.com/guide)',
     ])
-    expect(result.text).toBe('[今天天气晴朗](https://weather.example.com)。\n\n来源：[https://example.com/guide](https://example.com/guide)')
+    expect(result.text).toBe('[今天天气晴朗](https://weather.example.com)。\n\nالمصدر:[https://example.com/guide](https://example.com/guide)')
     expect(result.responseId).toBe('resp_stream')
 
     // 首个 chunk 产生 in_progress 的 search web_search_call
@@ -390,7 +390,7 @@ describe('callGeminiAgentApi', () => {
     const messageItem = (result.outputItems ?? []).find((item) => item.type === 'message')
     expect(messageItem?.content?.[0]).toMatchObject({
       type: 'output_text',
-      text: '[今天天气晴朗](https://weather.example.com)。\n\n来源：[https://example.com/guide](https://example.com/guide)',
+      text: '[今天天气晴朗](https://weather.example.com)。\n\nالمصدر:[https://example.com/guide](https://example.com/guide)',
       thoughtSignature: 'sig-tail',
     })
   })
@@ -578,7 +578,7 @@ describe('callGeminiAgentApi', () => {
       status: 'completed',
       action: { type: 'search' },
     })
-    expect(result.text).toBe('مراجع:https://already.example.com\\n\\nالمصدر:[Extra Source](https://extra.example.com)')
+    expect(result.text).toBe('مراجع:https://already.example.com\n\nالمصدر:[Extra Source](https://extra.example.com)')
     const messageItem = (result.outputItems ?? []).find((item) => item.type === 'message')
     expect(messageItem?.content?.[0].annotations).toEqual([
       { type: 'url_citation', url: 'https://extra.example.com', title: 'Extra Source' },

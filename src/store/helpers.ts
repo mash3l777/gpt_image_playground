@@ -197,7 +197,7 @@ export function getApiRequestNetworkErrorHint(
       : ''
     // 客户端不受跨域限制，不提示跨域原因
     const corsHint = isTauri ? '' : '\n· 接口不支持浏览器跨域请求，可使用 Docker 部署版或本地运行版并配置 API 代理解决'
-    return `تلميح: طلب فشل فورًا، الأسباب المحتملة:\\n· تعذر الوصول إلى خادم API أو العنوان غير صحيح؛ تحقق من صحة عنوان API وتشغيل الخدمة ${unsupportedApiHint}${corsHint}`
+    return `تلميح: طلب فشل فورًا، الأسباب المحتملة:\n· تعذر الوصول إلى خادم API أو العنوان غير صحيح؛ تحقق من صحة عنوان API وتشغيل الخدمة ${unsupportedApiHint}${corsHint}`
   }
 
   if (elapsedSeconds >= 55 && elapsedSeconds <= 75) {

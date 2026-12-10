@@ -565,7 +565,7 @@ describe('agent conversation persistence', () => {
     await initStore()
 
     const state = useStore.getState()
-    const expectedPrompt = `保留 ${getSelectedImageMentionLabel(0)}，缺失 @已移除图片`
+    const expectedPrompt = `保留 ${getSelectedImageMentionLabel(0)}，缺失 @الصورة التي أُزيلت`
     expect(state.agentInputDrafts[conversation.id]).toMatchObject({
       prompt: expectedPrompt,
       inputImages: [imageB],
@@ -614,7 +614,7 @@ describe('agent conversation persistence', () => {
     await initStore()
 
     const state = useStore.getState()
-    const expectedPrompt = `保留 ${getSelectedImageMentionLabel(0)}，缺失 @已移除图片`
+    const expectedPrompt = `保留 ${getSelectedImageMentionLabel(0)}，缺失 @الصورة التي أُزيلت`
     expect(state.galleryInputDraft).toMatchObject({
       prompt: expectedPrompt,
       inputImages: [imageB],
