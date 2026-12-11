@@ -51,7 +51,7 @@ export async function startClientUpdateDownload(version: string) {
     await downloadUpdate(version, (progress) => useClientUpdate.setState({ progress }))
     useClientUpdate.setState({ status: 'ready', readyVersion: version })
   } catch (err) {
-    console.warn('下载客户端更新失败：', err)
+    console.warn('فشل تنزيل تحديث العميل:', err)
     // 保存失败时原有安装包可能已被删除，也可能仍在，按磁盘上的实际情况显示“安装”或“下载”
     const ready = await readReady()
     useClientUpdate.setState({ status: ready ? 'ready' : 'idle', readyVersion: ready ?? '' })

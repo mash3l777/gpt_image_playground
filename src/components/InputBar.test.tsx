@@ -432,7 +432,7 @@ describe('参考图超限提示', () => {
     expect(container.textContent).not.toContain('@第2轮图1')
     expect(container.textContent).not.toContain('@第3轮图1')
     act(() => useStore.setState({ agentEditingRoundId: 'round-1' }))
-    expect(container.textContent).not.toContain('选择图片引用')
+    expect(container.textContent).not.toContain('اختيار مرجع الصورة')
   })
 
   it('达到上限后仍能打开添加菜单', () => {

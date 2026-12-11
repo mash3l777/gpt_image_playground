@@ -130,7 +130,7 @@ export function normalizeStoredTaskParams(value: Record<string, unknown>, fallba
 
 export function parseCliParameterPatch(args: Record<string, unknown>): Partial<TaskParams> {
   if (args.size !== undefined && (args.aspect_ratio !== undefined || args.resolution !== undefined)) {
-    throw new Error('size 与 aspect_ratio、resolution 请分开设置')
+    throw new Error('اضبط size بشكل منفصل عن aspect_ratio و resolution')
   }
   const patch: Partial<TaskParams> = {}
   for (const key of IMAGE_PARAMETER_KEYS) {
@@ -139,7 +139,7 @@ export function parseCliParameterPatch(args: Record<string, unknown>): Partial<T
     if (value === undefined) continue
     switch (def.kind) {
       case 'string':
-        if (key === 'size' && (typeof value !== 'string' || !value.trim())) throw new Error('size 必须是非空字符串')
+        if (key === 'size' && (typeof value !== 'string' || !value.trim())) throw new Error('يجب أن تكون size سلسلة غير فارغة')
         if (typeof value !== 'string') throw new Error(`${key} 必须是字符串`)
         patch[def.key] = key === 'resolution' ? value.trim().toUpperCase() : value.trim()
         break
@@ -147,7 +147,7 @@ export function parseCliParameterPatch(args: Record<string, unknown>): Partial<T
         const normalized = typeof value === 'number' && Number.isInteger(value) ? String(value) : value
         if (!isImageParameterValue(def.choices, normalized)) throw new Error(`${key} 只能是 ${def.choices.join('、')}`)
         if (key === 'background' && patch.transparent_output !== undefined && patch.transparent_output !== (normalized === 'transparent')) {
-          throw new Error('background 与 transparent_output 的设置冲突')
+          throw new Error('تعارض في الإعداد بين background و transparent_output')
         }
         Object.assign(patch, { [key]: normalized })
         break
@@ -158,7 +158,7 @@ export function parseCliParameterPatch(args: Record<string, unknown>): Partial<T
           break
         }
         if (typeof value !== 'number' || !Number.isInteger(value) || value < def.range.min || (key !== 'n' && value > def.range.max)) {
-          if (key === 'n') throw new Error('n 必须是正整数')
+          if (key === 'n') throw new Error('يجب أن يكون n عددًا صحيحًا موجبًا')
           const suffix = 'nullable' in def ? ' أو null' : ''
           throw new Error(`${key} يجب أن يكون عددًا صحيحًا بين ${def.range.min}–${def.range.max}${suffix}`)
         }

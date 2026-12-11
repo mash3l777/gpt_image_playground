@@ -163,7 +163,7 @@ export default function ApiSettingsTab({
     if (!unsupported.length) return
     setConfirmDialog({
       title: `${fieldLabel} يتضمن نماذج غير مدعومة`,
-      message: '以下模型在当前配置下不受支持，使用这些模型时将无法发起生成请求。',
+      message: 'النماذج التالية غير مدعومة في التكوين الحالي؛ لا يمكن إرسال طلبات توليد بها.',
       content: (
         <ul className="space-y-1.5 text-xs text-fg-secondary">
           {unsupported.map((item) => (
@@ -250,7 +250,7 @@ export default function ApiSettingsTab({
         />
         <div data-selectable-text className="mt-1.5 min-h-[22px] flex items-center text-xs leading-relaxed text-fg-muted">
           {apiProxyEnabled ? (
-            <span className="text-yellow-600 dark:text-yellow-500">已开启代理，实际请求目标由部署端决定，此处设置被忽略。</span>
+            <span className="text-yellow-600 dark:text-yellow-500">الوكيل مفعّل؛ هدف الطلبات الفعلي يحدده جانب النشر، وتُتجاهل الإعدادات هنا.</span>
           ) : activeProfile.provider === 'new-api' ? (
             <span>أدخل عنوان موقع New API، واللاحقة <code className="bg-fill px-1 py-0.5 rounded">/v1</code>、<code className="bg-fill px-1 py-0.5 rounded">/v1beta</code> ستُزال اللواحق مثلها تلقائيًا.</span>
           ) : activeProfile.provider === 'fal' ? (
@@ -351,7 +351,7 @@ export default function ApiSettingsTab({
               content="支持 [GPT Image](https://fal.ai/explore/search?q=gpt-image)、[Gemini（Nano Banana）](https://fal.ai/explore/search?q=nano-banana)、[Grok](https://fal.ai/explore/search?q=grok-imagine-image) 和 [Seedream 5.5](https://fal.ai/explore/search?q=seedream)，点击模型名称查看相关模型 ID，添加参考图后自动使用编辑接口。"
             />
           ) : activeProfile.provider === 'google' ? (
-            <>支持 Gemini 图像模型（如 <code className="rounded bg-fill px-1 py-0.5">{defaultModel}</code>) ونماذج النص (تصلح لـ الوكيل المختلط).</>
+            <>يدعم نماذج صور Gemini (مثل <code className="rounded bg-fill px-1 py-0.5">{defaultModel}</code>) ونماذج النص (تصلح لـ الوكيل المختلط).</>
           ) : activeProfile.provider === 'new-api' && isResponsesProfile ? (
             <>أدخل النموذج النصي (مثل <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>)، ويمكن أيضًا إدخال نماذج صور GPT Image وGemini وGrok وSeedream 5.5 معًا.</>
           ) : activeProfile.provider === 'new-api' ? (
@@ -363,7 +363,7 @@ export default function ApiSettingsTab({
           ) : isResponsesProfile ? (
             <>أدخل النموذج النصي المستخدم لاستدعاء أدوات الصور، مثل <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>。</>
           ) : (
-            <>支持 GPT Image、Gemini、Grok 和 Seedream 5.5 图像模型。</>
+            <>يدعم نماذج صور GPT Image وGemini وGrok وSeedream 5.5.</>
           )}
           多个模型以逗号分隔，可在首页的模型参数中切换。
           {features.apiModes.includes('responses') && (
@@ -472,7 +472,7 @@ export default function ApiSettingsTab({
                   />
                 </div>
               )}
-              description="SVG 编写模型的思考深度，档位越高耗时越长，有助于完成复杂任务。并非所有模型都支持全部档位，默认使用模型自身设置。"
+              description="عمق تفكير نموذج كتابة SVG؛ المستويات الأعلى تستغرق وقتًا أطول وتساعد في المهام المعقدة. لا تدعم جميع النماذج كل المستويات، والافتراضي هو إعداد النموذج نفسه."
             />
           )}
         </div>

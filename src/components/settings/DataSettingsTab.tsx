@@ -130,7 +130,7 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
           <ImportIcon className="w-4 h-4 text-fg-body" />
           <h4 className="text-sm font-bold text-fg">استيراد البيانات</h4>
         </div>
-        <p className="text-xs leading-relaxed text-fg-muted">支持一次导入多个普通备份；分卷备份请一次性选中同一批次的全部分卷</p>
+        <p className="text-xs leading-relaxed text-fg-muted">يدعم استيراد عدة نسخ عادية دفعة واحدة؛ ولِنسخ الأجزاء اختر جميع أجزاء الدفعة نفسها مرة واحدة</p>
         <div className="flex flex-wrap gap-x-6 gap-y-3">
           {!presetConfigOnly && <Checkbox
             checked={options.importConfig}

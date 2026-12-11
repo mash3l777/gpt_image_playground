@@ -119,7 +119,7 @@ async function completeRecoveredTask(task: TaskRecord, profile: ApiProfile, resu
   state.setTaskStreamPreview(task.id)
   void deleteUnreferencedImageIds(partialImageIds)
   if (!isTaskHiddenByPrivacyMode(task)) {
-    const source = job.kind === 'fal' ? 'fal.ai 任务' : 'مهمة غير متزامنة مخصصة'
+    const source = job.kind === 'fal' ? 'مهام fal.ai' : 'مهمة غير متزامنة مخصصة'
     const message = fields.remoteOutputs?.length ? `图片已生成，其中 ${fields.remoteOutputs.length} 张未下载` : `${source}已恢复，共 ${fields.outputImages.length} 张图片`
     state.showToast(message, fields.remoteOutputs?.length ? 'warning' : 'success')
     if (!agent) showTaskCompletionNotification('اكتمل توليد الصورة', `${message}。`)

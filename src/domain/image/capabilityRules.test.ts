@@ -153,8 +153,8 @@ describe('自定义规则 JSON 校验', () => {
   })
 
   it.each([
-    [null, 'capabilityRules 应为数组'],
-    [{}, 'capabilityRules 应为数组'],
+    [null, 'يجب أن تكون capabilityRules مصفوفة'],
+    [{}, 'يجب أن تكون capabilityRules مصفوفة'],
     [[{}], 'capabilityRules[0].params'],
     [[{ params: { n: false } }, []], 'capabilityRules[1]'],
     [[{ params: {}, extra: true }], 'capabilityRules[0]'],

@@ -20,9 +20,9 @@ describe('getUnsupportedModelReason', () => {
   })
 
   it.each([
-    ['google', 'imagen-3.0-generate-002', 'Google 已下线 Imagen 系列，请改用 Nano Banana'],
-    ['fal', 'fal-ai/imagen4/preview', 'Google 已下线 Imagen 系列，请改用 Nano Banana'],
-    ['custom-example', 'google/imagen-3', 'Google 已下线 Imagen 系列，请改用 Nano Banana'],
+    ['google', 'imagen-3.0-generate-002', 'أوقفت Google سلسلة Imagen؛ استخدم Nano Banana بدلًا منها'],
+    ['fal', 'fal-ai/imagen4/preview', 'أوقفت Google سلسلة Imagen؛ استخدم Nano Banana بدلًا منها'],
+    ['custom-example', 'google/imagen-3', 'أوقفت Google سلسلة Imagen؛ استخدم Nano Banana بدلًا منها'],
     ['google', 'gemini-2.5-flash-image', 'نماذج الصور المدعومة: Gemini 3 (Nano Banana Pro / 2 / 3) فأحدث'],
     ['google', 'gemini-2.0-flash-exp-image-generation', 'نماذج الصور المدعومة: Gemini 3 (Nano Banana Pro / 2 / 3) فأحدث'],
     ['google', 'nano-banana', 'نماذج الصور المدعومة: Gemini 3 (Nano Banana Pro / 2 / 3) فأحدث'],
@@ -121,7 +121,7 @@ describe('getUnsupportedModelReason', () => {
     'claude-sonnet-4',
     'custom-model',
   ])('Google 供应商拒绝非 Gemini 3+ 模型：%s', (model) => {
-    expect(getUnsupportedModelReason('google', model)).toBe('Google 供应商仅支持 Gemini 3 及以上文本或图像模型')
+    expect(getUnsupportedModelReason('google', model)).toBe('يدعم مزود Google نماذج Gemini 3 فأعلى نصية أو صورًا فقط')
   })
 
   it.each([
@@ -284,7 +284,7 @@ describe('partitionSupportedModels', () => {
     ])
     expect(result.supported).toEqual(['gemini-nano-banana-3', 'gemini-4-hydrogen'])
     expect(result.unsupported).toEqual([
-      { model: 'imagen-3.0-generate-002', reason: 'Google 已下线 Imagen 系列，请改用 Nano Banana' },
+      { model: 'imagen-3.0-generate-002', reason: 'أوقفت Google سلسلة Imagen؛ استخدم Nano Banana بدلًا منها' },
       { model: 'gemini-2.5-flash-image', reason: 'نماذج الصور المدعومة: Gemini 3 (Nano Banana Pro / 2 / 3) فأحدث' },
       { model: 'veo-3.0', reason: 'هذا النموذج ليس ضمن النماذج النصية أو نماذج توليد الصور المدعومة' },
     ])

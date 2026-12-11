@@ -19,7 +19,7 @@ function formatReleaseDate(value: string) {
 
 const CLIENT_UPDATE_LABELS = {
   idle: 'تنزيل',
-  downloading: '下载中…',
+  downloading: 'جارٍ التنزيل…',
   ready: 'تثبيت',
   installing: 'جارٍ التثبيت…',
 }
@@ -195,7 +195,7 @@ function UpdateModalContent() {
                     >
                       <div className="mb-3 flex flex-wrap items-center gap-2">
                         <h4 className="text-sm font-bold text-fg">{release.tag}</h4>
-                        {idx === 0 && cmp > 0 && <span className="text-xs font-medium text-tone-blue">最新</span>}
+                        {idx === 0 && cmp > 0 && <span className="text-xs font-medium text-tone-blue">الأحدث</span>}
                         {cmp === 0 && <span className="text-xs text-fg-faint">الإصدار الحالي</span>}
                         <span className="ml-auto text-xs text-fg-faint">{formatReleaseDate(release.publishedAt)}</span>
                       </div>

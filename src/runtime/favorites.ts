@@ -59,7 +59,7 @@ export async function updateTasksFavoriteCollections(taskIds: string[], collecti
   setTasks(updated)
   await Promise.all(updated.filter((task) => changedTaskIds.has(task.id)).map((task) => putTask(task)))
   clearSelection()
-  showToast(ids.length ? 'حُدّثت المجموعة' : '已取消收藏', 'success')
+  showToast(ids.length ? 'حُدّثت المجموعة' : 'أُلغيت الميزة', 'success')
 }
 
 export async function deleteFavoriteCollection(collectionId: string, deleteTasks = false) {

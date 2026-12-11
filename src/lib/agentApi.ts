@@ -539,7 +539,7 @@ async function parseAgentStreamResponse(
   throwIfAborted(callerSignal)
   if (imageCallbackError) throw imageCallbackError
   const payload: ResponsesApiResponse | null = completedPayload ?? (outputItems.length ? { output: outputItems } : null)
-  if (!payload) throw new Error('Agent 流式接口未返回最终响应数据')
+  if (!payload) throw new Error('واجهة البث الخاصة بالوكيل لم تُرجع بيانات الاستجابة النهائية')
 
   const text = extractText(payload) || streamedText.trim()
   return {

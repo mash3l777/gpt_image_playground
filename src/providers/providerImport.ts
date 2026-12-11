@@ -20,11 +20,11 @@ export function validateDeploymentProviderIds(input: unknown) {
 }
 
 export function normalizeDeploymentProfileEntries(input: unknown, customProviderIds: Set<string>, nativeTransparentProviderIds = new Set<string>(), deploymentConfig = false) {
-  if (input !== undefined && !Array.isArray(input)) throw new Error('profiles 必须是数组')
+  if (input !== undefined && !Array.isArray(input)) throw new Error('يجب أن تكون profiles مصفوفة')
   const records = input ?? []
   const usedIds = new Set<string>()
   for (const record of records) {
-    if (!isRecord(record)) throw new Error('API 配置必须是对象')
+    if (!isRecord(record)) throw new Error('يجب أن يكون تكوين API كائنًا')
     const name = typeof record.name === 'string' ? record.name.trim() : ''
     const label = name ? `「${name}」` : ''
     const id = typeof record.id === 'string' ? record.id.trim() : ''
@@ -35,11 +35,11 @@ export function normalizeDeploymentProfileEntries(input: unknown, customProvider
     if (id) usedIds.add(id)
     const baseUrl = typeof record.baseUrl === 'string' ? record.baseUrl.trim() : ''
     if (baseUrl && (baseUrl.startsWith('[') || baseUrl.includes(']('))) {
-      throw new Error('JSON 包含 Markdown 链接，请粘贴纯文本')
+      throw new Error('يحتوي JSON على روابط Markdown؛ الصق نصًا عاديًا')
     }
 
     if (typeof record.apiMode === 'string' && record.apiMode !== 'images' && record.apiMode !== 'responses') {
-      throw new Error('apiMode 格式无效，应为 images 或 responses')
+      throw new Error('صيغة apiMode غير صالحة؛ يجب أن تكون images أو responses')
     }
   }
   if (deploymentConfig && records.length > 1 && records.filter((record) => record.isDefault === true).length !== 1) {
@@ -63,9 +63,9 @@ export interface ImportedProviderSettings extends PresetConfig {
 
 export function normalizePresetAgent(value: unknown, profiles: ApiProfile[]): PresetAgentConfig | undefined {
   if (value === undefined) return undefined
-  if (!isRecord(value)) throw new Error('agent 必须是对象')
+  if (!isRecord(value)) throw new Error('يجب أن يكون agent كائنًا')
   if (value.apiConfigMode !== undefined && value.apiConfigMode !== 'off' && value.apiConfigMode !== 'native' && value.apiConfigMode !== 'hybrid') {
-    throw new Error('agent.apiConfigMode 必须是 off、native 或 hybrid')
+    throw new Error('لا يمكن أن تكون agent.apiConfigMode سوى off أو native أو hybrid')
   }
   const mode = value.apiConfigMode as AgentApiConfigMode | undefined
   if (value.textProfileId !== undefined) {
@@ -114,11 +114,11 @@ export function importCustomProviderSettingsFromJson(
   try {
     record = JSON.parse(stripMarkdownCodeFence(jsonText))
   } catch {
-    throw new Error('JSON 格式无效')
+    throw new Error('صيغة JSON غير صالحة')
   }
 
   if (isRecord(record) && 'settings' in record) record = record.settings
-  if (!isRecord(record)) throw new Error('JSON 根节点必须是对象')
+  if (!isRecord(record)) throw new Error('يجب أن تكون الجذر JSON كائنًا')
 
   // 包裹结构：profiles 可独立于自定义服务商配置导入。
   if ('profiles' in record || 'customProviders' in record) {
@@ -127,7 +127,7 @@ export function importCustomProviderSettingsFromJson(
       ? validateDeploymentProviderIds(record.customProviders)
       : normalizeCustomProviderDefinitions(record.customProviders)
     if (!options.deploymentConfig && Array.isArray(record.customProviders) && record.customProviders.length > 0 && !customProviders.length) {
-      throw new Error('customProviders 数组中没有有效的服务商配置')
+      throw new Error('لا توجد تكوينات مزودين صالحة في مصفوفة customProviders')
     }
     validateCustomProviderTaskMappings(customProviders)
     const { customProviderIds, nativeTransparentProviderIds } = getCustomProviderIds(customProviders)
@@ -161,5 +161,5 @@ export function importCustomProviderSettingsFromJson(
     return { customProviders: [direct], profiles: [] }
   }
 
-  throw new Error('无法识别该 JSON。请粘贴自定义服务商配置。')
+  throw new Error('تعذر التعرف على JSON؛ الصق تكوين مزود خدمة مخصص.')
 }

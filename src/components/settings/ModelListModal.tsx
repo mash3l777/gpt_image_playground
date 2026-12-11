@@ -84,7 +84,7 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
     }
     setConfirmDialog({
       title: 'يتضمن نماذج غير مدعومة',
-      message: '以下模型在当前配置下不受支持，无法直接保存。',
+      message: 'النماذج التالية غير مدعومة في التكوين الحالي؛ لا يمكن حفظها مباشرة.',
       content: (
         <ul className="space-y-1.5 text-xs text-fg-secondary">
           {unsupported.map((item) => (

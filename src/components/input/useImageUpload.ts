@@ -101,7 +101,7 @@ export function useImageUpload() {
           }
           addInputImage(await toReferenceImage(imageId, dataUrl))
         })).then(() => {
-          showToast('已上传图片', 'success')
+          showToast('رُفعت الصورة', 'success')
         }).catch((err) => showToast(`فشل رفع صورة: ${err instanceof Error ? err.message : String(err)}`, 'error'))
       }
     }

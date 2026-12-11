@@ -5,7 +5,7 @@ export const DEFAULT_FAL_BASE_URL = 'https://fal.run'
 
 export const NATIVE_IMAGE_PROVIDERS = {
   google: { name: 'Google', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', apiVersion: 'v1beta', nativeTransparent: true, model: 'gemini-nano-banana-3' },
-  bytedance: { name: '字节跳动', baseUrl: 'https://ark.cn-beijing.volces.com/api/v3/', apiVersion: 'v3', nativeTransparent: true, model: 'doubao-seedream-5-5-261028' },
+  bytedance: { name: 'ByteDance', baseUrl: 'https://ark.cn-beijing.volces.com/api/v3/', apiVersion: 'v3', nativeTransparent: true, model: 'doubao-seedream-5-5-261028' },
   xai: { name: 'xAI', baseUrl: 'https://api.x.ai/v1', apiVersion: 'v1', nativeTransparent: false, model: 'grok-imagine-image-2.0' },
 } as const
 

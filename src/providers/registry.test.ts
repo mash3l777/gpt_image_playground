@@ -75,7 +75,7 @@ describe('内置服务商', () => {
   it('fal.ai 恢复已保存的端点，缺少端点时报告错误', async () => {
     const poll = vi.spyOn(fal, 'getFalQueuedImageResult').mockResolvedValue({ images: [image] })
     const config = { ...profile, provider: 'fal' }
-    await expect(pollProviderAsyncJob(settings, config, job, DEFAULT_PARAMS)).rejects.toThrow('端点')
+    await expect(pollProviderAsyncJob(settings, config, job, DEFAULT_PARAMS)).rejects.toThrow('نقطة نهاية')
     const endpoint = 'example/image/edit'
     await expect(pollProviderAsyncJob(settings, config, { ...job, endpoint }, DEFAULT_PARAMS, signal)).resolves.toEqual({ images: [image] })
     expect(poll).toHaveBeenCalledExactlyOnceWith(config, endpoint, job.jobId, DEFAULT_PARAMS, signal)

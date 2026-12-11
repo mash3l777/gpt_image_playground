@@ -442,7 +442,7 @@ export default function PromptMentionEditor({
     <div className={`relative grid sm:[contain:inline-size]${promptExpanded ? ' min-h-0 flex-1' : ''}`}>
       {showAtImageMenu && (
         <div style={{ left: `${menuLeft}px` }} className="popover-panel absolute bottom-full z-50 mb-2 w-64 overflow-hidden rounded-2xl p-1.5">
-          <div className="px-2 pb-1 pt-0.5 text-[11px] text-fg-faint">选择图片引用</div>
+          <div className="px-2 pb-1 pt-0.5 text-[11px] text-fg-faint">اختيار مرجع الصورة</div>
           <div className="max-h-56 overflow-y-auto custom-scrollbar">
             {atImageOptions.map((option, optionIndex) => (
               <button

@@ -12,7 +12,7 @@ export default function AppearanceSettingsTab({ draft, commitSettings }: Appeara
   return (
     <div className="space-y-8">
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">颜色</h4>
+        <h4 className="text-sm font-bold text-fg">الألوان</h4>
         <SettingRow
           label="وضع الألوان"
           control={(
@@ -29,11 +29,11 @@ export default function AppearanceSettingsTab({ draft, commitSettings }: Appeara
               />
             </div>
           )}
-          description="选择“跟随系统”时，随系统的浅色或深色设置自动切换。"
+          description="عند اختيار «متابعة النظام»، يتبدل تلقائيًا بين الوضع الفاتح والداكن حسب إعداد النظام."
         />
       </section>
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">字体</h4>
+        <h4 className="text-sm font-bold text-fg">الخط</h4>
         <FontSettingField
           slot="ui"
           label="خط الواجهة"

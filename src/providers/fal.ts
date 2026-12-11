@@ -167,7 +167,7 @@ async function parseFalResult(payload: FalApiResponse, params: TaskParams, custo
     const err = new Error(
       customBaseUrlLabel
         ? `${customBaseUrlLabel} 没有返回可识别的图片数据，请查看原始响应内容确认实际返回的数据结构。如果当前接口与 fal.ai 格式不兼容，建议创建并使用「自定义服务商」配置。`
-        : 'fal.ai 未返回可用图片数据',
+        : 'لم يُرجع fal.ai بيانات صور صالحة',
     )
     if (customBaseUrlLabel) {
       Object.assign(err, { rawResponsePayload: JSON.stringify(payload, null, 2) })

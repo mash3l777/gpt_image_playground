@@ -103,7 +103,7 @@ function matchValue(kind: VariableKind, actual: unknown, spec: unknown): boolean
     switch (op) {
       case 'eq': return equals(kind, actual, expected)
       case 'ne': return !equals(kind, actual, expected)
-      case 'in': return Array.isArray(expected) ? expected.map((item) => equals(kind, actual, item)).some(Boolean) : invalid('in 需要数组')
+      case 'in': return Array.isArray(expected) ? expected.map((item) => equals(kind, actual, item)).some(Boolean) : invalid('يجب أن تكون in مصفوفة')
       case 'gt': return order(kind, actual, expected) > 0
       case 'gte': return order(kind, actual, expected) >= 0
       case 'lt': return order(kind, actual, expected) < 0

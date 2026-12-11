@@ -108,7 +108,7 @@ export default function ProfileImportUrlModal({ profile, customProvider, onClose
         </div>
 
         <div className="mb-6 rounded-2xl bg-fill-subtle p-4 ring-1 ring-edge">
-          <div className="text-sm font-medium text-fg mb-3.5">New API 变量配置</div>
+          <div className="text-sm font-medium text-fg mb-3.5">تكوين متغيرات New API</div>
           <div className="space-y-3">
             <Checkbox
               checked={options.useNewApiAddress}

@@ -38,7 +38,7 @@ describe('New API 版本前缀', () => {
   })
 
   it.each(['https://', 'not a host', 'ftp://example.test/path', '/relative', 'http:/example.test', 'file:///tmp/file'])('直连拒绝无效的 API 地址 %s', (baseUrl) => {
-    expect(() => buildProfileApiUrl({ provider: 'new-api', baseUrl }, 'models', null, false)).toThrow('API URL 格式无效')
+    expect(() => buildProfileApiUrl({ provider: 'new-api', baseUrl }, 'models', null, false)).toThrow('صيغة عنوان API غير صالحة')
   })
 
   it('代理由部署端选择站点，前端只发送版本和接口路径', () => {

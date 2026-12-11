@@ -109,11 +109,11 @@ export function validateHttpEndpointUrl(raw: string, label: string): string | nu
 
 export function validateSyncConnectionConfig(config: SyncConfig): string | null {
   if (config.protocol === 'webdav') {
-    const urlErr = validateHttpEndpointUrl(config.webdav.url, 'WebDAV 地址')
+    const urlErr = validateHttpEndpointUrl(config.webdav.url, 'عنوان WebDAV')
     if (urlErr) return urlErr
     return null
   }
-  const endpointErr = validateHttpEndpointUrl(config.s3.endpoint, 'S3 服务端点')
+  const endpointErr = validateHttpEndpointUrl(config.s3.endpoint, 'نقطة خدمة S3')
   if (endpointErr) return endpointErr
   if (!config.s3.bucket.trim()) return 'أدخل اسم حاوية التخزين'
   if (/[/\\]/.test(config.s3.bucket.trim())) return 'لا يمكن أن تتضمن حاوية التخزين شرطات مائلة'

@@ -173,13 +173,13 @@ describe('JSON 导入与部署合并', () => {
   })
 
   it.each([
-    ['invalid', 'JSON 格式无效'],
+    ['invalid', 'صيغة JSON غير صالحة'],
     [JSON.stringify({ ...manifest, id: 'fal' }), '与内置服务商冲突'],
     [JSON.stringify({ customProviders: [manifest, manifest] }), '重复'],
     [JSON.stringify({ ...manifest, submit: { taskIdPath: 'id' } }), '缺少 poll'],
     [JSON.stringify({ profiles: [{ provider: 'missing' }] }), 'مزود خدمة مخصص غير موجود'],
     [JSON.stringify({ profiles: [{ provider: 'openai' }, { provider: 'fal' }] }), 'على عنصر واحد فقط'],
-    [JSON.stringify({ profiles: [{ provider: 'openai', baseUrl: '[link](https://example.com)' }] }), '包含 Markdown 链接'],
+    [JSON.stringify({ profiles: [{ provider: 'openai', baseUrl: '[link](https://example.com)' }] }), 'يحتوي JSON على روابط Markdown'],
   ])('保留导入失败的原因 %s', (json, message) => {
     expect(() => merge.importCustomProviderSettingsFromJson(json, [], { deploymentConfig: true })).toThrow(message)
   })

@@ -535,7 +535,7 @@ function MaskEditor({ imageId }: { imageId: string }) {
         </div>
         {isLoading && (
           <div className="absolute inset-0 z-20 flex items-center justify-center text-sm text-fg-muted">
-            正在载入图片...
+            جارٍ تحميل الصور...
           </div>
         )}
 

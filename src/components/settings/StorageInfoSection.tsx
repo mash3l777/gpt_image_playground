@@ -35,7 +35,7 @@ export default function StorageInfoSection() {
 
   const handleChange = async () => {
     const change = await pickDataDir().catch((err) => {
-      console.error('选择数据目录失败：', err)
+      console.error('فشل اختيار مجلد البيانات:', err)
       setConfirmDialog({
         title: 'لا يمكن استخدام هذا المجلد',
         message: err instanceof Error ? err.message : String(err),
@@ -60,14 +60,14 @@ export default function StorageInfoSection() {
       message: `将 **${change.files}** 个文件（${formatBytes(change.bytes)}）复制到新目录，然后重启客户端。`,
       content: (
         <div className="space-y-3">
-          <PathBox rows={[['المجلد الأصلي', change.from], ['新目录', change.to]]} />
+          <PathBox rows={[['المجلد الأصلي', change.from], ['مجلد جديد', change.to]]} />
           <p className="text-xs leading-relaxed text-fg-muted">
             سيُحذف المجلد الأصلي بعد الاكتمال؛ وستُنقطع المهام قيد التوليد.
           </p>
         </div>
       ),
-      confirmText: '重启并更改',
-      busyText: '正在重启…',
+      confirmText: 'إعادة التشغيل والتغيير',
+      busyText: 'جارٍ إعادة التشغيل…',
       awaitAction: true,
       action: async () => {
         try {
@@ -128,7 +128,7 @@ export default function StorageInfoSection() {
               ))}
             </div>
           ) : (
-            <div>正在统计占用空间…</div>
+            <div>جارٍ حساب المساحة المشغولة…</div>
           )}
         </div>
       )}

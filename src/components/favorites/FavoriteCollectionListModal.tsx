@@ -96,7 +96,7 @@ export function FavoriteCollectionListModal({
         <div className="flex-1 flex flex-col min-h-0 overflow-hidden pt-3 pb-1">
           {selection && (
             <div className="flex items-center justify-between mb-1.5 px-6 shrink-0">
-              <span className="text-xs font-medium text-fg-muted">选择要保存的收藏夹</span>
+              <span className="text-xs font-medium text-fg-muted">اختر المجموعات المطلوب الحفظ فيها</span>
               <div className="flex gap-0.5">
                 <button type="button" onClick={selection.onSelectAll} className={BULK_BUTTON_CLASS}>تحديد الكل</button>
                 <button type="button" onClick={selection.onClear} className={BULK_BUTTON_CLASS}>مسح</button>
@@ -235,7 +235,7 @@ export function FavoriteCollectionListModal({
               disabled={!draft.trim()}
               className="inline-flex items-center justify-center rounded-xl bg-fill-hover px-5 py-2 text-sm font-medium text-fg transition hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed dark:hover:bg-white/20"
             >
-              新建
+              جديد
             </button>
           </div>
           {selection && (

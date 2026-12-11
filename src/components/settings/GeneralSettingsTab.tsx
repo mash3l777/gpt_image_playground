@@ -41,7 +41,7 @@ export default function GeneralSettingsTab({
     if (result.reason === 'unsupported') {
       showToast(isTauri ? 'لا يدعم النظام الحالي إشعارات النظام' : 'المتصفح الحالي لا يدعم إشعارات النظام', 'error')
     } else if (result.reason === 'insecure') {
-      showToast('系统通知需要 HTTPS 或 localhost 安全上下文', 'error')
+      showToast('تتطلب إشعارات النظام سياقًا آمنًا (HTTPS أو localhost)', 'error')
     } else if (result.reason === 'denied') {
       showToast(isTauri ? 'رُفض إذن الإشعارات؛ اسمح للتطبيق بإرسالها من «الإشعارات» في إعدادات Windows' : 'رفض المتصفح الإذن؛ افتحه يدويًا من إعدادات الموقع يسار شريط العنوان', 'error')
     } else {
@@ -140,7 +140,7 @@ export default function GeneralSettingsTab({
               />
             </div>
           )}
-          description="选择回车/发送按钮时，回车可提交；否则仅使用发送按钮提交。"
+          description="عند اختيار Enter / زر الإرسال، يمكن الإرسال بمفتاح Enter؛ وإلا يُستخدم زر الإرسال فقط."
         />
         <SettingRow
           label="دفعات متعددة التوجيهات"
@@ -230,14 +230,14 @@ export default function GeneralSettingsTab({
           description="عند التفعيل، يظهر زر إعادة المحاولة على بطاقات المهمة حتى بعد نجاح التوليد."
         />
         <SettingRow
-          label="重试方式"
+          label="طريقة إعادة المحاولة"
           control={(
             <div className="w-32 shrink-0">
               <Select
                 value={draft.retryMode}
                 onChange={(val) => commitSettings({ ...draft, retryMode: val as AppSettings['retryMode'] })}
                 options={[
-                  { label: '新建任务', value: 'new' },
+                  { label: 'مهمة جديدة', value: 'new' },
                   { label: 'تجاوز المهام الفاشلة', value: 'overwriteFailed' },
                   ...(draft.alwaysShowRetryButton ? [{ label: 'تجاوز أي مهمة', value: 'overwriteAll' }] : []),
                 ]}
@@ -298,7 +298,7 @@ export default function GeneralSettingsTab({
                   />
                 </div>
               )}
-              description="下载图片、压缩包和导出备份时，每次选择保存位置，或直接保存到默认保存地址；直接保存时遇到同名文件会自动加序号，不会覆盖。"
+              description="عند تنزيل الصور والأرشيف والنسخ الاحتياطية، يُختار موقع الحفظ في كل مرة أو يُحفظ مباشرة في الموقع الافتراضي؛ وعند الحفظ المباشر تُضاف أرقام تسلسلية للملفات المتطابقة الاسم دون تجاوزها."
             />
             <SettingRow
               label="عنوان الحفظ الافتراضي"
@@ -334,9 +334,9 @@ export default function GeneralSettingsTab({
         />
       </section>
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">隐私</h4>
+        <h4 className="text-sm font-bold text-fg">الخصوصية</h4>
         <SettingRow
-          label="隐私模式快捷键"
+          label="مفتاح اختصار وضع الخصوصية"
           control={(
             <ShortcutRecorder
               value={draft.privacyModeShortcut}
@@ -348,7 +348,7 @@ export default function GeneralSettingsTab({
         />
       </section>
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">Agent 对话</h4>
+        <h4 className="text-sm font-bold text-fg">حوار الوكيل</h4>
         <SettingRow
           label="التمرير التلقائي إلى الأسفل بعد الإرسال"
           control={(

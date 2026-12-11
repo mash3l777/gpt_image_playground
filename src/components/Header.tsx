@@ -322,7 +322,7 @@ export default function Header() {
                   <DesktopDownloadIcon className="w-5 h-5 text-fg-secondary" />
                 </a>
                 <ViewportTooltip visible={clientTooltip.visible} className="whitespace-nowrap">
-                  下载客户端
+                  تنزيل العميل
                 </ViewportTooltip>
               </div>
             )}
@@ -380,7 +380,7 @@ export default function Header() {
       {/* Agent 模式下顶栏上推隐藏时的提示；停在 --safe-area-top 下方，客户端不被标题栏挡住 */}
       <div className={`fixed top-0 left-0 right-0 pr-[var(--page-scrollbar-width)] z-30 flex justify-center pointer-events-none transition-all duration-300 ease-in-out sm:hidden ${appMode === 'agent' && hintVisible && !agentMobileHeaderVisible ? 'translate-y-[var(--safe-area-top)] opacity-100' : '-translate-y-full opacity-0'}`}>
         <div className="bg-scrim-strong backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-b-xl shadow-lg">
-          下拉展示顶栏
+          الشريط العلوي المنسدل
         </div>
       </div>
 

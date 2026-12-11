@@ -107,7 +107,7 @@ export async function deleteAgentRoundAndTasks(conversationId: string, roundId: 
   } catch (err) {
     if (!deleted) throw err
     if (becameEmpty) void recordSyncDeletion('agentConversations', [conversationId])
-    console.warn('Agent 轮次已删除，但持久化或图片清理失败', err)
+    console.warn('حُذفت جولة الوكيل، لكن الحفظ أو تنظيف الصور فشل', err)
     return 'deleted-with-warning'
   }
   return deleted ? 'deleted' : 'not-found'
@@ -177,7 +177,7 @@ export async function deleteAgentAssistantMessageAndTasks(conversationId: string
     })
   } catch (err) {
     if (!deleted) throw err
-    console.warn('Agent 消息已删除，但持久化或图片清理失败', err)
+    console.warn('حُذفت رسالة الوكيل، لكن الحفظ أو تنظيف الصور فشل', err)
     return 'deleted-with-warning'
   }
   return deleted ? 'deleted' : 'not-found'

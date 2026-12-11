@@ -127,7 +127,7 @@ describe('custom providers', () => {
     })
     expect(provider).toMatchObject({
       id: 'sb2api-async',
-      name: 'sub2api（异步）',
+      name: 'sub2api (غير متزامن)',
       submit: {
         path: 'images/generations/async',
         body: { background: '$params.background' },
@@ -148,7 +148,7 @@ describe('custom providers', () => {
         result: { imageUrlPaths: ['result.data.*.url'] },
       },
     })
-    expect(getApiProviderLabel(settings, 'sb2api-async')).toBe('sub2api（异步）')
+    expect(getApiProviderLabel(settings, 'sb2api-async')).toBe('sub2api (غير متزامن)')
   })
 
   it('includes native transparent backgrounds in the default custom provider templates', () => {
@@ -351,7 +351,7 @@ describe('custom providers', () => {
         model: 'example-image',
         apiMode: 'images](https://api.example.com/v1%22,%22model%22:%22example-image%22,%22apiMode%22:%22images)',
       }],
-    }))).toThrow('JSON 包含 Markdown 链接')
+    }))).toThrow('يحتوي JSON على روابط Markdown')
   })
 
   it('does not inherit fal URL and model when switching to a custom provider', () => {

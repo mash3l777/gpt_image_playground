@@ -498,7 +498,7 @@ describe('agent input builder', () => {
     })
     expect(input[input.length - 2]).toEqual({
       role: 'assistant',
-      content: [{ type: 'output_text', text: '已完成当前工具调用。' }],
+      content: [{ type: 'output_text', text: 'أكمل استدعاء الأداة الحالي.' }],
     })
     expect(input[input.length - 1]).toEqual({
       role: 'user',

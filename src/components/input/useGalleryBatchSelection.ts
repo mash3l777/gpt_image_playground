@@ -115,7 +115,7 @@ export function useGalleryBatchSelection() {
     const selectedTasks = tasks.filter((t) => selectedTaskIds.includes(t.id))
     const imageIds = selectedTasks.flatMap((t) => t.outputImages || [])
     if (imageIds.length === 0) {
-      showToast('选中的任务没有图片', 'info')
+      showToast('المهام المحددة لا تحتوي صورًا', 'info')
       return
     }
 
@@ -170,7 +170,7 @@ export function useGalleryBatchSelection() {
       }
 
       if (successCount === 0 && failCount === 0) {
-        showToast('选中的收藏夹没有图片', 'info')
+        showToast('المجموعات المحددة لا تحتوي صورًا', 'info')
       } else {
         notifyDownloadResult(
           { successCount, failCount, location, error },

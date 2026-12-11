@@ -71,7 +71,7 @@ describe('图片结果参数', () => {
     vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { clipboard: { writeText } }))
     try {
       const { card } = await renderImages({ outputImages: [], remoteOutputs: [{ requestIndex: 0, url }] })
-      expect(card.textContent).toContain('已生成，图片未下载')
+      expect(card.textContent).toContain('تُولِّد، الصورة لم تُنزَّل')
       const detail = el.querySelector('[data-testid="detail"]')!
       expect(detail.textContent).toContain('تم توليد الصورة لكن فشل التنزيل')
       const copy = Array.from(detail.querySelectorAll('button')).find((button) => button.textContent === 'نسخ رابط الصورة')!
@@ -85,7 +85,7 @@ describe('图片结果参数', () => {
   it('已下载和未下载的图片混合时居中提示，真正的生成失败显示部分失败', async () => {
     const remoteOutputs = [{ requestIndex: 1, url: 'https://images.example.com/result.png', downloadError: '图片 URL 下载失败：HTTP 404' }]
     const { card } = await renderImages({ remoteOutputs })
-    expect(card.textContent).toContain('已生成，部分图片未下载')
+    expect(card.textContent).toContain('تُولِّد، بعض الصور لم تُنزَّل')
     const next = el.querySelector<HTMLButtonElement>('[data-testid="detail"] button.absolute.right-2')!
     await act(async () => next.click())
     expect(el.querySelector('[data-testid="detail"]')?.textContent).toContain('HTTP 404')
@@ -142,7 +142,7 @@ describe('图片结果参数', () => {
     expect(result.detail.textContent).toContain('الجودةlow|high')
     const badge = Array.from(result.detail.querySelectorAll('[role="button"]')).find((item) => item.textContent === 'high')!
     await act(async () => badge.dispatchEvent(new MouseEvent('click', { bubbles: true })))
-    expect(result.detail.querySelector('[role="tooltip"]')?.textContent).toBe('API 实际响应值')
+    expect(result.detail.querySelector('[role="tooltip"]')?.textContent).toBe('قيمة الاستجابة الفعلية من API')
   })
 
   it('切换结果图时详情按当前图片计算，卡片仍对应封面图', async () => {

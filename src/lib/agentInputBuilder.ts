@@ -156,7 +156,7 @@ export async function buildAgentApiInput(options: BuildAgentApiInputOptions): Pr
       if (images.item) input.push(images.item)
     }
     if (endedWithFunctionOutput) {
-      input.push(createAssistantFallbackItem('已完成当前工具调用。'))
+      input.push(createAssistantFallbackItem('أكمل استدعاء الأداة الحالي.'))
     }
   }
 

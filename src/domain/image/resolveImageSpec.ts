@@ -97,21 +97,21 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
   const isResponses = usesResponsesApi(profile)
   const providerFormat = spec.fixedProviderOutputFormat
   const fixedOutputFormat: TaskParams['output_format'] | undefined = providerFormat && !transparent ? providerFormat : codexCli || !fields.output_format ? 'png' : undefined
-  const outputFormat = codexCli ? 'Codex CLI 的输出格式固定为 PNG' : providerFormat ? 'تحدد الواجهة صيغة المخرجات'
+  const outputFormat = codexCli ? 'صيغة مخرجات Codex CLI ثابتة PNG' : providerFormat ? 'تحدد الواجهة صيغة المخرجات'
     : fixedOutputFormat ? 'صيغة المخرجات ثابتة (PNG) في النموذج الحالي'
     : request && !request.maps('$params.output_format') ? 'لم تُربِ الواجهة الحالية معلمة صيغة المخرجات' : undefined
   // Agent 的图片会进入对话上下文继续编辑，只用位图格式
-  const bitmapReason = codexCli ? outputFormat : agent ? 'Agent 模式只能输出位图格式'
+  const bitmapReason = codexCli ? outputFormat : agent ? 'وضع الوكيل يصدّر صيغًا نقطية فقط'
     : spec.supportsGptImage26Plus || hasExplicitSvg ? undefined
     : isResponses ? 'لا يدعم نموذج الصور الحالي هذه الصيغة' : 'لا يدعم النموذج الحالي هذه الصيغة'
   const gif = bitmapReason ?? (fields.gif ? undefined : 'لا يدعم النموذج الحالي مخرجات GIF')
-  const svg = bitmapReason ?? (isFal && edit && !hasExplicitSvg ? 'fal.ai 的参考图编辑不支持 SVG' : undefined)
+  const svg = bitmapReason ?? (isFal && edit && !hasExplicitSvg ? 'تحرير الصور المرجعية على fal.ai لا يدعم SVG' : undefined)
   const falAutoSize = isFal && !family && !edit
   const quality = request && !request.quality ? 'لم تُربِ الواجهة الحالية معلمة الجودة' : !fields.quality ? 'لا يستخدم النموذج الحالي معلمة الجودة'
-    : !spec.supportsQuality ? 'لا يدعم النموذج الحالي معلمة الجودة' : codexCli ? 'Codex CLI 不支持质量参数' : undefined
-  const moderation = !fields.moderation ? 'لا يستخدم النموذج الحالي معلمة المراجعة' : isFal ? 'fal.ai 不支持审核参数' : codexCli ? 'Codex CLI 不支持审核参数' : request && !request.maps('$params.moderation') ? 'لم تُربِ الواجهة الحالية معلمة المراجعة' : undefined
+    : !spec.supportsQuality ? 'لا يدعم النموذج الحالي معلمة الجودة' : codexCli ? 'لا يدعم Codex CLI معلمات الجودة' : undefined
+  const moderation = !fields.moderation ? 'لا يستخدم النموذج الحالي معلمة المراجعة' : isFal ? 'لا يدعم fal.ai معلمات المراجعة' : codexCli ? 'لا يدعم Codex CLI معلمات المراجعة' : request && !request.maps('$params.moderation') ? 'لم تُربِ الواجهة الحالية معلمة المراجعة' : undefined
   const safetyTolerance = !fields.safety_tolerance ? 'لا يستخدم النموذج الحالي معلمة عتبة التسامح مع الأمان' : request && !request.maps('$params.safety_tolerance') ? 'لم تُربِ الواجهة الحالية معلمة عتبة التسامح مع الأمان' : undefined
-  const complexity = !fields.complexity ? 'لا يستخدم النموذج الحالي معلمة التعقيد' : codexCli ? 'Codex CLI 不支持复杂度参数' : request && !request.maps('$params.complexity') ? 'لم تُربِ الواجهة الحالية معلمة التعقيد' : spec.supportsGptImage26Plus ? undefined
+  const complexity = !fields.complexity ? 'لا يستخدم النموذج الحالي معلمة التعقيد' : codexCli ? 'لا يدعم Codex CLI معلمات التعقيد' : request && !request.maps('$params.complexity') ? 'لم تُربِ الواجهة الحالية معلمة التعقيد' : spec.supportsGptImage26Plus ? undefined
     : isResponses ? 'لا يدعم نموذج الصور الحالي معلمة التعقيد' : 'لا يدعم النموذج الحالي معلمة التعقيد'
   const model = request?.model
   const rules: ImageModelRule[] = []
@@ -149,10 +149,10 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
   limit('safety_tolerance', safetyTolerance ? false : { allowed: IMAGE_SAFETY_TOLERANCES }, safetyTolerance ?? 'لا يدعم النموذج الحالي عتبة التسامح هذه')
   if (!quality) {
     if (fields.qualityOptions) limit('quality', { allowed: fields.qualityOptions }, 'النموذج الحالي لا يدعم هذه الجودة')
-    if (isFal) rules.push({ params: { quality: { excluded: ['auto'] } }, reason: 'fal.ai 不支持 auto 质量参数', allowSubmissionFallback: true })
+    if (isFal) rules.push({ params: { quality: { excluded: ['auto'] } }, reason: 'لا يدعم fal.ai معلمة الجودة auto', allowSubmissionFallback: true })
     if (!spec.supportsExtendedQuality && !family) rules.push({
       params: { quality: { allowed: ['auto', 'low', 'medium', 'high'] } }, allowSubmissionFallback: true,
-      reason: isFal && spec.supportsGptImage26Plus ? 'fal.ai 的 GPT Image 2.6 最高只支持 high'
+      reason: isFal && spec.supportsGptImage26Plus ? 'GPT Image 2.6 على fal.ai يدعم high كحد أقصى'
         : isResponses ? 'لا يدعم نموذج الصور الحالي هذه الجودة' : 'النموذج الحالي لا يدعم هذه الجودة',
     })
   }
@@ -168,7 +168,7 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
       rules.push({
         when: { output_format: 'svg' },
         params: { background: false, transparent_output: { allowed: [false] } },
-        reason: 'SVG 输出不支持背景选项',
+        reason: 'لا تدعم مخرجات SVG خيار الخلفية',
       })
     }
   }
@@ -177,13 +177,13 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
   if (watermark) limit('watermark', false, watermark)
   if (agent) {
     limit('background', family === 'seedream' ? { allowed: ['auto'] } : false, 'وضع الوكيل لا يوفر خيار الخلفية')
-    limit('transparent_output', { allowed: [false] }, 'Agent 模式不提供透明背景选项')
+    limit('transparent_output', { allowed: [false] }, 'لا يقدم وضع الوكيل خيار الخلفية الشفافة')
   }
   // 原生 Grok 返回 JPEG，开启本地抠图后保存为 PNG。
   if (!providerFormat) rules.push({
     when: { output_format: 'jpeg' },
     params: { background: { excluded: ['transparent'] }, transparent_output: { allowed: [false] } },
-    reason: 'JPEG 不支持透明背景',
+    reason: 'لا يدعم JPEG الخلفية الشفافة',
   })
   // fal.ai Nano Banana 3 的原生透明背景只接受 output_format='png'；本地后处理仍支持 WebP。
   if (isFal && fields.background && family === 'gemini') rules.push({
@@ -200,8 +200,8 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
     limit(key, false, `يمكن تعيين ${label} في إخراج GIF فقط`, { output_format: IMAGE_PARAMETER_VALUES.output_format.filter((format) => format !== 'gif') })
   }
 
-  const compression = !fields.output_compression ? 'لا يستخدم النموذج الحالي معلمة نسبة الضغط' : profile.provider === 'fal' ? 'fal.ai 不支持压缩率参数'
-    : profile.codexCli ? 'Codex CLI 不支持压缩率参数' : request && !request.maps('$params.output_compression') ? 'لم تُربِ الواجهة الحالية معلمة نسبة الضغط' : undefined
+  const compression = !fields.output_compression ? 'لا يستخدم النموذج الحالي معلمة نسبة الضغط' : profile.provider === 'fal' ? 'لا يدعم fal.ai معلمات الضغط'
+    : profile.codexCli ? 'لا يدعم Codex CLI معلمات الضغط' : request && !request.maps('$params.output_compression') ? 'لم تُربِ الواجهة الحالية معلمة نسبة الضغط' : undefined
   if (compression) limit('output_compression', false, compression)
   else {
     limit('output_compression', false, 'يدعم ضغط JPEG وWebP فقط', { output_format: IMAGE_PARAMETER_VALUES.output_format.filter((format) => !supportsOutputCompression(format)) })
@@ -210,7 +210,7 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
 
   if (profile.provider === 'fal') {
     limit('n', { max: 4 }, 'تولّد الواجهة الحالية 4 صور كحد أقصى')
-    limit('n', { max: 1 }, 'SVG 最多生成 1 张图片', { output_format: 'svg' })
+    limit('n', { max: 1 }, 'يُولَّد صورة SVG واحدة كحد أقصى', { output_format: 'svg' })
   }
   const max = spec.inputLimit
   // 服务商可为特定条件声明高于模型默认值的上限，编辑模板的容量仍单独生效。
@@ -674,7 +674,7 @@ function buildControls(profile: ApiProfile, output: ReturnType<typeof getImageOu
       disabledReason: output.referencesUnsupported && output.formatError ? undefined : output.formatLockReason,
       options: output.formatOptions,
     },
-    n: { type: 'integer', visible: true, min: OUTPUT_IMAGE_COUNT_RANGE.min, max: output.limit, disabledReason: context.agent ? 'Agent 模式下数量由模型根据提示词自动决定' : output.disabledReason('n') },
+    n: { type: 'integer', visible: true, min: OUTPUT_IMAGE_COUNT_RANGE.min, max: output.limit, disabledReason: context.agent ? 'في وضع الوكيل، يحدد النموذج العدد تلقائيًا وفق التوجيه' : output.disabledReason('n') },
     complexity: { type: 'enum', visible: Boolean(fields.complexity), options: output.choices.complexity.options, disabledReason: output.disabledReason('complexity') },
     output_compression: {
       type: 'integer', visible: Boolean(fields.output_compression) && (!output.compressionReason || !showTransparent), ...OUTPUT_COMPRESSION_RANGE, nullable: !output.valueReason('output_compression', null),

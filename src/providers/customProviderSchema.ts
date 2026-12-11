@@ -54,7 +54,7 @@ const SUB2API_BODY = {
 
 export const SUB2API_PROVIDER: CustomProviderDefinition = {
   id: 'sb2api-async',
-  name: 'sub2api（异步）',
+  name: 'sub2api (غير متزامن)',
   template: 'http-image',
   submit: {
     path: 'images/generations/async',
@@ -304,7 +304,7 @@ function assertCustomProviderId(id: string) {
 
 export function validateCustomProviderIds(input: unknown) {
   if (input === undefined) return
-  if (!Array.isArray(input)) throw new Error('customProviders 必须是数组')
+  if (!Array.isArray(input)) throw new Error('يجب أن تكون customProviders مصفوفة')
   const ids = new Set<string>()
   for (const item of input) {
     const id = typeof item?.id === 'string' ? item.id.trim() : ''
@@ -447,7 +447,7 @@ export function usesCompatibleImageTaskProtocol(provider: string) {
 /** Images 兼容接口的任务 ID 与 /tasks/{task_id} 查询协议 */
 export const OPENAI_IMAGE_TASK_PROVIDER: CustomProviderDefinition = {
   id: 'openai',
-  name: 'OpenAI Images 异步任务',
+  name: 'المهام غير المتزامنة لـ OpenAI Images',
   submit: { path: 'images/generations', taskIdPath: 'data.0.task_id' },
   poll: {
     path: 'tasks/{task_id}',

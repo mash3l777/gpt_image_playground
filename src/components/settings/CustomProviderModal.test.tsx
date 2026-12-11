@@ -51,14 +51,14 @@ it.each([
   })
   await click(button)
   expect(useStore.getState().confirmDialog).toMatchObject({
-    title, message: '自定义服务商配置无效。', icon: 'error', confirmText: 'فهمت', showCancel: false,
+    title, message: 'تكوين مزود الخدمة المخصص غير صالح。', icon: 'error', confirmText: 'فهمت', showCancel: false,
   })
   expect(useStore.getState().showToast).not.toHaveBeenCalled()
 })
 
 it.each([
-  ['{', 'JSON 格式无效。'],
-  ['{}', '无法识别该 JSON。请粘贴自定义服务商配置。'],
+  ['{', 'صيغة JSON غير صالحة。'],
+  ['{}', 'تعذر التعرف على JSON؛ الصق تكوين مزود خدمة مخصص。'],
   [JSON.stringify({ ...provider, id: 'new-api' }), '自定义服务商的 id「new-api」与内置服务商冲突，请修改自定义服务商 ID 及其引用，或直接使用对应的内置服务商。'],
 ])('剪贴板导入 %s 时在弹窗中显示完整原因', async (json, message) => {
   render()

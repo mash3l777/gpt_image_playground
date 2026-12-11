@@ -138,7 +138,7 @@ export default function TaskCard({
   const showN = !isAgentTask && (task.params.n > 1 || nDisplay.isMismatch)
   const outputSuccessCount = getGeneratedImageCount(task)
   const outputWarning = task.outputErrors?.length ? 'فشل جزئي' : task.remoteOutputs?.length
-    ? (task.outputImages.length ? '已生成，部分图片未下载' : '已生成，图片未下载') : ''
+    ? (task.outputImages.length ? 'تُولِّد، بعض الصور لم تُنزَّل' : 'تُولِّد، الصورة لم تُنزَّل') : ''
 
   const defaultModelForProvider = task.apiProvider === 'fal' ? DEFAULT_FAL_MODEL : DEFAULT_IMAGES_MODEL
   const showModel = task.apiModel && task.apiModel !== defaultModelForProvider

@@ -191,7 +191,7 @@ export default function SettingsModal() {
       dataTransferMode === 'export'
         ? 'جارٍ التصدير'
         : dataTransferMode === 'sync'
-          ? '正在同步'
+          ? 'جارٍ المزامنة'
           : dataTransferMode === 'clear'
             ? 'جارٍ مسح البيانات'
             : 'جارٍ الاستيراد',

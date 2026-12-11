@@ -1036,7 +1036,7 @@ describe('cloudSync end-to-end incremental sync', () => {
     useStore.setState({ tasks: [] })
     await recordSyncDeletion('tasks', [tSrc.id])
     await syncCloudData({ reason: 'manual', configOverride: TEST_SYNC_CONFIG, storageOverride: remote })
-    expect(useStore.getState().toast?.message).toContain('已同步变更')
+    expect(useStore.getState().toast?.message).toContain('تزامن التغييرات')
 
     // 2. 启动非严格读取失败时，不覆写已有 syncState
     const { refreshSyncStatusFromStorage } = await import('../lib/syncStateStorage')

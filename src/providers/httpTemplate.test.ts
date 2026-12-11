@@ -236,7 +236,7 @@ describe('callCustomHttpImageApi', () => {
     const { opts, output, request } = prepare(field === 'poll'
       ? { ...provider, poll } : { ...provider, submit: { ...provider.submit, taskIdPath: 'id' } })
     await expect(callCustomHttpImageApi(opts, { ...profile, apiProxy: true }, request, output))
-      .rejects.toThrow('API 代理暂不支持使用异步任务的自定义服务商')
+      .rejects.toThrow('لا يدعم وكيل API حاليًا مزودي الخدمة المخصصين بالمهام غير المتزامنة')
     expect(fetch).not.toHaveBeenCalled()
   })
 

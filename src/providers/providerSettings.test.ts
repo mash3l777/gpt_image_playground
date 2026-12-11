@@ -83,7 +83,7 @@ describe('validateApiProfile', () => {
       provider: 'google',
       apiKey: 'test-key',
       model: 'imagen-3.0-generate-002',
-    }))).toBe('Google 已下线 Imagen 系列，请改用 Nano Banana')
+    }))).toBe('أوقفت Google سلسلة Imagen؛ استخدم Nano Banana بدلًا منها')
     expect(validateApiProfile(createDefaultOpenAIProfile({
       apiKey: 'test-key',
       apiMode: 'responses',

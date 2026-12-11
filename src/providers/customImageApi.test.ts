@@ -655,7 +655,7 @@ describe('callImageApi (custom providers)', () => {
       prompt: 'prompt',
       params: { ...DEFAULT_PARAMS },
       inputImageDataUrls: [],
-    })).rejects.toThrow('异步任务的自定义服务商')
+    })).rejects.toThrow('لا يدعم وكيل API حاليًا مزودي الخدمة المخصصين بالمهام غير المتزامنة')
 
     expect(fetchMock).not.toHaveBeenCalled()
   })

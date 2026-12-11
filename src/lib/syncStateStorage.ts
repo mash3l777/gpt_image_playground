@@ -370,7 +370,7 @@ export function resetLocalSyncBaseline(options: { clearTasks?: boolean; clearCon
     try {
       await writeRaw(JSON.stringify(next))
     } catch (err) {
-      console.warn('重置同步基线失败', err)
+      console.warn('فشل إعادة تعيين خط أساس المزامنة', err)
     }
     publishSyncStatus(next)
   })

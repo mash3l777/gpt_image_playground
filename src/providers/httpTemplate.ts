@@ -331,7 +331,7 @@ export async function pollCustomTaskResult(
     const state = getTaskState(taskPayload, poll)
     if (state === 'failure') {
       const message = getByPath(taskPayload, poll.errorPath) || getByPath(taskPayload, 'message') || getByPath(taskPayload, 'data.fail_reason') || getByPath(taskPayload, 'error.message')
-      const errorMessage = typeof message === 'string' && message.trim() ? message : '异步任务失败'
+      const errorMessage = typeof message === 'string' && message.trim() ? message : 'فشلت المهمة غير المتزامنة'
       throw new Error(maybeAppendTransparentBackgroundHint(errorMessage))
     }
     if (state === 'success') {
@@ -354,7 +354,7 @@ export async function getCustomQueuedImageResult(
   apiVersion: ProviderApiVersion = 'v1',
 ): Promise<CallApiResult> {
   customProvider = resolveCustomProviderModel(customProvider, profile.model)
-  if (!customProvider.poll) throw new Error('自定义异步任务缺少 poll 配置')
+  if (!customProvider.poll) throw new Error('تنقص المهمة غير المتزامنة المخصصة تكوين poll')
   const mime = MIME_MAP[getProviderOutputFormat(profile) ?? params.output_format] || 'image/png'
   return pollCustomTaskResult(profile, customProvider.poll, taskId, mime, signal, apiVersion)
 }
@@ -374,7 +374,7 @@ export async function callCustomHttpImageApi(
     const useApiProxy = shouldUseApiProxy(profile.apiProxy, proxyConfig)
     const submitMapping = request.submit
     if (useApiProxy && (submitMapping.taskIdPath || request.poll)) {
-      throw new Error('API 代理暂不支持使用异步任务的自定义服务商。请关闭 API 代理，或改用同步返回图片的自定义服务商配置。')
+      throw new Error('لا يدعم وكيل API حاليًا مزودي الخدمة المخصصين بالمهام غير المتزامنة. عطّل وكيل API أو استخدم تكوين مزود مخصص يُرجع الصور بالتزامن.')
     }
     const submitPayload = await submitCustomRequest(request, opts, profile, controller, proxyConfig, useApiProxy, context)
     const taskIdValue = submitMapping.taskIdPath ? getByPath(submitPayload, submitMapping.taskIdPath) : undefined
@@ -389,7 +389,7 @@ export async function callCustomHttpImageApi(
       opts.onResultReceived?.()
       return await extractCustomImages(submitPayload, submitMapping.result ?? {}, mime, opts.signal, profile.timeout)
     }
-    if (!request.poll) throw new Error('异步接口返回了 task_id，但服务商配置缺少 poll')
+    if (!request.poll) throw new Error('أرجعت الواجهة غير المتزامنة task_id، لكن تكوين مزود الخدمة يفتقر إلى poll')
     clearTimeout(timeoutId)
     opts.onCustomTaskEnqueued?.({ taskId })
     return await pollCustomTaskResult(profile, request.poll, taskId, mime, controller.signal)

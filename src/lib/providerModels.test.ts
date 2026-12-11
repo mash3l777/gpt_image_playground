@@ -26,7 +26,7 @@ it('自定义服务商没有有效的模型列表映射时不发请求', async (
   const fetch = vi.fn()
   vi.stubGlobal('fetch', fetch)
   const custom = normalizeCustomProviderDefinition({ id: 'custom-example', submit: {}, modelList: { path: ' ' } })!
-  await expect(fetchProviderModels({ ...profile, provider: custom.id }, false, signal, custom.modelList)).rejects.toThrow('尚未配置模型列表映射')
+  await expect(fetchProviderModels({ ...profile, provider: custom.id }, false, signal, custom.modelList)).rejects.toThrow('لم يُهيَّأ بعد تخطيط قائمة النماذج')
   expect(fetch).not.toHaveBeenCalled()
 })
 

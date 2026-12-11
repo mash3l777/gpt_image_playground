@@ -159,7 +159,7 @@ export default function InputParamsPanel({
   const safetyToleranceValue = params.safety_tolerance ?? '4'
   const safetyToleranceHintText = parameterControls.safety_tolerance.disabledReason ?? parameterControls.safety_tolerance.hint
   const sizeHintText = parameterControls.size.disabledReason ?? autoSizeReason
-    ?? (activeProfile.codexCli ? 'Codex CLI 不支持尺寸参数，此处设置仅基于提示词工程' : undefined)
+    ?? (activeProfile.codexCli ? 'لا يدعم Codex CLI معلمات المقاس؛ الإعداد هنا يعتمد على هندسة التوجيه فقط' : undefined)
   const thinkingValue = params.thinking_level ?? 'auto'
   const background = params.background ?? 'auto'
   const backgroundHintText = parameterControls.background.disabledReason ?? parameterControls.background.hint
@@ -537,7 +537,7 @@ export default function InputParamsPanel({
           {batchEnabled && (
             <>
               <div className={ROW_CLASS}>
-                <span className={ROW_LABEL_CLASS}>执行方式</span>
+                <span className={ROW_LABEL_CLASS}>طريقة التنفيذ</span>
                 <div className="w-28">
                   <Select
                     value={batchMode}

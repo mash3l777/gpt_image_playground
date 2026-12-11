@@ -599,7 +599,7 @@ export async function reuseConfig(task: TaskRecord) {
   showToast(
     temporaryProfile
       ? `已临时复用该任务的 API 配置「${temporaryProfile.name}」`
-      : '已复用配置到输入框',
+      : 'أُعيد استخدام التكوين في حقل الإدخال',
     'success',
   )
 }

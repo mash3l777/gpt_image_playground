@@ -102,10 +102,10 @@ export default function ProxySettingsSection() {
         {error && <div data-selectable-text className="mb-1 text-xs text-tone-red">{error}</div>}
         <div data-selectable-text className="text-xs leading-relaxed text-fg-muted">
           {showInput
-            ? '只支持 HTTP 代理，可带用户名和密码。本机地址始终直连。'
+            ? 'يدعم وكيل HTTP فقط؛ يمكن أن يتضمن اسم مستخدم وكلمة مرور. العناوين المحلية تتصل دائمًا مباشرة.'
             : mode === 'none'
-              ? 'API 请求和应用内更新不经过代理。'
-              : 'API 请求和应用内更新使用的代理，修改后立即生效。系统使用自动配置脚本（PAC）时，请改为自定义并填写代理地址。'}
+              ? 'لا تمرّ طلبات API والتحديثات داخل التطبيق عبر الوكيل.'
+              : 'الوكيل المستخدم لطلبات API والتحديثات داخل التطبيق؛ يسري فورًا بعد التعديل. إذا كان النظام يستخدم PAC، بدّل إلى مخصص وأدخل عنوان الوكيل.'}
         </div>
       </div>
     </section>

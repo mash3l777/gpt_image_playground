@@ -20,7 +20,7 @@ function invalid(path: string): never {
 }
 
 export function assertImageCapabilityRules(input: unknown): asserts input is ImageCapabilityRule[] {
-  if (!Array.isArray(input)) invalid('capabilityRules 应为数组')
+  if (!Array.isArray(input)) invalid('يجب أن تكون capabilityRules مصفوفة')
   for (const [index, rule] of input.entries()) {
     const path = `capabilityRules[${index}]`
     if (!isRecord(rule) || Object.keys(rule).some((key) => !['when', 'params', 'reason'].includes(key))) invalid(path)

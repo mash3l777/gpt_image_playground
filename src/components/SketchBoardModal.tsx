@@ -99,7 +99,7 @@ type Gesture =
 
 const PALETTE = [
   { value: '#6b7280', label: 'رمادي' },
-  { value: '#92400e', label: '棕色' },
+  { value: '#92400e', label: 'بني' },
   { value: '#dc2626', label: 'أحمر' },
   { value: '#f97316', label: 'برتقالي' },
   { value: '#f59e0b', label: 'عنبري' },
@@ -108,7 +108,7 @@ const PALETTE = [
   { value: '#06b6d4', label: 'أزرق مخضر' },
   { value: '#2563eb', label: 'أزرق' },
   { value: '#4f46e5', label: 'أزرق نيلي' },
-  { value: '#9333ea', label: '紫色' },
+  { value: '#9333ea', label: 'بنفسجي' },
   { value: '#db2777', label: 'وردي' },
 ]
 const MAX_HISTORY = 100
@@ -123,14 +123,14 @@ const HANDLE_CURSORS: Record<SketchHandle, string> = {
   w: 'ew-resize',
 }
 const SHAPE_LABELS: Record<SketchShapeKind, string> = {
-  line: '直线',
+  line: 'خط مستقيم',
   arrow: 'سهم',
   rect: 'مستطيل',
   ellipse: 'بيضاوي',
   triangle: 'مثلث',
   diamond: 'معين',
-  star: '星形',
-  heart: '心形',
+  star: 'نجمة',
+  heart: 'قلب',
 }
 
 function ShapeIcon({ shape }: { shape: SketchShapeKind }) {
@@ -972,7 +972,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
         }
         center={
           <>
-            <TooltipButton tooltip="选择" className={getEditorToolButtonClass(tool === 'select')} disabled={!isReady} onClick={() => selectTool('select')}>
+            <TooltipButton tooltip="اختيار" className={getEditorToolButtonClass(tool === 'select')} disabled={!isReady} onClick={() => selectTool('select')}>
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 4.5 19 11l-6.2 1.8L10 19z" />
               </svg>
@@ -1153,7 +1153,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
         </div>
         {!isReady && (
           <div className="absolute inset-0 z-20 flex items-center justify-center text-sm text-fg-muted">
-            正在载入底图...
+            جارٍ تحميل الصورة الأساسية...
           </div>
         )}
 
@@ -1161,7 +1161,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
           value={strokeWidth}
           min={SKETCH_MIN_STROKE}
           max={SKETCH_MAX_STROKE}
-          label={tool === 'text' ? '字号' : 'السماكة'}
+          label={tool === 'text' ? 'حجم الخط' : 'السماكة'}
           displayValue={tool === 'text' ? getSketchFontSize(strokeWidth) : strokeWidth}
           disabled={!isReady}
           onChange={applyStrokeWidth}

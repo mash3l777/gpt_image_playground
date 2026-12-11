@@ -335,7 +335,7 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
       const plan = getExportZipPlan(params, imageSizes)
       const backupId = `${exportedAt}`
       // 客户端分卷备份时先选择目录，一次写入全部分卷，替代浏览器的多文件下载
-      if (isTauri && plan.length > 1) updateDataProgress('选择保存位置')
+      if (isTauri && plan.length > 1) updateDataProgress('اختر موقع الحفظ')
       const dir = isTauri && plan.length > 1 ? await pickSaveDir() : null
       if (isTauri && plan.length > 1 && !dir) return
       let savedPath = ''
@@ -386,7 +386,7 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
       useStore.getState().showToast(msg, 'success')
     } catch (e) {
       if (signal.aborted) {
-        useStore.getState().showToast(savedParts ? `已取消导出，已${isTauri ? '保存' : '下载'}的 ${savedParts} 个分卷不完整，可以删除` : '已取消导出', 'info')
+        useStore.getState().showToast(savedParts ? `已取消导出，已${isTauri ? '保存' : '下载'}的 ${savedParts} 个分卷不完整，可以删除` : 'أُلغي التصدير', 'info')
         return
       }
       console.error('exportData failed', e)
@@ -623,7 +623,7 @@ export async function importData(
           }
         }
 
-        updateDataProgress('写入任务和会话')
+        updateDataProgress('كتابة المهام والجلسات')
         for (const task of importedTasks) {
           await putTask(sanitizeIncomingTask(task))
         }
@@ -683,7 +683,7 @@ export async function importData(
       return true
     } catch (e) {
       if (signal.aborted) {
-        useStore.getState().showToast('已取消导入', 'info')
+        useStore.getState().showToast('أُلغي الاستيراد', 'info')
         return false
       }
       if (e instanceof ToastError) {

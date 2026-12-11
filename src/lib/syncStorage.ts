@@ -61,7 +61,7 @@ export function formatHttpError(protocol: 'webdav' | 's3', status: number, actio
 export function formatNetworkError(protocol: 'webdav' | 's3', err: unknown): SyncStorageError {
   if (err instanceof SyncStorageError) return err
   if (err instanceof FetchConnectError) {
-    return new SyncStorageError(err.message || '无法连接到同步服务器。', { retryable: true })
+    return new SyncStorageError(err.message || 'تعذر الاتصال بخادم المزامنة.', { retryable: true })
   }
   if (!isTauri && err instanceof TypeError) {
     if (protocol === 'webdav') {

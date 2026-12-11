@@ -5,12 +5,12 @@ import { Checkbox } from '../Checkbox'
 import { CloseIcon } from '../icons'
 
 export const ZIP_DOWNLOAD_ROUTE_OPTIONS: Array<{ route: ZipDownloadRoute; label: string; description: string }> = [
-  { route: 'task-selection', label: 'قائمة المهام ← التحديد المتعدد', description: '主页或收藏夹详情中框选、Ctrl/⌘ 点选或移动端滑动选中任务后的“下载选中”。' },
+  { route: 'task-selection', label: 'قائمة المهام ← التحديد المتعدد', description: '«تنزيل المحدد» بعد تحديد المهام بالإحاطة أو Ctrl/⌘ + نقر أو التمرير على الهاتف في الصفحة الرئيسية أو تفاصيل المجموعة.' },
   { route: 'favorite-collection-selection', label: 'قائمة المجموعات ← التحديد المتعدد', description: '«تنزيل المحدد» بعد تحديد مجموعة أو أكثر في صفحة نظرة عامة على المجموعات.' },
   { route: 'image-context-menu-all', label: 'قائمة نقر الفأرة على الصورة ← تنزيل الكل', description: 'تنزيل مجموعة المخرجات نفسها عند النقر بالفأرة اليمنى على الصورة.' },
   { route: 'task-detail-all', label: 'تفاصيل المهمة ← تنزيل الكل', description: 'تنزيل جميع صور مخرجات المهمة الحالية من نافذة تفاصيل المهمة.' },
   { route: 'task-detail-partial', label: 'تفاصيل المهمة ← تنزيل صور الخطوات الوسطى', description: 'تنزيل صور الخطوات الوسطى المحفوظة من التوليد المُستمر في نافذة تفاصيل المهمة.' },
-  { route: 'agent-round-all', label: 'Agent 对话轮次 > 下载所有图片', description: 'Agent 对话中下载某轮回复关联的全部图片。' },
+  { route: 'agent-round-all', label: 'جولات حوار الوكيل ← تنزيل جميع الصور', description: 'تنزيل جميع الصور المرتبطة بردٍّ معين في حوار الوكيل.' },
 ]
 
 interface ZipDownloadRouteModalProps {

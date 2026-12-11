@@ -108,7 +108,7 @@ describe('CLI 供应商模型列表', () => {
       ],
     })
     expect(listReply.result.text).toContain('gpt-image-2')
-    expect(listReply.result.text).toContain('以下不支持的模型已过滤：')
+    expect(listReply.result.text).toContain('حُذّفت النماذج غير المدعومة التالية:')
     expect(listReply.result.text).toContain('dall-e-3（')
 
     vi.mocked(fetchProviderModels).mockResolvedValueOnce(['gpt-image-2', 'dall-e-3'])
@@ -159,7 +159,7 @@ describe('CLI 供应商模型列表', () => {
       return ['example-image']
     })
     const reply = await send('fetch_profile_models', { id: 'gpt', append: true })
-    expect(reply.error).toContain('重新获取')
+    expect(reply.error).toContain('أعد جلب قائمة النماذج')
     expect(state.settings.profiles[0].model).toBe('example-text')
   })
 
@@ -167,7 +167,7 @@ describe('CLI 供应商模型列表', () => {
     const original = structuredClone(state.settings)
     vi.mocked(fetchProviderModels).mockResolvedValueOnce(['example-a'])
     const reply = await send('fetch_profile_models', { append: true, models: ['example-b'] })
-    expect(reply.error).toContain('不在供应商返回的列表中')
+    expect(reply.error).toContain('ليس في القائمة التي أرجعها المزود')
     expect(state.settings).toEqual(original)
   })
 })
@@ -404,13 +404,13 @@ describe('CLI خلفية شفافة', () => {
 
   it('拒绝互相冲突的显式背景设置', async () => {
     const reply = await send('generate_image', { prompt: '测试', output_format: 'jpeg', transparent_output: true, background: 'opaque' })
-    expect(reply.error).toContain('background 与 transparent_output 的设置冲突')
+    expect(reply.error).toContain('تعارض في الإعداد بين background و transparent_output')
     expect(mocks.submitTask).not.toHaveBeenCalled()
   })
 
   it.each([{ transparent_output: true }, { background: 'transparent' }])('拒绝同时指定 JPEG 和透明背景：%o', async (args) => {
     const reply = await send('generate_image', { prompt: '测试', output_format: 'jpeg', ...args })
-    expect(reply.error).toContain('JPEG 不支持透明背景')
+    expect(reply.error).toContain('لا يدعم JPEG الخلفية الشفافة')
     expect(mocks.submitTask).not.toHaveBeenCalled()
   })
 
@@ -558,7 +558,7 @@ describe('CLI 显式参数校验', () => {
     expect(model.parameters.output_format).toMatchObject({ value: 'png', enabled: false })
     expect(model.unavailable_reason).toBeUndefined()
     const requested = (await send('get_parameters', { output_format: 'png' })).result.data.profiles[0].models[0]
-    expect(requested.unavailable_reason).toContain('固定为 PNG')
+    expect(requested.unavailable_reason).toContain('ثابتة PNG')
     expect((await send('generate_image', { prompt: '测试', output_format: 'png' })).error).toBe(requested.unavailable_reason)
     expect(mocks.submitTask).not.toHaveBeenCalled()
   })
@@ -812,7 +812,7 @@ describe('CLI 参数查询', () => {
     expect(params.output_format.value).toBe('svg')
     expect(params.n.max).toBe(1)
     expect(edited.result.data.profiles[0].models[0]).toMatchObject({ reference_images: { max: 0 }, mask: { enabled: false } })
-    expect(params.output_format.options.find((option: { value: string }) => option.value === 'svg')).toMatchObject({ enabled: false, disabled_reason: 'fal.ai 的参考图编辑不支持 SVG' })
+    expect(params.output_format.options.find((option: { value: string }) => option.value === 'svg')).toMatchObject({ enabled: false, disabled_reason: 'تحرير الصور المرجعية على fal.ai لا يدعم SVG' })
     expect(params.quality.options.find((option: { value: string }) => option.value === 'max').enabled).toBe(false)
     expect(state.params.output_format).toBe(DEFAULT_PARAMS.output_format)
   })
@@ -863,7 +863,7 @@ describe('CLI 参数查询', () => {
     const reply = await send('get_parameters', { profile_id: 'gpt', output_format: 'jpeg' })
     const params = reply.result.data.profiles[0].models[0].parameters
     expect(params.output_compression).toMatchObject({ enabled: true, min: 0, max: 100, nullable: true })
-    expect(params.transparent_output).toMatchObject({ enabled: false, disabled_reason: 'JPEG 不支持透明背景' })
+    expect(params.transparent_output).toMatchObject({ enabled: false, disabled_reason: 'لا يدعم JPEG الخلفية الشفافة' })
     expect(state.settings.activeProfileId).toBe('seedream')
   })
 
@@ -976,7 +976,7 @@ describe('CLI 任务结果', () => {
   it('不删除最后一个结果或未完成任务', async () => {
     state.tasks[0].outputImages = ['image-1']
     state.tasks[0].outputErrors = []
-    expect((await send('delete_task_result', { task_id: 'task-1', index: 1 })).error).toContain('最后一项')
+    expect((await send('delete_task_result', { task_id: 'task-1', index: 1 })).error).toContain('لا يمكن حذف آخر نتيجة بمفردها')
     state.tasks[0].status = 'running'
     expect((await send('delete_task_result', { task_id: 'task-1', index: 1 })).error).toContain('مكتمل')
     expect(mocks.removeTaskOutput).not.toHaveBeenCalled()
@@ -1024,7 +1024,7 @@ describe('CLI API 配置与服务商管理', () => {
 
   it('save_api_profile 拒绝不支持的 model、selectedModel、imageGenerationModel 和 svgModel，并校验切换 provider/apiMode 与放行自定义服务商模型', async () => {
     expect((await send('save_api_profile', { id: 'gpt', profile: { model: 'dall-e-3' } })).error).toContain('dall-e-3')
-    expect((await send('save_api_profile', { id: 'gpt', profile: { model: 123 } })).error).toContain('字符串')
+    expect((await send('save_api_profile', { id: 'gpt', profile: { model: 123 } })).error).toContain('سلسلة')
     expect((await send('save_api_profile', { id: 'gpt', profile: { imageGenerationModel: 'veo-2.0-generate-001' } })).error).toContain('veo-2.0-generate-001')
     expect((await send('save_api_profile', { id: 'gpt', profile: { svgModel: 'gpt-image-2' } })).error).toContain('gpt-image-2')
 

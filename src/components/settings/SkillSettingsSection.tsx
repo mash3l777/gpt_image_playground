@@ -8,7 +8,7 @@ import ViewportTooltip from '../ViewportTooltip'
 
 export const SKILL_LABEL: Record<SkillTarget, string> = {
   claude: 'Claude Code',
-  agents: 'Codex 等',
+  agents: 'مثل Codex',
 }
 
 const SECTION_TITLE = 'text-sm font-bold text-fg'
@@ -109,19 +109,19 @@ export default function SkillSettingsSection() {
                   </span>
                 )}
                 {(s.state === 'absent' || s.state === 'outdated') && (
-                  <button type="button" className={SMALL_BUTTON} disabled={busy === key} onClick={() => act(key, () => installSkill(s.id), 'skill_install', s.state === 'absent' ? 'مثبّت' : '已更新')}>
+                  <button type="button" className={SMALL_BUTTON} disabled={busy === key} onClick={() => act(key, () => installSkill(s.id), 'skill_install', s.state === 'absent' ? 'مثبّت' : 'حُدّث')}>
                     {s.state === 'absent' ? 'تثبيت' : 'تحديث'}
                   </button>
                 )}
                 {(s.state === 'added' || s.state === 'outdated') && (
-                  <button type="button" className={SMALL_BUTTON} disabled={busy === key} onClick={() => act(key, () => removeSkill(s.id), 'skill_remove', '已移除')}>
-                    移除
+                  <button type="button" className={SMALL_BUTTON} disabled={busy === key} onClick={() => act(key, () => removeSkill(s.id), 'skill_remove', 'أُزيل')}>
+                    إزالة
                   </button>
                 )}
               </Row>
             )
           })}
-          <Row icon={<FolderIcon className="h-4 w-4" />} title="Skill 文件夹" path={info.skillDir}>
+          <Row icon={<FolderIcon className="h-4 w-4" />} title="مجلد Skill" path={info.skillDir}>
             <button type="button" className={SMALL_BUTTON} onClick={openDir}>
               فتح
             </button>

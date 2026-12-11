@@ -78,7 +78,7 @@ export function useFavoriteCollectionActions() {
       return
     }
     setConfirmDialog({
-      title: '修改默认收藏夹',
+      title: 'تغيير المجموعة الافتراضية',
       message: `确定要将默认收藏夹从「${current.name}」改为「${collection.name}」吗？`,
       action: () => setDefaultFavoriteCollectionId(collection.id),
     })

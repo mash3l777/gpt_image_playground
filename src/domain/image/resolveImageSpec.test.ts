@@ -198,7 +198,7 @@ describe('parameter compatibility', () => {
     expect(controls.controls.n.max).toBe(4)
     expect(controls.controls.frame_count.visible).toBe(false)
     expect(resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS).output.valueReason('output_format', 'svg')).toBeUndefined()
-    expect(resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS, { hasInputImages: true }).output.valueReason('output_format', 'svg')).toBe('fal.ai 的参考图编辑不支持 SVG')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS, { hasInputImages: true }).output.valueReason('output_format', 'svg')).toBe('تحرير الصور المرجعية على fal.ai لا يدعم SVG')
     expect(getImageOutputOptions(settings, getActiveApiProfile(settings), { ...DEFAULT_PARAMS, output_format: 'svg' }).limit).toBe(1)
     expect(getImageOutputOptions(settings, getActiveApiProfile(settings), { ...DEFAULT_PARAMS, output_format: 'png' }).limit).toBe(4)
     expect(normalizeParamsForSettings({ ...DEFAULT_PARAMS, output_format: 'svg', n: 4 }, settings)).toMatchObject({ output_format: 'svg', n: 1 })
@@ -400,7 +400,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     expect(svgGallery.params).toMatchObject({ output_format: 'svg', resolution: '8K', google_search: undefined, image_search: undefined, transparent_output: false })
     expect(svgGallery.controls.google_search.disabledReason).toBe('إخراج SVG لا يدعم أدوات البحث')
     expect(svgGallery.controls.image_search.disabledReason).toBe('إخراج SVG لا يدعم أدوات البحث')
-    expect(svgGallery.controls.background.disabledReason).toBe('SVG 输出不支持背景选项')
+    expect(svgGallery.controls.background.disabledReason).toBe('لا تدعم مخرجات SVG خيار الخلفية')
     expect(svgGallery.controls.background.options?.map((option) => [option.value, option.label])).toEqual([
       ['auto', 'تلقائي'],
       ['transparent', 'شفاف'],
@@ -417,14 +417,14 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     const agent = resolveImageSpec(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, background: 'transparent', output_format: 'svg' }, { agent: true })
     expect(agent.params).toMatchObject({ output_format: 'png', transparent_output: false })
     expect(agent.controls.background.visible).toBe(false)
-    expect(agent.controls.output_format.options?.find((option) => option.value === 'svg')?.disabledReason).toBe('Agent 模式只能输出位图格式')
+    expect(agent.controls.output_format.options?.find((option) => option.value === 'svg')?.disabledReason).toBe('وضع الوكيل يصدّر صيغًا نقطية فقط')
 
     expect(resolveImageSpec(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'gif' }, { formatPolicy: 'requested' }).error).toContain('GIF')
   })
 
   it('在 resolveImageSpec 入口直接拦截不受支持的旧模型与 Gemini 文本模型，同时放行 OpenAI Responses 代理文本模型', () => {
     expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ model: 'gpt-image-1' }), DEFAULT_PARAMS).error).toBe('نماذج الصور المدعومة: GPT Image 2 فأحدث')
-    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'google', model: 'imagen-3.0-generate-002' }), DEFAULT_PARAMS).error).toBe('Google 已下线 Imagen 系列，请改用 Nano Banana')
+    expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'google', model: 'imagen-3.0-generate-002' }), DEFAULT_PARAMS).error).toBe('أوقفت Google سلسلة Imagen؛ استخدم Nano Banana بدلًا منها')
     expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ apiMode: 'responses', model: 'gpt-6.2-sol', imageGenerationModel: 'gpt-image-1' }), DEFAULT_PARAMS).error).toBe('نماذج الصور المدعومة: GPT Image 2 فأحدث')
     expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'google', model: 'gemini-4-hydrogen' }), DEFAULT_PARAMS).error).toBe('هذا نموذج نصي ولا يدعم توليد الصور مباشرة')
     expect(resolveImageSpec(DEFAULT_SETTINGS, createDefaultOpenAIProfile({ provider: 'new-api', apiMode: 'responses', model: 'gemini-4-hydrogen' }), DEFAULT_PARAMS).error).toBe('هذا نموذج نصي ولا يدعم توليد الصور مباشرة')
@@ -493,7 +493,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     expect(svgEdit.output.inputImageLimit).toBe(14)
     expect(svgEdit.controls.google_search.disabledReason).toBe('إخراج SVG لا يدعم أدوات البحث')
     expect(svgEdit.controls.image_search.disabledReason).toBe('إخراج SVG لا يدعم أدوات البحث')
-    expect(svgEdit.controls.background.disabledReason).toBe('SVG 输出不支持背景选项')
+    expect(svgEdit.controls.background.disabledReason).toBe('لا تدعم مخرجات SVG خيار الخلفية')
     expect(svgEdit.output.maskDisabledReason).toBe('إخراج SVG لا يدعم تحرير القناع')
     expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 1, false, undefined, true).error).toContain('إخراج SVG لا يدعم تحرير القناع')
     expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 15).error).toContain('最多支持 14 张')
@@ -501,7 +501,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     const agent = resolveImageSpec(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, background: 'transparent', output_format: 'svg' }, { agent: true })
     expect(agent.params).toMatchObject({ output_format: 'png', transparent_output: false })
     expect(agent.controls.background.visible).toBe(false)
-    expect(agent.controls.output_format.options?.find((option) => option.value === 'svg')?.disabledReason).toBe('Agent 模式只能输出位图格式')
+    expect(agent.controls.output_format.options?.find((option) => option.value === 'svg')?.disabledReason).toBe('وضع الوكيل يصدّر صيغًا نقطية فقط')
   })
 
   it('OpenAI 兼容接口的 Nano Banana 3 不开放遮罩与 SVG，旧版 Seedream 仍识别为 seedream 家族并拦截提交', () => {

@@ -1011,7 +1011,7 @@ function finishAgentRound(ctx: RoundContext, tasks: TaskManager) {
   markAgentRoundTasksFailed(
     conversationId,
     roundId,
-    requestSettings.agentApiConfigMode === 'hybrid' ? '自定义图像生成工具未返回图片' : 'لم ترجع أداة image_generation المدمجة صورًا',
+    requestSettings.agentApiConfigMode === 'hybrid' ? 'أداة توليد الصور المخصصة لم تُرجع صورًا' : 'لم ترجع أداة image_generation المدمجة صورًا',
     undefined,
     (task) => Boolean(task.agentToolCallId && !task.agentBatchCallId),
   )
@@ -1064,10 +1064,10 @@ function finishAgentRound(ctx: RoundContext, tasks: TaskManager) {
 
   if (!isConversationHiddenByPrivacyMode(conversationId)) {
     const failed = !generated && hasGenerationError
-    const title = failed ? 'Agent فشل توليد الصورة' : generated ? 'أنشأ الوكيل صورًا' : 'Agent 已回复'
+    const title = failed ? 'Agent فشل توليد الصورة' : generated ? 'أنشأ الوكيل صورًا' : 'رد الوكيل'
     const message = generated && hasGenerationError ? 'فشل جزئي' : missingDownloads ? 'لم تُنزَّل جميع الصور' : ''
     useStore.getState().showToast(message ? `${title}，${message}` : title, failed ? 'error' : message ? 'warning' : 'success')
-    showTaskCompletionNotification(title, generated ? `共生成 ${generated} 张图片${message ? `，${message}` : ''}。` : 'Agent 回复已结束。')
+    showTaskCompletionNotification(title, generated ? `共生成 ${generated} 张图片${message ? `，${message}` : ''}。` : 'انتهى رد الوكيل.')
   }
 }
 

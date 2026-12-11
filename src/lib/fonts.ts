@@ -87,5 +87,5 @@ export function applyFont(slot: FontSlot, font: ResolvedFont, source = BUILTIN_F
 
 export function getFontLabel(font: ResolvedFont) {
   if (font.source === 'custom') return font.name
-  return font.source === 'builtin' ? 'الخط المدمج' : '系统字体'
+  return font.source === 'builtin' ? 'الخط المدمج' : 'خط النظام'
 }

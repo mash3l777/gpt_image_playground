@@ -217,7 +217,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                 value={syncConfig.protocol}
                 onChange={(val) => updateConfig({ protocol: val as SyncProtocol })}
                 options={[
-                  { label: 'S3 兼容存储', value: 's3' },
+                  { label: 'تخزين متوافق مع S3', value: 's3' },
                   { label: 'WebDAV', value: 'webdav' },
                 ]}
                 className={SETTING_SELECT_SM_CLASS}
@@ -301,8 +301,8 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                   placeholder="••••••••"
                   spellCheck={false}
                   autoComplete="off"
-                  showLabel="显示密钥"
-                  hideLabel="隐藏密钥"
+                  showLabel="إظهار المفتاح"
+                  hideLabel="إخفاء المفتاح"
                   className={SETTING_INPUT_CLASS}
                 />
               </div>
@@ -328,7 +328,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                   استخدام نمط المسار (Path-Style)
                   <InfoHint
                     label="تعرف على عناوين نمط المسار"
-                    text="Cloudflare R2、MinIO 等多数自建或第三方 S3 兼容服务建议开启。"
+                    text="يُنصح بتفعيله لمعظم خدمات S3 المتوافقة المستضافة ذاتيًا أو الطرفية مثل Cloudflare R2 وMinIO."
                   />
                 </span>
               )}
@@ -345,7 +345,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
           <div className="space-y-4">
             <div className="block">
               <div className="mb-1.5 flex items-center gap-1 text-sm text-fg-secondary">
-                <label>WebDAV 目录地址</label>
+                <label>عنوان مجلد WebDAV</label>
                 {!isTauri && (
                   <InfoHint
                     label="عرض شرح CORS لـ WebDAV في النسخة الويب"
@@ -387,8 +387,8 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                   placeholder="••••••••"
                   spellCheck={false}
                   autoComplete="off"
-                  showLabel="显示密码"
-                  hideLabel="隐藏密码"
+                  showLabel="إظهار كلمة المرور"
+                  hideLabel="إخفاء كلمة المرور"
                   className={SETTING_INPUT_CLASS}
                 />
               </div>

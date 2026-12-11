@@ -102,17 +102,17 @@ describe('parseCliParameterPatch', () => {
   })
 
   it.each([
-    [{ size: '', resolution: null }, 'size 与 aspect_ratio、resolution 请分开设置'],
-    [{ size: 'auto', aspect_ratio: '' }, 'size 与 aspect_ratio、resolution 请分开设置'],
-    [{ size: '  ' }, 'size 必须是非空字符串'],
-    [{ size: null }, 'size 必须是非空字符串'],
+    [{ size: '', resolution: null }, 'اضبط size بشكل منفصل عن aspect_ratio و resolution'],
+    [{ size: 'auto', aspect_ratio: '' }, 'اضبط size بشكل منفصل عن aspect_ratio و resolution'],
+    [{ size: '  ' }, 'يجب أن تكون size سلسلة غير فارغة'],
+    [{ size: null }, 'يجب أن تكون size سلسلة غير فارغة'],
     [{ aspect_ratio: false }, 'aspect_ratio 必须是字符串'],
     [{ resolution: 2 }, 'resolution 必须是字符串'],
-    [{ background: 'opaque', transparent_output: true }, 'background 与 transparent_output 的设置冲突'],
-    [{ background: 'auto', transparent_output: true }, 'background 与 transparent_output 的设置冲突'],
-    [{ background: 'transparent', transparent_output: false }, 'background 与 transparent_output 的设置冲突'],
+    [{ background: 'opaque', transparent_output: true }, 'تعارض في الإعداد بين background و transparent_output'],
+    [{ background: 'auto', transparent_output: true }, 'تعارض في الإعداد بين background و transparent_output'],
+    [{ background: 'transparent', transparent_output: false }, 'تعارض في الإعداد بين background و transparent_output'],
     [{ output_format: null, quality: null }, 'output_format 只能是 png、jpeg、webp、svg、gif'],
-    [{ background: 'auto', transparent_output: true, google_search: 1 }, 'background 与 transparent_output 的设置冲突'],
+    [{ background: 'auto', transparent_output: true, google_search: 1 }, 'تعارض في الإعداد بين background و transparent_output'],
   ] as const)('对 %j 返回对应的首个错误', (args, message) => {
     expect(() => parseCliParameterPatch(args)).toThrowError(new Error(message))
   })
@@ -160,7 +160,7 @@ describe('parseCliParameterPatch', () => {
   it('数量接受超过参考上限的正整数', () => {
     for (const n of [1, 10, 11]) expect(parseCliParameterPatch({ n })).toStrictEqual({ n })
     for (const n of [-1, 0, null, '1', 1.5, Infinity, NaN]) {
-      expect(() => parseCliParameterPatch({ n })).toThrowError(new Error('n 必须是正整数'))
+      expect(() => parseCliParameterPatch({ n })).toThrowError(new Error('يجب أن يكون n عددًا صحيحًا موجبًا'))
     }
   })
 })

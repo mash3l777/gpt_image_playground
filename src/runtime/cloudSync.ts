@@ -360,7 +360,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
         // 5. 不可取消阶段：原子落盘到本地数据库与界面状态，并校准配置基线
         setDataProgressCancelable(false)
         throwIfAborted(signal)
-        updateDataProgress('应用到本地数据')
+        updateDataProgress('تطبيق على البيانات المحلية')
 
         if (taskResult) {
           await applySyncedTaskDomain(taskResult.applyPayload)
@@ -380,9 +380,9 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
         if (downloadedTasks) summaryParts.push(`拉取 ${downloadedTasks} 个任务`)
         if (uploadedImages) summaryParts.push(`上传 ${uploadedImages} 张图片`)
         if (downloadedImages) summaryParts.push(`تنزيل ${downloadedImages}  صورة`)
-        if (settingsUpdated) summaryParts.push('已更新配置')
+        if (settingsUpdated) summaryParts.push('حُدّث التكوين')
         const hasAnySyncedChange = Boolean(outboundTaskDelta || outboundSettingsDelta || taskResult?.hasEntityChanges || settingsUpdated)
-        const summary = summaryParts.length ? summaryParts.join('，') : (hasAnySyncedChange ? '已同步变更' : 'الإصدار محدّث')
+        const summary = summaryParts.length ? summaryParts.join('，') : (hasAnySyncedChange ? 'تزامن التغييرات' : 'الإصدار محدّث')
 
         const nextPendingDeletes: PendingSyncDeletes = {
           tasks: syncTasks ? {} : localSync.pendingDeletes.tasks,
@@ -450,8 +450,8 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
         }
 
         const domainsToCompact = [
-          needsTaskCompaction ? { domain: 'tasks' as const, warn: '压缩任务同步快照失败' } : null,
-          needsSettingsCompaction ? { domain: 'settings' as const, warn: '压缩配置同步快照失败' } : null,
+          needsTaskCompaction ? { domain: 'tasks' as const, warn: 'فشل ضغط لقطة مزامنة المهام' } : null,
+          needsSettingsCompaction ? { domain: 'settings' as const, warn: 'فشل ضغط لقطة مزامنة التكوين' } : null,
         ].filter((item): item is NonNullable<typeof item> => item !== null)
 
         if (domainsToCompact.length && !signal.aborted) {
@@ -501,7 +501,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
     },
     onError: (err, signal) => {
       if (signal.aborted) {
-        useStore.getState().showToast('已取消同步', 'info')
+        useStore.getState().showToast('أُلغيت المزامنة', 'info')
         return { ...emptyResult, canceled: true }
       }
       console.error('syncCloudData failed', err)
@@ -535,7 +535,7 @@ export async function cleanupUnusedCloudImages(
   return runCloudSyncOperation<CleanupCloudImagesResult>({
     configOverride: options.configOverride,
     storageOverride: options.storageOverride,
-    progressTitle: '正在清理云端图片',
+    progressTitle: 'جارٍ تنظيف الصور السحابية',
     activeTaskMessage: 'توجد مهمة قيد التنفيذ؛ نظّف الصور السحابية بعد إكمالها أو إيقافها',
     emptyResult: { cleaned: false, deletedCount: 0 },
     run: async ({ config, storage, concurrency, scopeKey, signal }) => {
@@ -652,7 +652,7 @@ export async function cleanupUnusedCloudImages(
     onError: (err, signal) => {
       if (signal.aborted) {
         useStore.getState().showToast(
-          deletedCount > 0 ? `已取消清理云端图片（已删除 ${deletedCount} 个文件）` : '已取消清理云端图片',
+          deletedCount > 0 ? `已取消清理云端图片（已删除 ${deletedCount} 个文件）` : 'أُلغي تنظيف الصور السحابية',
           'info',
         )
         return { cleaned: false, deletedCount, canceled: true }
@@ -679,7 +679,7 @@ export async function clearCloudSyncData(
   return runCloudSyncOperation<ClearCloudDataResult>({
     configOverride: options.configOverride,
     storageOverride: options.storageOverride,
-    progressTitle: '正在清空云端数据',
+    progressTitle: 'جارٍ مسح البيانات السحابية',
     activeTaskMessage: 'توجد مهمة قيد التنفيذ؛ امسح البيانات السحابية بعد إكمالها أو إيقافها',
     emptyResult: { cleared: false, deletedFiles: 0 },
     run: async ({ storage, concurrency, scopeKey, signal }) => {
@@ -758,7 +758,7 @@ export async function clearCloudSyncData(
           try {
             await saveLocalSyncState(resetSyncStateForScope(localSync, scopeKey))
           } catch (saveErr) {
-            console.warn('重置本机同步状态失败', saveErr)
+            console.warn('فشل إعادة تعيين حالة المزامنة المحلية', saveErr)
           }
         }
       }
@@ -769,7 +769,7 @@ export async function clearCloudSyncData(
     onError: (err, signal) => {
       if (signal.aborted) {
         useStore.getState().showToast(
-          deletedFiles > 0 ? `已取消清空云端数据（已删除 ${deletedFiles} 个文件，建议重新执行清空）` : '已取消清空云端数据',
+          deletedFiles > 0 ? `已取消清空云端数据（已删除 ${deletedFiles} 个文件，建议重新执行清空）` : 'أُلغي مسح البيانات السحابية',
           'info',
         )
         return { cleared: false, deletedFiles, canceled: true }

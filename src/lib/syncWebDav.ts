@@ -312,7 +312,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
             await rawPut(targetUrl)
             return
           }
-          throw formatHttpError('webdav', moveRes.status, '移动临时文件')
+          throw formatHttpError('webdav', moveRes.status, 'نقل الملفات المؤقتة')
         } catch (err) {
           await removeTempIfNeeded()
           throw err

@@ -68,7 +68,7 @@ function customAdapter(provider: CustomProviderDefinition): ProviderAdapter {
 
 const sub2api = customAdapter(SUB2API_PROVIDER)
 const openai: ProviderAdapter = {
-  id: 'openai', label: 'OpenAI 兼容接口', kind: 'builtin',
+  id: 'openai', label: 'واجهة التوافق مع OpenAI', kind: 'builtin',
   defaults: { ...COMPATIBLE_DEFAULTS, defaultStreamImages: (mode) => getDefaultStreamImages('openai', mode) },
   features: {
     ...IMAGE_FEATURES, ...BUILT_IN_PROFILE_OPTIONS.openai, apiProxy: true,
@@ -127,7 +127,7 @@ const builtins = {
     fetchModels: (profile, opts) => fetchFalModels(profile, opts.signal, opts.mapping),
     generate: callFalAiImageApi,
     async pollAsyncJob(profile, job, params, signal) {
-      if (!job.endpoint) throw new Error('fal.ai 异步任务缺少端点')
+      if (!job.endpoint) throw new Error('تنقص المهام غير المتزامنة على fal.ai نقطة نهاية')
       return getFalQueuedImageResult(profile, job.endpoint, job.jobId, params, signal)
     },
   },
@@ -159,7 +159,7 @@ export async function callImageApi(opts: CallApiOptions): Promise<CallApiResult>
 
 export async function fetchProviderModels(profile: ApiProfile, useProxy: boolean, signal: AbortSignal, mapping?: CustomProviderDefinition['modelList']): Promise<string[]> {
   const adapter = builtinAdapters.get(profile.provider) ?? customModelCatalog(mapping)
-  if (!adapter.fetchModels) throw new Error('自定义服务商尚未配置模型列表映射')
+  if (!adapter.fetchModels) throw new Error('لم يُهيَّأ بعد تخطيط قائمة النماذج لمزود الخدمة المخصص')
   return adapter.fetchModels(profile, { useProxy, signal, mapping })
 }
 

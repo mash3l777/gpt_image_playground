@@ -83,7 +83,7 @@ export default function CustomProviderModal({
   const copyCustomProviderLlmPrompt = async () => {
     try {
       await copyTextToClipboard(CUSTOM_PROVIDER_LLM_PROMPT)
-      showToast('LLM 生成提示词已复制', 'success')
+      showToast('نُسخ توجيهات توليد LLM', 'success')
     } catch (err) {
       showToast(getClipboardFailureMessage('فشل نسخ توجيهات توليد LLM', err), 'error')
     }
@@ -119,7 +119,7 @@ export default function CustomProviderModal({
         for (const provider of imported.customProviders) restorePresetProvider(provider.id)
         onImportSettings(nextDraft)
         onClose()
-        showToast(shouldReplaceActiveProfile ? '已覆盖当前空配置' : switchedToExistingProfile ? '已存在相同配置，已切换到已有配置' : 'JSON 配置已导入并切换', 'success')
+        showToast(shouldReplaceActiveProfile ? 'تم تجاوز التكوين الفارغ الحالي' : switchedToExistingProfile ? 'يوجد تكوين مطابق بالفعل؛ تم التبديل إلى التكوين الموجود' : 'استُورد تكوين JSON وتم التبديل إليه', 'success')
         return
       }
 
@@ -164,7 +164,7 @@ export default function CustomProviderModal({
               <svg className="h-4 w-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
-              AI 一键生成与导入
+              التوليد والاستيراد بنقرة واحدة عبر AI
             </div>
             <div data-selectable-text className="mb-4 text-xs leading-relaxed text-fg-muted">
               复制提示词发给 LLM，可根据 API 文档自动生成完整的配置（包含服务商、模型、URL 等）。复制 LLM 输出的 JSON 后，点击“从剪贴板粘贴并导入”即可一键生效。

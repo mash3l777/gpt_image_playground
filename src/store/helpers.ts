@@ -21,9 +21,9 @@ import {
 } from './state'
 import { putTask } from './persistence'
 
-const TIMEOUT_STREAMING_HINT = '也可尝试打开「流式传输」，并提高「请求中间步骤图像数」来维持连接。'
+const TIMEOUT_STREAMING_HINT = 'يمكن أيضًا تفعيل «البث المباشر» ورفع «صور الخطوات الوسطى المطلوبة» للحفاظ على الاتصال.'
 const TIMEOUT_PARTIAL_IMAGES_ZERO_HINT = 'واجهة البث الرسمية لا ترسل نبضات؛ وعدد «صور الخطوات الوسطى المطلوبة» حاليًا 0، وقد ينقطع الاتصال لعدم نقل البيانات. يُنصح برفعه إلى 2 أو 3.'
-const TIMEOUT_PARTIAL_IMAGES_LOW_HINT = '也可尝试提高「请求中间步骤图像数」来维持连接，避免长时间无数据传输导致断开。'
+const TIMEOUT_PARTIAL_IMAGES_LOW_HINT = 'يمكن أيضًا رفع «صور الخطوات الوسطى المطلوبة» للحفاظ على الاتصال وتجنب الانقطاع عند طول الفترة دون نقل بيانات.'
 
 export type TimeoutStreamingHintProfile = Pick<ApiProfile, 'provider' | 'model' | 'apiMode' | 'streamImages' | 'streamPartialImages'>
 

@@ -26,7 +26,7 @@ function IssueList({ title, items }: { title: string, items: MoveIssue[] }) {
   const copy = async () => {
     try {
       await copyTextToClipboard(items.map((item) => item.path).join('\n'))
-      useStore.getState().showToast('已复制全部路径', 'success')
+      useStore.getState().showToast('نُسخ جميع المسارات', 'success')
     } catch (err) {
       useStore.getState().showToast(getClipboardFailureMessage('فشل النسخ', err), 'error')
     }

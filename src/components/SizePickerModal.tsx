@@ -219,7 +219,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
               onClick={() => setMode('resolution')}
               className={`flex-1 rounded-lg py-1.5 text-sm font-medium transition ${mode === 'resolution' ? 'raised text-fg' : 'text-fg-muted hover:text-fg-body'}`}
             >
-              自定义宽高
+              عرض وارتفاع مخصصان
             </button>
           </div>
 
@@ -247,7 +247,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                     </div>
                   )}
                   <p className="mt-2 text-xs text-fg-faint leading-relaxed">
-                    {tieredAuto ? '只指定分辨率档位，比例由模型根据提示词决定' : 'عدم تمرير معلمات الدقة المحددة إلى النموذج'}
+                    {tieredAuto ? 'يحدد مستوى الدقة فقط؛ ويتولى النموذج نسبة الأبعاد وفق التوجيه' : 'عدم تمرير معلمات الدقة المحددة إلى النموذج'}
                     {!tieredAuto && (
                       <>
                         <br />
@@ -267,7 +267,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                     {sizePolicy.resolutionChoices.map((item) => {
                       const currentReason = ratioReason(item, activeRatio, 'tier')
                       const alternative = currentReason ? candidateRatios.find((aspect) => aspect !== 'auto' && aspect !== activeRatio && !ratioReason(item, aspect, 'tier')) : undefined
-                      const reason = sizePolicy.codexCliSize && !sizePolicy.resolutions.includes(item) ? 'Codex CLI 不支持 1K 以上的分辨率' : alternative ? undefined : currentReason
+                      const reason = sizePolicy.codexCliSize && !sizePolicy.resolutions.includes(item) ? 'لا يدعم Codex CLI دقات أعلى من 1K' : alternative ? undefined : currentReason
                       const disabled = Boolean(reason)
                       return (
                         <div key={item} className="relative" {...disabledHintHandlers(item, disabled)}>
@@ -326,7 +326,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                       )
                     })}
                     <button className={`${buttonClass(ratio === 'custom')} col-span-4`} onClick={() => setRatio('custom')}>
-                      自定义比例
+                      نسبة مخصصة
                     </button>
                   </div>
                 </section>

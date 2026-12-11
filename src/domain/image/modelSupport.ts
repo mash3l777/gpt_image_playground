@@ -142,7 +142,7 @@ export function getUnsupportedModelReason(
   }
 
   if (/(?:^|\/)imagen(?:$|[-_./\d])/.test(normalized)) {
-    return 'Google 已下线 Imagen 系列，请改用 Nano Banana'
+    return 'أوقفت Google سلسلة Imagen؛ استخدم Nano Banana بدلًا منها'
   }
 
   if (NON_GENERATION_MODEL_PATTERNS.some((pattern) => pattern.test(normalized))) {
@@ -193,7 +193,7 @@ export function getUnsupportedModelReason(
   }
 
   if (provider === 'google' && !isGoogleSupportedModel(normalized)) {
-    return 'Google 供应商仅支持 Gemini 3 及以上文本或图像模型'
+    return 'يدعم مزود Google نماذج Gemini 3 فأعلى نصية أو صورًا فقط'
   }
 
   const role = options?.role ?? 'any'

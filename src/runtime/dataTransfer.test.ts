@@ -442,7 +442,7 @@ describe('agent conversation persistence', () => {
       await release.promise
       return apply(...args)
     })
-    useStore.getState().renameAgentConversation(active.id, '最新标题')
+    useStore.getState().renameAgentConversation(active.id, 'الأحدثالعنوان')
     await started.promise
     const clearing = clearData({ clearTasks: true, clearConfig: false })
     try {
@@ -685,7 +685,7 @@ describe('data import', () => {
 
     expect(await importing).toBe(false)
     expect(await getAllTasks()).toEqual([])
-    expect(useStore.getState().showToast).toHaveBeenCalledWith('已取消导入', 'info')
+    expect(useStore.getState().showToast).toHaveBeenCalledWith('أُلغي الاستيراد', 'info')
     expect(useDataProgress.getState().progress).toBeNull()
   })
 

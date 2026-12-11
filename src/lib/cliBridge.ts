@@ -159,7 +159,7 @@ async function generateImage(requestId: number, args: Record<string, unknown>): 
   if (profileError) throw new Error(`应用启用的 API 配置不完整：${profileError}`)
   const unsupportedReason = getImageProfileUnsupportedReason(profile, { customProvider })
   if (unsupportedReason) throw new Error(unsupportedReason)
-  if (state.batchProgress) throw new Error('应用正在批量提交任务，请等它完成后再试')
+  if (state.batchProgress) throw new Error('التطبيق يرسل مهامًا دفعة واحدة؛ انتظر اكتماله وأعد المحاولة')
 
   const references = Array.isArray(args.reference_images) ? args.reference_images : []
   const { patch, spec, error } = resolveCliParams(args, settings, profile, state.params, {
@@ -190,7 +190,7 @@ async function generateImage(requestId: number, args: Record<string, unknown>): 
   if (urlError) throw new Error(urlError)
   if (Object.keys(patch).length) useStore.getState().setParams(patch)
   const taskIds = await submitTask({ input: { prompts, inputImages, inputImageUrls, settings, prepared: spec } })
-  if (!taskIds.length) throw new Error('应用没有创建任务，原因见应用中的提示')
+  if (!taskIds.length) throw new Error('لم ينشئ التطبيق مهمة؛ راجع التوضيح في التطبيق')
   // 命令行中途被中断时，凭这些 ID 用 history 查结果
   await invoke('cli_progress', { id: requestId, text: `已提交任务：${taskIds.join('、')}` })
   await Promise.all(taskIds.map((id) => waitForTaskSettled(id)))
@@ -269,7 +269,7 @@ async function deleteTaskResult(args: Record<string, unknown>) {
   const outputs = getTaskOutputSlots(task)
   const output = outputs.find((slot) => slot.requestIndex + 1 === args.index)
   if (!output) throw new Error('لا يمكن العثور على هذه النتيجة؛ استخدم history لعرض الفهرس الحالي')
-  if (outputs.length <= 1) throw new Error('最后一项结果不能单独删除，请在应用中删除整个任务')
+  if (outputs.length <= 1) throw new Error('لا يمكن حذف آخر نتيجة بمفردها؛ احذف المهمة كاملة من التطبيق')
   if (!await removeTaskOutput(task.id, output)) throw new Error('فشل حذف؛ يرجى استخدام history لعرض النتائج الحالية ثم إعادة المحاولة')
   return { text: 'تم حذف النتيجة', data: { task_id: task.id, deleted_index: args.index }, files: [] }
 }
@@ -349,7 +349,7 @@ async function updateSettings(args: Record<string, unknown>) {
   const activeId = typeof args.active_profile_id === 'string' ? args.active_profile_id : undefined
   if (activeId !== undefined) {
     if (!settings.profiles.some((profile) => profile.id === activeId)) throw new Error(`找不到 API 配置：${activeId}`)
-    if (isPresetConfigOnlyEnabled() && !getPresetProfileIds().has(activeId)) throw new Error('应用只允许使用预置的 API 配置')
+    if (isPresetConfigOnlyEnabled() && !getPresetProfileIds().has(activeId)) throw new Error('يسمح التطبيق باستخدام تكوينات API المضمّنة فقط')
   }
   const nextSettings = normalizeSettings({ ...settings, ...patch, activeProfileId: activeId ?? settings.activeProfileId })
   const state = useStore.getState()
@@ -364,12 +364,12 @@ async function updateSettings(args: Record<string, unknown>) {
   // 与设置页相同：开启任务完成通知前先取得通知权限
   if (patch.taskCompletionNotification === true && !settings.taskCompletionNotification) {
     const result = await requestBrowserNotificationPermission()
-    if (!result.ok) throw new Error('系统没有允许通知，无法开启任务完成通知')
+    if (!result.ok) throw new Error('لا يسمح النظام بالإشعارات؛ يتعذر تفعيل إشعارات إتمام المهام')
   }
   if (isRecord(args.proxy)) {
     const proxy = { ...await getProxySetting(), ...args.proxy }
-    if (proxy.mode !== 'system' && proxy.mode !== 'none' && proxy.mode !== 'custom') throw new Error('proxy.mode 只能是 system、none、custom')
-    if (typeof proxy.url !== 'string') throw new Error('proxy.url 必须是字符串')
+    if (proxy.mode !== 'system' && proxy.mode !== 'none' && proxy.mode !== 'custom') throw new Error('لا يمكن أن تكون proxy.mode سوى system أو none أو custom')
+    if (typeof proxy.url !== 'string') throw new Error('يجب أن تكون proxy.url سلسلة')
     await setProxySetting({ mode: proxy.mode, url: proxy.url })
   }
 
@@ -416,12 +416,12 @@ async function fetchProfileModels(args: Record<string, unknown>) {
     const currentMapping = currentCustomProvider?.modelList
     const current = latest.profiles.find((item) => item.id === id)
     if (!current || !isSameModelListConnection({ ...profile, modelList: mapping }, { ...current, modelList: currentMapping })) {
-      throw new Error('API 配置已更改，请重新获取模型列表')
+      throw new Error('تغيّر تكوين API؛ أعد جلب قائمة النماذج')
     }
     const selected = args.models ?? supported
     const available = new Set(catalog)
     if (!Array.isArray(selected) || selected.some((model) => typeof model !== 'string' || !available.has(model))) {
-      throw new Error('指定的模型不在供应商返回的列表中')
+      throw new Error('النموذج المحدد ليس في القائمة التي أرجعها المزود')
     }
     const currentRole = getProfileModelListCheckRole(current)
     const checked = partitionSupportedModels(current, selected as string[], { role: currentRole, customProvider: currentCustomProvider })
@@ -441,7 +441,7 @@ async function fetchProfileModels(args: Record<string, unknown>) {
     ...(unsupported.length
       ? [
           ...(models.length ? [''] : []),
-          '以下不支持的模型已过滤：',
+          'حُذّفت النماذج غير المدعومة التالية:',
           ...unsupported.map((item) => `${item.model}（${item.reason}）`),
         ]
       : []),
@@ -450,7 +450,7 @@ async function fetchProfileModels(args: Record<string, unknown>) {
 }
 
 function saveApiProfile(args: Record<string, unknown>) {
-  if (!isRecord(args.profile)) throw new Error('profile 必须是对象')
+  if (!isRecord(args.profile)) throw new Error('يجب أن يكون profile كائنًا')
   const fields = args.profile
   const unknown = Object.keys(fields).filter((key) => !WRITABLE_PROFILE_FIELDS.has(key))
   if (unknown.length) throw new Error(`API 配置没有这些字段，或不能修改：${unknown.join('、')}`)
@@ -472,7 +472,7 @@ function saveApiProfile(args: Record<string, unknown>) {
   const profile = { ...switched, ...fields, provider } as ApiProfile
   const changedTarget = fields.provider !== undefined || fields.apiMode !== undefined
   if ((fields.model !== undefined || changedTarget) && typeof profile.model !== 'string') {
-    throw new Error('model 必须是字符串')
+    throw new Error('يجب أن يكون model سلسلة')
   }
   const checkedFields = new Set<UnsupportedProfileModelWarning['field']>([
     ...(fields.model !== undefined || changedTarget ? ['model' as const] : []),
@@ -516,7 +516,7 @@ function saveApiProfile(args: Record<string, unknown>) {
     activeProfileId: activate ? profile.id : settings.activeProfileId,
   })
   const result = saved.profiles.find((item) => item.id === profile.id)
-  if (!result) throw new Error('应用没有保存这个 API 配置')
+  if (!result) throw new Error('التطبيق لم يحفظ تكوين API هذا')
   return json(describeProfile(saved, result))
 }
 
@@ -535,7 +535,7 @@ function deleteApiProfile(args: Record<string, unknown>) {
 }
 
 function saveCustomProvider(args: Record<string, unknown>) {
-  if (!isRecord(args.provider)) throw new Error('provider 必须是对象')
+  if (!isRecord(args.provider)) throw new Error('يجب أن يكون provider كائنًا')
   const settings = getSettings()
   const id = typeof args.id === 'string' ? args.id : null
   if (id && !settings.customProviders.some((item) => item.id === id)) throw new Error(`找不到自定义服务商：${id}`)
@@ -558,7 +558,7 @@ function deleteCustomProvider(args: Record<string, unknown>) {
     commit,
   })
   if (block) throw new Error(block)
-  return text('已删除自定义服务商，使用它的 API 配置已切回 OpenAI 兼容接口')
+  return text('حُذف مزود الخدمة المخصص؛ وتكوينات API التي كانت تستخدمه عادت إلى واجهة التوافق مع OpenAI')
 }
 
 const CLI_WRITE_TOOLS = new Set([
@@ -618,7 +618,7 @@ export function installCliBridge() {
   })
   unlisten
     .then(() => invoke('cli_ready', { ready: true }))
-    .catch((err) => console.error('注册命令行请求监听失败：', err))
+    .catch((err) => console.error('فشل تسجيل مستمع طلبات سطر الأوامر:', err))
   return () => {
     void unlisten.then((stop) => stop())
   }

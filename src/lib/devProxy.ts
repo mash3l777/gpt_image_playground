@@ -49,7 +49,7 @@ function getNewApiProxyRoot(baseUrl: string): string {
     const url = new URL(input)
     return url.origin + url.pathname.replace(/\/+$/, '').replace(/\/(?:api\/v3|v1(?:beta)?)$/, '')
   } catch {
-    throw new Error('API URL 格式无效')
+    throw new Error('صيغة عنوان API غير صالحة')
   }
 }
 

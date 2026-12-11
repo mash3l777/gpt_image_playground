@@ -76,8 +76,8 @@ export function getApiProfileDeleteBlock(settings: AppSettings, id: string) {
   const preset = getPresetProfileIds().has(id)
   const defaultProfileId = getDefaultPresetProfileId() ?? getDefaultApiProfileId(settings)
   if (!settings.profiles.some((item) => item.id === id)) return 'لا يمكن العثور على تكوين API هذا'
-  if (isPresetConfigOnlyEnabled()) return '应用只允许使用预置的 API 配置，不能删除'
-  if (settings.profiles.length <= 1) return '至少要保留一个 API 配置'
+  if (isPresetConfigOnlyEnabled()) return 'يسمح التطبيق باستخدام تكوينات API المضمّنة فقط؛ لا يمكن حذفها'
+  if (settings.profiles.length <= 1) return 'يجب الإبقاء على تكوين API واحد على الأقل'
   if (preset && isPresetConfigDeletionPrevented()) return 'لا يمكن حذف تكوين API مضمّن'
   if (!preset && id === defaultProfileId) return 'لا يمكن حذف تكوين API الافتراضي'
   return null
@@ -170,6 +170,6 @@ export function buildCustomProvider(input: unknown, existing: CustomProviderDefi
     editingId && input && typeof input === 'object' ? { ...input, id: editingId } : input,
     usedIds,
   )
-  if (!provider) throw new Error('自定义服务商配置无效')
+  if (!provider) throw new Error('تكوين مزود الخدمة المخصص غير صالح')
   return provider
 }
