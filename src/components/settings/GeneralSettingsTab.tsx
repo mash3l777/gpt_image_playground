@@ -393,7 +393,7 @@ export default function GeneralSettingsTab({
       </section>
       {isTauri && (
         <section className="space-y-4">
-          <h4 className="text-sm font-bold text-fg">诊断</h4>
+          <h4 className="text-sm font-bold text-fg">التشخيص</h4>
           <SettingRow
             label="كتابة ملف السجل"
             control={(

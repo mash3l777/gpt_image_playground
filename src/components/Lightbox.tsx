@@ -178,7 +178,7 @@ export default function Lightbox() {
       const targetIdx = currentImages.findIndex((item) => item.id === targetId)
       if (targetIdx < 0) {
         void deleteImageIfUnreferenced(image.id)
-        showToast('原参考图已不存在', 'error')
+        showToast('لم تعد الصورة المرجعية الأصلية موجودة', 'error')
         return
       }
       if (targetId === image.id) {
@@ -186,7 +186,7 @@ export default function Lightbox() {
         return
       }
       if (currentImages.some((item, idx) => idx !== targetIdx && item.id === image.id)) {
-        showToast('这张图片已在参考图中', 'info')
+        showToast('هذه الصورة موجودة بالفعل ضمن الصور المرجعية', 'info')
         return
       }
 

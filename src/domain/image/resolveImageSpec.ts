@@ -189,7 +189,7 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
   if (isFal && fields.background && family === 'gemini') rules.push({
     when: { output_format: 'webp' },
     params: { background: { excluded: ['transparent'] } },
-    reason: '原生透明背景仅支持 PNG 输出',
+    reason: 'الخلفية الشفافة الأصلية تدعم مخرجات PNG فقط',
   })
   for (const [key, label, range] of [
     ['frame_count', 'عدد الإطارات', GIF_FRAME_COUNT_RANGE],

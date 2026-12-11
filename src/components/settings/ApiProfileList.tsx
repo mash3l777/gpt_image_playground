@@ -229,7 +229,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
                         </TooltipButton>
                         {!presetConfigOnly && (isDefaultProfile || draft.profiles.length > 1) && (
                           <TooltipButton
-                            tooltip={isPresetProfile && presetDeletionPrevented ? '预置配置不可删除' : 'حذف التكوين'}
+                            tooltip={isPresetProfile && presetDeletionPrevented ? 'لا يمكن حذف التكوين المضمّن' : 'حذف التكوين'}
                             disabled={isPresetProfile && presetDeletionPrevented}
                             showOnClick={isPresetProfile && presetDeletionPrevented}
                             stopPropagation

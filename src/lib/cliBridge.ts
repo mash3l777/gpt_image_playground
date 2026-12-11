@@ -257,18 +257,18 @@ async function getImage(args: Record<string, unknown>): Promise<CliReply> {
   const task = imageId ? tasks.find((item) => item.outputImages.includes(imageId)) : tasks.find((item) => item.id === taskId)
   const ids = imageId ? [imageId] : task?.outputImages ?? []
   const files = await imageFiles(ids, task ? `task-${task.id}` : `image-${imageId.slice(0, 12)}`)
-  if (!files.length) throw new Error(imageId || !taskId ? '找不到这张图片' : '找不到这个任务，或它没有图片')
+  if (!files.length) throw new Error(imageId || !taskId ? 'لا يمكن العثور على هذه الصورة' : 'لا يمكن العثور على هذه المهمة، أو لا توجد بها صور')
   return { text: files.map((file) => file.path).join('\n'), data: { image_ids: ids, files: files.map((file) => file.path) }, files }
 }
 
 async function deleteTaskResult(args: Record<string, unknown>) {
   const task = useStore.getState().tasks.find((item) => item.id === args.task_id)
-  if (!task) throw new Error('找不到这个任务')
+  if (!task) throw new Error('لا يمكن العثور على هذه المهمة')
   if (task.status !== 'done') throw new Error('يمكن حذف نتائج المهام المكتملة فقط')
   if (typeof args.index !== 'number' || !Number.isSafeInteger(args.index) || args.index < 1) throw new Error('结果序号必须是从 1 开始的整数')
   const outputs = getTaskOutputSlots(task)
   const output = outputs.find((slot) => slot.requestIndex + 1 === args.index)
-  if (!output) throw new Error('找不到这个结果，请用 history 查看当前序号')
+  if (!output) throw new Error('لا يمكن العثور على هذه النتيجة؛ استخدم history لعرض الفهرس الحالي')
   if (outputs.length <= 1) throw new Error('最后一项结果不能单独删除，请在应用中删除整个任务')
   if (!await removeTaskOutput(task.id, output)) throw new Error('فشل حذف؛ يرجى استخدام history لعرض النتائج الحالية ثم إعادة المحاولة')
   return { text: 'تم حذف النتيجة', data: { task_id: task.id, deleted_index: args.index }, files: [] }
@@ -394,7 +394,7 @@ async function fetchProfileModels(args: Record<string, unknown>) {
   const profile = settings.profiles.find((item) => item.id === id)
   if (!profile) throw new Error(`لا يمكن العثور على تكوين API: ${id}`)
   const append = args.append === true
-  if (append && isPresetProfileLocked(profile.id)) throw new Error('这个预置的 API 配置已锁定，无法追加模型')
+  if (append && isPresetProfileLocked(profile.id)) throw new Error('تكوين API المضمّن هذا مقفل؛ لا يمكن إضافة نماذج')
 
   const customProvider = getCustomProviderDefinition(settings, profile.provider)
   const mapping = customProvider?.modelList
@@ -458,10 +458,10 @@ function saveApiProfile(args: Record<string, unknown>) {
   const id = typeof args.id === 'string' ? args.id : ''
   const existing = settings.profiles.find((profile) => profile.id === id)
   if (id && !existing) throw new Error(`لا يمكن العثور على تكوين API: ${id}`)
-  if (!existing && isPresetConfigOnlyEnabled()) throw new Error('应用只允许使用预置的 API 配置，不能新建')
+  if (!existing && isPresetConfigOnlyEnabled()) throw new Error('يسمح التطبيق باستخدام تكوينات API المضمّنة فقط؛ لا يمكن إنشاء جديدة')
   // 锁定的预置配置在设置页也只能填写 API Key 和切换模型
   if (existing && isPresetProfileLocked(existing.id) && Object.keys(fields).some((key) => key !== 'apiKey' && key !== 'selectedModel')) {
-    throw new Error('这个预置的 API 配置已锁定，只能修改 apiKey 和 selectedModel')
+    throw new Error('تكوين API المضمّن هذا مقفل؛ يمكن تعديل apiKey و selectedModel فقط')
   }
 
   const base = existing ?? createDefaultOpenAIProfile({ id: newId('openai'), name: 'تكوين جديد' })
@@ -539,7 +539,7 @@ function saveCustomProvider(args: Record<string, unknown>) {
   const settings = getSettings()
   const id = typeof args.id === 'string' ? args.id : null
   if (id && !settings.customProviders.some((item) => item.id === id)) throw new Error(`找不到自定义服务商：${id}`)
-  if (isPresetConfigOnlyEnabled() || (id && isPresetProviderLocked(id))) throw new Error('预置的服务商不能修改')
+  if (isPresetConfigOnlyEnabled() || (id && isPresetProviderLocked(id))) throw new Error('لا يمكن تعديل مزود مضمّن')
   const provider = buildCustomProvider(args.provider, settings.customProviders, id)
   if (!id) useStore.getState().restorePresetProvider(provider.id)
   commit({

@@ -86,7 +86,7 @@ export async function changeSaveDirWithMigration() {
   const store = useStore.getState()
   if (prev.blocked) {
     store.setConfirmDialog({
-      title: '原文件未移动',
+      title: 'لم تُنقل الملفات الأصلية',
       message: `默认保存地址已更改，原地址中的文件保持不动。\n${prev.blocked}`,
       content: <PathBox rows={[['العنوان الأصلي', prev.path], ['العنوان الجديد', change.path]]} />,
       confirmText: 'فهمت',
@@ -102,7 +102,7 @@ export async function changeSaveDirWithMigration() {
         <PathBox rows={[['العنوان الأصلي', prev.path], ['العنوان الجديد', change.path]]} />
         <p className="text-xs leading-relaxed text-fg-muted">
           <span className="font-medium text-tone-amber">سيُنقل كل محتوى المجلد</span>
-          ，包括与本应用无关的文件。重名的自动加序号，{prev.keepSource ? '原文件夹会保留。' : '原文件夹移空后删除。'}
+          ，包括与本应用无关的文件。重名的自动加序号，{prev.keepSource ? 'سيبقى المجلد الأصلي.' : 'يُحذف المجلد الأصلي بعد إفراغه.'}
         </p>
       </div>
     ),

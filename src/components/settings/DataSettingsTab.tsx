@@ -47,7 +47,7 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
 
   const handleExport = async () => {
     if (options.exportTasks && hasRunningOperations) {
-      showToast('有任务正在进行，完成或停止后再导出', 'error')
+      showToast('توجد مهمة قيد التنفيذ؛ صدّر بعد إكمالها أو إيقافها', 'error')
       return
     }
     await exportData({ exportConfig: options.exportConfig, exportTasks: options.exportTasks })

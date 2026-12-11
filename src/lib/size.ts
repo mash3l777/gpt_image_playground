@@ -13,7 +13,7 @@ export type SizeTier = '1K' | '2K' | '4K'
 export const SIZE_TIERS: SizeTier[] = ['1K', '2K', '4K']
 export const SIZE_LIMIT_TEXT = '由于模型限制，不符合要求的分辨率会被自动规整：\n宽高均为 16 的倍数，最大边长 3840px，宽高比不超过 3:1，总像素限制为 655360-8294400。'
 export const CODEX_CLI_SIZE_LIMIT_TEXT = '由于模型和 Codex CLI 限制，不符合要求的分辨率会被自动规整：\n宽高均为 16 的倍数，宽高比不超过 3:1，分辨率不超过 1K。'
-export const SEEDREAM_SIZE_LIMIT_TEXT = '由于模型限制，不符合要求的分辨率会被自动规整：\n宽高比不超过 16:1，总像素限制为 921600-4624220。'
+export const SEEDREAM_SIZE_LIMIT_TEXT = 'بسبب قيود النموذج، تُضبط الدقات غير المتوافقة تلقائيًا:\\nنسبة العرض إلى الارتفاع لا تتجاوز 16:1، والحد الإجمالي للبكسل 921600-4624220.'
 export const SIZE_RATIOS = [
   { label: '1:1', value: '1:1' },
   { label: '3:2', value: '3:2' },

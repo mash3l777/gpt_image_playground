@@ -99,7 +99,7 @@ export default function SkillSettingsSection() {
         <div className={CARD}>
           {info.skills.map((s) => {
             const key = `skill-${s.id}`
-            const note = s.state === 'outdated' ? '与当前版本不一致，需要更新' : s.state === 'invalid' ? '此目录已有另一个名为 gpt-image-playground 的 Skill' : undefined
+            const note = s.state === 'outdated' ? 'غير متوافق مع الإصدار الحالي؛ يلزم التحديث' : s.state === 'invalid' ? '此目录已有另一个名为 gpt-image-playground 的 Skill' : undefined
             return (
               <Row key={s.id} icon={s.id === 'claude' ? <ClaudeCodeIcon className="h-4 w-4" /> : <CodexIcon className="h-4 w-4" />} title={SKILL_LABEL[s.id]} path={note ? undefined : s.path} note={note} warn>
                 {s.state === 'added' && (

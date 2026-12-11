@@ -217,7 +217,7 @@ export default function InputBar() {
     ? maskDraft ? 'تحرير القناع' : batchEnabled ? `توليد ${batchPromptCount} دفعة` : 'توليد صورة'
     : 'يرجى تكوين API أولاً'
   const submitDisabledReason = !hasSubmitApiConfig ? '尚未完成 API 配置，请在右上角设置中进行'
-    : unsupportedModelReason ?? imageSpec.error ?? (loadingImages ? '正在读取参考图'
+    : unsupportedModelReason ?? imageSpec.error ?? (loadingImages ? 'جارٍ قراءة الصور المرجعية'
     : !batchRunning ? ''
     : appMode === 'agent' ? 'مهمة دفعة المعرض قيد التنفيذ؛ انتظر اكتمالها أو عد إلى المعرض لإيقافها قبل الإرسال' : 'مهمة الدفعة قيد التنفيذ؛ انتظر اكتمالها أو إيقافها قبل الإرسال')
   const canSubmit = Boolean(prompt.trim() && !activeAgentIsRunning && !submitDisabledReason)

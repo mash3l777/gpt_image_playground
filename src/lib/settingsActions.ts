@@ -75,10 +75,10 @@ export function prepareSettingsForCommit(draft: AppSettings): AppSettings {
 export function getApiProfileDeleteBlock(settings: AppSettings, id: string) {
   const preset = getPresetProfileIds().has(id)
   const defaultProfileId = getDefaultPresetProfileId() ?? getDefaultApiProfileId(settings)
-  if (!settings.profiles.some((item) => item.id === id)) return '找不到这个 API 配置'
+  if (!settings.profiles.some((item) => item.id === id)) return 'لا يمكن العثور على تكوين API هذا'
   if (isPresetConfigOnlyEnabled()) return '应用只允许使用预置的 API 配置，不能删除'
   if (settings.profiles.length <= 1) return '至少要保留一个 API 配置'
-  if (preset && isPresetConfigDeletionPrevented()) return '预置的 API 配置不能删除'
+  if (preset && isPresetConfigDeletionPrevented()) return 'لا يمكن حذف تكوين API مضمّن'
   if (!preset && id === defaultProfileId) return 'لا يمكن حذف تكوين API الافتراضي'
   return null
 }
@@ -130,8 +130,8 @@ export function applyApiProfileDeletion(
 
 /** 不能删除这个自定义服务商的原因；可以删除时为 null */
 export function getCustomProviderDeleteBlock(settings: AppSettings, id: string) {
-  if (!settings.customProviders.some((item) => item.id === id)) return '找不到这个自定义服务商'
-  if (isPresetConfigOnlyEnabled() || isPresetProviderDeletionPrevented(id, settings.profiles)) return '预置的服务商不能删除'
+  if (!settings.customProviders.some((item) => item.id === id)) return 'لا يمكن العثور على هذا المزود المخصص'
+  if (isPresetConfigOnlyEnabled() || isPresetProviderDeletionPrevented(id, settings.profiles)) return 'لا يمكن حذف مزود مضمّن'
   return null
 }
 

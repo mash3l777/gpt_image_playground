@@ -219,7 +219,7 @@ export default function ModelPicker({ value, groups, activeProfileId, canSwitchP
                 className="flex w-full items-center gap-1.5 border-t border-line px-3 py-2 text-left text-[11px] text-fg-muted transition-colors hover:bg-fill"
               >
                 <SettingsIcon className="h-3.5 w-3.5 flex-shrink-0" />
-                在设置中把其他配置加入此列表
+                أضف تكوينات أخرى إلى هذه القائمة من الإعدادات
               </button>
             )}
           </div>

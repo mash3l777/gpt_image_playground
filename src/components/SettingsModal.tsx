@@ -189,12 +189,12 @@ export default function SettingsModal() {
     dataTransferToastAtRef.current = now
     showToast(
       dataTransferMode === 'export'
-        ? '正在导出'
+        ? 'جارٍ التصدير'
         : dataTransferMode === 'sync'
           ? '正在同步'
           : dataTransferMode === 'clear'
-            ? '正在清除数据'
-            : '正在导入',
+            ? 'جارٍ مسح البيانات'
+            : 'جارٍ الاستيراد',
       'info',
     )
   }

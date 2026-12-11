@@ -167,7 +167,7 @@ export default function Header() {
       if (isIOS) {
         setConfirmDialog({
           title: 'تثبيت كتطبيق',
-          message: '在 Safari 浏览器中，点击底部「分享」按钮，选择「添加到主屏幕」即可安装此应用。',
+          message: 'في Safari، انقر زر «مشاركة» بالأسفل واختر «إضافة إلى الشاشة الرئيسية» لتثبيت هذا التطبيق.',
           showCancel: false,
           confirmText: 'فهمت',
           icon: 'info',
@@ -388,7 +388,7 @@ export default function Header() {
         <div className="safe-header-inner" />
         <div className={`safe-area-x sm:hidden overflow-hidden transition-all duration-300 ease-in-out ${appMode === 'gallery' && scrollDirection === 'down' ? 'max-h-0 pb-0' : 'max-h-20 pb-2'}`}>
           <div className="p-1">
-            <div className="py-1.5 text-sm">占位</div>
+            <div className="py-1.5 text-sm">عنصر نائب</div>
           </div>
         </div>
       </div>

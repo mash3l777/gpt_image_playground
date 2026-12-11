@@ -24,8 +24,8 @@ function getWebSearchActionType(action: unknown) {
 }
 
 function getRunningStatusText(actionType: string) {
-  if (actionType === 'open_page') return '正在读取网页'
-  if (actionType === 'find_in_page') return '正在查找内容'
+  if (actionType === 'open_page') return 'جارٍ قراءة الويب'
+  if (actionType === 'find_in_page') return 'جارٍ البحث في المحتوى'
   return 'جارٍ البحث في الشبكة'
 }
 

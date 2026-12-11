@@ -469,7 +469,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     expect(webpNative.error).toBeNull()
     expect(webpNative.params).toMatchObject({ output_format: 'webp', background: 'opaque', transparent_output: false })
     expect(webpNative.output.requestBackground).toBe('opaque')
-    expect(webpNative.controls.background.options?.find((option) => option.value === 'transparent')?.disabledReason).toBe('原生透明背景仅支持 PNG 输出')
+    expect(webpNative.controls.background.options?.find((option) => option.value === 'transparent')?.disabledReason).toBe('الخلفية الشفافة الأصلية تدعم مخرجات PNG فقط')
 
     const localProfile = { ...profile, transparentBackgroundMethod: 'local' as const }
     const webpLocal = resolveImageSpec(DEFAULT_SETTINGS, localProfile, { ...DEFAULT_PARAMS, background: 'transparent', output_format: 'webp' })

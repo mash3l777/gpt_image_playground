@@ -58,7 +58,7 @@ function drawMaskImageToCanvas(maskImage: HTMLImageElement, maskCanvas: HTMLCanv
   const maskAspect = maskImage.naturalWidth / maskImage.naturalHeight
   const canvasAspect = maskCanvas.width / maskCanvas.height
   if (Math.abs(maskAspect - canvasAspect) > 0.001) {
-    throw new Error('遮罩尺寸与当前图片不一致')
+    throw new Error('مقاس القناع لا يطابق الصورة الحالية')
   }
 
   const maskCtx = maskCanvas.getContext('2d', { willReadFrequently: true })

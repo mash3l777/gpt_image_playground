@@ -562,7 +562,7 @@ export default function ApiSettingsTab({
           )}
           description={(
             <>
-              عند التفعيل يُضاف إلى جسم الطلب <code className="bg-fill px-1 py-0.5 rounded">response_format: b64_json</code>，使接口直接返回 Base64 编码的图片数据而非 URL。{!isTauri && '由于跨域限制，网页版使用 xAI、字节跳动官方 API URL 时默认开启，手动设置后不随地址变化。'}并非所有服务商和网关都支持此功能。
+              عند التفعيل يُضاف إلى جسم الطلب <code className="bg-fill px-1 py-0.5 rounded">response_format: b64_json</code>，使接口直接返回 Base64 编码的图片数据而非 URL。{!isTauri && 'بسبب قيود النطاقات، يُفعَّل افتراضيًا في النسخة الويب عند استخدام عناوين xAI وByteDance الرسمية؛ والإعداد اليدوي لا يتغير بتغير العنوان.'}并非所有服务商和网关都支持此功能。
             </>
           )}
         />

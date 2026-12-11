@@ -105,7 +105,7 @@ export function FavoriteCollectionListModal({
           )}
           <div className="flex-1 overflow-y-auto custom-scrollbar relative">
             {collections.length === 0 ? (
-              <div className="py-8 text-center text-sm text-fg-faint">暂无收藏夹</div>
+              <div className="py-8 text-center text-sm text-fg-faint">لا توجد مجموعات</div>
             ) : collections.map((collection) => {
               const isDefault = collection.id === defaultFavoriteCollectionId
               const canDelete = collections.length > 1

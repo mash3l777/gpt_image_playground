@@ -1889,10 +1889,10 @@ describe('agent assistant regeneration', () => {
     vi.mocked(getImage).mockImplementationOnce(() => loading.promise)
     const pending = editAgentRoundMessage(conversation.id, original, original.prompt)
     await submitAgentMessage()
-    expect(state.showToast).toHaveBeenCalledWith('正在读取待编辑消息的图片，请稍候', 'info')
+    expect(state.showToast).toHaveBeenCalledWith('جارٍ قراءة صور الرسالة المراد تحريرها؛ انتظر قليلًا', 'info')
     loading.resolve({ ...imageA, id: 'delayed-base' })
     await pending
-    expect(state.showToast).toHaveBeenCalledWith('遮罩或底图已不存在，无法编辑此消息', 'error')
+    expect(state.showToast).toHaveBeenCalledWith('لم يعد القناع أو الصورة الأساسية موجودين؛ لا يمكن تحرير هذه الرسالة', 'error')
     expect(useStore.getState()).toMatchObject({ agentEditingRoundId: null, prompt: '尚未发出的追问' })
     expect(callAgentResponsesApi).not.toHaveBeenCalled()
   })

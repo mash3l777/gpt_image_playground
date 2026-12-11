@@ -1060,7 +1060,7 @@ describe('task deletion', () => {
     expect(useStore.getState().tasks[0].rawResponsePayload).not.toContain('deleted-call')
     expect((await getAllTasks())[0].rawResponsePayload).not.toContain('deleted-call')
     expect(JSON.stringify(await getAllAgentConversations())).not.toContain('deleted-call')
-    expect(warn).toHaveBeenCalledWith('原子清理任务关联数据失败，改用逐项持久化', expect.any(Error))
+    expect(warn).toHaveBeenCalledWith('فشل التنظيف الذري لبيانات المهمة؛ سيُستخدم الحفظ عنصرًا بعنصر', expect.any(Error))
     warn.mockRestore()
   })
 

@@ -35,7 +35,7 @@ describe('orderInputImagesForMask', () => {
   })
 
   it('throws when the target image is not present', () => {
-    expect(() => orderInputImagesForMask([img('a')], 'missing')).toThrow('遮罩主图已不存在')
+    expect(() => orderInputImagesForMask([img('a')], 'missing')).toThrow('لم تعد الصورة الأساسية للقناع')
   })
 })
 
@@ -45,7 +45,7 @@ describe('validateMaskTarget', () => {
   })
 
   it('throws for an empty target id', () => {
-    expect(() => validateMaskTarget([img('a')], '')).toThrow('遮罩主图已不存在')
+    expect(() => validateMaskTarget([img('a')], '')).toThrow('لم تعد الصورة الأساسية للقناع')
   })
 })
 

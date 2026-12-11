@@ -110,7 +110,7 @@ function UpdateModalContent() {
       ? { label: 'فشل الفحص', text: 'text-tone-red', dot: 'bg-red-500 ring-red-500/20' }
       : { label: 'الإصدار الحالي', text: 'text-fg-muted', dot: 'bg-gray-300 ring-gray-300/25 dark:bg-gray-600 dark:ring-gray-600/30' }
     : hasUpdate
-      ? { label: '有新版本可用', text: 'font-medium text-tone-blue', dot: 'bg-blue-500 ring-blue-500/20' }
+      ? { label: 'يتوفر إصدار جديد', text: 'font-medium text-tone-blue', dot: 'bg-blue-500 ring-blue-500/20' }
       : checkError
         ? { label: `检查失败：${checkError}`, text: 'text-tone-red', dot: 'bg-red-500 ring-red-500/20' }
         : { label: 'الإصدار الحالي محدّث', text: 'text-fg-muted', dot: 'bg-emerald-500 ring-emerald-500/20' }
@@ -145,7 +145,7 @@ function UpdateModalContent() {
                   className="flex items-center gap-1 text-xs text-fg-faint transition-colors hover:text-tone-blue"
                 >
                   <ExternalLinkIcon className="h-3.5 w-3.5" />
-                  在 GitHub 打开
+                  فتح على GitHub
                 </button>
               )}
             </div>
@@ -200,7 +200,7 @@ function UpdateModalContent() {
                         <span className="ml-auto text-xs text-fg-faint">{formatReleaseDate(release.publishedAt)}</span>
                       </div>
                       <div data-selectable-text className="text-sm leading-relaxed text-fg-body">
-                        <MarkdownRenderer content={stripReleaseHeading(release.body, release.version).trim() || '暂无更新说明。'} />
+                        <MarkdownRenderer content={stripReleaseHeading(release.body, release.version).trim() || 'لا توجد ملاحظات تحديث.'} />
                       </div>
                     </section>
                   )

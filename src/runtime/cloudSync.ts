@@ -190,7 +190,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
     silent: reason !== 'manual',
     activeTaskMessage: reason === 'manual'
       ? 'توجد مهمة قيد التنفيذ؛ أكملها أو أوقفها قبل المزامنة'
-      : '有任务正在进行，已跳过启动自动同步',
+      : 'توجد مهمة قيد التنفيذ؛ تم تخطي بدء المزامنة التلقائية',
     activeTaskToastType: reason === 'manual' ? 'error' : 'info',
     emptyResult,
     validateExtra: (cfg) => (hasSyncContentSelected(cfg, presetConfigOnly) ? null : '请至少选择一项同步内容'),
@@ -455,7 +455,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
         ].filter((item): item is NonNullable<typeof item> => item !== null)
 
         if (domainsToCompact.length && !signal.aborted) {
-          updateDataProgress('整理云端记录')
+          updateDataProgress('تنظيم السجلات السحابية')
           for (const item of domainsToCompact) {
             if (signal.aborted) break
             const isTasks = item.domain === 'tasks'
@@ -536,7 +536,7 @@ export async function cleanupUnusedCloudImages(
     configOverride: options.configOverride,
     storageOverride: options.storageOverride,
     progressTitle: '正在清理云端图片',
-    activeTaskMessage: '有任务正在进行，完成或停止后再清理云端图片',
+    activeTaskMessage: 'توجد مهمة قيد التنفيذ؛ نظّف الصور السحابية بعد إكمالها أو إيقافها',
     emptyResult: { cleaned: false, deletedCount: 0 },
     run: async ({ config, storage, concurrency, scopeKey, signal }) => {
       const loaded = await loadSyncStateForTarget(config, scopeKey)
@@ -607,7 +607,7 @@ export async function cleanupUnusedCloudImages(
         })
 
         if (!unusedKeys.length) {
-          useStore.getState().showToast('云端没有可清理的未引用图片', 'info')
+          useStore.getState().showToast('لا توجد صور غير مستخدمة قابلة للتنظيف في السحابة', 'info')
           return { cleaned: true, deletedCount: 0 }
         }
 
@@ -680,7 +680,7 @@ export async function clearCloudSyncData(
     configOverride: options.configOverride,
     storageOverride: options.storageOverride,
     progressTitle: '正在清空云端数据',
-    activeTaskMessage: '有任务正在进行，完成或停止后再清空云端数据',
+    activeTaskMessage: 'توجد مهمة قيد التنفيذ؛ امسح البيانات السحابية بعد إكمالها أو إيقافها',
     emptyResult: { cleared: false, deletedFiles: 0 },
     run: async ({ storage, concurrency, scopeKey, signal }) => {
       const localSync = await loadLocalSyncState({ strict: true })
@@ -763,7 +763,7 @@ export async function clearCloudSyncData(
         }
       }
 
-      useStore.getState().showToast(deletedFiles ? `已清空云端数据（共删除 ${deletedFiles} 个文件）` : '云端当前没有同步数据', 'success')
+      useStore.getState().showToast(deletedFiles ? `已清空云端数据（共删除 ${deletedFiles} 个文件）` : 'لا توجد بيانات مزامنة سحابية حاليًا', 'success')
       return { cleared: true, deletedFiles }
     },
     onError: (err, signal) => {

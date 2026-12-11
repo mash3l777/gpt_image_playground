@@ -10,7 +10,7 @@ export function ManageCollectionsModal() {
       open={open}
       onClose={closeManage}
       title="إدارة المجموعات"
-      description="在这里管理你的收藏夹列表及排序。"
+      description="أدر هنا قائمة مجموعاتك وترتيبها."
     />
   )
 }

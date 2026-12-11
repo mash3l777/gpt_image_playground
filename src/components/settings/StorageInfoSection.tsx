@@ -60,7 +60,7 @@ export default function StorageInfoSection() {
       message: `将 **${change.files}** 个文件（${formatBytes(change.bytes)}）复制到新目录，然后重启客户端。`,
       content: (
         <div className="space-y-3">
-          <PathBox rows={[['原目录', change.from], ['新目录', change.to]]} />
+          <PathBox rows={[['المجلد الأصلي', change.from], ['新目录', change.to]]} />
           <p className="text-xs leading-relaxed text-fg-muted">
             سيُحذف المجلد الأصلي بعد الاكتمال؛ وستُنقطع المهام قيد التوليد.
           </p>

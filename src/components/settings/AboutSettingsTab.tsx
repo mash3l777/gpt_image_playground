@@ -85,7 +85,7 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
 
   const hasUpdate = Boolean(latest && compareVersions(latest.version, __APP_VERSION__) > 0)
   const checkStatus = checking ? (
-    <span className="shrink-0 text-xs text-fg-muted">正在检查…</span>
+    <span className="shrink-0 text-xs text-fg-muted">جارٍ الفحص…</span>
   ) : checkError ? (
     <span className="shrink-0 text-xs text-tone-red">فشل الفحص</span>
   ) : latest ? (

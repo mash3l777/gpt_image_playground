@@ -30,7 +30,7 @@ if (isTauri) {
   installBrowserBehaviorGuards()
   document.documentElement.style.setProperty('--safe-area-top', `${TITLEBAR_HEIGHT}px`)
   // 预先读取代理设置，打开设置时不必等待；失败时由设置页重新读取并显示原因
-  void getProxySetting().catch((err) => console.warn('预读代理设置失败：', err))
+  void getProxySetting().catch((err) => console.warn('فشل القراءة المسبقة لإعدادات الوكيل:', err))
 }
 
 // 客户端不注册 Service Worker，避免缓存与客户端版本更新冲突

@@ -212,7 +212,7 @@ export default function ReferenceImageStrip({
       ? `${maskDisabledReason}，可点击图片，在预览中移除遮罩`
       : overLimit
       ? inputLimitHint
-      : isMaskTarget ? '遮罩图必须为第 1 张图' : ''
+      : isMaskTarget ? 'يجب أن تكون صورة القناع هي الصورة الأولى' : ''
     const displaySrc = isMaskTarget && maskPreviewUrl ? maskPreviewUrl : img.dataUrl
     const isImageDragging = imageDragIndex === idx
     const isLast = idx === inputImages.length - 1

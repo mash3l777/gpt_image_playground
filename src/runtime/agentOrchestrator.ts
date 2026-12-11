@@ -201,7 +201,7 @@ export async function editAgentRoundMessage(conversationId: string, round: Agent
     }))
     const target = round.maskTargetImageId ?? round.inputImageIds[0]
     const mask = round.maskImageId ? await ensureImageCached(round.maskImageId) : null
-    if (round.maskImageId && (!mask || !target || !round.inputImageIds.includes(target))) throw new Error('遮罩或底图已不存在，无法编辑此消息')
+    if (round.maskImageId && (!mask || !target || !round.inputImageIds.includes(target))) throw new Error('لم يعد القناع أو الصورة الأساسية موجودين؛ لا يمكن تحرير هذه الرسالة')
     const latest = useStore.getState()
     if (pendingAgentEdit !== request || !isAgentEditComposerCurrent(initial, latest)) return
     const current = latest.agentConversations.find((item) => item.id === conversationId)
@@ -246,7 +246,7 @@ export async function submitAgentMessage() {
   const state = useStore.getState()
   const { prompt, inputImages, maskDraft, params, showToast } = state
   if (pendingAgentEdit && isAgentEditComposerCurrent(pendingAgentEdit.initial, state)) {
-    showToast('正在读取待编辑消息的图片，请稍候', 'info')
+    showToast('جارٍ قراءة صور الرسالة المراد تحريرها؛ انتظر قليلًا', 'info')
     return
   }
   const profiles = getAgentRequestProfiles(state)
@@ -380,7 +380,7 @@ export async function retryAgentMessage(conversationId: string, roundId: string,
     ? conversation?.messages.find((message) => message.id === sourceRound.userMessageId) ?? null
     : null
   if (!conversation || !sourceRound || !sourceUserMessage) {
-    showToast('找不到要重新生成的 Agent 消息', 'error')
+    showToast('لا توجد رسالة وكيل لإعادة توليدها', 'error')
     return
   }
 

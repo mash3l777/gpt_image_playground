@@ -367,7 +367,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="block">
-                <label className="mb-1.5 block text-sm text-fg-secondary">用户名（可选）</label>
+                <label className="mb-1.5 block text-sm text-fg-secondary">اسم المستخدم (اختياري)</label>
                 <input
                   type="text"
                   value={syncConfig.webdav.username}

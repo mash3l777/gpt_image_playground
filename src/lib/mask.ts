@@ -4,7 +4,7 @@ export type MaskCoverage = 'empty' | 'partial' | 'full'
 
 export function validateMaskTarget(inputImages: InputImage[], targetImageId: string): InputImage {
   const target = inputImages.find((img) => img.id === targetImageId)
-  if (!target) throw new Error('遮罩主图已不存在，请重新选择遮罩区域')
+  if (!target) throw new Error('لم تعد الصورة الأساسية للقناع موجودة؛ أعد اختيار منطقة القناع')
   return target
 }
 

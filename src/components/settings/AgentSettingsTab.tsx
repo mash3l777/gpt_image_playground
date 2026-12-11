@@ -104,7 +104,7 @@ export default function AgentSettingsTab({
               <div>部分选项由部署配置锁定。</div>
             )}
             <div>عند عدم دعم التكوين الحالي للوكيل الأصلي، يمكن التبديل إلى وضع «مختلط» حيث يقود نموذج النص أي نموذج صور.</div>
-            <div>原生：使用 Responses API 配置，通过 <code className="inline-code text-[10px]">image_generation</code> 工具生成图片。</div>
+            <div>أصلي: يستخدم تكوين Responses API عبر <code className="inline-code text-[10px]">image_generation</code> 工具生成图片。</div>
             <div>混合：文本模型与图像模型分开配置，文本模型通过自定义工具调用任意图像模型。</div>
           </div>
         )}
@@ -158,7 +158,7 @@ export default function AgentSettingsTab({
                   )}
                 </div>
               )}
-              description="用于生成图像，支持所有类型的 API 配置。"
+              description="لتوليد الصور؛ يدعم جميع أنواع تكوينات API."
             />
           )}
         </>
@@ -191,7 +191,7 @@ export default function AgentSettingsTab({
             label="البحث في الشبكة"
           />
         )}
-        description="允许 Agent 搜索互联网或读取网页内容（需所用模型和接口支持）；可能产生额外计费。"
+        description="السماح للوكيل بالبحث في الإنترنت أو قراءة محتوى الويب (بحسب دعم النموذج والواجهة)؛ قد تترتب رسوم إضافية."
       />
     </div>
   )

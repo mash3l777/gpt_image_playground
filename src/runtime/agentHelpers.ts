@@ -387,7 +387,7 @@ export async function persistTaskDeletionCleanup(deletedTaskIds: string[], clean
   try {
     await commitTaskDeletion(deletedTaskIds, tasks, conversations)
   } catch (err) {
-    console.warn('原子清理任务关联数据失败，改用逐项持久化', err)
+    console.warn('فشل التنظيف الذري لبيانات المهمة؛ سيُستخدم الحفظ عنصرًا بعنصر', err)
     // 等待事务期间状态可能已更新或删除，回退只保存仍存在的最新记录。
     const state = useStore.getState()
     const taskIds = new Set(tasks.map((task) => task.id))

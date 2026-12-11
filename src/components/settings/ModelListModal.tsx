@@ -127,7 +127,7 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
           <div role="alert" className="custom-scrollbar overflow-auto break-words text-sm">
             {error} <button className="text-blue-500" onClick={() => setAttempt(attempt + 1)}>إعادة المحاولة</button>
           </div>
-        ) : catalog === null ? <p role="status" className="text-sm">正在获取模型列表…</p> : (
+        ) : catalog === null ? <p role="status" className="text-sm">جارٍ جلب قائمة النماذج…</p> : (
           <>
             <div className="flex shrink-0 gap-5 border-b border-line">
               {['卡片列表', 'القائمة النصية'].map((label, i) => (

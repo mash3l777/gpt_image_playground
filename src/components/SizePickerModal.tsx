@@ -7,7 +7,7 @@ import { useDialogLayer } from '../hooks/useDialogLayer'
 import { CloseIcon, InfoCircleIcon } from './icons'
 import ViewportTooltip from './ViewportTooltip'
 
-const CLAMPED_SIZE_TEXT = '由于模型限制，原始分辨率已被自动规整'
+const CLAMPED_SIZE_TEXT = 'بسبب قيود النموذج، ضُبطت الدقة الأصلية تلقائيًا'
 const TOOLTIP_CLASS = 'w-max max-w-[min(16rem,calc(100vw-1rem))] text-center'
 
 interface Props {
@@ -251,7 +251,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                     {!tieredAuto && (
                       <>
                         <br />
-                        由模型自己决定生成尺寸
+                        يقرر النموذج مقاس التوليد بنفسه
                       </>
                     )}
                   </p>

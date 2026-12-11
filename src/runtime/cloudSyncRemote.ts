@@ -66,7 +66,7 @@ export function assertNotLockedByOther(meta: SyncMetaFile | null, deviceId: stri
   const lock = getActiveOtherDeviceLock(meta, deviceId)
   if (!lock) return
   if (lock.action === 'clear') {
-    throw new Error('云端数据正在被另一台设备清空，请等待完成后再试（异常中断的锁将在 5 分钟后自动失效）。')
+    throw new Error('جهاز آخر يمسح البيانات السحابية؛ انتظر اكتماله (المقفل المعطل ينتهي تلقائيًا بعد 5 دقائق).')
   }
   if (lock.action === 'gc') {
     throw new Error('جهاز آخر ينظف الصور السحابية؛ انتظر اكتماله (المقفل المعطل ينتهي تلقائيًا بعد 5 دقائق).')
@@ -82,9 +82,9 @@ export async function readRemoteMeta(storage: SyncStorage, signal?: AbortSignal)
   try {
     parsedMeta = JSON.parse(new TextDecoder().decode(metaBytes))
   } catch {
-    throw new Error('云端 meta.json 已损坏，无法解析。')
+    throw new Error('ملف meta.json السحابي تالف؛ تعذر تحليله.')
   }
-  if (!isValidMetaFile(parsedMeta)) throw new Error('云端 meta.json 格式无效。')
+  if (!isValidMetaFile(parsedMeta)) throw new Error('صيغة meta.json السحابية غير صالحة.')
   if (parsedMeta.formatVersion > SYNC_FORMAT_VERSION) {
     throw new Error('إصدار بيانات المزامنة السحابية أحدث من التطبيق الحالي؛ يرجى تحديث التطبيق قبل المزامنة.')
   }

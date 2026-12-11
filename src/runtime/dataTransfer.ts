@@ -310,7 +310,7 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
     let savedParts = 0
     try {
       const state = useStore.getState()
-      if (options.exportTasks && hasActiveDataOperations(state.tasks, state.agentConversations, state.batchProgress)) throw new Error('有任务正在进行，完成或停止后再导出。')
+      if (options.exportTasks && hasActiveDataOperations(state.tasks, state.agentConversations, state.batchProgress)) throw new Error('توجد مهمة قيد التنفيذ؛ صدّر بعد إكمالها أو إيقافها.')
       const tasks = options.exportTasks ? await getAllTasks() : []
       const imageIds = options.exportTasks ? await getAllImageIds() : []
       const { settings, agentConversations, favoriteCollections, defaultFavoriteCollectionId } = state
@@ -557,7 +557,7 @@ export async function importData(
       }
 
       const settingsManifests = options.importConfig ? selected.filter((part) => part.manifest.settings) : []
-      if (options.importConfig && !options.importTasks && !settingsManifests.length) throw new ToastError('这份备份里没有配置')
+      if (options.importConfig && !options.importTasks && !settingsManifests.length) throw new ToastError('لا توجد تكوينات في هذه النسخة الاحتياطية')
       for (const { manifest } of settingsManifests) {
         validateIncomingSettingsSafety(
           () => normalizeSettings(manifest.settings).profiles,

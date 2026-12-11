@@ -60,7 +60,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
               <section>
                 <div className="space-y-4">
                   <ul className="list-disc pl-4 space-y-2">
-                    <li>原生模式使用 Responses API 配置；其他图像接口可在<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中将“使用独立的 API 配置”切换为<strong className="font-semibold">«مختلط»</strong>وضع يقود فيه نموذج النص أي نموذج صور.</li>
+                    <li>يستخدم الوضع الأصلي تكوين Responses API؛ وواجهات الصور الأخرى يمكن<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中将“使用独立的 API 配置”切换为<strong className="font-semibold">«مختلط»</strong>وضع يقود فيه نموذج النص أي نموذج صور.</li>
                     <li>如需 Agent 搜索互联网或读取网页内容，可在<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中开启“网络搜索”（需所用模型和接口支持）。</li>
                     <li>الإدخال <strong className="text-tone-blue font-medium">@</strong> يمكن الإشارة إلى الصور المرجعية أو الصور المولدة في الجولات السابقة؛ ويرجع الوكيل الصور في السياق تلقائيًا.</li>
                     <li>重新发送或编辑用户消息后，可在用户卡片上切换分支。重新生成回复后，可在模型卡片上切换同一条消息的不同回复。</li>
@@ -80,7 +80,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                 </h4>
                 <div className="space-y-4">
                   {isMobile ? (
-                    <p>在收藏夹卡片上<strong className="text-tone-blue font-medium">التمرير يمينًا ويسارًا</strong>لتحديد البطاقة أو إلغاء تحديدها.</p>
+                    <p>على بطاقات المجموعات<strong className="text-tone-blue font-medium">التمرير يمينًا ويسارًا</strong>لتحديد البطاقة أو إلغاء تحديدها.</p>
                   ) : (
                     <ul className="list-disc pl-4 space-y-2">
                       <li>باستخدام الفأرة في مساحة فارغة<strong className="text-tone-blue font-medium">السحب لرسم إطار تحديد</strong>收藏夹卡片。</li>
@@ -111,7 +111,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                   تحديد متعدد للمهام
                 </h4>
                 <div className="space-y-4">
-                  <p>在历史任务卡片上<strong className="text-tone-blue font-medium">التمرير يمينًا ويسارًا</strong>لتحديد البطاقة أو إلغاء تحديدها.</p>
+                  <p>على بطاقات المهام السابقة<strong className="text-tone-blue font-medium">التمرير يمينًا ويسارًا</strong>لتحديد البطاقة أو إلغاء تحديدها.</p>
                 </div>
               </section>
               <section>
@@ -160,7 +160,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                 رابط استيراد التكوين
               </h4>
               <ul className="list-disc pl-4 space-y-2">
-                <li>在浏览器或其他地方<strong className="text-tone-blue font-medium">复制导入链接</strong>后切回客户端，客户端会提示导入，确认后才会导入。</li>
+                <li>في المتصفح أو في مكان آخر<strong className="text-tone-blue font-medium">复制导入链接</strong>后切回客户端，客户端会提示导入，确认后才会导入。</li>
                 <li>انقر <code className="inline-code text-[0.85em]">gpt-image-playground://</code> الروابط التي تبدأ به يمكنها فتح العميل مباشرة مع طلب الاستيراد.</li>
               </ul>
             </section>

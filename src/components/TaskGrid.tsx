@@ -102,7 +102,7 @@ export default function TaskGrid() {
                   onClick={() => setShowSettings(true, 'data')}
                   className="mx-0.5 text-tone-blue hover:text-tone-blue-strong hover:underline"
                 >
-                  在这里导入
+                  استيراد هنا
                 </button>
               </p>
             )}
