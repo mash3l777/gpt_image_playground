@@ -56,7 +56,7 @@ export default function ShortcutRecorder({ value, defaultValue, onChange }: Shor
             : 'btn-secondary text-fg-body'
         }`}
       >
-        {recording ? '请按下快捷键' : value ? formatShortcut(value, IS_MAC) : 'غير محدد'}
+        {recording ? 'اضغط مفتاح الاختصار' : value ? formatShortcut(value, IS_MAC) : 'غير محدد'}
       </button>
       {value !== defaultValue && (
         <button type="button" onClick={() => onChange(defaultValue)} className={SETTING_ACTION_BUTTON_CLASS}>

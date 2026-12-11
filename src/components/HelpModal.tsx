@@ -61,10 +61,10 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                 <div className="space-y-4">
                   <ul className="list-disc pl-4 space-y-2">
                     <li>يستخدم الوضع الأصلي تكوين Responses API؛ وواجهات الصور الأخرى يمكن<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中将“使用独立的 API 配置”切换为<strong className="font-semibold">«مختلط»</strong>وضع يقود فيه نموذج النص أي نموذج صور.</li>
-                    <li>如需 Agent 搜索互联网或读取网页内容，可在<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中开启“网络搜索”（需所用模型和接口支持）。</li>
+                    <li>لتمكين الوكيل من البحث في الإنترنت أو قراءة محتوى الويب، يمكن<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中开启“网络搜索”（需所用模型和接口支持）。</li>
                     <li>الإدخال <strong className="text-tone-blue font-medium">@</strong> يمكن الإشارة إلى الصور المرجعية أو الصور المولدة في الجولات السابقة؛ ويرجع الوكيل الصور في السياق تلقائيًا.</li>
                     <li>重新发送或编辑用户消息后，可在用户卡片上切换分支。重新生成回复后，可在模型卡片上切换同一条消息的不同回复。</li>
-                    <li>生成的图片会同步到画廊；删除对话默认不会删除画廊中的任务。</li>
+                    <li>تُولَّد الصور وتُزامن إلى المعرض؛ وحذف الحوار لا يحذف مهام المعرض افتراضيًا.</li>
                   </ul>
                 </div>
               </section>
@@ -83,7 +83,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                     <p>على بطاقات المجموعات<strong className="text-tone-blue font-medium">التمرير يمينًا ويسارًا</strong>لتحديد البطاقة أو إلغاء تحديدها.</p>
                   ) : (
                     <ul className="list-disc pl-4 space-y-2">
-                      <li>باستخدام الفأرة في مساحة فارغة<strong className="text-tone-blue font-medium">السحب لرسم إطار تحديد</strong>收藏夹卡片。</li>
+                      <li>باستخدام الفأرة في مساحة فارغة<strong className="text-tone-blue font-medium">السحب لرسم إطار تحديد</strong>بطاقات المجموعات.</li>
                       <li>مع الضغط على <kbd className="kbd-key">Ctrl</kbd> أو <kbd className="kbd-key">⌘</kbd> والنقر على البطاقة لإضافة عنصر أو إزالته.</li>
                       <li>رسم إطار فوق بطاقة محددة مجددًا يلغي تحديدها.</li>
                       <li>النقر على أي مساحة فارغة خارج البطاقات يلغي جميع التحديدات.</li>
@@ -97,7 +97,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                   عمليات جماعية
                 </h4>
                 <div className="space-y-4">
-                  <p>选中一个或多个收藏夹后，页面底部会出现操作栏，支持<strong className="text-fg-muted font-medium">إلغاء التحديد</strong>、<strong className="text-tone-blue font-medium">全选收藏夹</strong>、<strong className="text-tone-purple font-medium">إلغاء تحديد المجموعات</strong>、<strong className="text-tone-green font-medium">تنزيل المحدد</strong>، و<strong className="text-tone-red font-medium">حذف المحدد</strong>。</p>
+                  <p>选中一个或多个收藏夹后，页面底部会出现操作栏，支持<strong className="text-fg-muted font-medium">إلغاء التحديد</strong>、<strong className="text-tone-blue font-medium">تحديد جميع المجموعات</strong>、<strong className="text-tone-purple font-medium">إلغاء تحديد المجموعات</strong>、<strong className="text-tone-green font-medium">تنزيل المحدد</strong>، و<strong className="text-tone-red font-medium">حذف المحدد</strong>。</p>
                 </div>
               </section>
             </>

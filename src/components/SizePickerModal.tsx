@@ -183,7 +183,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <h3 className="text-base font-bold text-fg">设置图像尺寸</h3>
+            <h3 className="text-base font-bold text-fg">تعيين مقاس الصورة</h3>
             <p className="mt-1 text-xs text-fg-faint">当前：{currentSize || 'auto'}</p>
           </div>
           <button
@@ -262,7 +262,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
             {mode === 'ratio' && (
               <div className="space-y-5 animate-fade-in">
                 <section>
-                  <div className="mb-2 text-xs font-medium text-fg-faint">基准分辨率</div>
+                  <div className="mb-2 text-xs font-medium text-fg-faint">الدقة الأساسية</div>
                   <div className="grid grid-cols-3 gap-2">
                     {sizePolicy.resolutionChoices.map((item) => {
                       const currentReason = ratioReason(item, activeRatio, 'tier')
@@ -333,7 +333,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
 
                 {ratio === 'custom' && (
                   <div className="block animate-fade-in">
-                    <span className="mb-2 block text-xs font-medium text-fg-faint">输入自定义比例</span>
+                    <span className="mb-2 block text-xs font-medium text-fg-faint">أدخل نسبة مخصصة</span>
                     <input
                       aria-label="الإدخالمخصصالنسبة"
                       value={customRatio}
@@ -353,7 +353,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
             {mode === 'resolution' && (
               <div className="space-y-5 animate-fade-in">
                 <section>
-                  <div className="mb-4 text-xs font-medium text-fg-faint">输入具体像素值</div>
+                  <div className="mb-4 text-xs font-medium text-fg-faint">أدخل قيمة البكسل</div>
                   <div className="flex items-center gap-4">
                     <div className="flex-1">
                       <span className="mb-1.5 block text-xs text-fg-muted">العرض (Width)</span>
@@ -393,7 +393,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
           </div>
 
           <div className="rounded-2xl bg-fill-subtle px-4 py-3">
-            <div className="text-xs text-fg-faint">将使用</div>
+            <div className="text-xs text-fg-faint">سيُستخدم</div>
             <div className="mt-1 flex items-center gap-2">
               <span className="font-mono text-lg font-semibold text-fg">
                 {previewSize ? selection.params.size : 'مقاس غير صالح'}
@@ -431,7 +431,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
             disabled={!previewSize || Boolean(previewError)}
             className="flex-1 rounded-xl btn-primary px-4 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50"
           >
-            确定
+            تأكيد
           </button>
         </div>
       </div>

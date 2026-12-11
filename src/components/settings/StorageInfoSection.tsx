@@ -103,7 +103,7 @@ export default function StorageInfoSection() {
       ) : (
         <div className="space-y-2 text-xs text-fg-muted">
           <div className="break-all">
-            <span className="text-fg-secondary">数据目录：</span>
+            <span className="text-fg-secondary">مجلد البيانات:</span>
             <span className="select-text">{info?.dataDir ?? 'جارٍ القراءة…'}</span>
             {info && (
               // 紧跟在路径末尾，与文字同高同色，悬停时才加深

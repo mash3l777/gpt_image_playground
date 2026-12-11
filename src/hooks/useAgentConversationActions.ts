@@ -80,8 +80,8 @@ export function useAgentConversationActions(opts: UseAgentConversationActionsOpt
     const previousCount = conversations.length
 
     setConfirmDialog({
-      title: '删除对话',
-      message: '确定要删除这个 Agent 对话吗？',
+      title: 'حذف الحوار',
+      message: 'هل تريد حذف حوار الوكيل هذا؟',
       checkbox: relatedTaskIds.length > 0
         ? {
             label: generatedImageCount > 0

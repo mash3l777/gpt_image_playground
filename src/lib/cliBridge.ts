@@ -265,7 +265,7 @@ async function deleteTaskResult(args: Record<string, unknown>) {
   const task = useStore.getState().tasks.find((item) => item.id === args.task_id)
   if (!task) throw new Error('لا يمكن العثور على هذه المهمة')
   if (task.status !== 'done') throw new Error('يمكن حذف نتائج المهام المكتملة فقط')
-  if (typeof args.index !== 'number' || !Number.isSafeInteger(args.index) || args.index < 1) throw new Error('结果序号必须是从 1 开始的整数')
+  if (typeof args.index !== 'number' || !Number.isSafeInteger(args.index) || args.index < 1) throw new Error('يجب أن يكون رقم تسلسل النتيجة عددًا صحيحًا يبدأ من 1')
   const outputs = getTaskOutputSlots(task)
   const output = outputs.find((slot) => slot.requestIndex + 1 === args.index)
   if (!output) throw new Error('لا يمكن العثور على هذه النتيجة؛ استخدم history لعرض الفهرس الحالي')
@@ -614,7 +614,7 @@ export function installCliBridge() {
     runTool(payload).then(
       (result) => invoke('cli_respond', { id: payload.id, result }),
       (err) => invoke('cli_respond', { id: payload.id, error: err instanceof Error ? err.message : String(err) }),
-    ).catch((err) => console.error('回传命令行结果失败：', err))
+    ).catch((err) => console.error('فشل إعادة نتائج سطر الأوامر:', err))
   })
   unlisten
     .then(() => invoke('cli_ready', { ready: true }))

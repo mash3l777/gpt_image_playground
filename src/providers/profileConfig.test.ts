@@ -118,7 +118,7 @@ describe('服务商与设置规整', () => {
       profile = profiles.switchApiProfileProvider(profile, id, id === provider.id ? provider : undefined)
       expect(profile).toMatchObject({ provider: id, model, apiMode: id === 'openai' ? 'responses' : 'images' })
       expect(profiles.normalizeApiProfile(profile).provider).toBe(id)
-      expect(profiles.validateApiProfile(profile)).toBe('缺少 API Key')
+      expect(profiles.validateApiProfile(profile)).toBe('مفتاح API مفقود')
     }
     const saved = settings.normalizeSettings(config)
     for (const model of ['alpha', 'beta', 'missing']) {

@@ -115,11 +115,11 @@ export function validateSyncConnectionConfig(config: SyncConfig): string | null 
   }
   const endpointErr = validateHttpEndpointUrl(config.s3.endpoint, 'S3 服务端点')
   if (endpointErr) return endpointErr
-  if (!config.s3.bucket.trim()) return '请填写存储桶名称'
+  if (!config.s3.bucket.trim()) return 'أدخل اسم حاوية التخزين'
   if (/[/\\]/.test(config.s3.bucket.trim())) return 'لا يمكن أن تتضمن حاوية التخزين شرطات مائلة'
-  if (!config.s3.region.trim()) return '请填写区域（如 auto、us-east-1）'
-  if (!config.s3.accessKeyId.trim()) return '请填写 Access Key ID'
-  if (!config.s3.secretAccessKey) return '请填写 Secret Access Key'
+  if (!config.s3.region.trim()) return 'أدخل المنطقة (مثل auto أو us-east-1)'
+  if (!config.s3.accessKeyId.trim()) return 'أدخل Access Key ID'
+  if (!config.s3.secretAccessKey) return 'أدخل Secret Access Key'
   const rawPrefix = config.s3.prefix.trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '')
   if (rawPrefix && !normalizeSyncPrefix(rawPrefix)) {
     return 'لا يمكن أن تتضمن بادئة مجلد المزامنة . أو ..'

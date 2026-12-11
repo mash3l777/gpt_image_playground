@@ -130,13 +130,13 @@ export async function continueRecoveredAgentRound(taskId: string) {
     const activeProfile = round.textProfile ? getProfileById(settings, round.textProfile.id, round.textProfile.model) : getAgentTextApiProfile(settings)
     const imageProfile = getTaskApiProfile(settings, task)
     if (!activeProfile || round.textProfile && activeProfile.model !== round.textProfile.model) {
-      failRound('无法继续恢复任务：此轮使用的文本配置或模型已不存在。')
+      failRound('لا يمكن متابعة استعادة المهمة: تكوين النص أو النموذج المستخدم في هذه الجولة لم يعد موجودًا.')
       return
     }
     const recordedModels = splitModelList(task.apiModel ?? '')
     if (!imageProfile || imageProfile.provider !== task.apiProvider || (task.apiMode && imageProfile.apiMode !== task.apiMode)
       || (recordedModels.length && !recordedModels.includes(imageProfile.model))) {
-      failRound('无法继续恢复任务：此轮使用的图像配置或模型已不存在。')
+      failRound('لا يمكن متابعة استعادة المهمة: تكوين الصور أو النموذج المستخدم في هذه الجولة لم يعد موجودًا.')
       return
     }
     // 异步图像任务由混合 Agent 创建，继续同一回合时沿用原工具和模型，从当前配置读取凭据。
@@ -1150,7 +1150,7 @@ async function releaseAgentRound(req: RoundRequest, controllerKey: string) {
       await persistTaskDeletionCleanup([], cleanup)
     }
   } catch (err) {
-    console.warn('清理已删除 Agent 任务的响应失败', err)
+    console.warn('فشل تنظيف استجابات مهام الوكيل المحذوفة', err)
   } finally {
     for (const task of deletedTasks) {
       if (agentRuntime.deletedActiveAgentTasks.get(task.id)?.controller === controller) agentRuntime.deletedActiveAgentTasks.delete(task.id)

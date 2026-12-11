@@ -71,7 +71,7 @@ describe('validateApiProfile', () => {
       baseUrl: '',
       apiKey: 'test-key',
       apiProxy: true,
-    }))).toBe('缺少 API URL')
+    }))).toBe('عنوان API مفقود')
   })
 
   it('returns an unsupported model error for deprecated or mismatched models', () => {

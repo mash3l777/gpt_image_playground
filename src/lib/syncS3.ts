@@ -117,7 +117,7 @@ export function signS3Request(params: {
 }
 
 function parseListObjectsXml(xmlText: string) {
-  const doc = parseXmlDocument(xmlText, '解析 S3 目录列表失败，服务器返回了无效的 XML。')
+  const doc = parseXmlDocument(xmlText, 'فشل تحليل قائمة مجلد S3؛ أرجع الخادم XML غير صالح.')
   const contents = Array.from(doc.getElementsByTagNameNS('*', 'Contents'))
   const keys: string[] = []
   for (const node of contents) {

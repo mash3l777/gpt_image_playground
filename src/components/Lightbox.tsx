@@ -170,7 +170,7 @@ export default function Lightbox() {
     try {
       const image = await createInputImageFromFile(file)
       if (!image) {
-        showToast('请选择有效图片', 'error')
+        showToast('اختر صورة صالحة', 'error')
         return
       }
 

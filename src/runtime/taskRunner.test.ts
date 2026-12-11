@@ -1203,7 +1203,7 @@ describe('task failure notification', () => {
       await vi.waitFor(() => expect(callImageApi).toHaveBeenCalledOnce())
       await vi.advanceTimersByTimeAsync(1000)
       expect(useStore.getState().tasks[0]).toMatchObject({ status: 'error' })
-      expect(useStore.getState().showToast).toHaveBeenCalledWith('任务请求超时', 'error')
+      expect(useStore.getState().showToast).toHaveBeenCalledWith('انتهت مهلة طلب المهمة', 'error')
       request.reject(new Error('late failure'))
       await vi.advanceTimersByTimeAsync(0)
 

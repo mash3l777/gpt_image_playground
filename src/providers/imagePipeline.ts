@@ -281,7 +281,7 @@ export async function collectGeneratedImages<T extends { value: string; url?: st
 
 const MODERATION_STAGE_LABELS: Record<string, string> = {
   input: 'التوجيه أو الصور المرجعية',
-  output: '生成结果',
+  output: 'نتائج التوليد',
 }
 
 /** moderation_blocked 错误可能附带拦截阶段和粗粒度类别 */

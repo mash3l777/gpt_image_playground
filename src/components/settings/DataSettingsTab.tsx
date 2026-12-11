@@ -96,7 +96,7 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
           <ExportIcon className="w-4 h-4 text-fg-body" />
           <h4 className="text-sm font-bold text-fg">تصدير البيانات</h4>
         </div>
-        <p className="text-xs leading-relaxed text-fg-muted">{isTauri ? `受文件大小限制，过大的备份将自动分卷，${draft.saveLocationMode === 'default' ? '全部分卷保存到默认保存地址' : '导出时选择一个文件夹保存全部分卷'}` : '受浏览器文件大小限制，过大的备份将自动分卷导出，请允许浏览器下载多个文件'}</p>
+        <p className="text-xs leading-relaxed text-fg-muted">{isTauri ? `受文件大小限制，过大的备份将自动分卷，${draft.saveLocationMode === 'default' ? '全部分卷保存到默认保存地址' : '导出时选择一个文件夹保存全部分卷'}` : 'بسبب حدود حجم ملفات المتصفح، تُصدَّر النسخ الكبيرة تلقائيًا كأجزاء؛ اسمح للمتصفح بتنزيل عدة ملفات'}</p>
         <div className="flex flex-wrap gap-x-6 gap-y-3">
           <Checkbox
             checked={options.exportConfig}
@@ -191,8 +191,8 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
             setConfirmDialog({
               title: 'مسح البيانات المحددة',
               message: syncEnabled
-                ? '确定要清空本机所选的数据吗？此操作不可恢复，不会影响已同步到云端的数据。'
-                : '确定要清空所选的数据吗？此操作不可恢复。',
+                ? 'هل تريد مسح البيانات المحددة من هذا الجهاز؟ لا يمكن التراجع، ولن يتأثر ما تم مزامنته سحابيًا.'
+                : 'هل تريد مسح البيانات المحددة؟ لا يمكن التراجع.',
               action: () => handleClearAllData(),
             })
           }

@@ -59,8 +59,8 @@ export default function SupportPromptModal() {
 
         <p className="mb-8 px-2 text-center text-[15px] leading-relaxed text-fg-muted">
           لقد ولدت بنجاح أكثر من <strong className="font-semibold text-fg">50</strong>  صورة!<br />
-          如果这个工具对你有所帮助，<br />
-          欢迎赞助作者，或反馈分享你的建议。
+          إذا كانت هذه الأداة مفيدة لك،<br />
+          مرحب بك لدعم المؤلف، أو لمشاركة ملاحظاتك واقتراحاتك.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

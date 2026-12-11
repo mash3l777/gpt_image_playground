@@ -1004,7 +1004,7 @@ describe('task deletion', () => {
       expect(useStore.getState().tasks[0]).toBe(source)
       expect(await getAllTasks()).toEqual([source])
       expect(await getImage('a')).toBeDefined()
-      expect(useStore.getState().showToast).toHaveBeenCalledWith('删除失败，请重试', 'error')
+      expect(useStore.getState().showToast).toHaveBeenCalledWith('فشل الحذف؛ أعد المحاولة', 'error')
     } finally {
       saving.mockRestore()
     }

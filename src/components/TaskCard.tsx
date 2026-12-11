@@ -229,7 +229,7 @@ export default function TaskCard({
           {task.status === 'running' && (!streamPreviewSrc || !streamPreviewLoaded) && (
             <div className="flex flex-col items-center gap-2">
               <SpinnerIcon className="w-8 h-8 text-blue-400 animate-spin" />
-              <span className="text-xs text-fg-faint">生成中...</span>
+              <span className="text-xs text-fg-faint">جارٍ التوليد...</span>
             </div>
           )}
           {phase === 'recovering' && (

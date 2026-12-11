@@ -151,7 +151,7 @@ describe('ModelListModal', () => {
       Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(textarea, 'gemini-3.1-flash-image\nimagen-3.0-generate-002')
       textarea.dispatchEvent(new Event('input', { bubbles: true }))
     })
-    act(() => button('卡片列表')!.click())
+    act(() => button('قائمة البطاقات')!.click())
     expect(document.body.textContent).toContain('已选 1 个模型')
     const checkboxes = Array.from(document.body.querySelectorAll<HTMLInputElement>('label input[type="checkbox"]'))
     expect(checkboxes.map((el) => [el.closest('label')?.textContent, el.checked, el.disabled])).toEqual([

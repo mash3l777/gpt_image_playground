@@ -93,7 +93,7 @@ export default function TaskGrid() {
         ) : (
           <>
             <ImageIcon className="w-16 h-16 mx-auto mb-4 text-fg-disabled" strokeWidth={1} />
-            <p className="text-sm">输入提示词开始生成图片</p>
+            <p className="text-sm">أدخل توجيهًا لبدء توليد الصور</p>
             {isTauri && !tasks.length && (
               <p className="mt-3 text-xs">
                 الترحيل من النسخة الويب: في النسخة الويب<strong className="font-semibold">«الإعدادات → إدارة البيانات»</strong>中导出备份，再

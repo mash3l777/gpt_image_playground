@@ -120,7 +120,7 @@ function MaskEditor({ imageId }: { imageId: string }) {
   const handleRemoveMask = () => {
     setConfirmDialog({
       title: 'إزالة القناع',
-      message: '确定要撤销对这张图片的所有涂抹并移除遮罩吗？',
+      message: 'هل تريد التراجع عن كل التظليل على هذه الصورة وإزالة القناع؟',
       tone: 'danger',
       action: () => {
         clearMaskDraft()
@@ -570,7 +570,7 @@ function MaskEditor({ imageId }: { imageId: string }) {
             </button>
             <ViewportTooltip visible={infoTooltip.visible} className="w-64">
               <p>وفقًا للتوثيق الرسمي، تعتمد هذه الميزة على التوجيه فقط، ولا يمكن التحكم الكامل في منطقة تحرير النموذج.</p>
-              <p className="mt-1.5">建议附加类似“只编辑遮罩区域”的提示词以提升模型指令遵循程度。</p>
+              <p className="mt-1.5">يُنصح بإرفاق توجيه مشابه لـ «حرر منطقة القناع فقط» لتحسين التزام النموذج بالتعليمات.</p>
             </ViewportTooltip>
           </span>
         </div>

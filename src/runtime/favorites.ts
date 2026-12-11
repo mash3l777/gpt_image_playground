@@ -36,7 +36,7 @@ export function renameFavoriteCollection(collectionId: string, name: string) {
   setFavoriteCollections(favoriteCollections.map((collection) =>
     collection.id === collectionId ? { ...collection, name: normalizedName, updatedAt: Date.now() } : collection,
   ))
-  showToast('收藏夹名称已更新', 'success')
+  showToast('حُدّث اسم المجموعة', 'success')
 }
 
 export async function updateTasksFavoriteCollections(taskIds: string[], collectionIds: string[]) {
@@ -59,7 +59,7 @@ export async function updateTasksFavoriteCollections(taskIds: string[], collecti
   setTasks(updated)
   await Promise.all(updated.filter((task) => changedTaskIds.has(task.id)).map((task) => putTask(task)))
   clearSelection()
-  showToast(ids.length ? '收藏夹已更新' : '已取消收藏', 'success')
+  showToast(ids.length ? 'حُدّثت المجموعة' : '已取消收藏', 'success')
 }
 
 export async function deleteFavoriteCollection(collectionId: string, deleteTasks = false) {

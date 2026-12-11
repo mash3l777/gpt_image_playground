@@ -311,7 +311,7 @@ describe('参考图超限提示', () => {
     expect(button('2K').disabled).toBe(false)
     act(() => button('2K').click())
     expect(button('16:9').disabled).toBe(true)
-    act(() => button('确定').click())
+    act(() => button('تأكيد').click())
     expect(useStore.getState().params).toMatchObject({ aspect_ratio: '1:1', resolution: '2K' })
   })
 
@@ -331,8 +331,8 @@ describe('参考图超限提示', () => {
     expect(button('1.5K').disabled).toBe(true)
     act(() => button('16:9').click())
     expect(container.textContent).toContain('2730x1536')
-    expect(button('确定').disabled).toBe(false)
-    act(() => button('确定').click())
+    expect(button('تأكيد').disabled).toBe(false)
+    act(() => button('تأكيد').click())
     expect(useStore.getState().params).toMatchObject({ size: '2730x1536', aspect_ratio: '16:9', resolution: undefined })
   })
 
@@ -357,8 +357,8 @@ describe('参考图超限提示', () => {
     act(() => button('2K').click())
     expect(button('1:1').disabled).toBe(true)
     expect(button('16:9').disabled).toBe(false)
-    expect(button('确定').disabled).toBe(false)
-    act(() => button('确定').click())
+    expect(button('تأكيد').disabled).toBe(false)
+    act(() => button('تأكيد').click())
     expect(useStore.getState().params.size).toBe('2560x1440')
   })
 
@@ -679,7 +679,7 @@ describe('参考图超限提示', () => {
     const noKeyBtn = container.querySelector<HTMLButtonElement>('button[aria-label="يرجى تكوين API أولاً"]')!
     expect(noKeyBtn.disabled).toBe(false)
     act(() => { noKeyBtn.parentElement!.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })) })
-    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('尚未完成 API 配置')
+    expect(container.querySelector('[data-tooltip]')?.textContent).toContain('لم يكتمل تكوين API بعد')
 
     // new-api Responses 模式下选中 Gemini 文本模型时在画廊同样锁定发送
     act(() => {

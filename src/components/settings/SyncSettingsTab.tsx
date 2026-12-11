@@ -150,7 +150,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
               label="تفعيل المزامنة السحابية"
             />
           )}
-          description="开启后会在顶栏显示同步入口，通过 S3 兼容存储或 WebDAV 在多台设备间增量同步数据。"
+          description="عند التفعيل، يظهر مدخل المزامنة في الشريط العلوي؛ وتُزامن البيانات تزايديًا بين الأجهزة عبر تخزين متوافق مع S3 أو WebDAV."
         />
 
         <SettingRow
@@ -265,7 +265,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                 />
               </div>
               <div className="block">
-                <label className="mb-1.5 block text-sm text-fg-secondary">区域（Region）</label>
+                <label className="mb-1.5 block text-sm text-fg-secondary">المنطقة (Region)</label>
                 <input
                   type="text"
                   value={syncConfig.s3.region}
@@ -454,7 +454,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
             if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
             setConfirmDialog({
               title: 'تنظيف الصور غير المستخدمة في السحابة',
-              message: '将扫描云端历史记录并清理不再被引用的孤立原图和临时文件。',
+              message: 'سيُفحص السجل السحابي وتُنظَّف الصور الأصلية اليتيمة والملفات المؤقتة التي لم تعد مُشارًا إليها.',
               confirmText: 'بدء التنظيف',
               action: () => void cleanupUnusedCloudImages({ configOverride: useStore.getState().syncConfig }),
             })
@@ -471,14 +471,14 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
           <TrashIcon className="h-4 w-4 text-tone-red" />
           <h4 className="text-sm font-bold text-tone-red">مسح بيانات السحابة</h4>
         </div>
-        <p className="text-xs leading-relaxed text-tone-red/70">删除当前云端存储目录下的全部同步数据，不影响本机已保存的数据</p>
+        <p className="text-xs leading-relaxed text-tone-red/70">حذف جميع بيانات المزامنة في مجلد التخزين السحابي الحالي دون المساس بالبيانات المحفوظة محليًا</p>
         <button
           type="button"
           onClick={() => {
             if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
             setConfirmDialog({
               title: 'مسح بيانات السحابة',
-              message: '确定要删除当前云端存储目录下的全部同步数据吗？此操作不可恢复，不会删除本机已保存的数据。',
+              message: 'هل تريد حذف جميع بيانات المزامنة في مجلد التخزين السحابي الحالي؟ لا يمكن التراجع، ولن تُحذف البيانات المحفوظة محليًا.',
               confirmText: 'تأكيدمسح',
               tone: 'danger',
               action: () => void clearCloudSyncData({ configOverride: useStore.getState().syncConfig }),

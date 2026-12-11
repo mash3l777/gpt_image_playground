@@ -119,8 +119,8 @@ function UpdateModalContent() {
     : !hasMore
       ? 'لا توجد إصدارات أقدم'
       : armed
-        ? '松开加载更早的版本'
-        : '继续上滑加载更早的版本'
+        ? 'أفلت لتحميل الإصدارات الأقدم'
+        : 'تابع السحب لأعلى لتحميل الإصدارات الأقدم'
   const progress = loading ? 0 : Math.min(pull / PULL_THRESHOLD, 1)
 
   return createPortal(

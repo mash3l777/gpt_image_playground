@@ -525,7 +525,7 @@ describe('CLI 显式参数校验', () => {
   it.each([
     [{ frame_count: 5 }, 'يمكن تعيين عدد الإطارات في إخراج GIF فقط'],
     [{ quality: 'max' }, 'لا يدعم هذه الجودة'],
-    [{ output_compression: 50 }, '仅 JPEG 和 WebP 支持压缩率'],
+    [{ output_compression: 50 }, 'يدعم ضغط JPEG وWebP فقط'],
     [{ watermark: false }, 'لا يستخدم النموذج الحالي معلمة العلامة المائية'],
   ] as const)('设置和生成均在写入前拒绝禁用项 %o', async (params, reason) => {
     const original = { ...state.params }

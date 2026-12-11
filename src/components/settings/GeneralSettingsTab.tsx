@@ -58,7 +58,7 @@ export default function GeneralSettingsTab({
     const result = await requestBrowserNotificationPermission()
     if (result.ok) {
       commitSettings({ ...draft, taskCompletionNotification: true })
-      showToast('任务通知已开启', 'success')
+      showToast('تم تفعيل إشعارات المهام', 'success')
     } else {
       showNotificationPermissionMessage(result)
     }
@@ -134,7 +134,7 @@ export default function GeneralSettingsTab({
                 onChange={(val) => commitSettings({ ...draft, enterSubmit: val === 'enter' })}
                 options={[
                   { label: 'زر الإرسال', value: 'button' },
-                  { label: '回车/发送按钮', value: 'enter' },
+                  { label: 'Enter / زر الإرسال', value: 'enter' },
                 ]}
                 className={SETTING_SELECT_SM_CLASS}
               />
@@ -151,7 +151,7 @@ export default function GeneralSettingsTab({
               label="دفعات متعددة التوجيهات"
             />
           )}
-          description="开启后，首页参数栏会显示“批量”选项，可将空两行分隔的多条提示词一次提交，支持排队或并发执行。"
+          description="عند التفعيل، يظهر خيار «الدفعة» في شريط معلمات الصفحة الرئيسية؛ ويمكن إرسال عدة توجيهات مفصولة بسطرين فارغين دفعة واحدة، مع دعم التنفيذ بالتناوب أو المتوازي."
         />
         <SettingRow
           label="مسح شريط الإدخال بعد إرسال المهمة"
@@ -162,7 +162,7 @@ export default function GeneralSettingsTab({
               label="مسح شريط الإدخال بعد إرسال المهمة"
             />
           )}
-          description="开启后，提交成功创建任务时会清空提示词和参考图。"
+          description="عند التفعيل، تُمسح التوجيهات والصور المرجعية بعد إنشاء المهمة بنجاح."
         />
         <SettingRow
           label="تحميل إدخال الجلسة السابقة بعد إعادة التشغيل"
@@ -195,7 +195,7 @@ export default function GeneralSettingsTab({
         />
       </section>
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">任务与下载</h4>
+        <h4 className="text-sm font-bold text-fg">المهام والتنزيل</h4>
         <SettingRow
           label="إعادة استخدام تكوين API الخاص بالمهمة مؤقتًا عند إعادة استخدام التكوين"
           control={(
@@ -227,7 +227,7 @@ export default function GeneralSettingsTab({
               label="إظهار زر إعادة المحاولة للمهام الناجحة أيضًا"
             />
           )}
-          description="开启后，即使任务成功生成，也会在任务卡片上显示重试按钮。"
+          description="عند التفعيل، يظهر زر إعادة المحاولة على بطاقات المهمة حتى بعد نجاح التوليد."
         />
         <SettingRow
           label="重试方式"
@@ -270,7 +270,7 @@ export default function GeneralSettingsTab({
           description="开启后，Codex CLI 兼容模式下的 Image API 请求和所有 Responses API 请求都不再附加防改写提示词，允许模型按服务商策略优化提示词。"
         />
         <SettingRow
-          label="使用压缩包进行的批量下载途径"
+          label="مسارات التنزيل المجمّع بصيغة أرشيف مضغوط"
           control={(
             <button type="button" onClick={onOpenZipDownloadRouteManager} className={SETTING_ACTION_BUTTON_CLASS}>
               إدارة
@@ -358,7 +358,7 @@ export default function GeneralSettingsTab({
               label="التمرير التلقائي إلى الأسفل بعد الإرسال"
             />
           )}
-          description="开启后，在 Agent 模式发送消息成功后会自动滚动到对话底部。"
+          description="عند التفعيل، يمرر تلقائيًا إلى أسفل المحادثة بعد إرسال الرسالة بنجاح في وضع الوكيل."
         />
         <SettingRow
           label="تلميح إخراج الصيغ"
@@ -371,7 +371,7 @@ export default function GeneralSettingsTab({
           )}
           description={(
             <>
-              开启后，Agent 会被要求使用 <code className="inline-code text-[0.9em]">$...$</code> و <code className="inline-code text-[0.9em]">$$...$$</code> 输出数学公式，确保渲染效果正常。
+              عند التفعيل، يُطلب من الوكيل استخدام <code className="inline-code text-[0.9em]">$...$</code> و <code className="inline-code text-[0.9em]">$$...$$</code> أخرج الصيغ الرياضية لضمان عرض سليم.
             </>
           )}
         />
@@ -388,7 +388,7 @@ export default function GeneralSettingsTab({
               label="التحقق التلقائي من التحديثات"
             />
           )}
-          description="开启后，启动时会从 GitHub 获取版本信息，有新版本时在左上角显示 NEW 提示。关闭后可在“关于”中手动检查更新。"
+          description="عند التفعيل، تُجلب معلومات الإصدار من GitHub عند بدء التشغيل، وتظهر شارة NEW أعلى اليسار عند توفر إصدار جديد. وعند الإيقاف يمكن فحص التحديثات يدويًا من «حول»."
         />
       </section>
       {isTauri && (
@@ -403,16 +403,16 @@ export default function GeneralSettingsTab({
                 label="كتابة ملف السجل"
               />
             )}
-            description="记录警告和错误，便于排查问题。"
+            description="يسجَّل التحذيرات والأخطاء لتسهيل تشخيص المشكلات."
           />
           <SettingRow
-            label="日志目录"
+            label="مجلد السجلات"
             control={(
               <button type="button" onClick={handleOpenLogDir} className={SETTING_ACTION_BUTTON_CLASS}>
                 فتح
               </button>
             )}
-            description="日志保存在数据目录的 logs 文件夹中，反馈问题时可以附上。"
+            description="تُحفظ السجلات في مجلد logs بمجلد البيانات؛ يمكن إرفاقها عند الإبلاغ عن مشكلات."
           />
         </section>
       )}

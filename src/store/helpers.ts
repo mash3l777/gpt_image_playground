@@ -136,7 +136,7 @@ export function showCodexCliPrompt(force = false, reason = 'تمت إعادة ص
     : 'كما يُضاف في بداية نص التوجيه طلب موجز بمنع إعادة الصياغة؛ لتجنب إعادة كتابة النموذج التوجيه وإبعاده عن المعنى الأصلي.'
 
   state.setConfirmDialog({
-    title: '检测到 Codex CLI API',
+    title: 'تم اكتشاف Codex CLI API',
     message: `${reason}，当前 API 来源很可能是 Codex CLI。\n\n是否开启 Codex CLI 兼容模式？开启后会禁用在此处无效的质量参数，并在 Images API 多图生成时使用并发请求，解决该 API 数量参数无效的问题。${promptRewriteGuardMessage}`,
     confirmText: 'تفعيل',
     action: () => {
@@ -196,7 +196,7 @@ export function getApiRequestNetworkErrorHint(
       ? `\n· API 不支持 ${getApiModeApiName(profile.apiMode)}`
       : ''
     // 客户端不受跨域限制，不提示跨域原因
-    const corsHint = isTauri ? '' : '\\n· لا تدعم الواجهة طلبات عبر النطاقات في المتصفح؛ استخدم نسخة Docker أو النسخة المحلية مع تكوين وكيل API'
+    const corsHint = isTauri ? '' : '\n· لا تدعم الواجهة طلبات عبر النطاقات في المتصفح؛ استخدم نسخة Docker أو النسخة المحلية مع تكوين وكيل API'
     return `تلميح: طلب فشل فورًا، الأسباب المحتملة:\n· تعذر الوصول إلى خادم API أو العنوان غير صحيح؛ تحقق من صحة عنوان API وتشغيل الخدمة ${unsupportedApiHint}${corsHint}`
   }
 

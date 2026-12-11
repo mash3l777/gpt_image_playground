@@ -527,7 +527,7 @@ export async function fetchPaginatedModels(options: {
     if (!response.ok) throw new Error(await getApiErrorMessage(response) || `HTTP ${response.status}`)
     const page = await response.json()
     const entries = getByPath(page, options.listPath)
-    if (!Array.isArray(entries)) throw new Error('接口未返回有效的模型列表')
+    if (!Array.isArray(entries)) throw new Error('لم تُرجع الواجهة قائمة نماذج صالحة')
     let hasModelId = false
     for (const entry of entries) {
       const id = getByPath(entry, options.idPath)

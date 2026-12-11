@@ -66,7 +66,7 @@ function scheduleSyncTaskWatchdog(taskId: string, timeoutSeconds: number, profil
   const timer = setTimeout(() => {
     syncTaskWatchdogTimers.delete(taskId)
     const failed = failSyncTaskIfStillRunning(taskId, createOpenAITimeoutError(timeoutSeconds, profile))
-    if (failed && !isTaskHiddenByPrivacyMode(task)) useStore.getState().showToast('任务请求超时', 'error')
+    if (failed && !isTaskHiddenByPrivacyMode(task)) useStore.getState().showToast('انتهت مهلة طلب المهمة', 'error')
   }, remainingMs)
   syncTaskWatchdogTimers.set(taskId, timer)
 }
@@ -185,9 +185,9 @@ export async function submitTask(options: { allowFullMask?: boolean; useCurrentA
       const coverage = await validateMaskMatchesImage(maskDraft.maskDataUrl, orderedInputImages[0].dataUrl)
       if (coverage === 'full' && !options.allowFullMask) {
         setConfirmDialog({
-          title: '确认编辑整张图片？',
+          title: 'تأكيد تحرير الصورة بالكامل؟',
           message: 'القناع الحالي يغطي الصورة كاملة؛ قد يُعاد رسم المحتوى كله بعد الإرسال. هل تريد المتابعة؟',
-          confirmText: '继续提交',
+          confirmText: 'المتابعة في الإرسال',
           tone: 'warning',
           action: () => {
             void submitTask({ allowFullMask: true })
@@ -356,7 +356,7 @@ async function executeTask(taskId: string, activeProfile: ApiProfile, requestSet
     const inputDataUrls: string[] = []
     for (const imgId of task.inputImageIds) {
       const dataUrl = await ensureImageCached(imgId)
-      if (!dataUrl) throw new Error('输入图片已不存在')
+      if (!dataUrl) throw new Error('لم تعد الصورة المدخلة موجودة')
       inputDataUrls.push(dataUrl)
     }
     let maskDataUrl: string | undefined
@@ -433,7 +433,7 @@ async function executeTask(taskId: string, activeProfile: ApiProfile, requestSet
     const failedCount = result.failedRequests?.length ?? 0
     const remoteCount = result.remoteOutputs?.length ?? 0
     const count = fields.outputImages.length + remoteCount
-    const completionMessage = (failedCount ? '生成完成，部分失败' : `生成完成，共 ${count} 张图片`)
+    const completionMessage = (failedCount ? 'اكتمل التوليد مع فشلات جزئية' : `生成完成，共 ${count} 张图片`)
       + (remoteCount ? `，其中 ${remoteCount} 张未下载` : '')
     // 批量任务只在整批结束时统一提示
     if (!activeBatch?.taskIds.has(taskId) && !isTaskHiddenByPrivacyMode(task)) {

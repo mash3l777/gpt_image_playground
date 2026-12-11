@@ -53,7 +53,7 @@ it('Google 与含 Gemini 文本模型的配置展示流式传输（无 partial_i
   expect(imageHtml).not.toContain('>عدد صور الخطوات الوسيطة المطلوبة<')
   expect(imageHtml).not.toContain('>شدة الاستدلال<')
   expect(imageHtml).toContain('gemini-nano-banana-3')
-  expect(imageHtml).toContain('流式预览中间图像')
+  expect(imageHtml).toContain('يمكن معاينة الصور الوسطية أثناء التوليد')
 
   const googleText = normalizeSettings({ profiles: [{ provider: 'google', model: 'gemini-nano-banana-2.1, gemini-3-pro' }] })
   const textHtml = renderToStaticMarkup(<ApiSettingsTab

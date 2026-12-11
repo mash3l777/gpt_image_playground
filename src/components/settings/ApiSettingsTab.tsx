@@ -206,7 +206,7 @@ export default function ApiSettingsTab({
                 label="إظهار ضمن قائمة النماذج في شريط الإدخال"
               />
             )}
-            description="开启后，此配置及其模型会出现在首页输入框的模型列表中，可直接切换模型和配置。"
+            description="عند التفعيل، يظهر هذا التكوين ونماذجه في قائمة نماذج حقل الإدخال بالصفحة الرئيسية، ويمكن التبديل بينها مباشرة."
           />
         )}
       </div>
@@ -278,7 +278,7 @@ export default function ApiSettingsTab({
           )}
           description={proxy.locked
             ? 'قُفل تشغيل الوكيل من جانب النشر؛ وتُحوَّل الطلبات عبر الخادم إلى API العلوي، وستُعطَّل إعدادات العنوان أعلاه.'
-            : '开启后请求经服务器转发到上游 API，可绕过浏览器跨域限制，上方 URL 设置将失效。'}
+            : 'عند التفعيل، تُحوَّل الطلبات عبر الخادم إلى API العلوي فتتجاوز قيود النطاقات في المتصفح؛ وستُعطَّل إعدادات العنوان أعلاه.'}
         />
       )}
 
@@ -449,7 +449,7 @@ export default function ApiSettingsTab({
             />
             <div data-selectable-text className="mt-1.5 text-xs leading-relaxed text-fg-muted">
               {!features.supportsSvgOptions
-                ? '输出 SVG 时，图像模型先生成位图，再由文本模型转换为矢量图。'
+                ? 'عند إخراج SVG، يولّد نموذج الصور صورة نقطية أولًا ثم يحوّلها نموذج النص إلى رسم متجهي.'
                 : <>输出 SVG 时，图像模型先生成位图，再由该文本模型编写 SVG，其 token 用量另行计费。{isResponsesProfile
                   ? 'عند تركه فارغًا لا يُحدد نموذج كتابة SVG؛ تستخدم الواجهة نموذج Responses أو نموذج الكتابة الافتراضي.'
                   : <>عند تركه فارغًا يُستخدم <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_SVG_MODEL}</code>。</>}</>}
@@ -492,7 +492,7 @@ export default function ApiSettingsTab({
             )}
             description={showStreamPartialImages
               ? '开启后请求以流式传输。并非所有服务商和网关都支持此功能。OpenAI Images API 需要配合请求中间步骤图像来维持连接，且数量大于 1 时会将多图生成拆分为并发单图；GIF 仅在 Responses API 下流式返回任务状态和最终结果，不请求中间图；SVG 不启用流式。'
-              : '开启后请求以流式传输。生图时可流式预览中间图像，并非所有网关都支持此功能。'}
+              : 'عند التفعيل، تُرسل الطلبات بالبث المباشر؛ ويمكن معاينة الصور الوسطية أثناء التوليد، لكن لا تدعمه جميع البوابات.'}
           />
           {showStreamPartialImages && (
             <SettingRow
@@ -581,7 +581,7 @@ export default function ApiSettingsTab({
           )}
           description={(
             <>
-              开启后应用 Codex CLI 实际支持的参数。支持通过链接参数导入：<code className="bg-fill px-1 py-0.5 rounded">codexCli=true</code>。
+              عند التفعيل، تُطبَّق المعلمات التي يدعمها Codex CLI فعليًا. يدعم الاستيراد عبر معلمات الرابط:<code className="bg-fill px-1 py-0.5 rounded">codexCli=true</code>。
             </>
           )}
         />

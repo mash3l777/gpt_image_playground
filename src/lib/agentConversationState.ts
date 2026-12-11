@@ -86,7 +86,7 @@ function normalizeAgentRound(value: unknown, fallbackIndex: number): AgentRound 
     ...(responseOutput ? { responseOutput } : {}),
     status,
     error: status === 'error'
-      ? typeof round.error === 'string' ? round.error : '上次请求已中断'
+      ? typeof round.error === 'string' ? round.error : 'انقطع الطلب السابق'
       : null,
     createdAt: typeof round.createdAt === 'number' ? round.createdAt : Date.now(),
     finishedAt: typeof round.finishedAt === 'number' ? round.finishedAt : null,

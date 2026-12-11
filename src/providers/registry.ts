@@ -58,7 +58,7 @@ function customAdapter(provider: CustomProviderDefinition): ProviderAdapter {
     ...customModelCatalog(provider.modelList),
     generate(opts, profile, { output }) {
       const request = output.request
-      if (!request) throw new Error('缺少自定义服务商请求映射')
+      if (!request) throw new Error('يفتقر مزود الخدمة المخصص إلى تخطيط الطلبات')
       const callSingle = (options: CallApiOptions) => callCustomHttpImageApi(options, profile, request, output)
       return output.concurrent ? callConcurrentImageRequests(opts, callSingle) : callSingle(opts)
     },

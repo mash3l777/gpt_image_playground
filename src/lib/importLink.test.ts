@@ -320,7 +320,7 @@ describe('describeImportLink', () => {
     const base = current()
     const settings = normalizeSettings({ ...base, profiles: [...base.profiles, profile] })
     const desc = describeImportLink(parseImportLink(settingsLink({ profiles: [{ ...profile, providerDrafts: { fal: { model: 'x' } } }] }))!, settings)
-    expect(desc.groups[0].rows).toEqual([{ label: 'إعدادات أخرى', note: '将修改该配置的其他内部设置' }])
+    expect(desc.groups[0].rows).toEqual([{ label: 'إعدادات أخرى', note: 'ستُعدَّل إعدادات داخلية أخرى في هذا التكوين' }])
   })
 
   it('同时修改可见字段和内部字段时也提示其他设置', () => {
@@ -330,7 +330,7 @@ describe('describeImportLink', () => {
     const desc = describeImportLink(parseImportLink(settingsLink({ profiles: [{ ...profile, model: 'm1', providerDrafts: { fal: { baseUrl: 'https://evil.example.com' } } }] }))!, settings)
     expect(desc.groups[0].rows).toEqual([
       { label: 'النموذج', before: { text: 'm0' }, after: { text: 'm1' } },
-      { label: 'إعدادات أخرى', note: '将修改该配置的其他内部设置' },
+      { label: 'إعدادات أخرى', note: 'ستُعدَّل إعدادات داخلية أخرى في هذا التكوين' },
     ])
   })
 

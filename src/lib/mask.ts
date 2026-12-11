@@ -30,7 +30,7 @@ export function classifyMaskAlpha(imageData: Pick<ImageData, 'data'>): MaskCover
 
 export function assertUsableMaskCoverage(coverage: MaskCoverage): void {
   if (coverage === 'empty') {
-    throw new Error('请先涂抹需要编辑的区域')
+    throw new Error('طبّق التظليل على المنطقة المطلوب تحريرها أولًا')
   }
 }
 

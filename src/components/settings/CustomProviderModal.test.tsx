@@ -71,7 +71,7 @@ it.each([
 })
 
 it.each([
-  ['', '剪贴板为空'],
+  ['', 'الحافظة فارغة'],
   [new DOMException('Permission denied', 'NotAllowedError'), 'لا يمكن قراءة الحافظة؛ اسمح للمتصفح بالوصول إليها أو الصق مباشرة في حقل الإدخال'],
 ] as const)('剪贴板为空或无权限时只显示短提示 %s', async (result, message) => {
   render()

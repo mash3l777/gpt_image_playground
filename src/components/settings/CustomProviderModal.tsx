@@ -95,7 +95,7 @@ export default function CustomProviderModal({
       // 客户端中 navigator.clipboard.readText 会弹出 WebView2 的剪贴板权限框，改由插件读取；剪贴板为空或不是文本时插件抛英文错误，按空处理
       const text = isTauri ? await readText().catch(() => '') : await navigator.clipboard.readText()
       if (!text.trim()) {
-        showToast('剪贴板为空', 'error')
+        showToast('الحافظة فارغة', 'error')
         return
       }
       const imported = importCustomProviderSettingsFromJson(text, draft.customProviders)
@@ -171,7 +171,7 @@ export default function CustomProviderModal({
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <TooltipButton
-                tooltip="生成完整的服务商和配置信息，包含模型和接口地址，导入后只需填入 API Key。"
+                tooltip="يُولَّد تكوين كامل لمزود الخدمة يتضمن النموذج وعنوان الواجهة؛ ويكفي بعد الاستيراد إدخال مفتاح API."
                 ariaLabel="نسخ توجيهات LLM المخصصة لتوليد JSON استيراد كامل"
                 tooltipClassName="w-56 whitespace-normal text-center"
                 onClick={copyCustomProviderLlmPrompt}

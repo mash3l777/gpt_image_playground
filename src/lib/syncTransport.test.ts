@@ -182,7 +182,7 @@ describe('syncStorage & transports', () => {
     })
     expect(edited.s3.region).toBe('')
     expect(edited.s3.prefix).toBe('backups/nested/')
-    expect(validateSyncConnectionConfig(edited)).toBe('请填写区域（如 auto、us-east-1）')
+    expect(validateSyncConnectionConfig(edited)).toBe('أدخل المنطقة (مثل auto أو us-east-1)')
 
     const badPrefix = normalizeSyncConfig({
       ...edited,

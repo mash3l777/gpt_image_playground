@@ -37,7 +37,7 @@ export async function readJsonServerSentEvents(
   onEvent: (event: Record<string, unknown>) => void | Promise<void>,
   options: ReadJsonServerSentEventsOptions = {},
 ): Promise<void> {
-  if (!response.body) throw new Error('接口未返回可读取的流式响应')
+  if (!response.body) throw new Error('لم تُرجع الواجهة استجابة بث قابلة للقراءة')
 
   const signals = options.signals ?? []
   const reader = response.body.getReader()

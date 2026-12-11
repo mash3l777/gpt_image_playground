@@ -97,7 +97,7 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
   const isResponses = usesResponsesApi(profile)
   const providerFormat = spec.fixedProviderOutputFormat
   const fixedOutputFormat: TaskParams['output_format'] | undefined = providerFormat && !transparent ? providerFormat : codexCli || !fields.output_format ? 'png' : undefined
-  const outputFormat = codexCli ? 'Codex CLI 的输出格式固定为 PNG' : providerFormat ? '输出格式由接口决定'
+  const outputFormat = codexCli ? 'Codex CLI 的输出格式固定为 PNG' : providerFormat ? 'تحدد الواجهة صيغة المخرجات'
     : fixedOutputFormat ? 'صيغة المخرجات ثابتة (PNG) في النموذج الحالي'
     : request && !request.maps('$params.output_format') ? 'لم تُربِ الواجهة الحالية معلمة صيغة المخرجات' : undefined
   // Agent 的图片会进入对话上下文继续编辑，只用位图格式
@@ -204,7 +204,7 @@ function getImageModelRules(profile: ApiProfile, request: CustomRequestCapabilit
     : profile.codexCli ? 'Codex CLI 不支持压缩率参数' : request && !request.maps('$params.output_compression') ? 'لم تُربِ الواجهة الحالية معلمة نسبة الضغط' : undefined
   if (compression) limit('output_compression', false, compression)
   else {
-    limit('output_compression', false, '仅 JPEG 和 WebP 支持压缩率', { output_format: IMAGE_PARAMETER_VALUES.output_format.filter((format) => !supportsOutputCompression(format)) })
+    limit('output_compression', false, 'يدعم ضغط JPEG وWebP فقط', { output_format: IMAGE_PARAMETER_VALUES.output_format.filter((format) => !supportsOutputCompression(format)) })
     limit('output_compression', OUTPUT_COMPRESSION_RANGE, `压缩率须为 ${OUTPUT_COMPRESSION_RANGE.min}–${OUTPUT_COMPRESSION_RANGE.max} 的整数`, { output_format: IMAGE_PARAMETER_VALUES.output_format.filter(supportsOutputCompression) })
   }
 
@@ -686,7 +686,7 @@ function buildControls(profile: ApiProfile, output: ReturnType<typeof getImageOu
       hint: fields.safety_tolerance ? '1 الأصرم، 6 الأكثر تساهلًا، والافتراضي 4' : undefined,
       options: IMAGE_SAFETY_TOLERANCES.map((value) => ({ label: value, value, disabledReason: output.valueReason('safety_tolerance', value) })),
     },
-    transparent_output: { type: 'boolean', visible: !fields.background && !context.agent, disabledReason: transparentReason, hint: !fields.background ? '使用本地后处理生成透明背景' : undefined },
+    transparent_output: { type: 'boolean', visible: !fields.background && !context.agent, disabledReason: transparentReason, hint: !fields.background ? 'توليد خلفية شفافة عبر المعالجة اللاحقة المحلية' : undefined },
     background: {
       type: 'enum', visible: Boolean(fields.background) && !context.agent, hint: localBackgroundHint,
       disabledReason: !fields.background ? 'يضبط التكوين الحالي الخلفية الشفافة عبر transparent_output' : context.agent ? 'وضع الوكيل لا يوفر خيار الخلفية' : output.disabledReason('background'),

@@ -208,7 +208,7 @@ export function getExportZipPlan(
 
 export function createExportBlob(bytes: Uint8Array): Blob {
   if (bytes.byteLength >= MAX_EXPORT_ZIP_BYTES) {
-    throw new Error('生成的备份文件超过浏览器支持的大小，请重试。')
+    throw new Error('حجم ملف النسخة الاحتياطية المولدة يتجاوز ما يدعمه المتصفح؛ أعد المحاولة.')
   }
   const parts: BlobPart[] = []
   const chunkBytes = 256 * 1024 * 1024

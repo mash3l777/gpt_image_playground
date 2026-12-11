@@ -31,7 +31,7 @@ async function readReady() {
   try {
     return await getReadyUpdate()
   } catch (err) {
-    console.warn('检查本地更新包失败：', err)
+    console.warn('فشل فحص حزمة التحديث المحلية:', err)
     return null
   }
 }

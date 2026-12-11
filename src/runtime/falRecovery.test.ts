@@ -53,7 +53,7 @@ describe('fal task recovery', () => {
     expect(getFalQueuedImageResult).toHaveBeenCalledTimes(1)
     const saved = await getAllTasks()
     for (const id of ['example-no-receipt', 'example-no-endpoint']) {
-      expect(saved.find((t) => t.id === id)).toMatchObject({ status: 'error', error: '请求中断', finishedAt: expect.any(Number) })
+      expect(saved.find((t) => t.id === id)).toMatchObject({ status: 'error', error: 'انقطع الطلب', finishedAt: expect.any(Number) })
     }
   })
 
@@ -204,7 +204,7 @@ describe('fal task recovery', () => {
     await vi.waitFor(() => expect(getFalQueuedImageResult).toHaveBeenCalledTimes(1))
     expect(useStore.getState().agentConversations[0].rounds[0]).toMatchObject({
       status: 'error',
-      error: '上次请求已中断',
+      error: 'انقطع الطلب السابق',
     })
 
     const result = await deleteAgentRound('conversation-a', 'round-a')

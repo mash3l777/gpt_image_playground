@@ -193,7 +193,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
       : 'توجد مهمة قيد التنفيذ؛ تم تخطي بدء المزامنة التلقائية',
     activeTaskToastType: reason === 'manual' ? 'error' : 'info',
     emptyResult,
-    validateExtra: (cfg) => (hasSyncContentSelected(cfg, presetConfigOnly) ? null : '请至少选择一项同步内容'),
+    validateExtra: (cfg) => (hasSyncContentSelected(cfg, presetConfigOnly) ? null : 'اختر عنصرًا واحدًا على الأقل للمزامنة'),
     run: async ({ config, storage, concurrency, scopeKey, signal }) => {
       const syncTasks = config.syncTasks
       const syncSettings = !presetConfigOnly && config.syncSettings
@@ -274,7 +274,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
 
       try {
         // 2. 并行拉取远端未消费的快照和增量
-        updateDataProgress('检查云端更新')
+        updateDataProgress('فحص التحديثات السحابية')
         const [taskPull, settingsPull] = await runParallelAbortOnError(signal, [
           (s) => syncTasks
             ? pullRemoteDomain(storage, 'tasks', new Set(localSync.appliedTaskFiles), new Set(localSync.coveredTaskDeltas), s, activeVaultId)
@@ -337,7 +337,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
         let pushedTaskDeltaPath: string | null = null
         let pushedSettingsDeltaPath: string | null = null
         if (outboundTaskDelta || outboundSettingsDelta) {
-          updateDataProgress('上传变更记录')
+          updateDataProgress('رفع سجل التغييرات')
           try {
             if (outboundTaskDelta) {
               pushedTaskDeltaPath = `tasks/deltas/${outboundTaskDelta.hlc}.json.gz`
@@ -496,7 +496,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
           settingsUpdated,
         }
       } finally {
-        await releaseRemoteMetaLock(storage, lockedMeta, metaBlobsGcAtForUnlock, '释放同步锁失败')
+        await releaseRemoteMetaLock(storage, lockedMeta, metaBlobsGcAtForUnlock, 'فشل تحرير قفل المزامنة')
       }
     },
     onError: (err, signal) => {
@@ -508,7 +508,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
       if (reason === 'manual') {
         const dialog = createErrorDialog('المزامنة السحابيةفشل', err)
         if (syncSettingsEnabled && err instanceof SettingsConflictError) {
-          dialog.message += '\\n\\nلتجاوز التكوين ومزامنة السجل التاريخي فقط، ألغِ تحديد «تضمين التكوين» من «الإعدادات → المزامنة السحابية».'
+          dialog.message += '\n\nلتجاوز التكوين ومزامنة السجل التاريخي فقط، ألغِ تحديد «تضمين التكوين» من «الإعدادات → المزامنة السحابية».'
         }
         useStore.getState().setConfirmDialog(dialog)
       } else {
@@ -543,7 +543,7 @@ export async function cleanupUnusedCloudImages(
       let localSync = loaded.localSync
       const canMigrateLegacyScope = loaded.canMigrateLegacyScope
 
-      updateDataProgress('检查云端版本')
+      updateDataProgress('فحص الإصدار السحابي')
       const remoteMeta = await readRemoteMeta(storage, signal)
       assertNotLockedByOther(remoteMeta, localSync.deviceId)
       const remoteVaultId = typeof remoteMeta?.vaultId === 'string' && remoteMeta.vaultId ? remoteMeta.vaultId : null
@@ -568,7 +568,7 @@ export async function cleanupUnusedCloudImages(
 
       const attemptedHashes = new Set<string>()
       try {
-        updateDataProgress('扫描云端记录')
+        updateDataProgress('فحص السجلات السحابية')
         const pull = await pullRemoteDomain(storage, 'tasks', new Set(), new Set(), signal, remoteVaultId)
         throwIfAborted(signal)
 
@@ -622,7 +622,7 @@ export async function cleanupUnusedCloudImages(
         if (lockedMeta) {
           const prevGcAt = typeof lockedMeta.blobsGcAt === 'number' && Number.isFinite(lockedMeta.blobsGcAt) ? lockedMeta.blobsGcAt : 0
           const nextBlobsGcAt = attemptedHashes.size > 0 ? Math.max(Date.now(), prevGcAt + 1) : (lockedMeta.blobsGcAt ?? null)
-          await releaseRemoteMetaLock(storage, lockedMeta, nextBlobsGcAt, '释放清理锁失败')
+          await releaseRemoteMetaLock(storage, lockedMeta, nextBlobsGcAt, 'فشل تحرير قفل التنظيف')
         }
         // 仅移除本次删掉的图片哈希，不推进本机 remoteBlobsGcAt，避免落后于他端清理的设备跳过全量复核
         if (attemptedHashes.size > 0 && isVaultMatched) {
@@ -658,7 +658,7 @@ export async function cleanupUnusedCloudImages(
         return { cleaned: false, deletedCount, canceled: true }
       }
       console.error('cleanupUnusedCloudImages failed', err)
-      useStore.getState().setConfirmDialog(createErrorDialog('清理云端图片失败', err))
+      useStore.getState().setConfirmDialog(createErrorDialog('فشل تنظيف الصور السحابية', err))
       return { cleaned: false, deletedCount }
     },
   })
@@ -685,7 +685,7 @@ export async function clearCloudSyncData(
     run: async ({ storage, concurrency, scopeKey, signal }) => {
       const localSync = await loadLocalSyncState({ strict: true })
 
-      updateDataProgress('检查云端同步目录')
+      updateDataProgress('فحص مجلد المزامنة السحابية')
       const remoteMeta = await readRemoteMeta(storage, signal)
       assertNotLockedByOther(remoteMeta, localSync.deviceId)
       const hasMeta = remoteMeta !== null
@@ -746,11 +746,11 @@ export async function clearCloudSyncData(
               ...(typeof remoteMeta.blobsGcAt === 'number' ? { blobsGcAt: remoteMeta.blobsGcAt } : {}),
             }
             await putRemoteMeta(storage, restoredMeta).catch((restoreErr) => {
-              console.warn('恢复云端同步元数据失败', restoreErr)
+              console.warn('فشل استعادة بيانات المزامنة السحابية الوصفية', restoreErr)
             })
           } else if (!hasMeta) {
             await storage.delete('meta.json').catch((restoreErr) => {
-              console.warn('清理临时同步元数据失败', restoreErr)
+              console.warn('فشل تنظيف بيانات المزامنة المؤقتة', restoreErr)
             })
           }
         }

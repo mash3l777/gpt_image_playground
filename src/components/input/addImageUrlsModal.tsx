@@ -29,7 +29,7 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
     const showToast = useStore.getState().showToast
     const lines = text.split('\n').map((line) => line.trim())
     if (!lines.some(Boolean)) {
-      showToast('请输入图片链接', 'error')
+      showToast('أدخل رابط الصورة', 'error')
       return
     }
 

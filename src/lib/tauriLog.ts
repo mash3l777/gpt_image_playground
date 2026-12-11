@@ -57,7 +57,7 @@ export function installTauriLog() {
 
   // Rust 侧日志转发到控制台时用原始 console 打印，不经过上面的包装，避免再写回插件形成回环
   void attachLogger(({ level, message }) => (level === LogLevel.Error ? rawError : rawWarn)(message))
-    .catch((err) => rawError('监听 Rust 日志失败：', err))
+    .catch((err) => rawError('فشل الاستماع لسجلات Rust:', err))
 }
 
 /** 开关由 Rust 侧的文件 target 统一拦截，前端日志照常发送，关闭后只是不写入文件 */

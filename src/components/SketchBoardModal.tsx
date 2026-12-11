@@ -98,11 +98,11 @@ type Gesture =
     }
 
 const PALETTE = [
-  { value: '#6b7280', label: '灰色' },
+  { value: '#6b7280', label: 'رمادي' },
   { value: '#92400e', label: '棕色' },
   { value: '#dc2626', label: 'أحمر' },
   { value: '#f97316', label: 'برتقالي' },
-  { value: '#f59e0b', label: '琥珀色' },
+  { value: '#f59e0b', label: 'عنبري' },
   { value: '#16a34a', label: 'أخضر' },
   { value: '#0d9488', label: 'أخضر مزرق' },
   { value: '#06b6d4', label: 'أزرق مخضر' },
@@ -124,10 +124,10 @@ const HANDLE_CURSORS: Record<SketchHandle, string> = {
 }
 const SHAPE_LABELS: Record<SketchShapeKind, string> = {
   line: '直线',
-  arrow: '箭头',
-  rect: '矩形',
+  arrow: 'سهم',
+  rect: 'مستطيل',
   ellipse: 'بيضاوي',
-  triangle: '三角形',
+  triangle: 'مثلث',
   diamond: 'معين',
   star: '星形',
   heart: '心形',

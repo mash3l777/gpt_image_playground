@@ -234,13 +234,13 @@ export async function removeTaskOutput(taskId: string, output: { imageId: string
   } catch (err) {
     console.error('فشل حذف نتيجة الحفظ', err)
     useStore.setState((state) => ({ tasks: state.tasks.map((item) => item === updated ? task : item) }))
-    useStore.getState().showToast('删除失败，请重试', 'error')
+    useStore.getState().showToast('فشل الحذف؛ أعد المحاولة', 'error')
     return false
   }
   try {
     await deleteUnreferencedImageIds([imageId, task.transparentOriginalImages?.[index] ?? ''])
   } catch (err) {
-    console.warn('清理已删除的结果图片失败', err)
+    console.warn('فشل تنظيف صور النتائج المحذوفة', err)
   }
   useStore.getState().showToast('تم حذف النتيجة', 'success')
   return true

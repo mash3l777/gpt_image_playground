@@ -70,7 +70,7 @@ export function formatNetworkError(protocol: 'webdav' | 's3', err: unknown): Syn
       )
     }
     return new SyncStorageError(
-      '无法连接到 S3 服务器，可能是端点地址不可达，或存储桶尚未配置允许当前站点的跨域（CORS）规则。',
+      'تعذر الاتصال بخادم S3؛ ربما العنوان غير قابل للوصول، أو لم تُهيَّأ حاوية التخزين بقواعد CORS للسماح للموقع الحالي.',
     )
   }
   const msg = err instanceof Error ? err.message : String(err)

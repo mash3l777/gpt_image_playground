@@ -87,7 +87,7 @@ export async function initStore(applyPresetSettings?: () => Promise<void>) {
       return [] as string[]
     }),
     refreshSyncStatusFromStorage().catch((err) => {
-      console.warn('加载同步状态失败', err)
+      console.warn('فشل تحميل حالة المزامنة', err)
     }),
   ])
   const storedAgentConversations = normalizeAgentConversations(conversations)
@@ -215,7 +215,7 @@ export async function initStore(applyPresetSettings?: () => Promise<void>) {
 
   // 启动时只枚举 ID，逐张清理未被引用的孤立图片。
   await deleteUnreferencedImageIds(imageIds, {
-    onError: (imgId, err) => console.warn('清理孤立图片失败', imgId, err),
+    onError: (imgId, err) => console.warn('فشل تنظيف الصور اليتيمة', imgId, err),
   })
   const currentIds = getReferencedImageIds(useStore.getState())
   const imageSourceUrls = useStore.getState().imageSourceUrls
@@ -382,7 +382,7 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
       }
       const msg = dir
         ? `已导出 ${plan.length} 个 ZIP 到 ${dir.path}`
-        : plan.length > 1 ? `正在下载 ${plan.length} 个 ZIP，如被浏览器拦截，请允许多文件下载` : isTauri ? `已导出到 ${savedPath}` : '数据已导出'
+        : plan.length > 1 ? `正在下载 ${plan.length} 个 ZIP，如被浏览器拦截，请允许多文件下载` : isTauri ? `已导出到 ${savedPath}` : 'صُدِّرت البيانات'
       useStore.getState().showToast(msg, 'success')
     } catch (e) {
       if (signal.aborted) {
@@ -535,7 +535,7 @@ export async function importData(
 
       const selected = [] as Array<{ file: File; manifest: Awaited<ReturnType<typeof readExportZipManifest>> }>
       for (const [idx, file] of files.entries()) {
-        updateDataProgress('解析备份', idx, files.length > 1 ? files.length : 0, files.length > 1 ? 'file' : undefined)
+        updateDataProgress('تحليل النسخة الاحتياطية', idx, files.length > 1 ? files.length : 0, files.length > 1 ? 'file' : undefined)
         const manifest = await readExportZipManifest(new Uint8Array(await file.arrayBuffer()), options.importTasks)
         selected.push({ file, manifest })
         throwIfAborted(signal)

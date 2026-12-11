@@ -140,7 +140,7 @@ export function markInterruptedRunningTasks(tasks: TaskRecord[], now: number) {
 
     const updated = normalizeTaskAsyncJob({
       ...task,
-      ...createTaskErrorPatch(task, '请求中断', now),
+      ...createTaskErrorPatch(task, 'انقطع الطلب', now),
       elapsed: Math.max(0, now - (task.startedAt ?? task.createdAt)),
     })
     interruptedTasks.push(updated)

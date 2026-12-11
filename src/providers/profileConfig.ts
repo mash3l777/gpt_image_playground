@@ -504,10 +504,10 @@ export function validateApiProfile(
   customProvider?: CustomProviderDefinition | null,
   options?: { checkImageGenerationModel?: boolean },
 ): string | null {
-  if (!profile.name.trim()) return '缺少名称'
-  if (profile.provider !== 'fal' && !profile.baseUrl.trim() && !shouldUseApiProxy(profile.apiProxy)) return '缺少 API URL'
-  if (!profile.apiKey.trim()) return '缺少 API Key'
-  if (!profile.model.trim()) return '缺少模型 ID'
+  if (!profile.name.trim()) return 'الاسم مفقود'
+  if (profile.provider !== 'fal' && !profile.baseUrl.trim() && !shouldUseApiProxy(profile.apiProxy)) return 'عنوان API مفقود'
+  if (!profile.apiKey.trim()) return 'مفتاح API مفقود'
+  if (!profile.model.trim()) return 'معرّف النموذج مفقود'
   const resolved = resolveApiProfileModel(profile, undefined, customProvider)
   const unsupported = getUnsupportedModelReason(resolved, resolved.model, { customProvider })
   if (unsupported) return unsupported

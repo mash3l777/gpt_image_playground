@@ -326,7 +326,7 @@ describe('GPT Image 2.6 custom providers', () => {
 describe('moderation details', () => {
   it('appends the blocking stage and categories', () => {
     expect(appendModerationDetails('blocked', { moderation_stage: 'output', categories: ['violence', 'sexual'] }))
-      .toBe('blocked\n拦截来源：生成结果；类别：violence、sexual')
+      .toBe('blocked\n拦截来源：نتائج التوليد；类别：violence、sexual')
   })
 
   it('keeps the message when details are missing or unknown', () => {

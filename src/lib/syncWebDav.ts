@@ -35,7 +35,7 @@ function decodePathname(pathname: string): string {
 }
 
 function parsePropfindEntries(xmlText: string, requestUrl: string, basePathname: string): { files: string[]; dirs: string[] } {
-  const doc = parseXmlDocument(xmlText, '解析 WebDAV 目录列表失败，服务器返回了无效的 XML。')
+  const doc = parseXmlDocument(xmlText, 'فشل تحليل قائمة مجلد WebDAV؛ أرجع الخادم XML غير صالح.')
 
   const normalizedBase = decodePathname(basePathname).replace(/\/+$/, '')
   const reqPath = decodePathname(new URL(requestUrl).pathname).replace(/\/+$/, '')

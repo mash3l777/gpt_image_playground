@@ -973,7 +973,7 @@ it('off 模式下多模型配置与 Google 文本配置切入 Agent 时按实际
   })
   useStore.getState().setAppMode('agent')
   expect(useStore.getState().confirmDialog?.title).toBe('تكوين API للوكيل غير مكتمل')
-  expect(useStore.getState().confirmDialog?.message).toContain('缺少 API Key')
+  expect(useStore.getState().confirmDialog?.message).toContain('مفتاح API مفقود')
 
   // Google 文本配置不应建议“在当前配置中切换 Responses API 文本模型”
   const googleText = createDefaultOpenAIProfile({

@@ -655,7 +655,7 @@ describe('agent built-in image tool failure', () => {
       await vi.advanceTimersByTimeAsync(10_000)
       const latestRound = () => useStore.getState().agentConversations[0].rounds[0]
       if (change !== '切换配置和模型') {
-        await vi.waitFor(() => expect(latestRound().error).toContain(change === '删除原文本配置' ? '文本配置或模型已不存在' : '图像配置或模型已不存在'))
+        await vi.waitFor(() => expect(latestRound().error).toContain(change === '删除原文本配置' ? 'تكوين النص أو النموذج المستخدم في هذه الجولة لم يعد موجودًا' : 'تكوين الصور أو النموذج المستخدم في هذه الجولة لم يعد موجودًا'))
         expect(callImageApi).toHaveBeenCalledOnce()
         expect(callAgentResponsesApi).toHaveBeenCalledOnce()
         return

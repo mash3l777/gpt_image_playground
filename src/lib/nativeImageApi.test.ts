@@ -478,7 +478,7 @@ describe('OpenAI Images 模型适配', () => {
     const params = { ...DEFAULT_PARAMS, n: 2, aspect_ratio: '16:9', resolution: '2K', quality: 'medium' as const }
     const prepared = resolveImageSpec(config, profile, params, { inputImageCount: 2 })
     expect(prepared.params.output_format).toBe('jpeg')
-    expect(prepared.controls.output_format.disabledReason).toBe('输出格式由接口决定')
+    expect(prepared.controls.output_format.disabledReason).toBe('تحدد الواجهة صيغة المخرجات')
     const transparent = resolveImageSpec(config, profile, { ...params, transparent_output: true })
     expect(transparent.params).toMatchObject({ output_format: 'png', transparent_output: true })
     const result = await callImageApi({ settings: config, prepared, prompt: '合并', params, inputImageDataUrls: [PNG, PNG] })

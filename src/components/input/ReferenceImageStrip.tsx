@@ -440,7 +440,7 @@ export default function ReferenceImageStrip({
   }
   const clearAllButton = (
     <TooltipButton
-      tooltip={maskTargetImage ? '清空遮罩主图、参考图和遮罩' : 'مسحالكلالصورة المرجعية'}
+      tooltip={maskTargetImage ? 'مسح الصورة الأساسية والقناع والصور المرجعية' : 'مسحالكلالصورة المرجعية'}
       onClick={() =>
         setConfirmDialog({
           title: maskTargetImage ? 'مسح كل صور الإدخال' : 'مسحالصورة المرجعية',

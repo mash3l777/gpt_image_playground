@@ -104,7 +104,7 @@ export default function ProfileImportUrlModal({ profile, customProvider, onClose
           <span>复制导入配置「{profile.name}」的 URL</span>
         </h3>
         <div className="text-sm text-fg-muted mb-5 leading-relaxed">
-          是否包含 API Key？如果选择「不包含」，可额外配置是否使用 New API 变量。
+          هل يتضمن مفتاح API؟ عند اختيار «لا يتضمن»، يمكن ضبط ما إذا كانت متغيرات New API ستُستخدم.
         </div>
 
         <div className="mb-6 rounded-2xl bg-fill-subtle p-4 ring-1 ring-edge">

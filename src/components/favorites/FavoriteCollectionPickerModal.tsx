@@ -30,7 +30,7 @@ export function FavoriteCollectionPickerModal() {
           حفظ في المجموعة
         </>
       )}
-      description="取消勾选会将任务从对应的收藏夹中移除。"
+      description="إلغاء التحديد يزيل المهمة من المجموعة المقابلة."
       selection={{
         checkedIds,
         onToggle: (id, checked) => {

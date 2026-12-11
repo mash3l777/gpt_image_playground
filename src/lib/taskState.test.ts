@@ -88,19 +88,19 @@ describe('task lifecycle patches', () => {
     expect(result.interruptedTasks.map((item) => item.id)).toEqual(['legacy-running', 'openai-running', 'fal-running', 'example-fal-id-only', 'custom-sync-running'])
     expect(result.tasks.find((item) => item.id === 'legacy-running')).toMatchObject({
       status: 'error',
-      error: '请求中断',
+      error: 'انقطع الطلب',
       finishedAt: now,
       elapsed: 9_000,
     })
     expect(result.tasks.find((item) => item.id === 'openai-running')).toMatchObject({
       status: 'error',
-      error: '请求中断',
+      error: 'انقطع الطلب',
       finishedAt: now,
       elapsed: 8_000,
     })
     expect(result.tasks.find((item) => item.id === falWithReceipt.id)).toBe(falWithReceipt)
     expect(result.tasks.find((item) => item.id === 'custom-running')).toEqual(customAsyncRunning)
-    expect(result.tasks.find((item) => item.id === 'custom-sync-running')).toMatchObject({ status: 'error', error: '请求中断' })
+    expect(result.tasks.find((item) => item.id === 'custom-sync-running')).toMatchObject({ status: 'error', error: 'انقطع الطلب' })
     expect(result.tasks.find((item) => item.id === 'done-task')).toEqual(doneTask)
   })
 
@@ -159,7 +159,7 @@ describe('task lifecycle patches', () => {
   ])('缺少服务商时不恢复持久化任务 %o', (receipt) => {
     const running = task({ ...receipt, status: 'running' })
     expect(getRecoverableTaskJob(running)).toBeNull()
-    expect(markInterruptedRunningTasks([running], 10).tasks[0]).toMatchObject({ status: 'error', error: '请求中断' })
+    expect(markInterruptedRunningTasks([running], 10).tasks[0]).toMatchObject({ status: 'error', error: 'انقطع الطلب' })
     expect(getTaskLifecycle({ ...running, status: 'error' })).toBe('error')
   })
 

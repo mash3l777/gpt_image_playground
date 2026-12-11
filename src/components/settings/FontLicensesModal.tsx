@@ -16,7 +16,7 @@ export default function FontLicensesModal({ onClose }: FontLicensesModalProps) {
     import('../../assets/third-party-notices.txt?raw')
       .then((mod) => setText(mod.default))
       .catch((err) => {
-        console.error('加载第三方许可清单失败', err)
+        console.error('فشل تحميل قائمة التراخيص الطرفية', err)
         setFailed(true)
       })
   }, [])

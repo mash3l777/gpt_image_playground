@@ -203,7 +203,7 @@ export function describeImportLink(params: URLSearchParams, settings: AppSetting
       // 只描述 Key 的来源，不显示原文
       if (old.apiKey !== profile.apiKey) rows.push({ label: 'API Key', before: old.apiKey ? { text: 'المفتاح المحفوظ', hint: true } : empty, after: profile.apiKey ? { text: 'المفتاح في الرابط', hint: true } : empty })
       else if (keyKept) rows.push({ label: 'API Key', note: keyReuse ? 'سيواصل استخدام مفتاح API المحفوظ في هذا التكوين وإرساله إلى عنوان API الجديد' : 'سيواصل استخدام مفتاح API المحفوظ في هذا التكوين' })
-      if (hidden(old) !== hidden(profile)) rows.push({ label: 'إعدادات أخرى', note: '将修改该配置的其他内部设置' })
+      if (hidden(old) !== hidden(profile)) rows.push({ label: 'إعدادات أخرى', note: 'ستُعدَّل إعدادات داخلية أخرى في هذا التكوين' })
       const warnings = getModelWarnings(profile)
       return {
         title: `تعديل التكوين «${name(old.name)}»`,
