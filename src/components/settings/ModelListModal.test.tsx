@@ -130,7 +130,7 @@ describe('ModelListModal', () => {
     expect(document.body.textContent).toContain('veo-2.0-generate-001')
 
     // 点击「返回修改」不保存
-    act(() => button('返回修改').click())
+    act(() => button('العودة للتعديل').click())
     expect(onSave).not.toHaveBeenCalled()
     expect(useStore.getState().confirmDialog).toBeNull()
 
@@ -169,7 +169,7 @@ describe('ModelListModal', () => {
     act(() => button('حفظ')!.click())
     expect(useStore.getState().confirmDialog?.title).toBe('يتضمن نماذج غير مدعومة')
     expect(button('إزالة النماذج غير المدعومة والحفظ')).toBeUndefined()
-    expect(button('返回修改')).toBeDefined()
+    expect(button('العودة للتعديل')).toBeDefined()
 
     act(() => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) })
     expect(useStore.getState().confirmDialog).toBeNull()

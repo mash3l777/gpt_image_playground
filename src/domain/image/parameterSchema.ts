@@ -66,7 +66,7 @@ const schema = {
   watermark: { key: 'watermark', label: 'العلامة المائية', kind: 'boolean', defaultValue: undefined },
   background: {
     key: 'background', label: 'الخلفية', kind: 'enum', choices: IMAGE_BACKGROUNDS, defaultValue: 'auto',
-    formatValue: (value?: string) => value === 'auto' ? 'تلقائي' : value === 'transparent' ? 'شفاف' : value === 'opaque' ? '不透明' : value ?? '',
+    formatValue: (value?: string) => value === 'auto' ? 'تلقائي' : value === 'transparent' ? 'شفاف' : value === 'opaque' ? 'معتم' : value ?? '',
   },
   google_search: { key: 'google_search', label: 'Google Search', kind: 'boolean', defaultValue: false },
   image_search: { key: 'image_search', label: 'Image Search', kind: 'boolean', defaultValue: false },

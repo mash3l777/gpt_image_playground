@@ -96,7 +96,7 @@ export function useImageUpload() {
         Promise.all(imageIds.map(async (imageId) => {
           const dataUrl = await ensureImageCached(imageId)
           if (!dataUrl) {
-            showToast('部分图片已不存在', 'error')
+            showToast('بعض الصور لم تعد موجودة', 'error')
             return
           }
           addInputImage(await toReferenceImage(imageId, dataUrl))

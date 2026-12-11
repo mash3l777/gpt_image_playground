@@ -254,7 +254,7 @@ function UpdateModalContent() {
               }}
               className="whitespace-nowrap rounded-xl px-2 py-2 text-xs text-fg-muted transition sm:px-3 sm:text-sm hover:bg-fill-hover hover:text-fg-body"
             >
-              忽略当前最新版本
+              تجاهل أحدث إصدار حالي
             </button>
           )}
           <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2">

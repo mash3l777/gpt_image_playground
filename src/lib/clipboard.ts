@@ -54,7 +54,7 @@ export function canCopyImageToClipboard() {
 
 export function getClipboardFailureMessage(fallback: string, err: unknown) {
   if (isEmbeddedPage() && isClipboardPermissionError(err)) {
-    return '复制失败：内嵌页面未授予剪贴板权限'
+    return 'فشل النسخ: الصفحة المضمّنة لا تملك إذن الحافظة'
   }
 
   if (err instanceof Error && err.message.startsWith('المتصفح الحالي لا يدعم')) {

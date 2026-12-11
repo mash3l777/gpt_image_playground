@@ -62,7 +62,7 @@ export default function CustomProviderModal({
         })
         commitSettings(nextDraft)
         onClose()
-        showToast('服务商配置已更新', 'success')
+        showToast('حُدّث تكوين مزود الخدمة', 'success')
         return
       }
 
@@ -85,7 +85,7 @@ export default function CustomProviderModal({
       await copyTextToClipboard(CUSTOM_PROVIDER_LLM_PROMPT)
       showToast('LLM 生成提示词已复制', 'success')
     } catch (err) {
-      showToast(getClipboardFailureMessage('复制 LLM 生成提示词失败', err), 'error')
+      showToast(getClipboardFailureMessage('فشل نسخ توجيهات توليد LLM', err), 'error')
     }
   }
 
@@ -172,13 +172,13 @@ export default function CustomProviderModal({
             <div className="flex flex-wrap items-center gap-2">
               <TooltipButton
                 tooltip="生成完整的服务商和配置信息，包含模型和接口地址，导入后只需填入 API Key。"
-                ariaLabel="复制用于生成完整导入 JSON 的 LLM 提示词"
+                ariaLabel="نسخ توجيهات LLM المخصصة لتوليد JSON استيراد كامل"
                 tooltipClassName="w-56 whitespace-normal text-center"
                 onClick={copyCustomProviderLlmPrompt}
                 className="btn-secondary flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-fg-body hover:text-fg"
               >
                 <LinkIcon className="h-3.5 w-3.5" />
-                复制生成提示词
+                نسخ توجيهات التوليد
               </TooltipButton>
               <button
                 type="button"
@@ -192,7 +192,7 @@ export default function CustomProviderModal({
                     جارٍ الاستيراد...
                   </>
                 ) : (
-                  '从剪贴板粘贴并导入'
+                  'لصق من الحافظة واستيراد'
                 )}
               </button>
             </div>

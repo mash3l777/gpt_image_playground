@@ -231,7 +231,7 @@ export function loadLocalSyncState(options: { strict?: boolean; createIfMissing?
           await writeRaw(JSON.stringify(initial))
         } catch (err) {
           if (options.strict) throw err
-          console.warn('初始化同步状态失败', err)
+          console.warn('فشل تهيئة حالة المزامنة', err)
         }
       }
       return initial

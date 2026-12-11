@@ -534,9 +534,9 @@ export function getImageOutputOptions(settings: AppSettings, profile: ApiProfile
     choices[key].error ?? (!explicit || explicit[key] !== undefined ? choices[key].requestedError : undefined),
   ).find(Boolean)
   const parameterError = current.invalidSize ?? (current.promptSize ? current.valueReason('size', current.promptSize) : undefined) ?? detailError ?? current.dimensionError ?? current.requestedDimensionError
-    ?? (current.requestedBackground && !context.agent && !disabledReason('background') && !backgroundOptions.length ? '当前接口没有可用的背景选项' : undefined)
+    ?? (current.requestedBackground && !context.agent && !disabledReason('background') && !backgroundOptions.length ? 'لا توجد خيارات خلفية متاحة في الواجهة الحالية' : undefined)
     ?? (!thinking.reason && !thinking.levels.length && valueReason('thinking_level', 'auto') ? 'لا تتوفر مستويات تفكير عبر الواجهة الحالية' : undefined)
-    ?? (!safetyToleranceReason && !safetyToleranceOptions.length ? '当前接口没有可用的安全容忍度选项' : undefined)
+    ?? (!safetyToleranceReason && !safetyToleranceOptions.length ? 'لا توجد خيارات تسامح أمان متاحة في الواجهة الحالية' : undefined)
   return {
     provider, family, fields: current.modelFields, request, canSplit: current.canSplit, concurrent: current.count > 1 && current.canSplit,
     sizeMode: current.sizePolicy.mode, sizePolicy: current.sizePolicy, codexCliSize: current.sizePolicy.codexCliSize, modelOptions: current.modelOptions,
@@ -636,8 +636,8 @@ function buildControls(profile: ApiProfile, output: ReturnType<typeof getImageOu
   const localBackground = profile.transparentBackgroundMethod === 'local' && (output.format === 'png' || output.format === 'webp')
   const localBackgroundHint = !localBackground ? undefined
     : !isPresetProfileLocked(profile.id) && (!provider || customProviderSupportsNativeTransparentBackground(provider, profile.model))
-      ? '当前基于本地后处理，可在「设置 → API 配置」中更改'
-      : '当前基于本地后处理'
+      ? 'المعالجة اللاحقة المحلية هي المعتمدة حاليًا؛ يمكن تغييرها من «الإعدادات → تكوين API»'
+      : 'المعالجة اللاحقة المحلية هي المعتمدة حاليًا'
   const showTransparent = !transparentReason
   const parameters: Record<keyof TaskParams, ImageParameterControl> = {
     size: {
@@ -714,7 +714,7 @@ function buildControls(profile: ApiProfile, output: ReturnType<typeof getImageOu
       disabledReason: output.disabledReason('frame_duration_ms'),
     },
   }
-  for (const [key, label] of [['n', '出图数量'], ['output_compression', 'نسبة الضغط'], ['frame_count', 'عدد الإطارات'], ['frame_duration_ms', 'مدة الإطار']] as const) {
+  for (const [key, label] of [['n', 'عدد الصور'], ['output_compression', 'نسبة الضغط'], ['frame_count', 'عدد الإطارات'], ['frame_duration_ms', 'مدة الإطار']] as const) {
     const control = parameters[key]
     if (control.disabledReason) continue
     const range = output.range(key, control.min!, control.max!)

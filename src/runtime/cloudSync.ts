@@ -508,7 +508,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
       if (reason === 'manual') {
         const dialog = createErrorDialog('المزامنة السحابيةفشل', err)
         if (syncSettingsEnabled && err instanceof SettingsConflictError) {
-          dialog.message += '\n\n如需跳过配置仅同步历史数据，可在「设置 → 云同步」中取消勾选「包含配置」。'
+          dialog.message += '\\n\\nلتجاوز التكوين ومزامنة السجل التاريخي فقط، ألغِ تحديد «تضمين التكوين» من «الإعدادات → المزامنة السحابية».'
         }
         useStore.getState().setConfirmDialog(dialog)
       } else {

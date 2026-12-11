@@ -63,7 +63,7 @@ it.each([
 ])('剪贴板导入 %s 时在弹窗中显示完整原因', async (json, message) => {
   render()
   readText.mockResolvedValueOnce(json)
-  await click('从剪贴板粘贴并导入')
+  await click('لصق من الحافظة واستيراد')
   expect(useStore.getState().confirmDialog).toMatchObject({
     title: 'لا يمكن استيراد مزود خدمة مخصص', message, icon: 'error', confirmText: 'فهمت', showCancel: false,
   })
@@ -77,7 +77,7 @@ it.each([
   render()
   if (typeof result === 'string') readText.mockResolvedValueOnce(result)
   else readText.mockRejectedValueOnce(result)
-  await click('从剪贴板粘贴并导入')
+  await click('لصق من الحافظة واستيراد')
   expect(useStore.getState().showToast).toHaveBeenCalledExactlyOnceWith(message, 'error')
   expect(useStore.getState().confirmDialog).toBeNull()
 })

@@ -76,7 +76,7 @@ export default function StorageInfoSection() {
           await changeDataDir()
           return false
         } catch (err) {
-          console.error('更改数据目录失败：', err)
+          console.error('فشل تغيير مجلد البيانات:', err)
           showToast(err instanceof Error ? err.message : 'تغيير مجلد البياناتفشل', 'error')
           return true
         }

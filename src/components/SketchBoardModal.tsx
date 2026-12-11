@@ -100,8 +100,8 @@ type Gesture =
 const PALETTE = [
   { value: '#6b7280', label: '灰色' },
   { value: '#92400e', label: '棕色' },
-  { value: '#dc2626', label: '红色' },
-  { value: '#f97316', label: '橙色' },
+  { value: '#dc2626', label: 'أحمر' },
+  { value: '#f97316', label: 'برتقالي' },
   { value: '#f59e0b', label: '琥珀色' },
   { value: '#16a34a', label: 'أخضر' },
   { value: '#0d9488', label: 'أخضر مزرق' },
@@ -109,7 +109,7 @@ const PALETTE = [
   { value: '#2563eb', label: 'أزرق' },
   { value: '#4f46e5', label: 'أزرق نيلي' },
   { value: '#9333ea', label: '紫色' },
-  { value: '#db2777', label: '粉色' },
+  { value: '#db2777', label: 'وردي' },
 ]
 const MAX_HISTORY = 100
 const HANDLE_CURSORS: Record<SketchHandle, string> = {
@@ -261,8 +261,8 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
     }
     setConfirmDialog({
       title: 'إغلاقلوحة الرسم',
-      message: '当前草图尚未保存，确定要放弃吗？',
-      confirmText: '放弃',
+      message: 'الرسم التخطيطي الحالي غير محفوظ؛ هل تريد التخلي عنه فعلًا؟',
+      confirmText: 'التخلي',
       tone: 'danger',
       action: closeNow,
     })
@@ -298,7 +298,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
       .then((image) => {
         if (!cancelled) setMarkupImage(image)
       })
-      .catch((err) => console.warn('标注层加载失败', err))
+      .catch((err) => console.warn('فشل تحميل طبقة التعليقات التوضيحية', err))
     return () => {
       cancelled = true
     }
@@ -869,7 +869,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
         }
         useStore.getState().setInputImageMarkup(replaceImageId, markupImageId)
         if (commentsChanged) saveComments(replaceIdx)
-        showToast(markupImageId ? '标注已保存，原图保持不变' : '标注已清除', 'success')
+        showToast(markupImageId ? 'حُفظت التعليقات التوضيحية؛ بقيت الصورة الأصلية دون تغيير' : 'مُسحت التعليقات التوضيحية', 'success')
         closeNow()
       } catch (err) {
         console.error(err)
@@ -903,7 +903,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
       const existingIdx = useStore.getState().inputImages.findIndex((img) => img.id === id)
       if (existingIdx >= 0 && existingIdx !== replaceIdx) {
         if (commentData.length) saveComments(existingIdx, true)
-        showToast(commentData.length ? `参考图中已有相同的图片，评论已合并到图${existingIdx + 1}` : '参考图中已有相同的图片', 'info')
+        showToast(commentData.length ? `参考图中已有相同的图片，评论已合并到图${existingIdx + 1}` : 'توجد صورة مطابقة بالفعل في الصور المرجعية', 'info')
         closeNow()
         return
       }
@@ -913,10 +913,10 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
         } else {
           useStore.getState().replaceInputImage(replaceIdx, { id, dataUrl })
         }
-        showToast('参考图已更新', 'success')
+        showToast('حُدّثت الصور المرجعية', 'success')
       } else {
         useStore.getState().addInputImage({ id, dataUrl })
-        showToast('草图已添加到参考图', 'success')
+        showToast('أُضيف الرسم التخطيطي إلى الصور المرجعية', 'success')
       }
       if (commentsChanged) saveComments(useStore.getState().inputImages.findIndex((img) => img.id === id))
       closeNow()
@@ -1161,7 +1161,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
           value={strokeWidth}
           min={SKETCH_MIN_STROKE}
           max={SKETCH_MAX_STROKE}
-          label={tool === 'text' ? '字号' : '粗细'}
+          label={tool === 'text' ? '字号' : 'السماكة'}
           displayValue={tool === 'text' ? getSketchFontSize(strokeWidth) : strokeWidth}
           disabled={!isReady}
           onChange={applyStrokeWidth}
@@ -1210,7 +1210,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
             </label>
             <ViewportTooltip visible={customColorTooltip.visible} className="whitespace-nowrap">لون مخصص</ViewportTooltip>
           </span>
-          {[{ value: inkColor, label: isDark ? 'أبيض' : '黑色' }, ...PALETTE].map((item) => (
+          {[{ value: inkColor, label: isDark ? 'أبيض' : 'أسود' }, ...PALETTE].map((item) => (
             <TooltipButton
               key={item.value}
               tooltip={item.label}

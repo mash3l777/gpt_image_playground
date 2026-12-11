@@ -351,7 +351,7 @@ export function scrubAgentOutputPayloadsForDeletedTasks(deletedTasks: TaskRecord
         return {
           ...round,
           responseOutput,
-          ...(lostRecovery ? { status: 'error' as const, error: '待恢复的图片任务已删除', finishedAt: Date.now() } : {}),
+          ...(lostRecovery ? { status: 'error' as const, error: 'حُذفت مهام الصور المعلّقة للاستعادة', finishedAt: Date.now() } : {}),
         }
       })
       if (!changed) return conversation

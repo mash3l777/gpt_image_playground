@@ -247,7 +247,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                     </div>
                   )}
                   <p className="mt-2 text-xs text-fg-faint leading-relaxed">
-                    {tieredAuto ? '只指定分辨率档位，比例由模型根据提示词决定' : '不向模型传递具体的分辨率参数'}
+                    {tieredAuto ? '只指定分辨率档位，比例由模型根据提示词决定' : 'عدم تمرير معلمات الدقة المحددة إلى النموذج'}
                     {!tieredAuto && (
                       <>
                         <br />

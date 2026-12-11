@@ -163,7 +163,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
               label="المزامنة التلقائية عند البدء"
             />
           )}
-          description="关闭时仅在手动点击同步按钮后执行同步。"
+          description="عند الإيقاف، لا تُنفَّذ المزامنة إلا بالنقر اليدوي على زر المزامنة."
         />
 
         <SettingRow
@@ -206,11 +206,11 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
       <section className={`${SETTING_CARD_CLASS} space-y-4`}>
         <div className="mb-1 flex items-center gap-2">
           <CloudSyncIcon className="h-4 w-4 text-fg-body" />
-          <h4 className="text-sm font-bold text-fg">存储服务</h4>
+          <h4 className="text-sm font-bold text-fg">خدمة التخزين</h4>
         </div>
 
         <SettingRow
-          label="存储协议"
+          label="بروتوكول التخزين"
           control={(
             <div className="w-32 shrink-0">
               <Select
@@ -230,10 +230,10 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
           <div className="space-y-4">
             <div className="block">
               <div className="mb-1.5 flex items-center gap-1 text-sm text-fg-secondary">
-                <label>服务端点（Endpoint）</label>
+                <label>نقطة الخدمة (Endpoint)</label>
                 {!isTauri && (
                   <InfoHint
-                    label="查看网页版 CORS 配置说明"
+                    label="عرض شرح إعداد CORS للنسخة الويب"
                     text="网页版直连 S3 / R2 / MinIO 时，需在存储桶中为当前站点配置 CORS 规则，允许 GET、PUT、HEAD、DELETE 方法及 Authorization、Content-Type、x-amz-date、x-amz-content-sha256 请求头（或 *）。"
                   />
                 )}
@@ -252,7 +252,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_8rem]">
               <div className="block">
-                <label className="mb-1.5 block text-sm text-fg-secondary">存储桶（Bucket）</label>
+                <label className="mb-1.5 block text-sm text-fg-secondary">حاوية التخزين (Bucket)</label>
                 <input
                   type="text"
                   value={syncConfig.s3.bucket}
@@ -348,7 +348,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
                 <label>WebDAV 目录地址</label>
                 {!isTauri && (
                   <InfoHint
-                    label="查看网页版 WebDAV 跨域说明"
+                    label="عرض شرح CORS لـ WebDAV في النسخة الويب"
                     text="网页版访问 WebDAV 受浏览器跨域（CORS）限制。坚果云等公有网盘通常不支持网页直连，建议在桌面客户端中使用，或通过同域反向代理访问自建 WebDAV，也可改用 S3 兼容存储。"
                   />
                 )}
@@ -418,7 +418,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
             {testing ? (
               <>
                 <SpinnerIcon className="h-4 w-4 animate-spin" />
-                测试中…
+                جارٍ الاختبار…
               </>
             ) : (
               'اختبار الاتصال'

@@ -105,7 +105,7 @@ export function createWebDavStorage(config: WebDavSyncConfig): SyncStorage {
       await mkcol(url, signal, false)
       return
     }
-    throw formatHttpError('webdav', res.status, '创建目录')
+    throw formatHttpError('webdav', res.status, 'إنشاء مجلد')
   }
 
   const ensureDir = async (dirPath: string, signal?: AbortSignal) => {

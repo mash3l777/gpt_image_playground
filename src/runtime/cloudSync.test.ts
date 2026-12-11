@@ -748,7 +748,7 @@ describe('cloudSync end-to-end incremental sync', () => {
       const res = await lockedSync({ reason: 'manual', configOverride: withSettingsConfig, storageOverride: remote })
       expect(res.synced).toBe(false)
       expect(lockedStore.getState().confirmDialog?.message).toContain('لا يطابق التكوين الافتراضي المقفل للنشر الحالي')
-      expect(lockedStore.getState().confirmDialog?.message).toContain('取消勾选「包含配置」')
+      expect(lockedStore.getState().confirmDialog?.message).toContain('ألغِ تحديد «تضمين التكوين»')
     } finally {
       vi.unstubAllEnvs()
       vi.resetModules()

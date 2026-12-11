@@ -299,7 +299,7 @@ export default function TaskMediaViewer({
           </p>
           <div className="mt-3 flex items-center justify-center gap-2">
             <TooltipButton
-              tooltip="复制完整报错"
+              tooltip="نسخ الخطأ الكامل"
               wrapperClassName="relative group"
               onClick={handleCopyError}
               className="inline-flex items-center justify-center rounded-full border border-red-200/80 bg-white/80 px-3 py-1.5 text-red-500 transition hover:bg-danger-hover dark:border-red-400/20 dark:bg-white/[0.04]"

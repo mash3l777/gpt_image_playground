@@ -533,5 +533,5 @@ export function getAgentRecoveredFailureError(round: AgentRound, tasks: TaskReco
 
   if (failedTasks.length === 0) return 'فشل توليد الصورة'
   if (failedTasks.length === 1) return failedTasks[0].error || 'فشل توليد الصورة'
-  return '部分图像生成任务失败。'
+  return 'فشلت بعض مهام توليد الصور.'
 }

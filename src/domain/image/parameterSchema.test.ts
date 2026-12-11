@@ -37,7 +37,7 @@ describe('图像参数定义', () => {
     expect(IMAGE_PARAMETER_VALUES.output_format.map((value) => formatParameterOptionLabel('output_format', value)))
       .toEqual(['PNG', 'JPEG', 'WebP', 'SVG', 'GIF'])
     expect(PARAMETER_DEFS.enums.background.map((value) => formatParameterOptionLabel('background', value)))
-      .toEqual(['تلقائي', 'شفاف', '不透明'])
+      .toEqual(['تلقائي', 'شفاف', 'معتم'])
     expect(formatParameterOptionLabel('aspect_ratio', '3:2')).toBe('3:2')
     expect(isImageParameterValue(IMAGE_PARAMETER_VALUES.quality, 'max')).toBe(true)
     expect(isImageParameterValue(IMAGE_PARAMETER_VALUES.quality, 'MAX')).toBe(false)

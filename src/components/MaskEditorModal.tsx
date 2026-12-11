@@ -569,7 +569,7 @@ function MaskEditor({ imageId }: { imageId: string }) {
               </svg>
             </button>
             <ViewportTooltip visible={infoTooltip.visible} className="w-64">
-              <p>根据官方文档说明，此功能仅基于提示词，无法完全控制模型编辑区域。</p>
+              <p>وفقًا للتوثيق الرسمي، تعتمد هذه الميزة على التوجيه فقط، ولا يمكن التحكم الكامل في منطقة تحرير النموذج.</p>
               <p className="mt-1.5">建议附加类似“只编辑遮罩区域”的提示词以提升模型指令遵循程度。</p>
             </ViewportTooltip>
           </span>

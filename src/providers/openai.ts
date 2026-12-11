@@ -350,7 +350,7 @@ async function callImagesApiSingle(opts: CallApiOptions, profile: ApiProfile, ou
         assertMaskEditFileSize('ملف القناع', maskBlob?.size ?? 0)
       }
       const markupBlob = opts.markupDataUrl ? await dataUrlToBlob(opts.markupDataUrl, 'image/png') : null
-      if (markupBlob) assertMaskEditFileSize('标注文件', markupBlob.size)
+      if (markupBlob) assertMaskEditFileSize('ملفات التعليقات التوضيحية', markupBlob.size)
       assertImageInputPayloadSize(
         imageBlobs.reduce((sum, blob) => sum + blob.size, 0) + (maskBlob?.size ?? 0) + (markupBlob?.size ?? 0),
       )

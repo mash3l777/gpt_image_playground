@@ -277,7 +277,7 @@ export default function ApiSettingsTab({
             />
           )}
           description={proxy.locked
-            ? '部署端已锁定代理开启，请求经服务器转发到上游 API，上方 URL 设置将失效。'
+            ? 'قُفل تشغيل الوكيل من جانب النشر؛ وتُحوَّل الطلبات عبر الخادم إلى API العلوي، وستُعطَّل إعدادات العنوان أعلاه.'
             : '开启后请求经服务器转发到上游 API，可绕过浏览器跨域限制，上方 URL 设置将失效。'}
         />
       )}
@@ -315,7 +315,7 @@ export default function ApiSettingsTab({
             className={SETTING_SELECT_MD_CLASS}
           />
           <div data-selectable-text className="mt-1.5 text-xs leading-relaxed text-fg-muted">
-            Images API 直接请求图像模型；Responses API 由文本模型调用图像生成工具。{activeProfile.provider === 'new-api' ? '此选项用于 GPT Image，Gemini、Grok 和 Seedream 直接调用各自的原生图像接口。' : ''}支持通过链接参数导入：<code className="rounded bg-fill px-1 py-0.5">?apiMode=images</code> أو <code className="rounded bg-fill px-1 py-0.5">?apiMode=responses</code>。
+            Images API 直接请求图像模型；Responses API 由文本模型调用图像生成工具。{activeProfile.provider === 'new-api' ? 'هذا الخيار مخصص لـ GPT Image؛ بينما تتصل Gemini وGrok وSeedream بواجهات الصور الأصلية الخاصة بها مباشرة.' : ''}支持通过链接参数导入：<code className="rounded bg-fill px-1 py-0.5">?apiMode=images</code> أو <code className="rounded bg-fill px-1 py-0.5">?apiMode=responses</code>。
           </div>
         </div>
       )}
@@ -420,7 +420,7 @@ export default function ApiSettingsTab({
             className={SETTING_INPUT_CLASS}
           />
           <div data-selectable-text className="mt-1.5 text-xs leading-relaxed text-fg-muted">
-            <code className="rounded bg-fill px-1 py-0.5">image_generation</code> 工具实际出图的 GPT Image 模型，复杂度和输出格式由此模型决定。留空使用接口默认模型，例如 <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_IMAGES_MODEL}</code>.يدعم الاستيراد عبر معاملات الرابط:<code className="rounded bg-fill px-1 py-0.5">?imageGenerationModel=</code>。
+            <code className="rounded bg-fill px-1 py-0.5">image_generation</code> نموذج GPT Image الذي تولّد الأدوات الصور فعليًا؛ تتحدد التعقيد وصيغة المخرجات بهذا النموذج. اتركه فارغًا لاستخدام النموذج الافتراضي للواجهة، مثل <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_IMAGES_MODEL}</code>.يدعم الاستيراد عبر معاملات الرابط:<code className="rounded bg-fill px-1 py-0.5">?imageGenerationModel=</code>。
           </div>
         </div>
       )}

@@ -393,7 +393,7 @@ export function normalizeCustomProviderDefinitions(input: unknown, skipInvalid =
       return provider ? [provider] : []
     } catch (err) {
       if (!skipInvalid) throw err
-      console.warn('忽略无法读取的本地服务商配置', err)
+      console.warn('تجاهل تكوينات مزودي الخدمة المحلية غير القابلة للقراءة', err)
       return []
     }
   })

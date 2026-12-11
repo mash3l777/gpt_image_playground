@@ -74,14 +74,14 @@ export default function SkillSettingsSection() {
       })
       .catch((err) => {
         console.warn(`${label}: فشل`, err)
-        showToast(typeof err === 'string' ? err : '操作失败，请重试', 'error')
+        showToast(typeof err === 'string' ? err : 'فشلت العملية؛ أعد المحاولة', 'error')
       })
       .finally(() => setBusy(''))
   }
 
   const openDir = () => {
     openSkillDir().catch((err) => {
-      console.warn('打开 Skill 文件夹失败：', err)
+      console.warn('فشل فتح مجلد Skill:', err)
       showToast(typeof err === 'string' ? err : 'لا يمكن فتح مجلد Skill', 'error')
     })
   }
@@ -99,7 +99,7 @@ export default function SkillSettingsSection() {
         <div className={CARD}>
           {info.skills.map((s) => {
             const key = `skill-${s.id}`
-            const note = s.state === 'outdated' ? 'غير متوافق مع الإصدار الحالي؛ يلزم التحديث' : s.state === 'invalid' ? '此目录已有另一个名为 gpt-image-playground 的 Skill' : undefined
+            const note = s.state === 'outdated' ? 'غير متوافق مع الإصدار الحالي؛ يلزم التحديث' : s.state === 'invalid' ? 'يوجد في هذا المجلد Skill آخر باسم gpt-image-playground' : undefined
             return (
               <Row key={s.id} icon={s.id === 'claude' ? <ClaudeCodeIcon className="h-4 w-4" /> : <CodexIcon className="h-4 w-4" />} title={SKILL_LABEL[s.id]} path={note ? undefined : s.path} note={note} warn>
                 {s.state === 'added' && (

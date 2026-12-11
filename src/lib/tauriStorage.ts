@@ -115,7 +115,7 @@ export async function installTauriStorageFlush() {
   // 先确认（等待用户选择期间窗口保持打开），取消则阻止关闭；确认或无需确认时写完设置再关。
   // 开始处理时先回执，Rust 侧在约 8 秒内收不到回执会认为页面卡死并强制关闭窗口
   await getCurrentWindow().onCloseRequested(async (event) => {
-    invoke('close_ack').catch((err) => console.warn('关闭请求回执失败：', err))
+    invoke('close_ack').catch((err) => console.warn('فشل إغلاق إقرار الطلب:', err))
     if (closeGuard && !(await closeGuard())) return event.preventDefault()
     await flushTauriStorageBeforeExit()
   })

@@ -95,7 +95,7 @@ export default function AddImageUrlsModal({ inputImageLimit, onClose }: { inputI
 
     // 多个链接失败时原因可能各不相同，逐条列出
     useStore.getState().setConfirmDialog({
-      title: '部分链接添加失败',
+      title: 'فشل إضافة بعض الروابط',
       message: `${summary ? `${summary}。` : ''}以下链接添加失败，已保留在输入框中：`,
       content: (
         <div className="space-y-2">

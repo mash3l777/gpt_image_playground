@@ -47,7 +47,7 @@ export function getErrorToastMessage(message: string): string {
     if (isErrorToastTitle(title)) return title
   }
 
-  if (firstLine.length > ERROR_TOAST_MAX_LENGTH) return '操作失败，请查看详情'
+  if (firstLine.length > ERROR_TOAST_MAX_LENGTH) return 'فشلت العملية؛ راجع التفاصيل'
   return firstLine || 'فشلت العملية'
 }
 

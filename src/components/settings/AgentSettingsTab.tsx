@@ -101,10 +101,10 @@ export default function AgentSettingsTab({
         description={(
           <div className="space-y-1">
             {(['apiConfigMode', 'textProfileId', 'imageProfileId'] as const).some(isPresetAgentFieldLocked) && (
-              <div>部分选项由部署配置锁定。</div>
+              <div>بعض الخيارات مقفلة بواسطة تكوين النشر.</div>
             )}
             <div>عند عدم دعم التكوين الحالي للوكيل الأصلي، يمكن التبديل إلى وضع «مختلط» حيث يقود نموذج النص أي نموذج صور.</div>
-            <div>أصلي: يستخدم تكوين Responses API عبر <code className="inline-code text-[10px]">image_generation</code> 工具生成图片。</div>
+            <div>أصلي: يستخدم تكوين Responses API عبر <code className="inline-code text-[10px]">image_generation</code> الأدوات تولّد الصور.</div>
             <div>混合：文本模型与图像模型分开配置，文本模型通过自定义工具调用任意图像模型。</div>
           </div>
         )}

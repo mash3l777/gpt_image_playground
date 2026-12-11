@@ -246,7 +246,7 @@ export async function scheduleMissingThumbnailBackfill(ids: string[]) {
       : await getFreshThumbnailIds(CURRENT_THUMBNAIL_VERSION))
     scheduleThumbnailBackfill(ids.filter((id) => !fresh.has(id)))
   } catch (err) {
-    console.warn('查询图片信息失败，改为全部补全缩略图', err)
+    console.warn('فشل الاستعلام عن معلومات الصور؛ سيُستكمل جميع الصور المصغرة', err)
     scheduleThumbnailBackfill(ids)
   }
 }
@@ -343,7 +343,7 @@ async function startThumbnailBackfill(id: string) {
     cacheThumbnail(id, thumbnail)
     thumbnailSubscribers.get(id)?.forEach((callback) => callback(thumbnail))
   } catch (err) {
-    console.warn('补全图片信息失败', id, err)
+    console.warn('فشل استكمال معلومات الصور', id, err)
   } finally {
     const thumbnail = getCachedThumbnail(id)
     const size = hasImageDimensions(thumbnail) ? { width: thumbnail.width, height: thumbnail.height } : undefined

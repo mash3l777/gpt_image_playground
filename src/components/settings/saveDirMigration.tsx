@@ -44,7 +44,7 @@ function IssueList({ title, items }: { title: string, items: MoveIssue[] }) {
           ))}
         </ul>
         <TooltipButton
-          tooltip="复制全部路径"
+          tooltip="نسخ جميع المسارات"
           onClick={copy}
           wrapperClassName="absolute right-1.5 top-1.5 inline-flex"
           className="rounded-lg p-1.5 text-fg-faint transition hover:bg-fill-hover hover:text-fg-secondary"
@@ -69,7 +69,7 @@ function showResult(report: MoveReport) {
     </div>
   )
   store.setConfirmDialog({
-    title: '部分文件未移动',
+    title: 'بعض الملفات لم تُنقل',
     message: `已移动 ${report.moved} 项。下面这些文件可能被其他程序占用，关闭后可手动处理。`,
     content,
     confirmText: 'فهمت',
@@ -107,7 +107,7 @@ export async function changeSaveDirWithMigration() {
       </div>
     ),
     confirmText: 'ترحيل',
-    cancelText: '不迁移',
+    cancelText: 'لا تنقل',
     busyText: 'جارٍ الترحيل…',
     awaitAction: true,
     action: async () => {

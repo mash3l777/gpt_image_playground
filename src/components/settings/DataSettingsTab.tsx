@@ -154,7 +154,7 @@ export default function DataSettingsTab({ draft, options, onOptionsChange, onRel
               جارٍ الاستيراد...
             </>
           ) : (
-            '从 ZIP 导入所选数据'
+            'استيراد البيانات المحددة من ZIP'
           )}
         </button>
         <input

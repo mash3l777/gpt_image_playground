@@ -70,7 +70,7 @@ export default function ProxySettingsSection() {
               disabled={!saved}
               options={[
                 { label: 'متابعة النظام', value: 'system' },
-                { label: '不使用代理', value: 'none' },
+                { label: 'عدم استخدام الوكيل', value: 'none' },
                 { label: 'مخصص', value: 'custom' },
               ]}
               className={SETTING_SELECT_SM_CLASS}
@@ -90,11 +90,11 @@ export default function ProxySettingsSection() {
                 if (e.key === 'Enter') void apply({ mode: 'custom', url })
               }}
               maskable={hasAuth}
-              showLabel="显示代理地址"
-              hideLabel="隐藏代理地址"
+              showLabel="إظهارعنوان الوكيل"
+              hideLabel="إخفاءعنوان الوكيل"
               spellCheck={false}
               placeholder="http://127.0.0.1:7890"
-              aria-label="代理地址"
+              aria-label="عنوان الوكيل"
               className={SETTING_INPUT_CLASS}
             />
           </div>

@@ -170,7 +170,7 @@ export default function AboutSettingsTab({ onOpenFontLicenses }: { onOpenFontLic
           <AboutRow
             highlight
             icon={<RefreshIcon className="h-4 w-4" />}
-            title="发现新版本"
+            title="اكتُشف إصدار جديد"
             subtitle={`الإصدار الحالي v${__APP_VERSION__}`}
             onClick={() => setUpdateModalOpen(true)}
             right={(

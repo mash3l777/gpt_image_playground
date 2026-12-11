@@ -39,7 +39,7 @@ export default function GeneralSettingsTab({
 
   const showNotificationPermissionMessage = (result: Exclude<BrowserNotificationPermissionResult, { ok: true }>) => {
     if (result.reason === 'unsupported') {
-      showToast(isTauri ? '当前环境不支持系统通知' : 'المتصفح الحالي لا يدعم إشعارات النظام', 'error')
+      showToast(isTauri ? 'لا يدعم النظام الحالي إشعارات النظام' : 'المتصفح الحالي لا يدعم إشعارات النظام', 'error')
     } else if (result.reason === 'insecure') {
       showToast('系统通知需要 HTTPS 或 localhost 安全上下文', 'error')
     } else if (result.reason === 'denied') {
@@ -77,8 +77,8 @@ export default function GeneralSettingsTab({
       const dir = await changeSaveDirWithMigration()
       if (dir) setDefaultSaveDir(dir)
     } catch (err) {
-      console.error('更改默认保存地址失败：', err)
-      showToast(typeof err === 'string' ? err : '更改默认保存地址失败', 'error')
+      console.error('فشل تغيير موقع الحفظ الافتراضي:', err)
+      showToast(typeof err === 'string' ? err : 'فشل تغيير موقع الحفظ الافتراضي', 'error')
     }
   }
 
@@ -86,7 +86,7 @@ export default function GeneralSettingsTab({
     try {
       await openDefaultSaveDir()
     } catch (err) {
-      console.error('打开默认保存地址失败：', err)
+      console.error('فشل فتح موقع الحفظ الافتراضي:', err)
       showToast(typeof err === 'string' ? err : 'فتحعنوان الحفظ الافتراضيفشل', 'error')
     }
   }
@@ -95,8 +95,8 @@ export default function GeneralSettingsTab({
     try {
       await openTauriLogDir()
     } catch (err) {
-      console.error('打开日志目录失败：', err)
-      showToast(typeof err === 'string' ? err : '打开日志目录失败', 'error')
+      console.error('فشل فتح مجلد السجلات:', err)
+      showToast(typeof err === 'string' ? err : 'فشل فتح مجلد السجلات', 'error')
     }
   }
 
@@ -133,7 +133,7 @@ export default function GeneralSettingsTab({
                 value={draft.enterSubmit ? 'enter' : 'button'}
                 onChange={(val) => commitSettings({ ...draft, enterSubmit: val === 'enter' })}
                 options={[
-                  { label: '发送按钮', value: 'button' },
+                  { label: 'زر الإرسال', value: 'button' },
                   { label: '回车/发送按钮', value: 'enter' },
                 ]}
                 className={SETTING_SELECT_SM_CLASS}
@@ -173,10 +173,10 @@ export default function GeneralSettingsTab({
               label="تحميل إدخال الجلسة السابقة بعد إعادة التشغيل"
             />
           )}
-          description="关闭后，不再持久化提示词和参考图，下次启动会使用空输入框。"
+          description="عند الإيقاف، لن تُحفظ التوجيهات والصور المرجعية؛ وستبدأ بحقول إدخال فارغة عند التشغيل التالي."
         />
         <SettingRow
-          label="参考图编辑方式"
+          label="طريقة تحرير الصور المرجعية"
           control={(
             <div className="w-28 shrink-0">
               <Select
@@ -238,14 +238,14 @@ export default function GeneralSettingsTab({
                 onChange={(val) => commitSettings({ ...draft, retryMode: val as AppSettings['retryMode'] })}
                 options={[
                   { label: '新建任务', value: 'new' },
-                  { label: '覆盖失败任务', value: 'overwriteFailed' },
-                  ...(draft.alwaysShowRetryButton ? [{ label: '覆盖任何任务', value: 'overwriteAll' }] : []),
+                  { label: 'تجاوز المهام الفاشلة', value: 'overwriteFailed' },
+                  ...(draft.alwaysShowRetryButton ? [{ label: 'تجاوز أي مهمة', value: 'overwriteAll' }] : []),
                 ]}
                 className={SETTING_SELECT_SM_CLASS}
               />
             </div>
           )}
-          description="覆盖时保留原任务的创建时间和收藏，清空旧的结果和耗时后重新生成；重试 Agent 对话中的图片卡片时，始终新建任务。"
+          description="عند التجاوز تُحفظ وقت إنشاء المهمة الأصلية ومجموعاتها، وتُمسح النتائج القديمة ومدة التنفيذ ثم يُعاد التوليد؛ وعند إعادة المحاولة على بطاقات الصور في حوار الوكيل، تُنشأ مهمة جديدة دائمًا."
         />
         <SettingRow
           label="إرفاق توجيه توليد الصور"
@@ -273,7 +273,7 @@ export default function GeneralSettingsTab({
           label="使用压缩包进行的批量下载途径"
           control={(
             <button type="button" onClick={onOpenZipDownloadRouteManager} className={SETTING_ACTION_BUTTON_CLASS}>
-              管理
+              إدارة
             </button>
           )}
           description={zipDownloadRouteSummary}
@@ -305,7 +305,7 @@ export default function GeneralSettingsTab({
               control={(
                 <div className="flex shrink-0 gap-2">
                   <button type="button" onClick={handleChangeDefaultSaveDir} className={SETTING_ACTION_BUTTON_CLASS}>
-                    更改
+                    تغيير
                   </button>
                   <button type="button" onClick={handleOpenDefaultSaveDir} className={SETTING_ACTION_BUTTON_CLASS}>
                     فتح
@@ -371,7 +371,7 @@ export default function GeneralSettingsTab({
           )}
           description={(
             <>
-              开启后，Agent 会被要求使用 <code className="inline-code text-[0.9em]">$...$</code> 和 <code className="inline-code text-[0.9em]">$$...$$</code> 输出数学公式，确保渲染效果正常。
+              开启后，Agent 会被要求使用 <code className="inline-code text-[0.9em]">$...$</code> و <code className="inline-code text-[0.9em]">$$...$$</code> 输出数学公式，确保渲染效果正常。
             </>
           )}
         />

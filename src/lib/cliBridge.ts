@@ -169,12 +169,12 @@ async function generateImage(requestId: number, args: Record<string, unknown>): 
   const inputImages: InputImage[] = []
   const inputImageUrls: (string | null)[] = []
   for (const item of references) {
-    if (typeof item !== 'string') throw new Error('参考图中有无法识别的项')
+    if (typeof item !== 'string') throw new Error('توجد عناصر غير معروفة في الصور المرجعية')
     if (item.startsWith('data:')) {
       // 与在应用里上传图片相同
       const blob = await (await fetch(item)).blob()
       const image = await createInputImageFromFile(new File([blob], 'image', { type: blob.type }))
-      if (!image) throw new Error('参考图中有无法识别的图片')
+      if (!image) throw new Error('توجد صور غير معروفة في الصور المرجعية')
       inputImages.push(image)
       inputImageUrls.push(null)
       continue
@@ -281,7 +281,7 @@ function describeParameters(args: Record<string, unknown>) {
   if (!args.all && !selected) throw new Error(`找不到 API 配置：${args.profile_id}`)
   const draft = useStore.getState().params
   const count = args.input_image_count ?? (args.has_input_images ? 1 : 0)
-  if (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0) throw new Error('参考图数量必须是非负整数')
+  if (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0) throw new Error('يجب أن يكون عدد الصور المرجعية عددًا صحيحًا غير سالب')
   if (args.has_input_images && args.input_image_count !== undefined) throw new Error('--with-images لا يُستخدم مع --input-count')
   const context = { inputImageCount: count }
   const patch = parseCliParameterPatch(args)

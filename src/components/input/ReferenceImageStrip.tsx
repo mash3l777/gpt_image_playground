@@ -419,7 +419,7 @@ export default function ReferenceImageStrip({
               }
               setLightboxImageId(img.id, inputImages.map((i) => i.id), prompt, Object.fromEntries(inputImages.map((i) => [i.id, i.markupImageId])), { type: 'input' })
             }}
-            aria-label="查看参考图"
+            aria-label="عرض الصور المرجعية"
           >
             <EyeIcon className="w-5 h-5 text-white" />
           </button>

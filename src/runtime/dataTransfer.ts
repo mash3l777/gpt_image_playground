@@ -211,7 +211,7 @@ export async function initStore(applyPresetSettings?: () => Promise<void>) {
     })
   }
 
-  if (draftImageReadFailed) useStore.getState().showToast('部分草稿参考图读取失败，请刷新重试', 'error')
+  if (draftImageReadFailed) useStore.getState().showToast('فشل قراءة بعض الصور المرجعية في المسودة؛ حدّث وأعد المحاولة', 'error')
 
   // 启动时只枚举 ID，逐张清理未被引用的孤立图片。
   await deleteUnreferencedImageIds(imageIds, {
@@ -530,7 +530,7 @@ export async function importData(
       const files = Array.isArray(input) ? input : [input]
       if (!files.length) throw new ToastError('لم تُحدد نسخة احتياطية')
       if (files.some((file) => file.size >= MAX_EXPORT_ZIP_BYTES)) {
-        throw new ToastError('单个 ZIP 不能超过 2 GB，请使用分卷备份')
+        throw new ToastError('يجب ألا يتجاوز ملف ZIP الواحد 2 GB؛ استخدم النسخ الأجزاء')
       }
 
       const selected = [] as Array<{ file: File; manifest: Awaited<ReturnType<typeof readExportZipManifest>> }>
@@ -542,7 +542,7 @@ export async function importData(
       }
       const multipart = selected.some((part) => part.manifest.backupPart != null)
       if (multipart) {
-        if (selected.some((part) => !part.manifest.backupPart)) throw new ToastError('不能同时选择分卷备份和普通备份')
+        if (selected.some((part) => !part.manifest.backupPart)) throw new ToastError('لا يمكن اختيار نسخ الأجزاء مجتمعة مع النسخ العادية')
         const first = selected[0].manifest.backupPart!
         const indexes = new Set(selected.map((part) => part.manifest.backupPart!.index))
         const validSet = selected.every((part) => {
@@ -728,7 +728,7 @@ export async function addImageFromUrl(src: string): Promise<void> {
   const res = await apiFetch(src)
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   const blob = await res.blob()
-  if (!blob.type.startsWith('image/')) throw new Error('不是有效的图片')
+  if (!blob.type.startsWith('image/')) throw new Error('ليس صورة صالحة')
   // 图像接口不接受 SVG 和 GIF，加入时就转成 PNG
   const dataUrl = await toApiInputImageDataUrl(await blobToDataUrl(blob))
   const id = await storeImage(dataUrl, 'upload')

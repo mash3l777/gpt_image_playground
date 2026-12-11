@@ -8,7 +8,7 @@ export function validateDeploymentProviderIds(input: unknown) {
   validateCustomProviderIds(input)
   if (!Array.isArray(input)) return []
   return input.map((item) => {
-    if (!isRecord(item)) throw new Error('部署文件中的服务商配置必须是对象')
+    if (!isRecord(item)) throw new Error('يجب أن تكون تكوينات مزودي الخدمة في ملف النشر كائنات')
     const name = typeof item.name === 'string' ? item.name.trim() : ''
     const label = name ? `「${name}」` : ''
     const id = typeof item.id === 'string' ? item.id.trim() : ''
@@ -43,7 +43,7 @@ export function normalizeDeploymentProfileEntries(input: unknown, customProvider
     }
   }
   if (deploymentConfig && records.length > 1 && records.filter((record) => record.isDefault === true).length !== 1) {
-    throw new Error('部署文件包含多个 API 配置时，必须且只能有一项设置 isDefault: true')
+    throw new Error('عند احتواء ملف النشر على عدة تكوينات API، يجب ضبط isDefault: true على عنصر واحد فقط')
   }
 
   return records.map((record) => {

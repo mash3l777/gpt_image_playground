@@ -182,7 +182,7 @@ export default function Lightbox() {
         return
       }
       if (targetId === image.id) {
-        showToast('参考图未变化', 'info')
+        showToast('لم تتغير الصور المرجعية', 'info')
         return
       }
       if (currentImages.some((item, idx) => idx !== targetIdx && item.id === image.id)) {
@@ -193,7 +193,7 @@ export default function Lightbox() {
       replaceInputImage(targetIdx, image)
       const nextList = lightboxImageList.map((id) => id === targetId ? image.id : id)
       setLightboxImageId(image.id, nextList, lightboxCommentPrompt, lightboxMarkupIds, lightboxContext)
-      showToast('参考图已替换', 'success')
+      showToast('استُبدلت الصور المرجعية', 'success')
     } catch (err) {
       showToast(`参考图替换失败：${err instanceof Error ? err.message : String(err)}`, 'error')
     }

@@ -133,7 +133,7 @@ export default function ProfileImportUrlModal({ profile, customProvider, onClose
             onClick={() => onCopy(false)}
             className="btn-secondary flex-1 py-2 rounded-xl text-sm"
           >
-            不包含
+            لا يتضمن
           </button>
           <button
             onClick={() => onCopy(true)}

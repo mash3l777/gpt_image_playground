@@ -55,7 +55,7 @@ describe('parameter compatibility', () => {
     for (const method of ['api', 'local'] as const) {
       const profile = createDefaultOpenAIProfile({ model, transparentBackgroundMethod: method })
       const control = resolveImageSpec(DEFAULT_SETTINGS, profile, DEFAULT_PARAMS).controls.background
-      expect(control.hint).toBe(method === 'local' ? '当前基于本地后处理，可在「设置 → API 配置」中更改' : undefined)
+      expect(control.hint).toBe(method === 'local' ? 'المعالجة اللاحقة المحلية هي المعتمدة حاليًا؛ يمكن تغييرها من «الإعدادات → تكوين API»' : undefined)
     }
   })
 
@@ -404,7 +404,7 @@ describe('Nano Banana 3 原生能力与不支持模型拦截', () => {
     expect(svgGallery.controls.background.options?.map((option) => [option.value, option.label])).toEqual([
       ['auto', 'تلقائي'],
       ['transparent', 'شفاف'],
-      ['opaque', '不透明'],
+      ['opaque', 'معتم'],
     ])
     expect(svgGallery.output.maskDisabledReason).toBe('إخراج SVG لا يدعم تحرير القناع')
     expect(prepareImageRequest(DEFAULT_SETTINGS, profile, { ...DEFAULT_PARAMS, output_format: 'svg' }, 1, false, undefined, true).error).toContain('إخراج SVG لا يدعم تحرير القناع')

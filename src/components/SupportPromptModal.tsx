@@ -54,7 +54,7 @@ export default function SupportPromptModal() {
         </div>
 
         <h3 className="mb-3 text-center text-lg font-bold text-fg">
-          感谢使用 🎉
+          شكرًا لاستخدامك 🎉
         </h3>
 
         <p className="mb-8 px-2 text-center text-[15px] leading-relaxed text-fg-muted">

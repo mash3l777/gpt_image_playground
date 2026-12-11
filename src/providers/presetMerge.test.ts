@@ -1073,7 +1073,7 @@ describe('mergePresetImportedSettings', () => {
         { id: 'profile-a', provider: 'provider-a', isDefault: false },
         { id: 'profile-b', provider: 'provider-b', isDefault: false },
       ],
-    })).toThrow('部署文件包含多个 API 配置时，必须且只能有一项设置 isDefault: true')
+    })).toThrow('عند احتواء ملف النشر على عدة تكوينات API، يجب ضبط isDefault: true على عنصر واحد فقط')
 
     expect(() => mergeDefaultImportedSettings(DEFAULT_SETTINGS, {
       customProviders: providers,
@@ -1081,7 +1081,7 @@ describe('mergePresetImportedSettings', () => {
         { id: 'profile-a', provider: 'provider-a', isDefault: true },
         { id: 'profile-b', provider: 'provider-b', isDefault: true },
       ],
-    })).toThrow('部署文件包含多个 API 配置时，必须且只能有一项设置 isDefault: true')
+    })).toThrow('عند احتواء ملف النشر على عدة تكوينات API، يجب ضبط isDefault: true على عنصر واحد فقط')
   })
 
   it('uses isDefault instead of array position for multiple deployed profiles', () => {

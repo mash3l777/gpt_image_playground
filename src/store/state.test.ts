@@ -37,7 +37,7 @@ describe('error toast messages', () => {
   })
 
   it('uses a generic message for long raw errors without a title', () => {
-    expect(getErrorToastMessage(`invalid request ${'x'.repeat(90)}`)).toBe('操作失败，请查看详情')
+    expect(getErrorToastMessage(`invalid request ${'x'.repeat(90)}`)).toBe('فشلت العملية؛ راجع التفاصيل')
   })
 })
 

@@ -22,7 +22,7 @@ import {
 import { putTask } from './persistence'
 
 const TIMEOUT_STREAMING_HINT = '也可尝试打开「流式传输」，并提高「请求中间步骤图像数」来维持连接。'
-const TIMEOUT_PARTIAL_IMAGES_ZERO_HINT = '官方流式接口不发送心跳，当前「请求中间步骤图像数」为 0，连接可能因无数据传输而断开。建议提高到 2 或 3。'
+const TIMEOUT_PARTIAL_IMAGES_ZERO_HINT = 'واجهة البث الرسمية لا ترسل نبضات؛ وعدد «صور الخطوات الوسطى المطلوبة» حاليًا 0، وقد ينقطع الاتصال لعدم نقل البيانات. يُنصح برفعه إلى 2 أو 3.'
 const TIMEOUT_PARTIAL_IMAGES_LOW_HINT = '也可尝试提高「请求中间步骤图像数」来维持连接，避免长时间无数据传输导致断开。'
 
 export type TimeoutStreamingHintProfile = Pick<ApiProfile, 'provider' | 'model' | 'apiMode' | 'streamImages' | 'streamPartialImages'>
@@ -196,7 +196,7 @@ export function getApiRequestNetworkErrorHint(
       ? `\n· API 不支持 ${getApiModeApiName(profile.apiMode)}`
       : ''
     // 客户端不受跨域限制，不提示跨域原因
-    const corsHint = isTauri ? '' : '\n· 接口不支持浏览器跨域请求，可使用 Docker 部署版或本地运行版并配置 API 代理解决'
+    const corsHint = isTauri ? '' : '\\n· لا تدعم الواجهة طلبات عبر النطاقات في المتصفح؛ استخدم نسخة Docker أو النسخة المحلية مع تكوين وكيل API'
     return `تلميح: طلب فشل فورًا، الأسباب المحتملة:\n· تعذر الوصول إلى خادم API أو العنوان غير صحيح؛ تحقق من صحة عنوان API وتشغيل الخدمة ${unsupportedApiHint}${corsHint}`
   }
 

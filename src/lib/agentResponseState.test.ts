@@ -520,7 +520,7 @@ describe('Agent response recovery derivation', () => {
     const failedA = task('failed-a', { status: 'error', outputImages: [], error: '明确失败' })
     const failedB = task('failed-b', { status: 'error', outputImages: [], error: null })
     expect(getAgentRecoveredFailureError(round({ outputTaskIds: [failedA.id] }), [failedA])).toBe('明确失败')
-    expect(getAgentRecoveredFailureError(round({ outputTaskIds: [failedA.id, failedB.id] }), [failedA, failedB])).toBe('部分图像生成任务失败。')
+    expect(getAgentRecoveredFailureError(round({ outputTaskIds: [failedA.id, failedB.id] }), [failedA, failedB])).toBe('فشلت بعض مهام توليد الصور.')
     expect(getAgentRecoveredFailureError(round(), [])).toBe('فشل توليد الصورة')
   })
 })

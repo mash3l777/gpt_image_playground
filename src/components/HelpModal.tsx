@@ -160,7 +160,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                 رابط استيراد التكوين
               </h4>
               <ul className="list-disc pl-4 space-y-2">
-                <li>في المتصفح أو في مكان آخر<strong className="text-tone-blue font-medium">复制导入链接</strong>后切回客户端，客户端会提示导入，确认后才会导入。</li>
+                <li>في المتصفح أو في مكان آخر<strong className="text-tone-blue font-medium">نسخ رابط الاستيراد</strong>ثم عُد إلى العميل؛ سيُعلِمك بطلب الاستيراد، ولن يُنفَّذ إلا بعد التأكيد.</li>
                 <li>انقر <code className="inline-code text-[0.85em]">gpt-image-playground://</code> الروابط التي تبدأ به يمكنها فتح العميل مباشرة مع طلب الاستيراد.</li>
               </ul>
             </section>

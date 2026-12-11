@@ -57,7 +57,7 @@ export function promptImportLink(input: string | URLSearchParams, opened = false
   // 对话框只有一个，多个链接同时到达时依次提示，也不覆盖其他正在显示的对话框
   promptQueue = promptQueue.then(async () => {
     // 用户刚打开的链接暂缓时告知原因；剪贴板触发的不提示，避免打扰
-    if (opened && useStore.getState().showSettings) useStore.getState().showToast('关闭设置后将处理导入配置', 'info')
+    if (opened && useStore.getState().showSettings) useStore.getState().showToast('ستُعالج تكوينات الاستيراد بعد إغلاق الإعدادات', 'info')
     await waitIdle()
     const desc = describeImportLink(params, useStore.getState().settings)
     const dialog: NonNullable<ReturnType<typeof useStore.getState>['confirmDialog']> = {

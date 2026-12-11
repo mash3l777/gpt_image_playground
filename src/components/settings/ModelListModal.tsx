@@ -97,7 +97,7 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
       ),
       buttons: [
         {
-          label: '返回修改',
+          label: 'العودة للتعديل',
           tone: supported.length ? 'secondary' : 'primary',
           action: () => {},
         },

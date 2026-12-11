@@ -365,7 +365,7 @@ async function executeTask(taskId: string, activeProfile: ApiProfile, requestSet
       if (!maskDataUrl) throw new Error('صورة القناع لم تعد موجودة')
     }
     const markupDataUrl = task.markupImageId ? await ensureImageCached(task.markupImageId) : undefined
-    if (task.markupImageId && !markupDataUrl) throw new Error('标注图片已不存在')
+    if (task.markupImageId && !markupDataUrl) throw new Error('لم تعد صورة التعليقات التوضيحية موجودة')
 
     const requestPrompt = task.transparentOutput && task.transparentPrompt
       ? task.transparentPrompt

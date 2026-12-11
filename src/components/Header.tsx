@@ -176,7 +176,7 @@ export default function Header() {
       } else {
         setConfirmDialog({
           title: 'تثبيت كتطبيق',
-          message: '请在浏览器的菜单中选择「添加到主屏幕」或「安装应用」。\n\n（如果在微信等内置浏览器中，请先在外部浏览器打开）',
+          message: 'من قائمة المتصفح، اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».\\n\\n(إذا كنت في متصفح مضمّن مثل WeChat، افتحه أولًا في متصفح خارجي)',
           showCancel: false,
           confirmText: 'فهمت',
           icon: 'info',
