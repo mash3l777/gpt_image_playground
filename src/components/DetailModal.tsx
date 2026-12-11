@@ -316,7 +316,7 @@ export default function DetailModal() {
 
             {/* 时间 */}
             <div className={`text-xs text-fg-faint ${isTauri ? 'mb-2' : 'mb-4'}`}>
-              <span>创建于 {formatTime(task.createdAt)}</span>
+              <span>أُنشئ في {formatTime(task.createdAt)}</span>
               {task.startedAt != null && task.startedAt > task.createdAt && (
                 <span className="relative ml-1 inline-flex align-middle">
                   <button
@@ -328,7 +328,7 @@ export default function DetailModal() {
                     <InfoCircleIcon className="h-3.5 w-3.5" />
                   </button>
                   <ViewportTooltip visible={retriedAtTooltip.visible} className="whitespace-nowrap">
-                    重试于 {formatTime(task.startedAt)}
+                    أُعيدت المحاولة في {formatTime(task.startedAt)}
                   </ViewportTooltip>
                 </span>
               )}
@@ -362,7 +362,7 @@ export default function DetailModal() {
                         <CopyIcon className="h-3.5 w-3.5" />
                       </button>
                       <ViewportTooltip visible={tooltip.visible} className="whitespace-nowrap">
-                        复制{label}
+                        نسخ {label}
                       </ViewportTooltip>
                     </div>
                   </div>

@@ -184,7 +184,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
             <h3 className="text-base font-bold text-fg">تعيين مقاس الصورة</h3>
-            <p className="mt-1 text-xs text-fg-faint">当前：{currentSize || 'auto'}</p>
+            <p className="mt-1 text-xs text-fg-faint">الحالي: {currentSize || 'auto'}</p>
           </div>
           <button
             onClick={onClose}

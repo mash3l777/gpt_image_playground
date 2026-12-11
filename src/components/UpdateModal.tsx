@@ -178,7 +178,7 @@ function UpdateModalContent() {
               <div className="flex h-full flex-col items-center justify-center gap-3 text-sm text-fg-muted">
                 {loading ? 'جارٍ جلب معلومات الإصدار…' : error ? (
                   <>
-                    <span>获取版本信息失败：{error}</span>
+                    <span>فشل جلب معلومات الإصدار: {error}</span>
                     <button type="button" onClick={() => void run(() => checkForUpdates(MANUAL_CHECK_MIN_INTERVAL_MS))} className="text-blue-500 hover:underline">إعادة المحاولة</button>
                   </>
                 ) : 'لا تتوفر معلومات الإصدار'}
@@ -209,7 +209,7 @@ function UpdateModalContent() {
                 <div className={`flex items-center justify-center gap-2 pb-2 text-xs transition-colors ${armed && hasMore && !loading ? 'text-tone-blue' : 'text-fg-faint'}`}>
                   {error && !loading ? (
                     <>
-                      <span>加载失败：{error}</span>
+                      <span>فشل التحميل: {error}</span>
                       <button type="button" onClick={loadMore} className="text-blue-500 hover:underline">إعادة المحاولة</button>
                     </>
                   ) : (

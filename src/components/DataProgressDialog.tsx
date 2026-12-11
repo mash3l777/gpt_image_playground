@@ -110,7 +110,7 @@ export default function DataProgressDialog() {
         </div>
         <p className="mt-2 min-h-[1rem] text-xs tabular-nums text-fg-faint">{count}</p>
         {(progress.mode === 'import' || progress.mode === 'sync') && !progress.cancelable && (
-          <p className="mt-3 text-xs leading-relaxed text-fg-muted">正在写入，请勿关闭{isTauri ? 'التطبيق' : 'الصفحة'}。</p>
+          <p className="mt-3 text-xs leading-relaxed text-fg-muted">جارٍ الكتابة، لا تغلق {isTauri ? 'التطبيق' : 'الصفحة'}.</p>
         )}
         {progress.cancelable && (
           <button

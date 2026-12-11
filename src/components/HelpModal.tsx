@@ -60,8 +60,8 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
               <section>
                 <div className="space-y-4">
                   <ul className="list-disc pl-4 space-y-2">
-                    <li>يستخدم الوضع الأصلي تكوين Responses API؛ وواجهات الصور الأخرى يمكن<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中将“使用独立的 API 配置”切换为<strong className="font-semibold">«مختلط»</strong>وضع يقود فيه نموذج النص أي نموذج صور.</li>
-                    <li>لتمكين الوكيل من البحث في الإنترنت أو قراءة محتوى الويب، يمكن<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>中开启“网络搜索”（需所用模型和接口支持）。</li>
+                    <li>يستخدم الوضع الأصلي تكوين Responses API؛ وواجهات الصور الأخرى يمكن<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>تبديل «استخدام تكوين API مستقل» إلى<strong className="font-semibold">«مختلط»</strong>وضع يقود فيه نموذج النص أي نموذج صور.</li>
+                    <li>لتمكين الوكيل من البحث في الإنترنت أو قراءة محتوى الويب، يمكن<strong className="font-semibold">«الإعدادات → تكوين الوكيل»</strong>تفعيل «البحث في الويب» (بحسب دعم النموذج والواجهة المستخدم).</li>
                     <li>الإدخال <strong className="text-tone-blue font-medium">@</strong> يمكن الإشارة إلى الصور المرجعية أو الصور المولدة في الجولات السابقة؛ ويرجع الوكيل الصور في السياق تلقائيًا.</li>
                     <li>بعد إعادة إرسال رسالة المستخدم أو تحريرها، يمكن التبديل بين الفروع على بطاقة المستخدم. وبعد إعادة توليد الرد، يمكن التبديل بين الردود المختلفة للرسالة نفسها على بطاقة النموذج.</li>
                     <li>تُولَّد الصور وتُزامن إلى المعرض؛ وحذف الحوار لا يحذف مهام المعرض افتراضيًا.</li>
@@ -97,7 +97,7 @@ export default function HelpModal({ appMode, isFavoriteCollectionOverview = fals
                   عمليات جماعية
                 </h4>
                 <div className="space-y-4">
-                  <p>选中一个或多个收藏夹后，页面底部会出现操作栏，支持<strong className="text-fg-muted font-medium">إلغاء التحديد</strong>、<strong className="text-tone-blue font-medium">تحديد جميع المجموعات</strong>、<strong className="text-tone-purple font-medium">إلغاء تحديد المجموعات</strong>、<strong className="text-tone-green font-medium">تنزيل المحدد</strong>، و<strong className="text-tone-red font-medium">حذف المحدد</strong>。</p>
+                  <p>بعد تحديد مجموعة أو أكثر، يظهر شريط إجراءات أسفل الصفحة يدعم <strong className="text-fg-muted font-medium">إلغاء التحديد</strong>، <strong className="text-tone-blue font-medium">تحديد جميع المجموعات</strong>، <strong className="text-tone-purple font-medium">إلغاء تحديد المجموعات</strong>، <strong className="text-tone-green font-medium">تنزيل المحدد</strong>، و<strong className="text-tone-red font-medium">حذف المحدد</strong>。</p>
                 </div>
               </section>
             </>

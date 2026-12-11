@@ -152,7 +152,7 @@ describe('ModelListModal', () => {
       textarea.dispatchEvent(new Event('input', { bubbles: true }))
     })
     act(() => button('قائمة البطاقات')!.click())
-    expect(document.body.textContent).toContain('已选 1 个模型')
+    expect(document.body.textContent).toContain('تم تحديد 1 نماذج')
     const checkboxes = Array.from(document.body.querySelectorAll<HTMLInputElement>('label input[type="checkbox"]'))
     expect(checkboxes.map((el) => [el.closest('label')?.textContent, el.checked, el.disabled])).toEqual([
       ['gemini-3.1-flash-image', true, false],

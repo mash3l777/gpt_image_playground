@@ -593,7 +593,7 @@ export default function InputParamsPanel({
           {batchProgress && (
             <div className={ROW_CLASS}>
               <span className={ROW_LABEL_CLASS}>
-                已完成 {batchProgress.finished} / {batchProgress.total}
+                اكتمل {batchProgress.finished} / {batchProgress.total}
               </span>
               <button
                 type="button"

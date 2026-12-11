@@ -132,7 +132,7 @@ export function FavoriteCollectionOverviewCard({
                   <span className="truncate">{card.name}</span>
                 )}
               </div>
-              <p className="text-xs text-fg-muted mt-2">{card.tasks.length} 条任务</p>
+              <p className="text-xs text-fg-muted mt-2">{card.tasks.length} مهمة</p>
             </div>
             <div className="mt-auto flex items-center justify-end gap-1">
               {!isVirtualAll && card.collection && (

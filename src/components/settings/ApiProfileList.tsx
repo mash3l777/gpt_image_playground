@@ -117,7 +117,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
         <span className="block text-sm text-fg-secondary">التكوين الحالي</span>
         <TooltipButton
           tooltip="نسخ رابط الاستيراد"
-          ariaLabel={`复制导入配置「${activeProfile.name}」的 URL`}
+          ariaLabel={`نسخ عنوان الاستيراد لتكوين «${activeProfile.name}»`}
           onClick={() => confirmCopyProfileImportUrl(activeProfile)}
           className="flex h-5 w-5 items-center justify-center rounded-md text-fg-faint transition hover:bg-fill hover:text-fg-secondary"
         >
@@ -216,7 +216,7 @@ export default function ApiProfileList({ draft, activeProfile, commitSettings, o
                       <div className="flex shrink-0 items-center gap-1">
                         <TooltipButton
                           tooltip="نسخ رابط الاستيراد"
-                          ariaLabel={`复制导入配置「${profile.name}」的 URL`}
+                          ariaLabel={`نسخ عنوان الاستيراد لتكوين «${profile.name}»`}
                           stopPropagation
                           onClick={(e) => {
                             e.preventDefault()

@@ -207,7 +207,7 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
               </div>
             )}
             <div className="flex items-center justify-between">
-              <span className="text-xs text-fg-muted">已选 {selected.size} 个模型</span>
+              <span className="text-xs text-fg-muted">تم تحديد {selected.size} نماذج</span>
               <button disabled={!selected.size} className="rounded-xl btn-primary px-5 py-2 text-sm font-medium disabled:opacity-50"
                 onClick={handleSave}>حفظ</button>
             </div>

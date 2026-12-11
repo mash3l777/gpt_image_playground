@@ -96,7 +96,7 @@ export default function TaskGrid() {
             <p className="text-sm">أدخل توجيهًا لبدء توليد الصور</p>
             {isTauri && !tasks.length && (
               <p className="mt-3 text-xs">
-                الترحيل من النسخة الويب: في النسخة الويب<strong className="font-semibold">«الإعدادات → إدارة البيانات»</strong>中导出备份，再
+                الترحيل من النسخة الويب: في النسخة الويب<strong className="font-semibold">«الإعدادات → إدارة البيانات»</strong>، صدّر نسخة احتياطية ثم
                 <button
                   type="button"
                   onClick={() => setShowSettings(true, 'data')}

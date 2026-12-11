@@ -240,7 +240,7 @@ export default function TaskMediaViewer({
               className="mt-2 inline-flex items-center gap-1 text-sm text-tone-blue hover:underline"
               onClick={() => rawImageUrls.length > 1 ? onShowUrls() : copyImageUrl(remoteUrl)}
             >
-              <LinkIcon className="h-4 w-4" />{rawImageUrls.length > 1 ? `查看图片链接（${rawImageUrls.length}）` : 'نسخ رابط الصورة'}
+              <LinkIcon className="h-4 w-4" />{rawImageUrls.length > 1 ? `عرض روابط الصور (${rawImageUrls.length})` : 'نسخ رابط الصورة'}
             </button>
           ) : (
             <p className="mt-2 line-clamp-[8] whitespace-pre-line text-sm leading-relaxed break-words">{currentOutputError}</p>

@@ -101,7 +101,7 @@ export default function ProfileImportUrlModal({ profile, customProvider, onClose
 
         <h3 className="mb-3 pr-8 flex items-start gap-2.5 text-base font-bold text-fg leading-snug">
           <CopyIcon className="h-5 w-5 shrink-0 text-blue-500 mt-0.5" />
-          <span>复制导入配置「{profile.name}」的 URL</span>
+          <span>نسخ عنوان الاستيراد لتكوين «{profile.name}»</span>
         </h3>
         <div className="text-sm text-fg-muted mb-5 leading-relaxed">
           هل يتضمن مفتاح API؟ عند اختيار «لا يتضمن»، يمكن ضبط ما إذا كانت متغيرات New API ستُستخدم.
