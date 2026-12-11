@@ -296,7 +296,7 @@ export default function SizePickerModal({ currentSize, onSelect, onClose, autoDi
                 </section>
 
                 <section>
-                  <div className="mb-2 text-xs font-medium text-fg-faint">图像比例</div>
+                  <div className="mb-2 text-xs font-medium text-fg-faint">نسبة الصورة</div>
                   <div className="grid grid-cols-4 gap-2">
                     {presetRatios.map((aspect) => {
                       const [w, h] = aspect.split(':').map(Number)

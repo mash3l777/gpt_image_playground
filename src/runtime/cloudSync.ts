@@ -439,7 +439,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
               updateDataProgress('تنظيف الصور غير المستخدمة في السحابة', ++cleanedDone, cloudBlobsToDelete.length, 'image')
             })
           } catch (cleanErr) {
-            if (!signal.aborted) console.warn('同步后清理云端未引用图片失败', cleanErr)
+            if (!signal.aborted) console.warn('فشل تنظيف الصور السحابية غير المستخدمة بعد المزامنة', cleanErr)
           }
           if (attemptedAnyCloudBlob) {
             const nextGcAt = Math.max(Date.now(), (metaBlobsGcAtForUnlock ?? 0) + 1)
@@ -485,7 +485,7 @@ export async function syncCloudData(options: CloudSyncOptions = {}): Promise<Clo
           }
         }
 
-        useStore.getState().showToast(summary === 'الإصدار محدّث' ? '同步完成，当前已是最新' : `同步完成：${summary}`, 'success')
+        useStore.getState().showToast(summary === 'الإصدار محدّث' ? 'اكتملت المزامنة؛ كل شيء محدّث' : `同步完成：${summary}`, 'success')
 
         return {
           synced: true,

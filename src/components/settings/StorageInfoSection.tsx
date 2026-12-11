@@ -49,7 +49,7 @@ export default function StorageInfoSection() {
       setConfirmDialog({
         title: 'لا يمكن استخدام هذا المجلد',
         message: change.blocked,
-        content: <PathBox rows={[['المجلد الحالي', change.from], ['所选目录', change.to]]} />,
+        content: <PathBox rows={[['المجلد الحالي', change.from], ['المجلد المحدد', change.to]]} />,
         confirmText: 'فهمت',
         showCancel: false,
       })
@@ -62,7 +62,7 @@ export default function StorageInfoSection() {
         <div className="space-y-3">
           <PathBox rows={[['原目录', change.from], ['新目录', change.to]]} />
           <p className="text-xs leading-relaxed text-fg-muted">
-            完成后会删除原目录。正在生成的任务会中断。
+            سيُحذف المجلد الأصلي بعد الاكتمال؛ وستُنقطع المهام قيد التوليد.
           </p>
         </div>
       ),

@@ -104,7 +104,7 @@ export async function continueRecoveredAgentRound(taskId: string) {
     const recovered = createReadyAgentRecoveredToolState(round, roundTasks)
     if (!recovered) {
       if (round.status === 'running' && !roundTasks.some(getTaskRecoveryKind)) {
-        failRound('无法恢复此轮的工具调用记录')
+        failRound('لا يمكن استعادة سجل استدعاءات الأدوات لهذه الجولة')
       }
       return
     }
@@ -1064,8 +1064,8 @@ function finishAgentRound(ctx: RoundContext, tasks: TaskManager) {
 
   if (!isConversationHiddenByPrivacyMode(conversationId)) {
     const failed = !generated && hasGenerationError
-    const title = failed ? 'Agent فشل توليد الصورة' : generated ? 'Agent 已生成图片' : 'Agent 已回复'
-    const message = generated && hasGenerationError ? 'فشل جزئي' : missingDownloads ? '图片未全部下载' : ''
+    const title = failed ? 'Agent فشل توليد الصورة' : generated ? 'أنشأ الوكيل صورًا' : 'Agent 已回复'
+    const message = generated && hasGenerationError ? 'فشل جزئي' : missingDownloads ? 'لم تُنزَّل جميع الصور' : ''
     useStore.getState().showToast(message ? `${title}，${message}` : title, failed ? 'error' : message ? 'warning' : 'success')
     showTaskCompletionNotification(title, generated ? `共生成 ${generated} 张图片${message ? `，${message}` : ''}。` : 'Agent 回复已结束。')
   }

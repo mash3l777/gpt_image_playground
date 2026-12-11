@@ -254,7 +254,7 @@ function MaskEditor({ imageId }: { imageId: string }) {
         const dataUrl = await ensureImageCached(imageId)
         if (cancelled) return
         if (!dataUrl) {
-          showToast('图片已不存在，无法编辑遮罩', 'error')
+          showToast('لم تعد الصورة موجودة؛ لا يمكن تحرير القناع', 'error')
           setMaskEditorImageId(null)
           return
         }

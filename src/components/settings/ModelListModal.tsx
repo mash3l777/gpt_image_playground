@@ -130,7 +130,7 @@ export default function ModelListModal({ profile, customProvider, mapping, onClo
         ) : catalog === null ? <p role="status" className="text-sm">正在获取模型列表…</p> : (
           <>
             <div className="flex shrink-0 gap-5 border-b border-line">
-              {['卡片列表', '文本列表'].map((label, i) => (
+              {['卡片列表', 'القائمة النصية'].map((label, i) => (
                 <button key={label} aria-pressed={textMode === Boolean(i)} onClick={() => {
                   if (textMode && i === 0) {
                     const models = [...selected]

@@ -114,7 +114,7 @@ export function getAgentProfileValidationError(settings: AppSettings, textProfil
   if (textProfileError) return { profile: textProfile, message: `文本模型 API 配置不完整：${textProfileError}` }
 
   if (mode === 'hybrid') {
-    if (!imageProfile) return { profile: null, message: '图像模型 API 配置不存在，请在「设置 → Agent 配置」中选择可用的图像模型配置。' }
+    if (!imageProfile) return { profile: null, message: 'تكوين API لنموذج الصور غير موجود؛ اختر تكوينًا متاحًا من «الإعدادات → تكوين الوكيل».' }
     const imageCustomProvider = getCustomProviderDefinition(settings, imageProfile.provider)
     const unsupportedImage = getImageProfileUnsupportedReason(imageProfile, { customProvider: imageCustomProvider })
     if (unsupportedImage) {

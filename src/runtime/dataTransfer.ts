@@ -290,7 +290,7 @@ export async function clearData(
       await resetLocalSyncBaseline({ clearTasks: options.clearTasks, clearConfig: options.clearConfig })
     }
 
-    showToast('所选数据已清空', 'success')
+    showToast('تم مسح البيانات المحددة', 'success')
     return true
   }, () => {
     useStore.getState().showToast('تتم عملية بيانات الآن؛ يرجى المحاولة لاحقًا', 'error')
@@ -329,7 +329,7 @@ export async function exportData(options: ExportOptions = { exportConfig: true, 
       // 进度回调中检查取消，逐张读取时也能及时中断
       const imageSizes = await getExportImageSizes(imageIds, (done) => {
         throwIfAborted(signal)
-        updateDataProgress('统计图片', done, imageIds.length, 'image')
+        updateDataProgress('إحصاء الصور', done, imageIds.length, 'image')
       })
       throwIfAborted(signal)
       const plan = getExportZipPlan(params, imageSizes)
@@ -549,7 +549,7 @@ export async function importData(
           const backupPart = part.manifest.backupPart!
           return backupPart.id === first.id && backupPart.total === first.total && backupPart.index >= 1 && backupPart.index <= first.total
         })
-        if (!validSet || indexes.size !== selected.length) throw new ToastError('所选分卷不属于同一份备份，或有重复')
+        if (!validSet || indexes.size !== selected.length) throw new ToastError('الأجزاء المحددة لا تنتمي إلى نسخة احتياطية واحدة أو مكررة')
         if (options.importTasks && (selected.length !== first.total || indexes.size !== first.total)) {
           throw new ToastError(`分卷不全，请一次选择全部 ${first.total} 个 ZIP`)
         }

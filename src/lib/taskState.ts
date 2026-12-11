@@ -180,7 +180,7 @@ export function normalizeActualParams(params: ActualParams | undefined): ActualP
 }
 
 export function normalizeTaskImageMetadata(task: TaskRecord): TaskRecord {
-  if (task.status === 'error' && task.rawImageUrls?.length && task.error && /^(?:图片已生成，但因服务商未允许跨域，图片链接下载失败。|图片链接下载失败（|图片 URL 下载失败：HTTP )/.test(task.error)) {
+  if (task.status === 'error' && task.rawImageUrls?.length && task.error && /^(?:图片已生成，但因服务商未允许跨域，图片链接下载失败。|图片链接下载失败（|图片 URL 下载失败：HTTP |فشل تنزيل رابط الصورة \()/.test(task.error)) {
     const downloadError = task.error
     task = { ...task, status: 'done', error: null, remoteOutputs: task.rawImageUrls.map((url, requestIndex) => ({ url, requestIndex, downloadError })) }
   }

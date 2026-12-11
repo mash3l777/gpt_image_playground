@@ -209,7 +209,7 @@ export async function migrateImagesToBlob() {
           const outcome = await convertRecord(storeName, field, id)
           if (outcome.result === 'kept') {
             kept++
-            console.warn('图片无法无损转换为 Blob，保留原格式', id)
+            console.warn('تعذر تحويل الصورة إلى Blob دون فقدان؛ سيُحفظ التنسيق الأصلي', id)
           }
           if (outcome.result === 'converted') {
             if (!await verifyRecord(storeName, field, id, outcome.written!)) {
@@ -220,7 +220,7 @@ export async function migrateImagesToBlob() {
           }
         } catch (err) {
           // 单条写入失败（如空间不足）保留原样，留待下次启动再试
-          console.warn('图片转换为 Blob 失败，保留原格式', id, err)
+          console.warn('فشل تحويل الصورة إلى Blob؛ سيُحفظ التنسيق الأصلي', id, err)
           return
         }
         // 让出主线程，避免长时间占用影响界面和其他读写
@@ -233,7 +233,7 @@ export async function migrateImagesToBlob() {
       // 标记写不进去不影响数据，下次启动再扫描一遍
     }
   } catch (err) {
-    console.warn('图片存储格式迁移中断，下次启动继续', err)
+    console.warn('انقطعت ترحيل صيغة تخزين الصور؛ سيستكمل عند بدء التشغيل التالي', err)
   } finally {
     migrationRunning = false
     if (converted || kept) console.info(`图片存储格式迁移：转换 ${converted} 条，保留原格式 ${kept} 条`)

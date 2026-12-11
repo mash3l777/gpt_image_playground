@@ -89,7 +89,7 @@ export async function alphaMaskToBinaryPngDataUrl(maskDataUrl: string): Promise<
 export async function canvasToBlob(canvas: HTMLCanvasElement, type = 'image/png', quality?: number): Promise<Blob> {
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => {
-      if (!blob) reject(new Error('图片导出失败'))
+      if (!blob) reject(new Error('فشل تصدير الصورة'))
       else resolve(blob)
     }, type, quality)
   })

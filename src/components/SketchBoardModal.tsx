@@ -126,7 +126,7 @@ const SHAPE_LABELS: Record<SketchShapeKind, string> = {
   line: '直线',
   arrow: '箭头',
   rect: '矩形',
-  ellipse: '椭圆',
+  ellipse: 'بيضاوي',
   triangle: '三角形',
   diamond: 'معين',
   star: '星形',
@@ -980,7 +980,7 @@ function SketchBoardEditor({ baseImageSrc, replaceImageId }: SketchBoardRequest)
             <TooltipButton tooltip="الفرشاة" className={getEditorToolButtonClass(tool === 'pen')} disabled={!isReady} onClick={() => selectTool('pen')}>
               <PenIcon />
             </TooltipButton>
-            <TooltipButton tooltip="文字" className={getEditorToolButtonClass(tool === 'text')} disabled={!isReady} onClick={() => selectTool('text')}>
+            <TooltipButton tooltip="نص" className={getEditorToolButtonClass(tool === 'text')} disabled={!isReady} onClick={() => selectTool('text')}>
               <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 7V4.5h14V7M12 4.5v15M9 19.5h6" />
               </svg>

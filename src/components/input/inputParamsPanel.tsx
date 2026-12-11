@@ -368,7 +368,7 @@ export default function InputParamsPanel({
           {more.googleSearch && (
             <ImageSearchToggle
               label="Google Search"
-              hint="搜索网页信息，为图像生成提供参考"
+              hint="ابحث في معلومات الويب لتوفير مرجع لتوليد الصورة"
               checked={Boolean(params.google_search)}
               reason={parameterControls.google_search.disabledReason ?? valueReason('google_search', !params.google_search)}
               onToggle={() => setParams({ google_search: !params.google_search })}
@@ -377,7 +377,7 @@ export default function InputParamsPanel({
           {more.imageSearch && (
             <ImageSearchToggle
               label="Image Search"
-              hint="搜索网络图片，为图像生成提供视觉参考"
+              hint="ابحث في صور الويب لتوفير مرجع بصري لتوليد الصورة"
               checked={Boolean(params.image_search)}
               reason={parameterControls.image_search.disabledReason ?? valueReason('image_search', !params.image_search)}
               onToggle={() => setParams({ image_search: !params.image_search })}
@@ -586,7 +586,7 @@ export default function InputParamsPanel({
                 </p>
               )}
               <p className="text-[11px] leading-relaxed text-fg-faint">
-                提示词之间空两行分隔，当前共 {batchPromptCount} 条；参考图和参数对每条提示词都生效。
+                افصل بين التوجيهات بسطرين فارغين؛ الإجمالي الحالي {batchPromptCount}؛ والصور المرجعية والمعلمات تسري على كل توجيه.
               </p>
             </>
           )}
@@ -600,7 +600,7 @@ export default function InputParamsPanel({
                 onClick={stopBatchPrompts}
                 className="btn-danger-soft rounded-xl px-3 py-1.5 text-xs font-medium transition-colors"
               >
-                停止批量
+                إيقاف الدفعة
               </button>
             </div>
           )}

@@ -133,7 +133,7 @@ export function showCodexCliPrompt(force = false, reason = 'تمت إعادة ص
   if (!force && (settings.codexCli || state.dismissedCodexCliPrompts.includes(promptKey))) return
   const promptRewriteGuardMessage = settings.allowPromptRewrite
     ? 'سُمح للنموذج بإعادة صياغة التوجيه وتحسينه بالفعل؛ لذا لن تُضاف مطالبة منع إعادة الصياغة.'
-    : '同时，提示词文本开头会加入简短的不改写要求，避免模型重写提示词，偏离原意。'
+    : 'كما يُضاف في بداية نص التوجيه طلب موجز بمنع إعادة الصياغة؛ لتجنب إعادة كتابة النموذج التوجيه وإبعاده عن المعنى الأصلي.'
 
   state.setConfirmDialog({
     title: '检测到 Codex CLI API',
@@ -190,7 +190,7 @@ export function getApiRequestNetworkErrorHint(
   if (elapsedSeconds <= 15) {
     // 客户端忽略已保存的代理设置
     if (usesApiProxy && !isTauri) {
-      return '提示：请求立即失败，请检查 API 代理服务是否正常运行。'
+      return 'تلميح: فشل الطلب فورًا؛ تحقق من تشغيل وكيل API.'
     }
     const unsupportedApiHint = profile && supportsResponsesApi(profile.provider) && !getImageModelFamily(profile) && !usesNativeGeminiTextApi(profile)
       ? `\n· API 不支持 ${getApiModeApiName(profile.apiMode)}`
@@ -324,7 +324,7 @@ export async function storeGalleryResult(task: TaskRecord, profile: ApiProfile, 
             : await removeKeyedBackgroundFromDataUrl(dataUrl)
           transparentOriginalImageIds.push(original.id)
         } catch (err) {
-          console.warn('透明背景后处理失败，已回退为原始输出', err)
+          console.warn('فشلت المعالجة اللاحقة للخلفية الشفافة؛ أُعيد إلى المخرجات الأصلية', err)
           outputIds.push(original.id)
           transparentOriginalImageIds.push('')
           continue

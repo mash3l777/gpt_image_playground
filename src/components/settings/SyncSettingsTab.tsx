@@ -138,7 +138,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
       <section className={`${SETTING_CARD_CLASS} space-y-4`}>
         <div className="mb-1 flex items-center gap-2">
           <SettingsIcon className="h-4 w-4 text-fg-body" />
-          <h4 className="text-sm font-bold text-fg">同步设置</h4>
+          <h4 className="text-sm font-bold text-fg">إعدادات المزامنة</h4>
         </div>
 
         <SettingRow
@@ -185,7 +185,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
         />
 
         <div className="block">
-          <span className="mb-2 block text-sm text-fg-secondary">同步内容</span>
+          <span className="mb-2 block text-sm text-fg-secondary">محتوى المزامنة</span>
           <div className="flex flex-wrap gap-x-6 gap-y-2.5">
             {!presetConfigOnly && (
               <Checkbox
@@ -433,7 +433,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
             {syncStatus.syncing ? (
               <>
                 <SpinnerIcon className="h-4 w-4 animate-spin" />
-                同步中…
+                جارٍ المزامنة…
               </>
             ) : (
               'مزامنة الآن'
@@ -447,7 +447,7 @@ export default function SyncSettingsTab({ onBeforeSync, onReloadSettings }: Sync
           <SparklesIcon className="h-4 w-4 text-fg-body" />
           <h4 className="text-sm font-bold text-fg">تنظيف الصور غير المستخدمة في السحابة</h4>
         </div>
-        <p className="text-xs leading-relaxed text-fg-muted">同步删除历史记录时会自动清理不再被引用的云端原图，此操作可手动扫描并清除因中断残留的孤立图片</p>
+        <p className="text-xs leading-relaxed text-fg-muted">عند حذف السجل تُنظَّف الصور السحابية غير المستخدمة تلقائيًا؛ ويمكن يدويًا فحص وحذف الصور اليتيمة الناتجة عن الانقطاعات</p>
         <button
           type="button"
           onClick={() => {

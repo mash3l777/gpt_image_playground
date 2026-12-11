@@ -487,7 +487,7 @@ export async function executeResponsesImageSingle(
 
     const rawPayload = await response.json() as unknown
     clearTimeout(timeoutId)
-    if (!isRecord(rawPayload)) throw new Error('图像接口返回格式无效')
+    if (!isRecord(rawPayload)) throw new Error('صيغة الاستجابة من واجهة الصور غير صالحة')
     const payload = rawPayload as ResponsesApiResponse
     opts.onResultReceived?.()
     const result = await parseResponsesImageResults(payload, mime, opts.signal, requestProfile.timeout)
@@ -538,7 +538,7 @@ export async function fetchPaginatedModels(options: {
       models.add(model)
     }
 
-    if (options.requireMappedId && entries.length && !hasModelId) throw new Error('未能从列表项中读取模型 ID，请检查模型列表映射的 idPath')
+    if (options.requireMappedId && entries.length && !hasModelId) throw new Error('تعذر قراءة معرّف النموذج من عناصر القائمة؛ تحقق من idPath في تخطيط قائمة النماذج')
     if (!nextCursorPath || !cursorParam) return [...models]
     const next = getByPath(page, nextCursorPath)
     if (next == null || next === '') return [...models]

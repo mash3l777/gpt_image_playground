@@ -188,7 +188,7 @@ describe('syncStorage & transports', () => {
       ...edited,
       s3: { ...edited.s3, region: 'us-east-1', prefix: 'backups/../evil' },
     })
-    expect(validateSyncConnectionConfig(badPrefix)).toBe('同步目录前缀不能包含 . 或 ..')
+    expect(validateSyncConnectionConfig(badPrefix)).toBe('لا يمكن أن تتضمن بادئة مجلد المزامنة . أو ..')
 
     expect(normalizeSyncConfig({ concurrency: 0 }).concurrency).toBe(1)
     expect(normalizeSyncConfig({ concurrency: 99 }).concurrency).toBe(16)

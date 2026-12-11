@@ -35,7 +35,7 @@ export default function GeneralSettingsTab({
 
   const zipDownloadRouteSummary = enabledZipDownloadRouteCount
     ? `已开启 ${enabledZipDownloadRouteCount} 项使用压缩包进行批量下载的途径`
-    : '未开启任何使用压缩包进行批量下载的途径'
+    : 'لم يُفعَّل أي مسار لتنزيل الدفعات بصيغة أرشيف مضغوط'
 
   const showNotificationPermissionMessage = (result: Exclude<BrowserNotificationPermissionResult, { ok: true }>) => {
     if (result.reason === 'unsupported') {
@@ -43,7 +43,7 @@ export default function GeneralSettingsTab({
     } else if (result.reason === 'insecure') {
       showToast('系统通知需要 HTTPS 或 localhost 安全上下文', 'error')
     } else if (result.reason === 'denied') {
-      showToast(isTauri ? '通知权限已被拒绝，请在 Windows 设置的「通知」中允许本应用发送通知' : '通知权限已被浏览器拒绝，请在地址栏左侧的网站设置中手动开启', 'error')
+      showToast(isTauri ? 'رُفض إذن الإشعارات؛ اسمح للتطبيق بإرسالها من «الإشعارات» في إعدادات Windows' : 'رفض المتصفح الإذن؛ افتحه يدويًا من إعدادات الموقع يسار شريط العنوان', 'error')
     } else {
       showToast('إشعارات النظام غير مفعلة', 'info')
     }
@@ -281,7 +281,7 @@ export default function GeneralSettingsTab({
         {isTauri && (
           <>
             <SettingRow
-              label="文件保存位置"
+              label="موقع حفظ الملفات"
               control={(
                 <div className="w-28 shrink-0">
                   <Select
@@ -318,7 +318,7 @@ export default function GeneralSettingsTab({
         )}
       </section>
       <section className="space-y-4">
-        <h4 className="text-sm font-bold text-fg">通知</h4>
+        <h4 className="text-sm font-bold text-fg">الإشعارات</h4>
         <SettingRow
           label="إرسال إشعار النظام عند اكتمال المهمة أو فشلها"
           control={(

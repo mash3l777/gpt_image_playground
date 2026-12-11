@@ -29,7 +29,7 @@ const SAFE_KEY_SEGMENT = /^[a-zA-Z0-9._-]+$/
 /** 校验并规范化同步存储内部的相对路径，阻止路径穿越与非法字符 */
 export function normalizeRemoteKey(key: string): string {
   const parts = key.replace(/\\/g, '/').split('/').filter(Boolean)
-  if (!parts.length) throw new SyncStorageError('同步路径不能为空')
+  if (!parts.length) throw new SyncStorageError('لا يمكن أن يكون مسار المزامنة فارغًا')
   for (const part of parts) {
     if (part === '.' || part === '..' || !SAFE_KEY_SEGMENT.test(part)) {
       throw new SyncStorageError(`同步路径包含非法片段：${part}`)
@@ -74,7 +74,7 @@ export function formatNetworkError(protocol: 'webdav' | 's3', err: unknown): Syn
     )
   }
   const msg = err instanceof Error ? err.message : String(err)
-  return new SyncStorageError(msg || '网络请求失败。', { retryable: true })
+  return new SyncStorageError(msg || 'فشل طلب الشبكة.', { retryable: true })
 }
 
 export function isAbortError(err: unknown, signal?: AbortSignal): boolean {

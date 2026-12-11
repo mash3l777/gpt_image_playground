@@ -607,7 +607,7 @@ describe('callImageApi (custom providers)', () => {
       params: { ...DEFAULT_PARAMS },
       nativeTransparentBackground: true,
       inputImageDataUrls: [],
-    })).rejects.toThrow('请将「透明背景实现方式」切换为「本地后处理」')
+    })).rejects.toThrow('بدّل «طريقة تنفيذ الخلفية الشفافة» إلى «معالجة محلية لاحقة»')
   })
 
   it('rejects API proxy for async custom providers', async () => {

@@ -252,7 +252,7 @@ export default function ApiSettingsTab({
           {apiProxyEnabled ? (
             <span className="text-yellow-600 dark:text-yellow-500">已开启代理，实际请求目标由部署端决定，此处设置被忽略。</span>
           ) : activeProfile.provider === 'new-api' ? (
-            <span>填写 New API 站点地址，末尾的 <code className="bg-fill px-1 py-0.5 rounded">/v1</code>、<code className="bg-fill px-1 py-0.5 rounded">/v1beta</code> ستُزال اللواحق مثلها تلقائيًا.</span>
+            <span>أدخل عنوان موقع New API، واللاحقة <code className="bg-fill px-1 py-0.5 rounded">/v1</code>、<code className="bg-fill px-1 py-0.5 rounded">/v1beta</code> ستُزال اللواحق مثلها تلقائيًا.</span>
           ) : activeProfile.provider === 'fal' ? (
             <span>الاستخدام الافتراضي <code className="bg-fill px-1 py-0.5 rounded">{defaults.baseUrl}</code>؛ وعند إدخال عنوان مخصص سيُستخدم كوكيل (proxy) لـ fal.ai.</span>
           ) : defaults.apiVersion !== 'v1' ? (
@@ -353,15 +353,15 @@ export default function ApiSettingsTab({
           ) : activeProfile.provider === 'google' ? (
             <>支持 Gemini 图像模型（如 <code className="rounded bg-fill px-1 py-0.5">{defaultModel}</code>) ونماذج النص (تصلح لـ الوكيل المختلط).</>
           ) : activeProfile.provider === 'new-api' && isResponsesProfile ? (
-            <>填写文本模型（如 <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>)، ويمكن أيضًا إدخال نماذج صور GPT Image وGemini وGrok وSeedream 5.5 معًا.</>
+            <>أدخل النموذج النصي (مثل <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>)، ويمكن أيضًا إدخال نماذج صور GPT Image وGemini وGrok وSeedream 5.5 معًا.</>
           ) : activeProfile.provider === 'new-api' ? (
             <>支持 GPT Image、Gemini、Grok 和 Seedream 5.5 图像模型，也可填入 Gemini 文本模型用于混合 Agent。</>
           ) : !features.openAICompatible ? (
-            <>图像模型，例如 <code className="rounded bg-fill px-1 py-0.5">{defaultModel}</code>。</>
+            <>نموذج الصور، مثل <code className="rounded bg-fill px-1 py-0.5">{defaultModel}</code>。</>
           ) : activeCustomProvider ? (
             <>قيد الاستخدام حاليًا <code className="rounded bg-fill px-1 py-0.5">{activeCustomProvider.name}</code>。</>
           ) : isResponsesProfile ? (
-            <>填写用于调用图像工具的文本模型，例如 <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>。</>
+            <>أدخل النموذج النصي المستخدم لاستدعاء أدوات الصور، مثل <code className="rounded bg-fill px-1 py-0.5">{DEFAULT_RESPONSES_MODEL}</code>。</>
           ) : (
             <>支持 GPT Image、Gemini、Grok 和 Seedream 5.5 图像模型。</>
           )}

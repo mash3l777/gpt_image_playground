@@ -928,7 +928,7 @@ function LightboxInner({ src, comments, imageId, markupImageId, maskPreviewSrc, 
             onClick={onReplace}
           >
             <RefreshIcon className="w-4 h-4" />
-            <span>替换图片</span>
+            <span>استبدال الصورة</span>
           </button>
           <button
             type="button"

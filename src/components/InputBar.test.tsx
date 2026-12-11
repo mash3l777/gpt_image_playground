@@ -533,10 +533,10 @@ describe('参考图超限提示', () => {
       root.render(<Lightbox />)
     })
     expect(container.textContent).toContain('إزالة القناع')
-    expect(container.textContent).toContain('替换图片')
+    expect(container.textContent).toContain('استبدال الصورة')
     expect(container.textContent).not.toContain('تحرير الصورة')
     await act(async () => { useStore.setState({ lightboxImageId: images[1].id }) })
-    expect(container.textContent).toContain('替换图片')
+    expect(container.textContent).toContain('استبدال الصورة')
     expect(container.textContent).not.toContain('إزالة القناع')
     await act(async () => { useStore.setState({ lightboxImageId: images[0].id }) })
     const remove = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'إزالة القناع')!
@@ -545,7 +545,7 @@ describe('参考图超限提示', () => {
     expect(container.querySelector('img.pointer-events-none')).toBeNull()
     expect(useStore.getState().inputImages).toEqual(images)
     expect(useStore.getState().lightboxImageId).toBe(images[0].id)
-    expect(container.textContent).toContain('替换图片')
+    expect(container.textContent).toContain('استبدال الصورة')
     expect(container.textContent).toContain('تحرير الصورة')
     const edit = Array.from(container.querySelectorAll('button')).find((button) => button.textContent === 'تحرير الصورة')!
     act(() => edit.click())

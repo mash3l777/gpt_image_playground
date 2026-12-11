@@ -76,7 +76,7 @@ export default function CustomProviderModal({
       commitSettings(nextDraft)
       onClose()
     } catch (err) {
-      setConfirmDialog(createErrorDialog(editingCustomProviderId ? '无法保存自定义服务商' : '无法创建自定义服务商', err))
+      setConfirmDialog(createErrorDialog(editingCustomProviderId ? 'لا يمكن حفظ مزود الخدمة المخصص' : 'لا يمكن إنشاء مزود خدمة مخصص', err))
     }
   }
 
@@ -128,9 +128,9 @@ export default function CustomProviderModal({
       showToast('JSON تم استيراد التكوين', 'success')
     } catch (err) {
       if (isRecord(err) && err.name === 'NotAllowedError') {
-        showToast('无法读取剪贴板，请允许浏览器访问剪贴板，或直接粘贴到输入框中', 'error')
+        showToast('لا يمكن قراءة الحافظة؛ اسمح للمتصفح بالوصول إليها أو الصق مباشرة في حقل الإدخال', 'error')
       } else {
-        setConfirmDialog(createErrorDialog('无法导入自定义服务商', err))
+        setConfirmDialog(createErrorDialog('لا يمكن استيراد مزود خدمة مخصص', err))
       }
     } finally {
       setIsImportingJson(false)

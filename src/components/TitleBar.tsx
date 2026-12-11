@@ -14,7 +14,7 @@ export default function TitleBar() {
 
   useEffect(() => {
     const win = getCurrentWindow()
-    const sync = () => win.isMaximized().then(setMaximized).catch((err) => console.warn('无法读取窗口状态：', err))
+    const sync = () => win.isMaximized().then(setMaximized).catch((err) => console.warn('لا يمكن قراءة حالة النافذة:', err))
     void sync()
     // 拖动调整大小时每帧最多查一次
     let frame = 0

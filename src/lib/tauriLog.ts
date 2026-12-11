@@ -52,8 +52,8 @@ export function installTauriLog() {
     rawError(...args)
     write(LogLevel.Error, args, callerLocation())
   }
-  window.addEventListener('error', (e) => write(LogLevel.Error, ['未捕获的异常：', e.error ?? e.message]))
-  window.addEventListener('unhandledrejection', (e) => write(LogLevel.Error, ['未处理的 Promise 拒绝：', e.reason]))
+  window.addEventListener('error', (e) => write(LogLevel.Error, ['استثناء غير ملتقط:', e.error ?? e.message]))
+  window.addEventListener('unhandledrejection', (e) => write(LogLevel.Error, ['رفض Promise غير معالج:', e.reason]))
 
   // Rust 侧日志转发到控制台时用原始 console 打印，不经过上面的包装，避免再写回插件形成回环
   void attachLogger(({ level, message }) => (level === LogLevel.Error ? rawError : rawWarn)(message))

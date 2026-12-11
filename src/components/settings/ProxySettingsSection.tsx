@@ -59,10 +59,10 @@ export default function ProxySettingsSection() {
 
   return (
     <section className="space-y-4">
-      <h4 className="text-sm font-bold text-fg">网络</h4>
+      <h4 className="text-sm font-bold text-fg">الشبكة</h4>
       <div className="block">
         <div className="mb-1 flex items-center justify-between gap-3">
-          <span className="block text-sm text-fg-secondary">网络代理</span>
+          <span className="block text-sm text-fg-secondary">وكيل الشبكة</span>
           <div className="w-28 shrink-0">
             <Select
               value={mode}

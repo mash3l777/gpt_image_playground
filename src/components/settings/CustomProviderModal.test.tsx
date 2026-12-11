@@ -40,8 +40,8 @@ async function click(label: string) {
 }
 
 it.each([
-  ['إنشاء واستخدام', null, '无法创建自定义服务商'],
-  ['حفظ التعديلات', provider, '无法保存自定义服务商'],
+  ['إنشاء واستخدام', null, 'لا يمكن إنشاء مزود خدمة مخصص'],
+  ['حفظ التعديلات', provider, 'لا يمكن حفظ مزود الخدمة المخصص'],
 ] as const)('手动编辑无效 Manifest 后点击「%s」显示错误原因', async (button, editing, title) => {
   render(editing)
   const field = layer.querySelector('textarea')!
@@ -65,14 +65,14 @@ it.each([
   readText.mockResolvedValueOnce(json)
   await click('从剪贴板粘贴并导入')
   expect(useStore.getState().confirmDialog).toMatchObject({
-    title: '无法导入自定义服务商', message, icon: 'error', confirmText: 'فهمت', showCancel: false,
+    title: 'لا يمكن استيراد مزود خدمة مخصص', message, icon: 'error', confirmText: 'فهمت', showCancel: false,
   })
   expect(useStore.getState().showToast).not.toHaveBeenCalled()
 })
 
 it.each([
   ['', '剪贴板为空'],
-  [new DOMException('Permission denied', 'NotAllowedError'), '无法读取剪贴板，请允许浏览器访问剪贴板，或直接粘贴到输入框中'],
+  [new DOMException('Permission denied', 'NotAllowedError'), 'لا يمكن قراءة الحافظة؛ اسمح للمتصفح بالوصول إليها أو الصق مباشرة في حقل الإدخال'],
 ] as const)('剪贴板为空或无权限时只显示短提示 %s', async (result, message) => {
   render()
   if (typeof result === 'string') readText.mockResolvedValueOnce(result)

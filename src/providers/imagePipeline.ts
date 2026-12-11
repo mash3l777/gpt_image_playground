@@ -157,11 +157,11 @@ export function assertMaskEditFileSize(label: string, bytes: number) {
 }
 
 const IMAGE_TOOL_DROPPED_ERROR = /Tool choice 'required' must be specified with 'tools' parameter\./i
-export const IMAGE_TOOL_DROPPED_HINT = '提示：当前使用的 API 可能未正确转发图像生成工具，请尝试更换支持该工具的接口或模型。'
+export const IMAGE_TOOL_DROPPED_HINT = 'تلميح: قد لا تحوّل الواجهة الحالية أداة توليد الصور بشكل صحيح؛ جرّب واجهة أو نموذجًا يدعم الأداة.'
 export const IMAGE_FETCH_CORS_HINT = ' يمكن زر الرابط نسخ رابط النتيجة؛ أو جرّب تفعيل «إرجاع بيانات الصورة بصيغة Base64» لتجنب هذه المشكلة.'
-export const STREAMING_UNSUPPORTED_HINT = '提示：当前使用的 API 可能不支持流式传输，请尝试关闭「流式传输」功能。'
-export const STREAMING_FORMAT_HINT = '提示：API 返回了无法解析的流式数据格式，请尝试关闭「流式传输」功能。'
-export const TRANSPARENT_BACKGROUND_UNSUPPORTED_HINT = '提示：当前使用的 API 不支持为该模型使用原生透明背景，请将「透明背景实现方式」切换为「本地后处理」。'
+export const STREAMING_UNSUPPORTED_HINT = 'تلميح: قد لا تدعم الواجهة الحالية البث المباشر؛ جرّب تعطيل خاصية «البث المباشر».'
+export const STREAMING_FORMAT_HINT = 'تلميح: أرجعت الواجهة صيغة بث غير قابلة للتحليل؛ جرّب تعطيل «البث المباشر».'
+export const TRANSPARENT_BACKGROUND_UNSUPPORTED_HINT = 'تلميح: الواجهة الحالية قد لا تدعم الخلفية الشفافة الأصلية لهذا النموذج؛ بدّل «طريقة تنفيذ الخلفية الشفافة» إلى «معالجة محلية لاحقة».'
 
 export function appendStreamingUnsupportedHint(message: string): string {
   return message ? `${message}\n${STREAMING_UNSUPPORTED_HINT}` : STREAMING_UNSUPPORTED_HINT
@@ -239,9 +239,9 @@ export async function collectGeneratedImages<T extends { value: string; url?: st
           throw new Error(`图片 URL 下载失败：HTTP ${response.status}`)
         }
         const blob = await response.blob()
-        if (!blob.size) throw new Error('图片链接返回了空内容。')
+        if (!blob.size) throw new Error('أرجع رابط الصورة محتوى فارغًا.')
         if (blob.type.startsWith('text/html') || /^\s*(?:<!doctype\s+html|<html\b)/i.test(await blob.slice(0, 256).text())) {
-          throw new Error('图片链接返回了 HTML 页面。')
+          throw new Error('أرجع رابط الصورة صفحة HTML.')
         }
         images.push(await blobToDataUrl(blob, mime))
       } catch (err) {
@@ -249,9 +249,9 @@ export async function collectGeneratedImages<T extends { value: string; url?: st
         const cause = request.controller.signal.aborted ? request.controller.signal.reason : err
         let reason = cause instanceof Error ? cause.message : String(cause)
         if (cause instanceof TypeError) {
-          if (typeof navigator !== 'undefined' && navigator.onLine === false) reason = '图片链接下载失败（网络不可用）。'
-          else if (isTauri) reason = '图片链接下载失败（可能因链接过期或网络异常）。'
-          else reason = '图片链接下载失败（可能因跨域限制、链接过期或网络异常）。'
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) reason = 'فشل تنزيل رابط الصورة (الشبكة غير متاحة).'
+          else if (isTauri) reason = 'فشل تنزيل رابط الصورة (ربما بسبب انتهاء الرابط أو خلل الشبكة).'
+          else reason = 'فشل تنزيل رابط الصورة (ربما بسبب قيود النطاقات أو انتهاء الرابط أو خلل الشبكة).'
         }
         remoteOutputs.push({
           requestIndex, url: item.value, downloadError: reason + IMAGE_FETCH_CORS_HINT,
@@ -280,7 +280,7 @@ export async function collectGeneratedImages<T extends { value: string; url?: st
 }
 
 const MODERATION_STAGE_LABELS: Record<string, string> = {
-  input: '提示词或参考图',
+  input: 'التوجيه أو الصور المرجعية',
   output: '生成结果',
 }
 

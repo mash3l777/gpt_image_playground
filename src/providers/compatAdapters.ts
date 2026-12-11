@@ -101,7 +101,7 @@ async function callModelImagesApi(opts: CallApiOptions, profile: ApiProfile, out
     opts.onResultReceived?.()
     return await parseImagesApiResponse(payload, mime, opts.signal, profile.timeout)
   } catch (err) {
-    console.warn('图像请求失败', err)
+    console.warn('فشل طلب الصورة', err)
     throw err
   } finally {
     dispose()

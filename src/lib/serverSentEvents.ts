@@ -98,7 +98,7 @@ export async function readJsonServerSentEvents(
     throwIfAborted(...signals)
     if (buffer.trim()) await processBlock(buffer)
     if (!hasDataLine) {
-      const message = '未从流式响应中解析到有效的 data 事件'
+      const message = 'لم تُحلَّل أحداث data صالحة من الاستجابة المُستمرة'
       throw new Error(options.formatErrorMessage?.(message) ?? message)
     }
   } catch (err) {

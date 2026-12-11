@@ -122,7 +122,7 @@ export function validateSyncConnectionConfig(config: SyncConfig): string | null 
   if (!config.s3.secretAccessKey) return '请填写 Secret Access Key'
   const rawPrefix = config.s3.prefix.trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '')
   if (rawPrefix && !normalizeSyncPrefix(rawPrefix)) {
-    return '同步目录前缀不能包含 . 或 ..'
+    return 'لا يمكن أن تتضمن بادئة مجلد المزامنة . أو ..'
   }
   return null
 }

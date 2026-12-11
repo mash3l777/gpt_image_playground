@@ -115,7 +115,7 @@ describe('ModelListModal', () => {
     await renderModal(['imagen-3.0-generate-002', 'gemini-3.1-flash-image'])
 
     const button = (text: string) => Array.from(document.body.querySelectorAll('button')).find((el) => el.textContent === text)!
-    act(() => button('文本列表').click())
+    act(() => button('القائمة النصية').click())
     const textarea = document.body.querySelector<HTMLTextAreaElement>('textarea[aria-label="قائمة النماذج"]')!
     expect(textarea.value).toBe('gemini-3.1-flash-image')
 
@@ -145,7 +145,7 @@ describe('ModelListModal', () => {
     const button = (text: string) => Array.from(document.body.querySelectorAll('button')).find((el) => el.textContent === text)
 
     // 切到文本列表粘贴一个受支持 + 一个不支持模型，再切回卡片列表
-    act(() => button('文本列表')!.click())
+    act(() => button('القائمة النصية')!.click())
     const textarea = document.body.querySelector<HTMLTextAreaElement>('textarea[aria-label="قائمة النماذج"]')!
     act(() => {
       Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(textarea, 'gemini-3.1-flash-image\nimagen-3.0-generate-002')
@@ -160,7 +160,7 @@ describe('ModelListModal', () => {
     ])
 
     // 切回文本列表只留不支持模型，点击保存只显示「返回修改」，按 ESC 只关确认框不关 ModelListModal
-    act(() => button('文本列表')!.click())
+    act(() => button('القائمة النصية')!.click())
     const textarea2 = document.body.querySelector<HTMLTextAreaElement>('textarea[aria-label="قائمة النماذج"]')!
     act(() => {
       Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(textarea2, 'imagen-3.0-generate-002')

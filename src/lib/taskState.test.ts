@@ -108,7 +108,7 @@ describe('task lifecycle patches', () => {
     const url = 'https://images.example.com/generated.png'
     const old = task({ status: 'error', rawImageUrls: [url], error: '图片已生成，但因服务商未允许跨域，图片链接下载失败。 可点链接按钮复制结果链接。' })
     expect(normalizeTaskImageMetadata(old)).toMatchObject({ status: 'done', error: null, remoteOutputs: [{ requestIndex: 0, url }] })
-    const unknown = { ...old, error: '图片链接下载失败（可能因跨域限制、链接过期或网络异常）。' }
+    const unknown = { ...old, error: 'فشل تنزيل رابط الصورة (ربما بسبب قيود النطاقات أو انتهاء الرابط أو خلل الشبكة).' }
     expect(normalizeTaskImageMetadata(unknown)).toMatchObject({ status: 'done', remoteOutputs: [{ url, downloadError: unknown.error }] })
     const noLinks = { ...unknown, rawImageUrls: [] }
     expect(normalizeTaskImageMetadata(noLinks)).toBe(noLinks)

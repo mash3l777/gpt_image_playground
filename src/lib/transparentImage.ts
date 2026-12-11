@@ -95,7 +95,7 @@ export function removeKeyedBackgroundFromPixels(
   height: number,
   keyColor: string,
 ) {
-  if (data.length < width * height * 4) throw new Error('透明背景像素数据尺寸不匹配')
+  if (data.length < width * height * 4) throw new Error('مقاسات بيانات بكسل الخلفية الشفافة غير متطابقة')
   const keyRgb = getKeyColorRgb(keyColor)
   const mask = buildBackgroundMask(data, width, height, keyRgb)
   writeTransparentPixels(data, mask, width, height, keyRgb)
@@ -380,7 +380,7 @@ function removeColorSpill(
 
 function getKeyColorRgb(keyColor: string): Rgb {
   const rgb = KEY_COLOR_RGB[keyColor.toUpperCase() as keyof typeof KEY_COLOR_RGB]
-  if (!rgb) throw new Error('透明背景键色不支持')
+  if (!rgb) throw new Error('لون مفتاح الخلفية الشفافة غير مدعوم')
   return rgb
 }
 

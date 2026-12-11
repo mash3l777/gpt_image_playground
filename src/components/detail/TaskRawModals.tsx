@@ -108,7 +108,7 @@ export default function TaskRawModals({
                 <div key={i} className="group flex items-center gap-3 p-3 sm:p-4 rounded-xl bg-card border border-line shadow-sm hover:shadow-md transition-all">
                   <div className="flex-1 min-w-0 flex flex-col gap-1">
                     <div className="text-xs font-medium text-fg-faint">
-                      图片 {i + 1}
+                      الصورة {i + 1}
                     </div>
                     <div className="text-sm text-fg-body truncate select-text">
                       {url}

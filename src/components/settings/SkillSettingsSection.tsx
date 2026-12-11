@@ -57,8 +57,8 @@ export default function SkillSettingsSection() {
         setError('')
       },
       (err) => {
-        console.warn('无法读取 Skill 的安装状态：', err)
-        setError(typeof err === 'string' ? err : '无法读取 Skill 的安装状态')
+        console.warn('لا يمكن قراءة حالة تثبيت Skill:', err)
+        setError(typeof err === 'string' ? err : 'لا يمكن قراءة حالة تثبيت Skill')
       },
     )
   }, [])
@@ -82,7 +82,7 @@ export default function SkillSettingsSection() {
   const openDir = () => {
     openSkillDir().catch((err) => {
       console.warn('打开 Skill 文件夹失败：', err)
-      showToast(typeof err === 'string' ? err : '无法打开 Skill 所在的文件夹', 'error')
+      showToast(typeof err === 'string' ? err : 'لا يمكن فتح مجلد Skill', 'error')
     })
   }
 

@@ -568,7 +568,7 @@ describe('agent built-in image tool failure', () => {
     await submitAgentMessage()
     await vi.waitFor(() => expect(useStore.getState().agentConversations[0].rounds[0]?.status).toBe('done'))
     expect(useStore.getState().tasks[0]).toMatchObject({ prompt: 'example', status: 'done', remoteOutputs: [remote] })
-    expect(useStore.getState().showToast).toHaveBeenCalledWith('Agent 已生成图片，图片未全部下载', 'warning')
+    expect(useStore.getState().showToast).toHaveBeenCalledWith('أنشأ الوكيل صورًا，لم تُنزَّل جميع الصور', 'warning')
   })
 
   it.each(['generate_image', 'generate_image_batch'])('混合 Agent 的 %s 按每个工具请求实际引用的图片决定搜索选项', async (name) => {

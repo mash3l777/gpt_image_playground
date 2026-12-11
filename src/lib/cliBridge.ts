@@ -148,7 +148,7 @@ async function generateImage(requestId: number, args: Record<string, unknown>): 
     .filter((item): item is string => typeof item === 'string')
     .map((item) => item.trim())
     .filter(Boolean)
-  if (!prompts.length) throw new Error('提示词不能为空')
+  if (!prompts.length) throw new Error('لا يمكن أن يكون التوجيه فارغًا')
 
   // submitTask 遇到这些情况只在界面上提示，这里先检查，把原因交给命令行
   const state = useStore.getState()
