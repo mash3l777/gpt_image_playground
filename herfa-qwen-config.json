@@ -46,10 +46,26 @@
       }
     }
   ],
+  "agent": {
+    "apiConfigMode": "hybrid",
+    "textProfileId": "herfa-chat-profile",
+    "imageProfileId": "herfa-qwen-profile"
+  },
   "profiles": [
+    {
+      "id": "herfa-chat-profile",
+      "name": "حرفة · Qwen 4",
+      "provider": "openai",
+      "baseUrl": "https://moh.herfa.tech/_herfa_ai/v1",
+      "apiMode": "responses",
+      "model": "qwen4-35b-a3b",
+      "apiKey": "0f8f219449bc62f2285512f5ffd04aff14b4aaaa79f04a66f53ad5703d7bc396",
+      "streamImages": false
+    },
     {
       "id": "herfa-qwen-profile",
       "name": "حرفة · Qwen",
+      "isDefault": true,
       "provider": "custom-herfa",
       "baseUrl": "https://moh.herfa.tech/_herfa_ai/v1",
       "apiMode": "images",
