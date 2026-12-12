@@ -59,7 +59,7 @@
       "baseUrl": "https://moh.herfa.tech/_herfa_ai/v1",
       "apiMode": "responses",
       "model": "qwen4-35b-a3b",
-      "apiKey": "0f8f219449bc62f2285512f5ffd04aff14b4aaaa79f04a66f53ad5703d7bc396",
+      "apiKey": "cookie-session",
       "streamImages": false
     },
     {
@@ -70,7 +70,7 @@
       "baseUrl": "https://moh.herfa.tech/_herfa_ai/v1",
       "apiMode": "images",
       "model": "qwen-image-edit-2511",
-      "apiKey": "0f8f219449bc62f2285512f5ffd04aff14b4aaaa79f04a66f53ad5703d7bc396"
+      "apiKey": "cookie-session"
     }
   ]
 }
