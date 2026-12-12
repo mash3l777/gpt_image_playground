@@ -24,16 +24,14 @@
       "editSubmit": {
         "path": "images/edits",
         "method": "POST",
-        "contentType": "multipart",
+        "contentType": "json",
         "body": {
           "model": "$profile.model",
           "prompt": "$prompt",
           "size": "$size.pixels",
-          "output_format": "$params.output_format"
+          "output_format": "$params.output_format",
+          "images": "$inputImages.dataUrls"
         },
-        "files": [
-          { "field": "image", "source": "inputImages", "array": true }
-        ],
         "taskIdPath": "id",
         "result": { "b64JsonPaths": ["data.*.b64_json"] }
       },
